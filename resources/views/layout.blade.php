@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Scorpion</title>
+    <meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no" name="viewport" />
+    <link rel="icon" href="{{ asset('assets/img/kaiadmin/favicon.ico') }}" type="image/x-icon" />
+
+    <!-- Fonts and icons -->
+    <script src="{{ asset('assets/js/plugin/webfont/webfont.min.js') }}"></script>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.min.css') }}" />
+    <link rel="stylesheet" href="{{ asset('assets/css/plugins.min.css') }}" />
+    <link rel="stylesheet" href="{{ asset('assets/css/kaiadmin.min.css') }}" />
+
+    <!-- CSS Just for demo purpose, don't include it in your project -->
+    <link rel="stylesheet" href="{{ asset('assets/css/demo.css') }}" />
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+</head>
+<style>
+    .card-stats{
+        cursor: pointer;
+    }
+    tbody{
+        text-align: center;
+    }
+</style>
+<body>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        @include('include.sidebar')
+        <!-- End Sidebar -->
+
+        <div class="main-panel">
+            <!-- navbar -->
+            @include('include.navbar')
+            <!-- End navbar -->
+
+            <!-- Content -->
+            @yield('content')
+            <!-- End Content -->
+
+            <!-- Footer -->
+            @include('include.footer')
+            <!-- End Footer -->
+        </div>
+    </div>
+</body>
+
+</html>
