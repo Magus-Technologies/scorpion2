@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ApiReniecController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BoletaController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DistritoController;
 use App\Http\Controllers\EmpleadoController;
@@ -26,6 +27,6 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::post('/get/provincia', [ProvinciaController::class, 'getProvincia'])->name('provincia.get');
     Route::post('/get/distrito', [DistritoController::class, 'getdistrito'])->name('distrito.get');
     
-
+    Route::get('/boleta-pago', [BoletaController::class, 'generatePDF'])->name('boleta.generate');
     Route::post('/api-reniec/dni', [ApiReniecController::class, 'getDni'])->name('apireniec.dni');
 });
