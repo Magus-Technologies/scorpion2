@@ -100,9 +100,9 @@
                             <div class="form-group col-md-4">
                                 <label for="por_peligrosidad" class="form-label">Por Peligrosidad</label>
                                 <select class="form-control" id="por_peligrosidad" name="por_peligrosidad" required>
-                                    <option value="NO PELIGROSOS">NO PELIGROSOS</option>
-                                    <option value="PELIGROSOS">PELIGROSOS</option>
-                                    <option value="REGIMEN ESPECIAL">REGIMEN ESPECIAL</option>
+                                    @foreach ($peligrosidades as $peligrosidad)
+                                        <option value="{{ $peligrosidad->nombre }}">{{ $peligrosidad->nombre }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                         </div>
@@ -111,19 +111,17 @@
                             <div class="form-group col-md-4">
                                 <label for="por_valorizacion" class="form-label">Por Valorización</label>
                                 <select class="form-control" id="por_valorizacion" name="por_valorizacion" required>
-                                    <option value="REAPROVECHABLES">REAPROVECHABLES</option>
-                                    <option value="NO REAPROVECHABLES">NO REAPROVECHABLES</option>
-                                    <option value="RAEE">RAEE</option>
-                                    <option value="NFU">NFU</option>
+                                    @foreach ($valoraciones as $valoracion)
+                                        <option value="{{ $valoracion->nombre }}">{{ $valoracion->nombre }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                             <div class="form-group col-md-4">
                                 <label for="estado" class="form-label">Estado</label>
                                 <select class="form-control" id="estado" name="estado" required>
-                                    <option value="SOLIDO">SOLIDO</option>
-                                    <option value="SEMISOLIDO">SEMISOLIDO</option>
-                                    <option value="LIQUIDO">LIQUIDO</option>
-                                    <option value="GAS">GAS</option>
+                                    @foreach ($estados as $estado)
+                                        <option value="{{ $estado->nombre }}">{{ $estado->nombre }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                             <div class="form-group col-md-4">

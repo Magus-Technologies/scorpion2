@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ApiReniecController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AuxiliaresController;
 use App\Http\Controllers\BoletaController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DetalleResiduoController;
@@ -39,6 +40,13 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::resource('residuos', ResiduoController::class);
     Route::resource('puntos-acopio', PuntoAcopioController::class);
     Route::resource('detalle-residuo', DetalleResiduoController::class);
+
+    Route::get('/auxiliares', [AuxiliaresController::class, 'index'])->name('auxiliares.index');
+    Route::get('/auxiliares/getAll', [AuxiliaresController::class, 'getAll'])->name('auxiliares.getAll');
+    Route::post('/auxiliares/getOne', [AuxiliaresController::class, 'getOne'])->name('auxiliares.getOne');
+    Route::post('/auxiliares/update', [AuxiliaresController::class, 'update'])->name('auxiliares.update');
+    Route::post('/auxiliares/delete', [AuxiliaresController::class, 'destroy'])->name('auxiliares.delete');
+    Route::post('/auxiliares/store', [AuxiliaresController::class, 'store'])->name('auxiliares.store');
 
     Route::get('/detalle/residuo', [DetalleResiduoController::class, 'get'])->name('detalleResiduo.get');
     Route::post('/detalle/getAll', [DetalleResiduoController::class, 'getAll'])->name('detalleResiduo.getAll');

@@ -97,6 +97,25 @@
                                         </div>
                                     </a>
                                 </div>
+                                <div class="col-sm-6 col-md-4">
+                                    <a class="card card-stats card-primary card-round"
+                                        href="{{ route('auxiliares.index') }}">
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-5">
+                                                    <div class="icon-big text-center">
+                                                        <i class="bi bi-building"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="col-7 col-stats">
+                                                    <div class="numbers">
+                                                        <p class="card-category">Auxiliares</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
                             </div>
                         </div>
 

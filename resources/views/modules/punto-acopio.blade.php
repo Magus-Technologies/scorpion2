@@ -90,74 +90,66 @@
                             <div class="form-group col-md-6">
                                 <label for="techo" class="form-label">Techo:</label>
                                 <select name="techo" id="techo" class="form-control">
-                                    <option value="Buen estado">Buen estado</option>
-                                    <option value="Mal estado">Mal estado</option>
-                                    <option value="No tiene">No tiene</option>
-                                    <option value="No aplica">No aplica</option>
+                                    @foreach ($condicionesContenedor as $condicion)
+                                        <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                             <div class="form-group col-md-6">
                                 <label for="puerta" class="form-label">Puerta:</label>
                                 <select name="puerta" id="puerta" class="form-control">
-                                    <option value="Buen estado">Buen estado</option>
-                                    <option value="Mal estado">Mal estado</option>
-                                    <option value="No tiene">No tiene</option>
-                                    <option value="No aplica">No aplica</option>
+                                    @foreach ($condicionesContenedor as $condicion)
+                                        <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
+                                    @endforeach
                                 </select>
                             </div>
 
                             <div class="form-group col-md-6">
                                 <label for="rejas_cerco" class="form-label">Rejas/cerco</label>
                                 <select name="rejas_cerco" id="rejas_cerco" class="form-control">
-                                    <option value="Buen estado">Buen estado</option>
-                                    <option value="Mal estado">Mal estado</option>
-                                    <option value="No tiene">No tiene</option>
-                                    <option value="No aplica">No aplica</option>
+                                    @foreach ($condicionesContenedor as $condicion)
+                                        <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                             <div class="form-group col-md-6">
                                 <label for="seguros" class="form-label">Seguros</label>
                                 <select name="seguros" id="seguros" class="form-control">
-                                    <option value="Buen estado">Buen estado</option>
-                                    <option value="Mal estado">Mal estado</option>
-                                    <option value="No tiene">No tiene</option>
-                                    <option value="No aplica">No aplica</option>
+                                    @foreach ($condicionesContenedor as $condicion)
+                                        <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                             <div class="form-group col-md-6">
                                 <label for="rampa_base" class="form-label">Rampa/Base</label>
                                 <select name="rampa_base" id="rampa_base" class="form-control">
-                                    <option value="Buen estado">Buen estado</option>
-                                    <option value="Mal estado">Mal estado</option>
-                                    <option value="No tiene">No tiene</option>
-                                    <option value="No aplica">No aplica</option>
+                                    @foreach ($condicionesContenedor as $condicion)
+                                        <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                             <div class="form-group col-md-6">
                                 <label for="bandejas" class="form-label">Bandejas</label>
                                 <select name="bandejas" id="bandejas" class="form-control">
-                                    <option value="Buen estado">Buen estado</option>
-                                    <option value="Mal estado">Mal estado</option>
-                                    <option value="No tiene">No tiene</option>
-                                    <option value="No aplica">No aplica</option>
+                                    @foreach ($condicionesContenedor as $condicion)
+                                        <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                             <div class="form-group col-md-6">
                                 <label for="panel_cartillas" class="form-label">Panel/Cartillas</label>
                                 <select name="panel_cartillas" id="panel_cartillas" class="form-control">
-                                    <option value="Buen estado">Buen estado</option>
-                                    <option value="Mal estado">Mal estado</option>
-                                    <option value="No tiene">No tiene</option>
-                                    <option value="No aplica">No aplica</option>
+                                    @foreach ($condicionesContenedor as $condicion)
+                                        <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                             <div class="form-group col-md-6">
                                 <label for="senalitica" class="form-label">Señalética</label>
                                 <select name="senalitica" id="senalitica" class="form-control">
-                                    <option value="Buen estado">Buen estado</option>
-                                    <option value="Mal estado">Mal estado</option>
-                                    <option value="No tiene">No tiene</option>
-                                    <option value="No aplica">No aplica</option>
+                                    @foreach ($condicionesContenedor as $condicion)
+                                        <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                         </div>
@@ -275,28 +267,25 @@
                         <div class="form-group">
                             <label for="tapa">Tapas</label>
                             <select name="tapa" id="tapa" class="form-control" required>
-                                <option value="Buen estado">Buen estado</option>
-                                <option value="Mal estado">Mal estado</option>
-                                <option value="No tiene">No tiene</option>
-                                <option value="No aplica">No aplica</option>
+                                @foreach ($condicionesContenedor as $condicion)
+                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
+                                @endforeach
                             </select>
                         </div>
                         <div class="form-group">
                             <label for="contenedores">Contenedores</label>
                             <select name="contenedores" id="contenedores" class="form-control" required>
-                                <option value="Buen estado">Buen estado</option>
-                                <option value="Mal estado">Mal estado</option>
-                                <option value="No tiene">No tiene</option>
-                                <option value="No aplica">No aplica</option>
+                                @foreach ($condicionesContenedor as $condicion)
+                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
+                                @endforeach
                             </select>
                         </div>
                         <div class="form-group">
                             <label for="material">Rotulación</label>
                             <select name="rotulacion" id="rotulacion" class="form-control" required>
-                                <option value="Buen estado">Buen estado</option>
-                                <option value="Mal estado">Mal estado</option>
-                                <option value="No tiene">No tiene</option>
-                                <option value="No aplica">No aplica</option>
+                                @foreach ($condicionesContenedor as $condicion)
+                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
+                                @endforeach
                             </select>
                         </div>
                         <div class="modal-footer">

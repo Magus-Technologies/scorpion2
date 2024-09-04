@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\EstadoResiduo;
 use App\Models\Medida;
+use App\Models\PeligrosidadResiduo;
 use App\Models\Residuo;
 use App\Models\TipoResiduo;
+use App\Models\ValoracionResiduo;
 use Illuminate\Http\Request;
 
 class ResiduoController extends Controller
@@ -14,8 +17,11 @@ class ResiduoController extends Controller
         $residuos = Residuo::all();
         $medidas = Medida::all();
         $tipoResiduo = TipoResiduo::all();
+        $peligrosidades = PeligrosidadResiduo::all();
+        $valoraciones = ValoracionResiduo::all();
+        $estados = EstadoResiduo::all();
 
-        return view('modules.residuos', compact('residuos', 'medidas', 'tipoResiduo'));
+        return view('modules.residuos', compact('residuos', 'medidas', 'tipoResiduo', 'peligrosidades', 'valoraciones', 'estados'));
     }
 
     public function store(Request $request)

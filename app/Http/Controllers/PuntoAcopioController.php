@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Area;
+use App\Models\CondicionContenedor;
 use Illuminate\Http\Request;
 use App\Models\PuntoAcopio;
 use App\Models\Residuo;
@@ -13,7 +14,8 @@ class PuntoAcopioController extends Controller
     {
         $puntosAcopio = PuntoAcopio::all();
         $areas = Area::all();
-        return view('modules.punto-acopio', compact('puntosAcopio', 'areas'));
+        $condicionesContenedor = CondicionContenedor::all();
+        return view('modules.punto-acopio', compact('puntosAcopio', 'areas', 'condicionesContenedor'));
     }
 
     public function store(Request $request)
