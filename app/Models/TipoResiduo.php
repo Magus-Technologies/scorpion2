@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class TipoResiduo extends Model
+{
+    use HasFactory;
+
+    protected $table = 'tipo_residuo';
+    protected $primaryKey = 'id';
+    public $timestamps = false;
+    protected $fillable = [
+        'nombre',
+    ];
+
+    // Relación con DetalleResiduo
+    public function detallesResiduos()
+    {
+        return $this->hasMany(DetalleResiduo::class, 'id_tipo_residuo', 'id');
+    }
+}

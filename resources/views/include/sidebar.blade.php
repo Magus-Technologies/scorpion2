@@ -35,12 +35,24 @@
                     </span>
                     <h4 class="text-section">Modulos</h4>
                 </li>
-                {{-- <li class="nav-item">
-                    <a href="">
+                <li class="nav-item">
+                    <a href="{{ route('recoleccion.index') }}">
                         <i class="bi bi-truck"></i>
-                        <p>Programación Delivery</p>
+                        <p>Recolección</p>
                     </a>
-                </li> --}}
+                </li>
+                <li class="nav-item">
+                    <a href="{{ route('residuos.index') }}">
+                        <i class="bi bi-truck"></i>
+                        <p>Residuos</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ route('puntos-acopio.index') }}">
+                        <i class="bi bi-truck"></i>
+                        <p>Puntos de Acopio</p>
+                    </a>
+                </li>
             </ul>
         </div>
     </div>

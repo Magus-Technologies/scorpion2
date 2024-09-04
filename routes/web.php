@@ -4,9 +4,13 @@ use App\Http\Controllers\ApiReniecController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BoletaController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DetalleResiduoController;
 use App\Http\Controllers\DistritoController;
 use App\Http\Controllers\EmpleadoController;
 use App\Http\Controllers\ProvinciaController;
+use App\Http\Controllers\PuntoAcopioController;
+use App\Http\Controllers\RecoleccionController;
+use App\Http\Controllers\ResiduoController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -29,4 +33,15 @@ Route::middleware(['auth.custom'])->group(function () {
     
     Route::get('/boleta-pago', [BoletaController::class, 'generatePDF'])->name('boleta.generate');
     Route::post('/api-reniec/dni', [ApiReniecController::class, 'getDni'])->name('apireniec.dni');
+
+    Route::get('/recoleccion', [RecoleccionController::class, 'index'])->name('recoleccion.index');
+
+    Route::resource('residuos', ResiduoController::class);
+    Route::resource('puntos-acopio', PuntoAcopioController::class);
+    Route::resource('detalle-residuo', DetalleResiduoController::class);
+
+    Route::get('/detalle/residuo', [DetalleResiduoController::class, 'get'])->name('detalleResiduo.get');
+    Route::post('/detalle/getAll', [DetalleResiduoController::class, 'getAll'])->name('detalleResiduo.getAll');
+    Route::post('/detalle/getCondicion', [DetalleResiduoController::class, 'getCondicion'])->name('detalleResiduo.getCondicion');
+    Route::post('/detalle/updateCondicion', [DetalleResiduoController::class, 'updateCondicion'])->name('detalleResiduo.updateCondicion');
 });

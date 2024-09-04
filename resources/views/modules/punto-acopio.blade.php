@@ -1,0 +1,632 @@
+@extends('layout')
+
+@section('content')
+    <div class="container">
+        <div class="page-inner">
+            <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
+                <div>
+                    <h3 class="fw-bold mb-3">Puntos de Acopio</h3>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card card-round">
+                        <div class="card-header">
+                            <div class="card-head-row">
+                                <div class="card-title">Listado de Puntos de Acopio</div>
+                                <div class="card-tools">
+                                    <button id="addPuntoAcopioBtn" class="btn btn-primary">Agregar Punto de Acopio</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th style="text-align: center">Código</th>
+                                            <th style="text-align: center">Descripción</th>
+                                            <th style="text-align: center">Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="puntosAcopioTable">
+                                        @foreach ($puntosAcopio as $punto)
+                                            <tr data-id="{{ $punto->id }}">
+                                                <td>{{ $punto->nombre }}</td>
+                                                <td>{{ $punto->descripcion }}</td>
+                                                <td>
+                                                    <button class="btn btn-warning editPuntoAcopioBtn"><i
+                                                            class="bi bi-pencil-square"></i></button>
+                                                    <button class="btn btn-info addResiduoBtn"><i
+                                                            class="bi bi-plus-circle"></i></button>
+                                                    <button class="btn btn-primary listResiduosBtn"
+                                                        data-item="{{ $punto->id }}"><i
+                                                            class="bi bi-list-task"></i></button>
+                                                    <button class="btn btn-danger deletePuntoAcopioBtn"><i
+                                                            class="bi bi-trash-fill"></i></button>
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Punto Acopio -->
+    <div class="modal fade" id="puntoAcopioModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content modal-lg">
+                <div class="modal-header">
+                    <h5 class="modal-title">Punto de Acopio</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="puntoAcopioForm">
+                        <input type="hidden" id="puntoAcopioId">
+                        <div class="form-group">
+                            <label for="nombre">Nombre</label>
+                            <input type="text" class="form-control" id="nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="area">Área</label>
+                            <select name="area" id="area" class="form-control">
+                                @foreach ($areas as $area)
+                                    <option value="{{ $area->nombre }}">{{ $area->nombre }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="descripcion">Descripción</label>
+                            <input type="text" class="form-control" id="descripcion" required>
+                        </div>
+                        <span>Condiciones del Punto de Acopio</span>
+                        <hr>
+                        <div class="row">
+                            <div class="form-group col-md-6">
+                                <label for="techo" class="form-label">Techo:</label>
+                                <select name="techo" id="techo" class="form-control">
+                                    <option value="Buen estado">Buen estado</option>
+                                    <option value="Mal estado">Mal estado</option>
+                                    <option value="No tiene">No tiene</option>
+                                    <option value="No aplica">No aplica</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="puerta" class="form-label">Puerta:</label>
+                                <select name="puerta" id="puerta" class="form-control">
+                                    <option value="Buen estado">Buen estado</option>
+                                    <option value="Mal estado">Mal estado</option>
+                                    <option value="No tiene">No tiene</option>
+                                    <option value="No aplica">No aplica</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label for="rejas_cerco" class="form-label">Rejas/cerco</label>
+                                <select name="rejas_cerco" id="rejas_cerco" class="form-control">
+                                    <option value="Buen estado">Buen estado</option>
+                                    <option value="Mal estado">Mal estado</option>
+                                    <option value="No tiene">No tiene</option>
+                                    <option value="No aplica">No aplica</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="seguros" class="form-label">Seguros</label>
+                                <select name="seguros" id="seguros" class="form-control">
+                                    <option value="Buen estado">Buen estado</option>
+                                    <option value="Mal estado">Mal estado</option>
+                                    <option value="No tiene">No tiene</option>
+                                    <option value="No aplica">No aplica</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="rampa_base" class="form-label">Rampa/Base</label>
+                                <select name="rampa_base" id="rampa_base" class="form-control">
+                                    <option value="Buen estado">Buen estado</option>
+                                    <option value="Mal estado">Mal estado</option>
+                                    <option value="No tiene">No tiene</option>
+                                    <option value="No aplica">No aplica</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="bandejas" class="form-label">Bandejas</label>
+                                <select name="bandejas" id="bandejas" class="form-control">
+                                    <option value="Buen estado">Buen estado</option>
+                                    <option value="Mal estado">Mal estado</option>
+                                    <option value="No tiene">No tiene</option>
+                                    <option value="No aplica">No aplica</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="panel_cartillas" class="form-label">Panel/Cartillas</label>
+                                <select name="panel_cartillas" id="panel_cartillas" class="form-control">
+                                    <option value="Buen estado">Buen estado</option>
+                                    <option value="Mal estado">Mal estado</option>
+                                    <option value="No tiene">No tiene</option>
+                                    <option value="No aplica">No aplica</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="senalitica" class="form-label">Señalética</label>
+                                <select name="senalitica" id="senalitica" class="form-control">
+                                    <option value="Buen estado">Buen estado</option>
+                                    <option value="Mal estado">Mal estado</option>
+                                    <option value="No tiene">No tiene</option>
+                                    <option value="No aplica">No aplica</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn btn-primary">Guardar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Residuo -->
+    <div class="modal fade" id="residuoModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Detalle de Residuo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="residuoForm">
+                        <input type="hidden" id="residuoId">
+                        <input type="hidden" id="puntoAcopioIdForResiduo">
+                        <div class="form-group">
+                            <label for="tipo">Tipo Residuo</label>
+                            <select name="id_tipo_residuo" id="id_tipo_residuo" class="form-control" required>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="contenedor">Contenedor</label>
+                            <select name="id_contendor" id="id_contendor" class="form-control" required>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="material">Material</label>
+                            <select name="id_material" id="id_material" class="form-control" required>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="cantidad">Cantidad</label>
+                            <input type="number" class="form-control" id="cantidad" name="cantidad" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="capacidad">Capacidad</label>
+                            <input type="number" class="form-control" id="capacidad" name="capacidad" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="id_medida">Unidad de Medida</label>
+                            <select name="id_medida" id="id_medida" class="form-control" required>
+                            </select>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn btn-primary">Guardar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Residuo -->
+    <div class="modal fade" id="listadoResiduoModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Detalle de Residuo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th scope="col" style="font-size: 10px">#</th>
+                                    <th scope="col" style="font-size: 10px">Tipo Residuo</th>
+                                    <th scope="col" style="font-size: 10px">Contenedor</th>
+                                    <th scope="col" style="font-size: 10px">Material</th>
+                                    <th scope="col" style="font-size: 10px">Cantidad</th>
+                                    <th scope="col" style="font-size: 10px">Capacidad</th>
+                                    <th scope="col" style="font-size: 10px">Um</th>
+                                    <th scope="col" style="font-size: 10px">Tapas</th>
+                                    <th scope="col" style="font-size: 10px">Contenedor</th>
+                                    <th scope="col" style="font-size: 10px">Rotulación</th>
+                                    <th scope="col" style="font-size: 10px">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbodyResiduo">
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="condicionModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Detalle de Condición</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Condición de PELIGROSOS REAPROVECHABLES</h6>
+                    <form id="condicionForm">
+                        <input type="hidden" id="residuoIdC">
+                        <div class="form-group">
+                            <label for="tapa">Tapas</label>
+                            <select name="tapa" id="tapa" class="form-control" required>
+                                <option value="Buen estado">Buen estado</option>
+                                <option value="Mal estado">Mal estado</option>
+                                <option value="No tiene">No tiene</option>
+                                <option value="No aplica">No aplica</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="contenedores">Contenedores</label>
+                            <select name="contenedores" id="contenedores" class="form-control" required>
+                                <option value="Buen estado">Buen estado</option>
+                                <option value="Mal estado">Mal estado</option>
+                                <option value="No tiene">No tiene</option>
+                                <option value="No aplica">No aplica</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="material">Rotulación</label>
+                            <select name="rotulacion" id="rotulacion" class="form-control" required>
+                                <option value="Buen estado">Buen estado</option>
+                                <option value="Mal estado">Mal estado</option>
+                                <option value="No tiene">No tiene</option>
+                                <option value="No aplica">No aplica</option>
+                            </select>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn btn-primary">Guardar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css">
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        let token = "{{ csrf_token() }}";
+
+        $(document).ready(function() {
+            $('.table').DataTable();
+        });
+
+        $(document).ready(function() {
+            // Add Punto Acopio
+            $('#addPuntoAcopioBtn').on('click', function() {
+                $('#puntoAcopioId').val('');
+                $('#codigo').val('');
+                $('#descripcion').val('');
+                $('#puntoAcopioModal').modal('show');
+            });
+
+            // Save Punto Acopio
+            $('#puntoAcopioForm').on('submit', function(e) {
+                e.preventDefault();
+                let id = $('#puntoAcopioId').val();
+                let url = id ? `{{ env('APP_URL') }}/puntos-acopio/${id}` :
+                    '{{ env('APP_URL') }}/puntos-acopio';
+                let type = id ? 'PUT' : 'POST';
+
+                $.ajax({
+                    url: url,
+                    type: type,
+                    data: {
+                        nombre: $('#nombre').val(),
+                        descripcion: $('#descripcion').val(),
+                        area: $('#area').val(),
+                        techo: $('#techo').val(),
+                        puerta: $('#puerta').val(),
+                        rejas_cerco: $('#rejas_cerco').val(),
+                        seguros: $('#seguros').val(),
+                        rampa_base: $('#rampa_base').val(),
+                        bandejas: $('#bandejas').val(),
+                        panel_cartillas: $('#panel_cartillas').val(),
+                        senalitica: $('#senalitica').val(),
+                        _token: token,
+                    },
+                    success: function(response) {
+                        location.reload();
+                    }
+                });
+            });
+
+            // Edit Punto Acopio
+            $('.editPuntoAcopioBtn').on('click', function() {
+                let id = $(this).closest('tr').data('id');
+                $.get(`{{ env('APP_URL') }}/puntos-acopio/${id}`, function(data) {
+                    $('#puntoAcopioId').val(id);
+                    $.each(data, function(i, v) {
+                        $('#' + i).val(v);
+                    });
+                    $('#puntoAcopioModal').modal('show');
+                });
+            });
+
+            // Delete Punto Acopio
+            $('.deletePuntoAcopioBtn').on('click', function() {
+                let id = $(this).closest('tr').data('id');
+                Swal.fire({
+                    title: "Esta seguro",
+                    text: "¿Desea eliminar la empresa?",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#3085d6",
+                    cancelButtonColor: "#d33",
+                    confirmButtonText: "Eliminar",
+                    cancelButtonText: "Cancelar"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: `{{ env('APP_URL') }}/puntos-acopio/${id}`,
+                            type: 'DELETE',
+                            data: {
+                                _token: token,
+                            },
+                            success: function(response) {
+                                Swal.fire({
+                                    title: "Eliminado!",
+                                    text: "registro eliminado correctamente.",
+                                    icon: "success"
+                                });
+                                location.reload();
+                            }
+                        });
+                    }
+                });
+            });
+
+            // Add Residuo
+            $('.addResiduoBtn').on('click', function() {
+                $.get("{{ route('detalleResiduo.get') }}",
+                    function(data, textStatus, jqXHR) {
+                        setOptions('id_tipo_residuo', data.tipoResiduo);
+                        setOptions('id_contendor', data.contenedor);
+                        setOptions('id_material', data.material);
+                        setOptions('id_medida', data.medida);
+                    },
+                );
+                $('#residuoId').val('');
+                $('#cantidad').val('');
+                $('#capacidad').val('');
+                $('#puntoAcopioIdForResiduo').val($(this).closest('tr').data('id'));
+                $('#residuoModal').modal('show');
+            });
+
+            function setOptions(id, valores) {
+                let opt = '';
+                $.each(valores, function(i, v) {
+                    opt += `<option value="${v.id}">${v.nombre}</option>`;
+                });
+                $("#" + id).html(opt);
+            }
+
+            // Save Residuo
+            $('#residuoForm').on('submit', function(e) {
+                e.preventDefault();
+                let id = $('#residuoId').val();
+                let url = id ? `{{ env('APP_URL') }}/detalle-residuo/${id}` :
+                    '{{ env('APP_URL') }}/detalle-residuo';
+                let type = id ? 'PUT' : 'POST';
+
+                $.ajax({
+                    url: url,
+                    type: type,
+                    data: {
+                        punto_acopio_id: $('#puntoAcopioIdForResiduo').val(),
+                        id_tipo_residuo: $('#id_tipo_residuo').val(),
+                        id_contendor: $('#id_contendor').val(),
+                        id_material: $('#id_material').val(),
+                        cantidad: $('#cantidad').val(),
+                        capacidad: $('#capacidad').val(),
+                        id_medida: $('#id_medida').val(),
+                        _token: '{{ csrf_token() }}',
+                    },
+                    success: function(response) {
+                        Swal.fire({
+                            icon: "success",
+                            title: "Info",
+                            text: "Se guardo correctamente",
+                        });
+                        id ? $('#residuoModal').modal('hide') : location.reload();
+                    }
+                });
+            });
+
+            $('#residuoModal').on('hidden.bs.modal', function() {
+                // Opcionalmente, puedes cerrar el segundo modal y abrir el primero nuevamente
+                $('#listadoResiduoModal').modal('show');
+            });
+
+            //listar residuos
+            $(document).on('click', '.listResiduosBtn', function(e) {
+                let id = $(this).data('item');
+                $.post('{{ route('detalleResiduo.getAll') }}', {
+                        _token: token,
+                        id: id
+                    },
+                    function(data, textStatus, jqXHR) {
+                        let tbdoy = '';
+                        let contador = 1;
+                        $.each(data, function(i, v) {
+                            tbdoy += `<tr>`;
+                            tbdoy += `<th style="font-size: 10px" scope="row">${contador}</th>`;
+                            tbdoy +=
+                                `<th style="font-size: 10px">${v.tipo_residuo.nombre}</th>`;
+                            tbdoy += `<th style="font-size: 10px">${v.contenedor.nombre}</th>`;
+                            tbdoy += `<th style="font-size: 10px">${v.material.nombre}</th>`;
+                            tbdoy += `<th style="font-size: 10px">${v.cantidad}</th>`;
+                            tbdoy += `<th style="font-size: 10px">${v.capacidad}</th>`;
+                            tbdoy += `<th style="font-size: 10px">${v.medida.abreviatura}</th>`;
+                            tbdoy += `<th style="font-size: 10px">${v.tapa ?? '-'}</th>`;
+                            tbdoy +=
+                                `<th style="font-size: 10px">${v.contenedores ?? '-'}</th>`;
+                            tbdoy += `<th style="font-size: 10px">${v.rotulacion ?? '-'}</th>`;
+                            tbdoy += `<th style="font-size: 10px">
+                                        <button type="button" class="btn btn-icon btn-round btn-success editResiduoBtn" data-id="${v.id}"
+                                        data-idacopio="${v.pivot.id_punto_acopio}">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </button>
+                                       <button type="button" class="btn btn-icon btn-round btn-danger deleteResiduoBtn"
+                                        data-id="${v.id}" data-idacopio="${v.pivot.id_punto_acopio}">
+                                            <i class="bi bi-trash-fill"></i></button>
+                                        </button>
+                                        <button type="button" class="btn btn-icon btn-round btn-warning editCondicion" data-id="${v.id}">
+                                            <i class="bi bi-exclamation-triangle-fill"></i>
+                                        </button>
+                                </th>`;
+                            tbdoy += `</tr>`;
+                            contador++;
+                        });
+                        $('#tbodyResiduo').html(tbdoy);
+                        $('#listadoResiduoModal').modal('show');
+                    },
+                );
+            });
+
+            // Edit Residuo
+            $(document).on('click', '.editResiduoBtn', function(e) {
+                let id = $(this).data('id');
+                let idAcopio = $(this).data('idacopio');
+
+                $.get(`{{ env('APP_URL') }}/detalle-residuo/${id}`, function(response) {
+                    // Solicitar los datos para llenar los select
+                    $.get("{{ route('detalleResiduo.get') }}", function(data) {
+                        // Llenar los selects con los datos obtenidos
+                        setOptions('id_tipo_residuo', data.tipoResiduo);
+                        setOptions('id_contendor', data.contenedor);
+                        setOptions('id_material', data.material);
+                        setOptions('id_medida', data.medida);
+
+                        // Seleccionar los valores actuales
+                        $('#residuoId').val(response.id);
+                        $('#id_tipo_residuo').val(response.id_tipo_residuo).trigger(
+                            'change'); // Asegúrate de disparar el cambio si es necesario
+                        $('#id_contendor').val(response.id_contendor).trigger('change');
+                        $('#id_material').val(response.id_material).trigger('change');
+                        $('#cantidad').val(response.cantidad);
+                        $('#capacidad').val(response.capacidad);
+                        $('#id_medida').val(response.id_medida).trigger('change');
+
+                        $('#puntoAcopioIdForResiduo').val(idAcopio);
+                        $('#listadoResiduoModal').modal('hide');
+                        $('#residuoModal').modal('show');
+                    });
+                });
+            });
+
+            $('#condicionModal').on('hidden.bs.modal', function() {
+                // Opcionalmente, puedes cerrar el segundo modal y abrir el primero nuevamente
+                $('#listadoResiduoModal').modal('show');
+            });
+
+            $(document).on('click', '.editCondicion', function(e) {
+                let id = $(this).data('id');
+
+                $.post(`{{ route('detalleResiduo.getCondicion') }}`, {
+                    _token: token,
+                    id: id
+                }, function(response) {
+                    $('#residuoIdC').val(id);
+
+                    $('#contenedores').val(response.contenedores);
+                    $('#rotulacion').val(response.rotulacion);
+                    $('#tapa').val(response.tapa);
+
+                    $('#listadoResiduoModal').modal('hide');
+                    $('#condicionModal').modal('show');
+                });
+            });
+
+            $('#condicionForm').on('submit', function(e) {
+                e.preventDefault();
+                let id = $('#residuoIdC').val();
+
+                $.ajax({
+                    url: '{{ route('detalleResiduo.updateCondicion') }}',
+                    type: 'POST',
+                    data: {
+                        id: id,
+                        contenedores: $('#contenedores').val(),
+                        rotulacion: $('#rotulacion').val(),
+                        tapa: $('#tapa').val(),
+                        _token: token,
+                    },
+                    success: function(response) {
+                        location.reload();
+                    }
+                });
+            });
+
+            // Delete Residuo
+            $(document).on('click', '.deleteResiduoBtn', function(e) {
+                let id = $(this).data('id');
+                let idAcopio = $(this).data('idacopio');
+
+                Swal.fire({
+                    title: "Esta seguro",
+                    text: "¿Desea eliminar el registro?",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#3085d6",
+                    cancelButtonColor: "#d33",
+                    confirmButtonText: "Eliminar",
+                    cancelButtonText: "Cancelar"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: `{{ env('APP_URL') }}/detalle-residuo/${id}`,
+                            type: 'DELETE',
+                            data: {
+                                _token: token,
+                                id: id,
+                                idAcopio: idAcopio,
+                            },
+                            success: function(response) {
+                                Swal.fire({
+                                    title: "Eliminado!",
+                                    text: "registro eliminado correctamente.",
+                                    icon: "success"
+                                });
+                                location.reload();
+                            }
+                        });
+                    }
+                });
+
+            });
+        });
+    </script>
+@endsection
