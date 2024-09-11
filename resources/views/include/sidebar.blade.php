@@ -3,7 +3,7 @@
         <!-- Logo Header -->
         <div class="logo-header" data-background-color="dark"
             style="background-color: #094D93 !important; border-bottom: 1px solid gray;">
-            <a href="/" class="logo">
+            <a href="{{ route('dashboard') }}" class="logo">
                 <img src="{{ asset('images/scorpion-white.png') }}" alt="navbar brand" class="navbar-brand"
                     height="30" />
             </a>

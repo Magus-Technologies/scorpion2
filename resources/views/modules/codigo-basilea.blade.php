@@ -5,7 +5,7 @@
         <div class="page-inner">
             <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
                 <div>
-                    <h3 class="fw-bold mb-3">Puntos de Acopio</h3>
+                    <h3 class="fw-bold mb-3">Codigo Basilea</h3>
                 </div>
             </div>
             <div class="row">
@@ -13,7 +13,7 @@
                     <div class="card card-round">
                         <div class="card-header">
                             <div class="card-head-row">
-                                <div class="card-title">Listado de Puntos de Acopio</div>
+                                <div class="card-title">Codigo Basilea</div>
                                 <div class="card-tools">
                                     <button id="addPuntoAcopioBtn" class="btn btn-primary">Agregar Codigo Basilea</button>
                                 </div>
