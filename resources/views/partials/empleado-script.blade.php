@@ -185,7 +185,7 @@
                     });
 
                     if (data.image) {
-                        $('#edt-image_preview').attr('src', '/storage/' + data.image).show();
+                        $('#edt-image_preview').attr('src', '{{env('APP_URL')}}/storage/' + data.image).show();
                     } else {
                         $('#edt-image_preview').hide(); // Oculta la imagen si no existe
                     }
@@ -193,7 +193,7 @@
                     // Mostrar el botón para ver el PDF si existe
                     if (data.pdf_document) {
                         $('#pdf_document_view').html(
-                            `<a href="/storage/${data.pdf_document}" target="_blank" class="btn btn-info">Ver PDF</a>`
+                            `<a href="{{env('APP_URL')}}/storage/${data.pdf_document}" target="_blank" class="btn btn-info">Ver PDF</a>`
                         );
                     } else {
                         $('#pdf_document_view').html(''); // Elimina el botón si no hay PDF
