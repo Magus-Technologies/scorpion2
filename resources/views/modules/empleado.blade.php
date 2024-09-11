@@ -28,17 +28,13 @@
                                 <table class="table" id="table">
                                     <thead>
                                         <tr>
-                                            <th>DNI</th>
-                                            <th>Nombre Completo</th>
-                                            <th>Status</th>
-                                            <th>Operación</th>
-                                            <th>F.Nac.</th>
-                                            <th>Edad</th>
-                                            <th>Sexo</th>
-                                            <th>Estado Civil</th>
-                                            <th>Cargo</th>
-                                            <th>Jornada</th>
-                                            <th>Acciones</th>
+                                            <th style="text-align: center;">DNI</th>
+                                            <th style="text-align: center;">Nombre Completo</th>
+                                            <th style="text-align: center;">Empresa</th>
+                                            <th style="text-align: center;">Sede/Planta</th>
+                                            <th style="text-align: center;">Cargo</th>
+                                            <th style="text-align: center;">Status</th>
+                                            <th style="text-align: center;">Acciones</th>
                                         </tr>
                                     </thead>
                                     <tbody>

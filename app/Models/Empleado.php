@@ -30,6 +30,7 @@ class Empleado extends Model
         'tipo_contrato',
         'fecha_ingreso',
         'fecha_fin_contrato',
+        'anios_servicio',
         'pensiones',
         'personal_confianza',
         'sanciones',
@@ -61,7 +62,14 @@ class Empleado extends Model
         'ubicacion_google_maps',
         'correo',
         'contacto_emergencia',
-        'contacto_parentesco'
+        'contacto_parentesco',
+        'parentesco',
+        'empresa',
+        'sede',
+        'empleador',
+        'celular',
+        'anios_experencia',
+        'anios_cargo',
     ];
 
     // Atributo calculado para 'anios_servicio'

@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class CodigoBasilea extends Model
 {
     use HasFactory;
-    
+
     protected $table = 'codigo_basilea';
     protected $primaryKey = 'id';
     public $timestamps = false;
@@ -16,4 +16,9 @@ class CodigoBasilea extends Model
         'nombre',
         'descripcion',
     ];
+
+    public function detallesSub()
+    {
+        return $this->belongsToMany(DetalleSub::class, 'codigo_basilea_sub', 'id_codigo_basilea', 'id_detalle_sub');
+    }
 }

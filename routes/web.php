@@ -4,8 +4,10 @@ use App\Http\Controllers\ApiReniecController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AuxiliaresController;
 use App\Http\Controllers\BoletaController;
+use App\Http\Controllers\CodigoBasileaController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DetalleResiduoController;
+use App\Http\Controllers\DetalleSubController;
 use App\Http\Controllers\DistritoController;
 use App\Http\Controllers\EmpleadoController;
 use App\Http\Controllers\ProvinciaController;
@@ -40,6 +42,8 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::resource('residuos', ResiduoController::class);
     Route::resource('puntos-acopio', PuntoAcopioController::class);
     Route::resource('detalle-residuo', DetalleResiduoController::class);
+    Route::resource('detalle-sub', DetalleSubController::class);
+    Route::resource('codigos-basilea', CodigoBasileaController::class);
 
     Route::get('/auxiliares', [AuxiliaresController::class, 'index'])->name('auxiliares.index');
     Route::get('/auxiliares/getAll', [AuxiliaresController::class, 'getAll'])->name('auxiliares.getAll');
@@ -52,4 +56,9 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::post('/detalle/getAll', [DetalleResiduoController::class, 'getAll'])->name('detalleResiduo.getAll');
     Route::post('/detalle/getCondicion', [DetalleResiduoController::class, 'getCondicion'])->name('detalleResiduo.getCondicion');
     Route::post('/detalle/updateCondicion', [DetalleResiduoController::class, 'updateCondicion'])->name('detalleResiduo.updateCondicion');
+
+
+    Route::post('/detalleSub/getAll', [DetalleSubController::class, 'getAll'])->name('detalleSub.getAll');
+    Route::post('/detalleSub/getCondicion', [DetalleSubController::class, 'getCondicion'])->name('detalleSub.getCondicion');
+    Route::post('/detalleSub/updateCondicion', [DetalleSubController::class, 'updateCondicion'])->name('detalleSub.updateCondicion');
 });

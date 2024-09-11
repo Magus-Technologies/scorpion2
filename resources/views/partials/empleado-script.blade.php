@@ -25,28 +25,16 @@
                     "data": "nombre_completo"
                 },
                 {
-                    "data": "status"
+                    "data": "empresa",
                 },
                 {
-                    "data": "operacion"
-                },
-                {
-                    "data": "fecha_nacimiento"
-                },
-                {
-                    "data": "edad"
-                },
-                {
-                    "data": "sexo"
-                },
-                {
-                    "data": "estado_civil"
+                    "data": "sede",
                 },
                 {
                     "data": "cargo"
                 },
                 {
-                    "data": "jornada"
+                    "data": "status"
                 },
                 {
                     "data": null,
@@ -189,49 +177,27 @@
                 method: 'GET',
                 success: function(data) {
                     // Llena el formulario con los datos obtenidos
-                    $('#edt-id').val(data.id);
-                    $('#edt-dni').val(data.dni);
-                    $('#edt-nombre_completo').val(data.nombre_completo);
-                    $('#edt-status').val(data.status);
-                    $('#edt-operacion').val(data.operacion);
-                    $('#edt-fecha_nacimiento').val(data.fecha_nacimiento);
-                    $('#edt-edad').val(data.edad);
-                    $('#edt-sexo').val(data.sexo);
-                    $('#edt-grupo_sanguineo').val(data.grupo_sanguineo);
-                    $('#edt-estado_civil').val(data.estado_civil);
-                    $('#edt-numero_dependientes').val(data.numero_dependientes);
-                    $('#edt-documento_estado_civil').val(data.documento_estado_civil);
-                    $('#edt-cargo').val(data.cargo);
-                    $('#edt-jornada').val(data.jornada);
-                    $('#edt-asignacion_familiar').val(data.asignacion_familiar);
-                    $('#edt-tipo_contrato').val(data.tipo_contrato);
-                    $('#edt-fecha_ingreso').val(data.fecha_ingreso);
-                    $('#edt-fecha_fin_contrato').val(data.fecha_fin_contrato);
-                    $('#edt-anios_servicio').val(data.anios_servicio);
-                    $('#edt-pensiones').val(data.pensiones);
-                    $('#edt-personal_confianza').val(data.personal_confianza);
-                    $('#edt-sanciones').val(data.sanciones);
-                    $('#edt-motivo_cese').val(data.motivo_cese);
-                    $('#edt-observaciones_cese').val(data.observaciones_cese);
-                    $('#edt-grado_instruccion').val(data.grado_instruccion);
-                    $('#edt-institucion').val(data.institucion);
-                    $('#edt-colegiatura_registro').val(data.colegiatura_registro);
-                    $('#edt-profesion').val(data.profesion);
-                    $('#edt-situacion_salud_dx').val(data.situacion_salud_dx);
-                    $('#edt-enfermedades_trabajador').val(data.enfermedades_trabajador);
-                    $('#edt-atencion_salud').val(data.atencion_salud);
-                    $('#edt-centro_salud_adscrito').val(data.centro_salud_adscrito);
-                    $('#edt-condicion_vivienda').val(data.condicion_vivienda);
-                    $('#edt-material_vivienda').val(data.material_vivienda);
-                    $('#edt-habitaciones_vivienda').val(data.habitaciones_vivienda);
-                    $('#edt-dormitorios').val(data.dormitorios);
-                    $('#edt-ambientes').val(data.ambientes);
-                    $('#edt-servicios').val(data.servicios);
-                    $('#edt-overol').val(data.overol);
-                    $('#edt-polo_casaca').val(data.polo_casaca);
-                    $('#edt-zapato').val(data.zapato);
-                    $('#edt-lugar_nacimiento').val(data.lugar_nacimiento);
-                    $('#edt-direccion_actual').val(data.direccion_actual);
+                    $.each(data, function(i, v) {
+                        if (i !== 'image' && i !==
+                            'pdf_document') { // Excluir los inputs de archivos
+                            $('#edt-' + i).val(v);
+                        }
+                    });
+
+                    if (data.image) {
+                        $('#edt-image_preview').attr('src', '/storage/' + data.image).show();
+                    } else {
+                        $('#edt-image_preview').hide(); // Oculta la imagen si no existe
+                    }
+
+                    // Mostrar el botón para ver el PDF si existe
+                    if (data.pdf_document) {
+                        $('#pdf_document_view').html(
+                            `<a href="/storage/${data.pdf_document}" target="_blank" class="btn btn-info">Ver PDF</a>`
+                        );
+                    } else {
+                        $('#pdf_document_view').html(''); // Elimina el botón si no hay PDF
+                    }
 
                     // Manejar la selección de departamento, provincia y distrito
                     $('#edt-departamento').val(data.departamento).trigger('change');
@@ -266,12 +232,12 @@
                         }
                     );
 
-                    $('#edt-referencia').val(data.referencia);
-                    $('#edt-ubicacion_google_maps').val(data.ubicacion_google_maps);
-                    $('#edt-correo').val(data.correo);
-                    $('#edt-contacto_emergencia').val(data.contacto_emergencia);
-                    $('#edt-contacto_parentesco').val(data.contacto_parentesco);
-                    $('#edt-parentesco').val(data.parentesco);
+                    // $('#edt-referencia').val(data.referencia);
+                    // $('#edt-ubicacion_google_maps').val(data.ubicacion_google_maps);
+                    // $('#edt-correo').val(data.correo);
+                    // $('#edt-contacto_emergencia').val(data.contacto_emergencia);
+                    // $('#edt-contacto_parentesco').val(data.contacto_parentesco);
+                    // $('#edt-parentesco').val(data.parentesco);
 
                     // Abre el modal
                     $('#editEmpleadoModal').modal('show');
@@ -326,6 +292,26 @@
                 }
             }
             return edad;
+        }
+
+        function edtpreviewImage(event) {
+            var reader = new FileReader();
+            reader.onload = function() {
+                var output = document.getElementById('edt-image_preview');
+                output.src = reader.result;
+                output.style.display = 'block';
+            };
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        function previewImage(event) {
+            var reader = new FileReader();
+            reader.onload = function() {
+                var output = document.getElementById('image_preview');
+                output.src = reader.result;
+                output.style.display = 'block';
+            };
+            reader.readAsDataURL(event.target.files[0]);
         }
     </script>
 @endpush
