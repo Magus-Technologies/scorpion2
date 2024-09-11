@@ -96,11 +96,11 @@
                         <input type="text" id="model" value="" hidden>
                         <div class="mb-3">
                             <label for="nombre" class="form-label">Nombre</label>
-                            <input type="text" class="form-control" id="nombre" name="nombre" required>
+                            <input type="text" class="form-control" id="nombreU" name="nombre" required>
                         </div>
                         <div class="mb-3">
                             <label for="descripcion" class="form-label">Descripcion</label>
-                            <textarea class="form-control" id="descripcion" name="descripcion"></textarea>
+                            <textarea class="form-control" id="descripcionU" name="descripcion"></textarea>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -202,8 +202,8 @@
                 function(data, textStatus, jqXHR) {
                     $('#idModel').val(id);
                     $('#model').val(filtro);
-                    $('#nombre').val(data.nombre);
-                    $('#descripcion').val(data.descripcion);
+                    $('#nombreU').val(data.nombre);
+                    $('#descripcionU').val(data.descripcion);
                     $('#updateModal').modal('show');
                 },
             );

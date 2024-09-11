@@ -4,7 +4,8 @@
         <div class="logo-header" data-background-color="dark"
             style="background-color: #094D93 !important; border-bottom: 1px solid gray;">
             <a href="/" class="logo">
-                <img src="{{ asset('images/scorpion-white.png') }}" alt="navbar brand" class="navbar-brand" height="30" />
+                <img src="{{ asset('images/scorpion-white.png') }}" alt="navbar brand" class="navbar-brand"
+                    height="30" />
             </a>
             <div class="nav-toggle">
                 <button class="btn btn-toggle toggle-sidebar">
@@ -24,7 +25,7 @@
         <div class="sidebar-content">
             <ul class="nav nav-secondary">
                 <li class="nav-item active">
-                    <a href="/">
+                    <a href="{{ route('dashboard') }}">
                         <i class="bi bi-house-door-fill"></i>
                         <p>Dashboard</p>
                     </a>
@@ -34,6 +35,12 @@
                         <i class="bi bi-truck"></i>
                     </span>
                     <h4 class="text-section">Modulos</h4>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ route('empleados.index') }}">
+                        <i class="bi bi-truck"></i>
+                        <p>Crear Empleados</p>
+                    </a>
                 </li>
                 <li class="nav-item">
                     <a href="{{ route('recoleccion.index') }}">
@@ -51,6 +58,18 @@
                     <a href="{{ route('puntos-acopio.index') }}">
                         <i class="bi bi-truck"></i>
                         <p>Puntos de Acopio</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ route('codigos-basilea.index') }}">
+                        <i class="bi bi-truck"></i>
+                        <p>Código de Basilea</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ route('auxiliares.index') }}">
+                        <i class="bi bi-truck"></i>
+                        <p>Auxiliares</p>
                     </a>
                 </li>
             </ul>
