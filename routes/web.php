@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AuxiliaresController;
 use App\Http\Controllers\BoletaController;
 use App\Http\Controllers\CodigoBasileaController;
+use App\Http\Controllers\ControlesController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DetalleResiduoController;
 use App\Http\Controllers\DetalleSubController;
@@ -47,6 +48,13 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::resource('codigos-basilea', CodigoBasileaController::class);
     Route::resource('empresa', EmpresaController::class);
 
+    Route::get('/controles', [ControlesController::class, 'index'])->name('controles.index');
+    Route::get('/controles/getAll', [ControlesController::class, 'getAll'])->name('controles.getAll');
+    Route::post('/controles/store', [ControlesController::class, 'store'])->name('controles.store');
+    Route::post('/controles/getOne', [ControlesController::class, 'getOne'])->name('controles.getOne');
+    Route::post('/controles/update', [ControlesController::class, 'update'])->name('controles.update');
+    Route::post('/controles/delete', [ControlesController::class, 'destroy'])->name('controles.delete');
+    
     Route::get('/auxiliares', [AuxiliaresController::class, 'index'])->name('auxiliares.index');
     Route::get('/auxiliares/getAll', [AuxiliaresController::class, 'getAll'])->name('auxiliares.getAll');
     Route::post('/auxiliares/getOne', [AuxiliaresController::class, 'getOne'])->name('auxiliares.getOne');

@@ -185,7 +185,8 @@
                     });
 
                     if (data.image) {
-                        $('#edt-image_preview').attr('src', '{{env('APP_URL')}}/storage/' + data.image).show();
+                        $('#edt-image_preview').attr('src', '{{ env('APP_URL') }}/storage/' + data
+                            .image).show();
                     } else {
                         $('#edt-image_preview').hide(); // Oculta la imagen si no existe
                     }
@@ -193,7 +194,7 @@
                     // Mostrar el botón para ver el PDF si existe
                     if (data.pdf_document) {
                         $('#pdf_document_view').html(
-                            `<a href="{{env('APP_URL')}}/storage/${data.pdf_document}" target="_blank" class="btn btn-info">Ver PDF</a>`
+                            `<a href="{{ env('APP_URL') }}/storage/${data.pdf_document}" target="_blank" class="btn btn-info">Ver PDF</a>`
                         );
                     } else {
                         $('#pdf_document_view').html(''); // Elimina el botón si no hay PDF
@@ -241,6 +242,76 @@
 
                     // Abre el modal
                     $('#editEmpleadoModal').modal('show');
+                }
+            });
+        });
+
+        $('.search-btn').click(function() {
+            var dni = $('#dni_empresa').val();
+            if (!dni) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Campo Vacío',
+                    text: 'Por favor, ingrese el DNI.'
+                });
+                return;
+            }
+
+            // Mostrar mensaje de carga con temporizador
+            Swal.fire({
+                title: 'Buscando...',
+                html: 'Por favor, espere <b></b>.',
+                timer: 5000, // Tiempo máximo para la solicitud en milisegundos
+                timerProgressBar: true,
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                    const timer = Swal.getPopup().querySelector("b");
+                    timerInterval = setInterval(() => {
+                        timer.textContent =
+                            `${Math.round(Swal.getTimerLeft() / 1000)} segundos`;
+                    }, 100);
+                },
+                willClose: () => {
+                    clearInterval(timerInterval);
+                }
+            }).then((result) => {
+                if (result.dismiss === Swal.DismissReason.timer) {
+                    console.log("La alerta se cerró por el temporizador.");
+                }
+            });
+
+            $.ajax({
+                url: '{{ route('apireniec.dni') }}',
+                method: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    dni: dni
+                },
+                success: function(response) {
+                    Swal.close(); // Cerrar la alerta de carga
+                    console.log(response)
+                    let datos;
+                    if (response.success) {
+                        datos = response.nombre ? `${response.nombre}` :
+                            `${response.nombres} ${response.apellidoPaterno} ${response.apellidoMaterno}`
+                        $('#nombres_empresa').val(datos);
+                    } else {
+                        Swal.fire({
+                            icon: 'info',
+                            title: 'Datos no encontrados',
+                            text: 'No se encontraron datos para el DNI proporcionado.'
+                        });
+                    }
+                },
+                error: function(xhr) {
+                    Swal.close(); // Cerrar la alerta de carga
+                    console.error('Error:', xhr.responseText);
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Hubo un error al buscar el DNI.'
+                    });
                 }
             });
         });

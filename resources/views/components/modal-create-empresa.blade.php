@@ -89,8 +89,14 @@
                                     <hr>
                                     <div class="mb-3 form-group col-md-4">
                                         <label for="dni" class="form-label">DNI / C.E.</label>
-                                        <input type="text" class="form-control" id="dni_empresa"
-                                            name="dni_empresa" required>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" id="dni_empresa"
+                                                name="dni_empresa" required>
+                                            <button class="btn btn-primary mt-2y search-btn" type="button" id="search-btn"
+                                                >
+                                                <i class="bi bi-search"></i>
+                                            </button>
+                                        </div>
                                     </div>
                                     <div class="mb-3 form-group col-md-4">
                                         <label for="dni" class="form-label">Nombres y Apellidos</label>
