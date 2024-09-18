@@ -9,7 +9,7 @@ class CodigoBasileaController extends Controller
 {
     public function index()
     {
-        $codigos = CodigoBasilea::all();
+        $codigos = CodigoBasilea::withCount('detallesSub')->get();
         return view('modules.codigo-basilea', compact('codigos'));
     }
 
@@ -36,5 +36,32 @@ class CodigoBasileaController extends Controller
         $puntoAcopio = CodigoBasilea::findOrFail($id);
         $puntoAcopio->delete();
         return response()->json(['message' => 'Residuo eliminado con éxito']);
+    }
+
+    public function buscarCodigo(Request $request)
+    {
+        $search = $request->get('q');
+
+        // Busca coincidencias con el nombre del código basilea
+        $resultados = CodigoBasilea::where('nombre', 'LIKE', '%' . $search . '%')->get();
+
+        // Devuelve los resultados en formato JSON
+        return response()->json($resultados);
+    }
+
+    // En CodigoBasileaController.php
+    public function obtenerSubcodigos($name)
+    {
+        $codigoBaselias = CodigoBasilea::with('detallesSub')
+            ->where('nombre', $name)
+            ->get();
+
+        foreach ($codigoBaselias as $codigoBasilea) {
+            // Accede a los detallesSub para cada código
+            $detallesSub = $codigoBasilea->detallesSub;
+            return response()->json($detallesSub);
+        }
+
+        return response()->json([], 404);
     }
 }

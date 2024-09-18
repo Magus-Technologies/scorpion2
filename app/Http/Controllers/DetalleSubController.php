@@ -19,6 +19,7 @@ class DetalleSubController extends Controller
 
         $detalle = DetalleSub::create([
             'nombre' => $request->nombre,
+            'sub_codigo' => $request->sub_codigo
         ]);
         $puntoAcopioId = $request->punto_acopio_id;
         $puntoAcopio = CodigoBasilea::findOrFail($puntoAcopioId);

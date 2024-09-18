@@ -26,6 +26,8 @@
                                         <tr>
                                             <th style="text-align: center">Código</th>
                                             <th style="text-align: center">Descripción</th>
+                                            <th style="text-align: center">Área</th>
+                                            <th style="text-align: center">Contenedores</th>
                                             <th style="text-align: center">Acciones</th>
                                         </tr>
                                     </thead>
@@ -34,15 +36,18 @@
                                             <tr data-id="{{ $punto->id }}">
                                                 <td>{{ $punto->nombre }}</td>
                                                 <td>{{ $punto->descripcion }}</td>
+                                                <td>{{ $punto->area }}</td>
+                                                <td>{{ $punto->detalles_residuos_count }}</td>
                                                 <td>
-                                                    <button class="btn btn-warning editPuntoAcopioBtn"><i
+                                                    <button data-bs-toggle="tooltip" title="Editar"
+                                                        class="btn btn-warning editPuntoAcopioBtn"><i
                                                             class="bi bi-pencil-square"></i></button>
-                                                    <button class="btn btn-info addResiduoBtn"><i
-                                                            class="bi bi-plus-circle"></i></button>
-                                                    <button class="btn btn-primary listResiduosBtn"
+                                                    <button data-bs-toggle="tooltip" title="Lista de sub códigos"
+                                                        class="btn btn-primary listResiduosBtn"
                                                         data-item="{{ $punto->id }}"><i
                                                             class="bi bi-list-task"></i></button>
-                                                    <button class="btn btn-danger deletePuntoAcopioBtn"><i
+                                                    <button data-bs-toggle="tooltip" title="Eliminar"
+                                                        class="btn btn-danger deletePuntoAcopioBtn"><i
                                                             class="bi bi-trash-fill"></i></button>
                                                 </td>
                                             </tr>
@@ -74,11 +79,17 @@
                         </div>
                         <div class="form-group">
                             <label for="area">Área</label>
-                            <select name="area" id="area" class="form-control">
-                                @foreach ($areas as $area)
-                                    <option value="{{ $area->nombre }}">{{ $area->nombre }}</option>
-                                @endforeach
-                            </select>
+                            <div class="input-group">
+                                <select name="area" id="area" class="form-control">
+                                    @foreach ($areas as $area)
+                                        <option value="{{ $area->nombre }}">{{ $area->nombre }}</option>
+                                    @endforeach
+                                </select>
+                                <button type="button" class="btn btn-secondary addTipoRegistro" data-id="Area"
+                                    data-tipo='area'>
+                                    +
+                                </button>
+                            </div>
                         </div>
                         <div class="form-group">
                             <label for="descripcion">Descripción</label>
@@ -168,7 +179,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Detalle de Residuo</h5>
+                    <h5 class="modal-title">Detalle de Residuos del Punto de Acopio</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -224,6 +235,7 @@
                 <div class="modal-body">
                     <div class="table-responsive">
                         <table class="table">
+                            <input type="text" value="" hidden id="idPuntoAcopio">
                             <thead>
                                 <tr>
                                     <th scope="col" style="font-size: 10px">#</th>
@@ -246,8 +258,9 @@
                     </div>
                 </div>
                 <div class="modal-footer">
+                    <button data-bs-toggle="tooltip" title="Nuevo sub código" class="btn btn-info addResiduoBtn"><i
+                            class="bi bi-plus-circle"></i>Nuevo sub código</button>
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                    <button type="submit" class="btn btn-primary">Guardar</button>
                 </div>
             </div>
         </div>
@@ -298,6 +311,29 @@
         </div>
     </div>
 
+    <div class="modal fade" id="addTipoModal" tabindex="-1" aria-labelledby="addTipoModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addTipoModalLabel">Agregar nueva área</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="text" id="modelo" hidden>
+                    <input type="text" id="select" hidden>
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label">Nombre</label>
+                        <input type="text" class="form-control" id="nombreT" name="nombre" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-primary" id="saveTipoBtn">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <!-- DataTables CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css">
@@ -310,9 +346,45 @@
 
         $(document).ready(function() {
             $('.table').DataTable();
+            $('[data-bs-toggle="tooltip"]').tooltip();
         });
 
         $(document).ready(function() {
+
+            $('.addTipoRegistro').click(function() {
+                $('#modelo').val($(this).data('id'));
+                $('#select').val($(this).data('tipo'));
+                $('#puntoAcopioModal').modal('hide');
+                $('#addTipoModal').modal('show');
+            })
+
+            $('#saveTipoBtn').click(function() {
+                $.post("{{ route('auxiliares.store') }}", {
+                        _token: token,
+                        filtro: $('#modelo').val(),
+                        nombre: $('#nombreT').val(),
+                    },
+                    function(data) {
+                        // Si el guardado es exitoso
+                        if (data) {
+                            $('#addTipoModal').modal('hide');
+                            $('#puntoAcopioModal').modal('show');
+                            let options = ['por_peligrosidad', 'por_valorizacion', 'estado'];
+                            if (options.includes($('#select').val())) {
+                                $('#' + $('#select').val()).append(
+                                    `<option value="${data.nombre}">${data.nombre}</option>`);
+                            } else {
+                                $('#' + $('#select').val()).append(
+                                    `<option value="${data.id}">${data.nombre}</option>`);
+                            }
+
+                        } else {
+                            alert('Error al guardar el tipo');
+                        }
+                    }
+                );
+            });
+
             // Add Punto Acopio
             $('#addPuntoAcopioBtn').on('click', function() {
                 $('#puntoAcopioId').val('');
@@ -347,7 +419,26 @@
                         _token: token,
                     },
                     success: function(response) {
-                        location.reload();
+                        Swal.fire({
+                            title: 'Éxito',
+                            text: 'Registro guardado con éxito',
+                            icon: 'success',
+                            confirmButtonText: 'OK'
+                        }).then(() => {
+                            location.reload();
+                        });
+                    },
+                    error: function(xhr) {
+                        let errorMessage = 'Hubo un problema al guardar el registro.';
+                        if (xhr.status === 400) {
+                            errorMessage = xhr.responseJSON.error;
+                        }
+                        Swal.fire({
+                            title: 'Error',
+                            text: errorMessage,
+                            icon: 'error',
+                            confirmButtonText: 'OK'
+                        });
                     }
                 });
             });
@@ -410,7 +501,8 @@
                 $('#residuoId').val('');
                 $('#cantidad').val('');
                 $('#capacidad').val('');
-                $('#puntoAcopioIdForResiduo').val($(this).closest('tr').data('id'));
+                $('#puntoAcopioIdForResiduo').val($('#idPuntoAcopio').val());
+                $('#listadoResiduoModal').modal('hide');
                 $('#residuoModal').modal('show');
             });
 
@@ -462,6 +554,7 @@
             //listar residuos
             $(document).on('click', '.listResiduosBtn', function(e) {
                 let id = $(this).data('item');
+                let idPuntoAcopio = $('#idPuntoAcopio').val(id);
                 $.post('{{ route('detalleResiduo.getAll') }}', {
                         _token: token,
                         id: id

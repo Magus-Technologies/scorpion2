@@ -14,7 +14,7 @@ class ResiduoController extends Controller
 {
     public function index()
     {
-        $residuos = Residuo::all();
+        $residuos = Residuo::with('tipoResiduo')->get();
         $medidas = Medida::all();
         $tipoResiduo = TipoResiduo::all();
         $peligrosidades = PeligrosidadResiduo::all();

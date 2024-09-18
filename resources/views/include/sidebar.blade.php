@@ -36,6 +36,88 @@
                     </span>
                     <h4 class="text-section">Modulos</h4>
                 </li>
+                <li class="nav-item submenu">
+                    <a data-bs-toggle="collapse" href="#base" class="" aria-expanded="true">
+                        <i class="bi bi-truck"></i>
+                        <p>Recolección de Residuos</p>
+                        <span class="caret"></span>
+                    </a>
+                    <div class="collapse" id="base" style="">
+                        <ul class="nav nav-collapse">
+                            <li class="nav-item">
+                                <a href="{{ route('recoleccion.index') }}">
+                                    <i class="bi bi-truck"></i>
+                                    <p>Recolección</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route('puntos-acopio.index') }}">
+                                    <i class="bi bi-trash"></i>
+                                    <p>Puntos de Acopio</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route('residuos.index') }}">
+                                    <i class="bi bi-trash"></i>
+                                    <p>Residuos</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route('codigos-basilea.index') }}">
+                                    <i class="bi bi-gear-fill"></i>
+                                    <p>Código de Basilea</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route('auxiliares.index') }}">
+                                    <i class="bi bi-gear-fill"></i>
+                                    <p>Auxiliares</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="nav-item submenu">
+                    <a data-bs-toggle="collapse" href="#ordenes" class="" aria-expanded="true">
+                        <i class="bi bi-clipboard2"></i>
+                        <p>Orden de Trabajo</p>
+                        <span class="caret"></span>
+                    </a>
+                    <div class="collapse" id="ordenes" style="">
+                        <ul class="nav nav-collapse">
+                            <li class="nav-item">
+                                <a href="#">
+                                    <i class="bi bi-link-45deg"></i>
+                                    <p>Mis Ordenes de Trabajo</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#">
+                                    <i class="bi bi-link-45deg"></i>
+                                    <p>Adm. Ordenes de Trabajo</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#">
+                                    <i class="bi bi-arrow-right-circle-fill"></i>
+                                    <p>Peligros</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#">
+                                    <i class="bi bi-arrow-right-circle-fill"></i>
+                                    <p>Riesgos</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#">
+                                    <i class="bi bi-arrow-right-circle-fill"></i>
+                                    <p>Controles</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
                 <li class="nav-item">
                     <a href="{{ route('empleados.index') }}">
                         <i class="bi bi-truck"></i>
@@ -43,33 +125,9 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="{{ route('recoleccion.index') }}">
+                    <a href="{{ route('empleados.index') }}">
                         <i class="bi bi-truck"></i>
-                        <p>Recolección</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="{{ route('residuos.index') }}">
-                        <i class="bi bi-truck"></i>
-                        <p>Residuos</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="{{ route('puntos-acopio.index') }}">
-                        <i class="bi bi-truck"></i>
-                        <p>Puntos de Acopio</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="{{ route('codigos-basilea.index') }}">
-                        <i class="bi bi-truck"></i>
-                        <p>Código de Basilea</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="{{ route('auxiliares.index') }}">
-                        <i class="bi bi-truck"></i>
-                        <p>Auxiliares</p>
+                        <p>Crear Empleados</p>
                     </a>
                 </li>
             </ul>

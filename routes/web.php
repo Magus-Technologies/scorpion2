@@ -10,6 +10,7 @@ use App\Http\Controllers\DetalleResiduoController;
 use App\Http\Controllers\DetalleSubController;
 use App\Http\Controllers\DistritoController;
 use App\Http\Controllers\EmpleadoController;
+use App\Http\Controllers\EmpresaController;
 use App\Http\Controllers\ProvinciaController;
 use App\Http\Controllers\PuntoAcopioController;
 use App\Http\Controllers\RecoleccionController;
@@ -44,6 +45,7 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::resource('detalle-residuo', DetalleResiduoController::class);
     Route::resource('detalle-sub', DetalleSubController::class);
     Route::resource('codigos-basilea', CodigoBasileaController::class);
+    Route::resource('empresa', EmpresaController::class);
 
     Route::get('/auxiliares', [AuxiliaresController::class, 'index'])->name('auxiliares.index');
     Route::get('/auxiliares/getAll', [AuxiliaresController::class, 'getAll'])->name('auxiliares.getAll');
@@ -61,4 +63,7 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::post('/detalleSub/getAll', [DetalleSubController::class, 'getAll'])->name('detalleSub.getAll');
     Route::post('/detalleSub/getCondicion', [DetalleSubController::class, 'getCondicion'])->name('detalleSub.getCondicion');
     Route::post('/detalleSub/updateCondicion', [DetalleSubController::class, 'updateCondicion'])->name('detalleSub.updateCondicion');
+
+    Route::get('/buscar-codigo-basilea', [CodigoBasileaController::class, 'buscarCodigo'])->name('codigo_basilea.buscar');
+    Route::get('/codigos-basilea/{id}/subcodigos', [CodigoBasileaController::class, 'obtenerSubcodigos'])->name('codigos_basilea.subcodigos');
 });

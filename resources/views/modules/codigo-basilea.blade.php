@@ -24,7 +24,7 @@
                                 <table class="table">
                                     <thead>
                                         <tr>
-                                            <th style="text-align: center">Código</th>
+                                            <th style="text-align: center">Descripción</th>
                                             <th style="text-align: center">SC</th>
                                             <th style="text-align: center">Acciones</th>
                                         </tr>
@@ -32,17 +32,18 @@
                                     <tbody id="puntosAcopioTable">
                                         @foreach ($codigos as $codigo)
                                             <tr data-id="{{ $codigo->id }}">
-                                                <td>{{ $codigo->nombre }}</td>
-                                                <td>0</td>
+                                                <td style="text-align: left;">{{ $codigo->nombre }}</td>
+                                                <td>{{ $codigo->detalles_sub_count }}</td>
                                                 <td>
-                                                    <button class="btn btn-warning editPuntoAcopioBtn"><i
+                                                    <button data-bs-toggle="tooltip" title="Editar"
+                                                        class="btn btn-warning editPuntoAcopioBtn"><i
                                                             class="bi bi-pencil-square"></i></button>
-                                                    <button class="btn btn-info addResiduoBtn"><i
-                                                            class="bi bi-plus-circle"></i></button>
-                                                    <button class="btn btn-primary listResiduosBtn"
+                                                    <button data-bs-toggle="tooltip" title="Lista de sub códigos"
+                                                        class="btn btn-primary listResiduosBtn"
                                                         data-item="{{ $codigo->id }}"><i
                                                             class="bi bi-list-task"></i></button>
-                                                    <button class="btn btn-danger deletePuntoAcopioBtn"><i
+                                                    <button data-bs-toggle="tooltip" title="Eliminar"
+                                                        class="btn btn-danger deletePuntoAcopioBtn"><i
                                                             class="bi bi-trash-fill"></i></button>
                                                 </td>
                                             </tr>
@@ -91,7 +92,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Detalle de Residuo</h5>
+                    <h5 class="modal-title">Sub Código de Basilea</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -99,7 +100,11 @@
                         <input type="hidden" id="residuoId">
                         <input type="hidden" id="puntoAcopioIdForResiduo">
                         <div class="form-group">
-                            <label for="nombre">Nombre</label>
+                            <label for="nombre">Sub Código</label>
+                            <input type="text" class="form-control" id="sub_codigo" name="sub_codigo">
+                        </div>
+                        <div class="form-group">
+                            <label for="nombre">Descripción</label>
                             <input type="text" class="form-control" id="nombreS" name="nombre">
                         </div>
                         <div class="modal-footer">
@@ -122,12 +127,14 @@
                 </div>
                 <div class="modal-body">
                     <div class="table-responsive">
+                        <input type="text" value="" hidden id="idCodigoBasilea">
                         <table class="table">
                             <thead>
                                 <tr>
-                                    <th scope="col" style="font-size: 10px">#</th>
-                                    <th scope="col" style="font-size: 10px">Sub Codigo</th>
-                                    <th scope="col" style="font-size: 10px">Acciones</th>
+                                    <th scope="col" style="font-size: 10px; text-align: center;">#</th>
+                                    <th scope="col" style="font-size: 10px; text-align: center;">Sub Codigo</th>
+                                    <th scope="col" style="font-size: 10px; text-align: center;">Descripción</th>
+                                    <th scope="col" style="font-size: 10px; text-align: center;">Acciones</th>
                                 </tr>
                             </thead>
                             <tbody id="tbodyResiduo">
@@ -137,8 +144,9 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button data-bs-toggle="tooltip" title="Nuevo sub código" class="btn btn-info addResiduoBtn"><i
+                            class="bi bi-plus-circle"></i>Nuevo sub código</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
                 </div>
             </div>
         </div>
@@ -201,6 +209,8 @@
 
         $(document).ready(function() {
             $('.table').DataTable();
+
+            $('[data-bs-toggle="tooltip"]').tooltip();
         });
 
         $(document).ready(function() {
@@ -281,7 +291,8 @@
 
             // Add Residuo
             $('.addResiduoBtn').on('click', function() {
-                $('#puntoAcopioIdForResiduo').val($(this).closest('tr').data('id'));
+                $('#puntoAcopioIdForResiduo').val($('#idCodigoBasilea').val());
+                $('#listadoResiduoModal').modal('hide');
                 $('#residuoModal').modal('show');
             });
 
@@ -300,6 +311,7 @@
                     data: {
                         punto_acopio_id: $('#puntoAcopioIdForResiduo').val(),
                         nombre: $('#nombreS').val(),
+                        sub_codigo: $('#sub_codigo').val(),
                         _token: '{{ csrf_token() }}',
                     },
                     success: function(response) {
@@ -321,6 +333,7 @@
             //listar residuos
             $(document).on('click', '.listResiduosBtn', function(e) {
                 let id = $(this).data('item');
+                let idCodigoBasilea = $('#idCodigoBasilea').val(id);
                 $.post('{{ route('detalleSub.getAll') }}', {
                         _token: token,
                         id: id
@@ -332,6 +345,8 @@
                             tbdoy += `<tr>`;
                             tbdoy +=
                                 `<th style="font-size: 10px;text-align: center" scope="row">${contador}</th>`;
+                            tbdoy +=
+                                `<th style="font-size: 10px;text-align: center">${v.sub_codigo}</th>`;
                             tbdoy +=
                                 `<th style="font-size: 10px;text-align: center">${v.nombre}</th>`;
                             tbdoy += `<th style="font-size: 10px">
@@ -360,12 +375,12 @@
 
                 $.get(`{{ env('APP_URL') }}/detalle-sub/${id}`, function(response) {
 
-                        // Seleccionar los valores actuales
-                        $('#residuoId').val(response.id);
-                        $('#nombreS').val(response.nombre)
-                        $('#puntoAcopioIdForResiduo').val(idAcopio);
-                        $('#listadoResiduoModal').modal('hide');
-                        $('#residuoModal').modal('show');
+                    // Seleccionar los valores actuales
+                    $('#residuoId').val(response.id);
+                    $('#nombreS').val(response.nombre)
+                    $('#puntoAcopioIdForResiduo').val(idAcopio);
+                    $('#listadoResiduoModal').modal('hide');
+                    $('#residuoModal').modal('show');
                 });
             });
 

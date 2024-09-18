@@ -27,15 +27,12 @@
                                 <table id="tablaResiduos" class="display">
                                     <thead>
                                         <tr>
-                                            <th>Nombre</th>
+                                            <th>Residuo</th>
                                             <th>Tipo</th>
                                             <th>Por Peligrosidad</th>
                                             <th>Por Valorización</th>
                                             <th>Estado</th>
-                                            <th>Código Basilea</th>
-                                            <th>Sub Código Basilea</th>
                                             <th>UM</th>
-                                            <th>Descripción</th>
                                             <th>Acciones</th>
                                         </tr>
                                     </thead>
@@ -43,14 +40,11 @@
                                         @foreach ($residuos as $residuo)
                                             <tr>
                                                 <td>{{ $residuo->nombre }}</td>
-                                                <td>{{ $residuo->tipo }}</td>
+                                                <td>{{ $residuo->tipoResiduo->nombre }}</td>
                                                 <td>{{ $residuo->por_peligrosidad }}</td>
                                                 <td>{{ $residuo->por_valorizacion }}</td>
                                                 <td>{{ $residuo->estado }}</td>
-                                                <td>{{ $residuo->codigo_basilea }}</td>
-                                                <td>{{ $residuo->sub_cod_basilea }}</td>
                                                 <td>{{ $residuo->um }}</td>
-                                                <td>{{ $residuo->descripcion }}</td>
                                                 <td>
                                                     <button class="btn btn-warning editResiduoBtn"
                                                         data-id="{{ $residuo->id }}"><i
@@ -90,59 +84,95 @@
                             </div>
                             <div class="form-group col-md-4">
                                 <label for="tipo" class="form-label">Tipo</label>
-                                <select name="tipo" id="tipo" class="form-control">
-                                    @foreach ($tipoResiduo as $tipo)
-                                        <option value="{{ $tipo->id }}">{{ $tipo->nombre }}</option>
-                                    @endforeach
-                                </select>
+                                <div class="input-group">
+                                    <select name="tipo" id="tipo" class="form-control">
+                                        @foreach ($tipoResiduo as $tipo)
+                                            <option value="{{ $tipo->id }}">{{ $tipo->nombre }}</option>
+                                        @endforeach
+                                    </select>
+                                    <button type="button" class="btn btn-secondary addTipoRegistro" data-id="TipoResiduo"
+                                        data-tipo='tipo'>
+                                        +
+                                    </button>
+                                </div>
                             </div>
-
                             <div class="form-group col-md-4">
                                 <label for="por_peligrosidad" class="form-label">Por Peligrosidad</label>
-                                <select class="form-control" id="por_peligrosidad" name="por_peligrosidad" required>
-                                    @foreach ($peligrosidades as $peligrosidad)
-                                        <option value="{{ $peligrosidad->nombre }}">{{ $peligrosidad->nombre }}</option>
-                                    @endforeach
-                                </select>
+                                <div class="input-group">
+                                    <select class="form-control" id="por_peligrosidad" name="por_peligrosidad" required>
+                                        @foreach ($peligrosidades as $peligrosidad)
+                                            <option value="{{ $peligrosidad->nombre }}">{{ $peligrosidad->nombre }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    <button type="button" class="btn btn-secondary addTipoRegistro"
+                                        data-id="PeligrosidadResiduo" data-tipo='por_peligrosidad'>
+                                        +
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
                         <div class="row">
                             <div class="form-group col-md-4">
                                 <label for="por_valorizacion" class="form-label">Por Valorización</label>
-                                <select class="form-control" id="por_valorizacion" name="por_valorizacion" required>
-                                    @foreach ($valoraciones as $valoracion)
-                                        <option value="{{ $valoracion->nombre }}">{{ $valoracion->nombre }}</option>
-                                    @endforeach
-                                </select>
+                                <div class="input-group">
+                                    <select class="form-control" id="por_valorizacion" name="por_valorizacion" required>
+                                        @foreach ($valoraciones as $valoracion)
+                                            <option value="{{ $valoracion->nombre }}">{{ $valoracion->nombre }}</option>
+                                        @endforeach
+                                    </select>
+                                    <button type="button" class="btn btn-secondary addTipoRegistro"
+                                        data-id="ValoracionResiduo" data-tipo='por_valorizacion'>
+                                        +
+                                    </button>
+                                </div>
                             </div>
                             <div class="form-group col-md-4">
                                 <label for="estado" class="form-label">Estado</label>
-                                <select class="form-control" id="estado" name="estado" required>
-                                    @foreach ($estados as $estado)
-                                        <option value="{{ $estado->nombre }}">{{ $estado->nombre }}</option>
-                                    @endforeach
-                                </select>
+                                <div class="input-group">
+                                    <select class="form-control" id="estado" name="estado" required>
+                                        @foreach ($estados as $estado)
+                                            <option value="{{ $estado->nombre }}">{{ $estado->nombre }}</option>
+                                        @endforeach
+                                    </select>
+                                    <button type="button" class="btn btn-secondary addTipoRegistro" data-id="EstadoResiduo"
+                                        data-tipo='estado'>
+                                        +
+                                    </button>
+                                </div>
                             </div>
                             <div class="form-group col-md-4">
                                 <label for="codigo_basilea" class="form-label">Código Basilea</label>
-                                <input type="text" class="form-control" id="codigo_basilea" required>
+                                <input type="text" class="form-control" id="codigo_basilea" required
+                                    list="codigo_basilea_suggestions">
+                                <datalist id="codigo_basilea_suggestions">
+                                    <!-- Opciones que se llenan dinámicamente con AJAX -->
+                                </datalist>
                             </div>
                         </div>
 
                         <div class="row">
                             <div class="form-group col-md-4">
                                 <label for="sub_cod_basilea" class="form-label">Sub Código Basilea</label>
-                                <input type="text" class="form-control" id="sub_cod_basilea" required>
+                                <select class="form-control" id="sub_cod_basilea" required>
+                                    <option value="">Selecciona un subcódigo</option>
+                                    <!-- Opciones se llenarán dinámicamente -->
+                                </select>
                             </div>
-
                             <div class="form-group col-md-4">
                                 <label for="um" class="form-label">Unidad de Medida (UM)</label>
-                                <select name="um" id="um" class="form-control">
-                                    @foreach ($medidas as $medida)
-                                        <option value="{{ $medida->id }}">{{ $medida->nombre }}</option>
-                                    @endforeach
-                                </select>
+                                <div class="input-group">
+                                    <select name="um" id="um" class="form-control">
+                                        @foreach ($medidas as $medida)
+                                            <option value="{{ $medida->id }}">{{ $medida->nombre }}</option>
+                                        @endforeach
+                                    </select>
+                                    <button type="button" class="btn btn-secondary addTipoRegistro" data-id="Medida"
+                                        data-tipo='um'>
+                                        +
+                                    </button>
+                                </div>
                             </div>
 
                             <div class="form-group col-md-4">
@@ -160,6 +190,33 @@
         </div>
     </div>
 
+    <!-- Modal -->
+    <div class="modal fade" id="addTipoModal" tabindex="-1" aria-labelledby="addTipoModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addTipoModalLabel">Agregar nuevo tipo de residuo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="text" id="modelo" hidden>
+                    <input type="text" id="select" hidden>
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label">Nombre</label>
+                        <input type="text" class="form-control" id="nombreT" name="nombre" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="descripcion" class="form-label">Descripcion</label>
+                        <textarea class="form-control" id="descripcionT" name="descripcion"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-primary" id="saveTipoBtn">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <!-- DataTables CSS -->
@@ -175,13 +232,107 @@
             $('#tablaResiduos').DataTable();
         });
 
+        $('.addTipoRegistro').click(function() {
+            $('#modelo').val($(this).data('id'));
+            $('#select').val($(this).data('tipo'));
+            $('#residuoModal').modal('hide');
+            $('#addTipoModal').modal('show');
+        })
+
+        $('#saveTipoBtn').click(function() {
+            $.post("{{ route('auxiliares.store') }}", {
+                    _token: token,
+                    filtro: $('#modelo').val(),
+                    nombre: $('#nombreT').val(),
+                    descripcion: $('#descripcionT').val()
+                },
+                function(data) {
+                    // Si el guardado es exitoso
+                    if (data) {
+                        $('#addTipoModal').modal('hide');
+                        $('#residuoModal').modal('show');
+                        let options = ['por_peligrosidad', 'por_valorizacion', 'estado'];
+                        if (options.includes($('#select').val())) {
+                            $('#' + $('#select').val()).append(
+                                `<option value="${data.nombre}">${data.nombre}</option>`);
+                        } else {
+                            $('#' + $('#select').val()).append(
+                                `<option value="${data.id}">${data.nombre}</option>`);
+                        }
+
+                    } else {
+                        alert('Error al guardar el tipo');
+                    }
+                }
+            );
+        });
+
         $(document).ready(function() {
+            $('#codigo_basilea').on('input', function() {
+                let query = $(this).val();
+
+                // Si el input tiene más de 2 caracteres, inicia la búsqueda
+                if (query.length >= 2) {
+                    $.ajax({
+                        url: "{{ route('codigo_basilea.buscar') }}", // Ruta que creamos en Laravel
+                        type: 'GET',
+                        data: {
+                            q: query
+                        },
+                        success: function(data) {
+                            let suggestions = '';
+
+                            // Limpiar sugerencias anteriores
+                            $('#codigo_basilea_suggestions').empty();
+
+                            // Mostrar las nuevas sugerencias
+                            data.forEach(function(codigo) {
+                                suggestions += '<option value="' + codigo.nombre + '">';
+                            });
+
+                            // Añadir sugerencias al datalist
+                            $('#codigo_basilea_suggestions').html(suggestions);
+                        }
+                    });
+                }
+            });
+
+
+            $('#codigo_basilea').on('change blur', function() {
+                let codigoSeleccionado = $(this).val();
+
+                // Enviar la solicitud AJAX para obtener los subcódigos
+                $.ajax({
+                    url: '{{ env('APP_URL') }}/codigos-basilea/' + codigoSeleccionado +
+                        '/subcodigos',
+                    type: 'GET',
+                    success: function(data) {
+                        let subCodigoSelect = $('#sub_cod_basilea');
+                        subCodigoSelect.empty(); // Limpiar las opciones anteriores
+
+                        // Añadir nueva opción predeterminada
+                        subCodigoSelect.append(
+                            '<option value="">Selecciona un subcódigo</option>');
+
+                        // Rellenar el select con los subcódigos recibidos
+                        $.each(data, function(key, subcodigo) {
+                            subCodigoSelect.append('<option value="' + subcodigo.id +
+                                '">' + subcodigo.nombre + '</option>');
+                        });
+                    },
+                    error: function() {
+                        // Manejo de errores
+                        alert('Error al obtener los subcódigos');
+                    }
+                });
+            });
             // Crear o editar residuo
             $('#residuoForm').on('submit', function(e) {
                 e.preventDefault();
 
                 let id = $('#residuoId').val();
-                let url = id ? `{{ env('APP_URL') }}/residuos/${id}` : '{{ env('APP_URL') }}/residuos';
+                let url = id ? `{{ env('APP_URL') }}/residuos/${id}` :
+                    '{{ env('APP_URL') }}/residuos';
                 let method = id ? 'PUT' : 'POST';
 
                 $.ajax({

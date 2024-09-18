@@ -22,4 +22,9 @@ class Residuo extends Model
         'um',
         'descripcion',
     ];
+
+    public function tipoResiduo()
+    {
+        return $this->belongsTo(TipoResiduo::class, 'tipo', 'id');
+    }
 }

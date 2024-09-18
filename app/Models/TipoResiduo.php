@@ -22,4 +22,10 @@ class TipoResiduo extends Model
     {
         return $this->hasMany(DetalleResiduo::class, 'id_tipo_residuo', 'id');
     }
+
+    // Relación con Residuo
+    public function residuos()
+    {
+        return $this->hasMany(Residuo::class, 'tipo', 'id');
+    }
 }

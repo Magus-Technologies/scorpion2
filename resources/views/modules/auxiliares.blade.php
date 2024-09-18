@@ -5,7 +5,7 @@
         <div class="page-inner">
             <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
                 <div>
-                    <h3 class="fw-bold mb-3">Auxiliares</h3>
+                    <h3 class="fw-bold mb-3">Auxiliares – Residuos Sólidos</h3>
                 </div>
             </div>
             <div class="row">
@@ -25,7 +25,7 @@
                                         <option value="PeligrosidadResiduo">POR PELIGROSIDAD DEL RESIDUOS</option>
                                         <option value="ValoracionResiduo">POR VALORIZACION DEL RESIDUOS</option>
                                         <option value="EstadoResiduo">ESTADO DEL RESIDUOS</option>
-                                        <option value="CodigoBasilea">CODIGO BASILEA</option>
+                                        {{-- <option value="CodigoBasilea">CODIGO BASILEA</option> --}}
                                     </select>
                                     <button id="addBtn" class="btn btn-primary">Agregar</button>
                                 </div>
@@ -253,8 +253,8 @@
                     _token: token,
                     idModel: $('#idModel').val(),
                     model: $('#model').val(),
-                    nombre: $('#nombre').val(),
-                    descripcion: $('#descripcion').val(),
+                    nombre: $('#nombreU').val(),
+                    descripcion: $('#descripcionU').val(),
                 },
                 success: function(response) {
                     $('#updateModal').modal('hide');

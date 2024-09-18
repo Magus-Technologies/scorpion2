@@ -14,6 +14,7 @@ class DetalleSub extends Model
     public $timestamps = false;
     protected $fillable = [
         'nombre',
+        'sub_codigo'
     ];
 
     public function codigosBasilea()

@@ -12,23 +12,43 @@
                             <h4 class="card-title">Empresa</h4>
                         </div>
                         <div class="card-body">
-                            <div class="col-sm-6 col-md-3">
-                                <a class="card card-stats card-primary card-round" href="{{ route('empleados.index') }}">
-                                    <div class="card-body">
-                                        <div class="row">
-                                            <div class="col-5">
-                                                <div class="icon-big text-center">
-                                                    <i class="bi bi-building"></i>
+                            <div class="row">
+                                <div class="col-sm-6 col-md-3">
+                                    <a class="card card-stats card-primary card-round" href="{{ route('empresa.index') }}">
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-5">
+                                                    <div class="icon-big text-center">
+                                                        <i class="bi bi-building"></i>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                            <div class="col-7 col-stats">
-                                                <div class="numbers">
-                                                    <p class="card-category">Crear Empleados</p>
+                                                <div class="col-7 col-stats">
+                                                    <div class="numbers">
+                                                        <p class="card-category">Crear Empresa</p>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </a>
+                                    </a>
+                                </div>
+                                <div class="col-sm-6 col-md-3">
+                                    <a class="card card-stats card-primary card-round" href="{{ route('empleados.index') }}">
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-5">
+                                                    <div class="icon-big text-center">
+                                                        <i class="bi bi-building"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="col-7 col-stats">
+                                                    <div class="numbers">
+                                                        <p class="card-category">Crear Empleados</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>
