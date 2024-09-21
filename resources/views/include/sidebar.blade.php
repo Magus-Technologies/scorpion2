@@ -119,9 +119,9 @@
                     </div>
                 </li>
                 <li class="nav-item">
-                    <a href="{{ route('empresa.index') }}">
+                    <a href="{{ route('empleados.index') }}">
                         <i class="bi bi-truck"></i>
-                        <p>Crear Empresa</p>
+                        <p>Crear Empleado</p>
                     </a>
                 </li>
                 <li class="nav-item">
