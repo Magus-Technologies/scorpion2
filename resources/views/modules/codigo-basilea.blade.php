@@ -21,7 +21,7 @@
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table class="table">
+                                <table class="table" id="listado">
                                     <thead>
                                         <tr>
                                             <th style="text-align: center">Descripción</th>
@@ -101,7 +101,7 @@
                         <input type="hidden" id="puntoAcopioIdForResiduo">
                         <div class="form-group">
                             <label for="nombre">Sub Código</label>
-                            <input type="text" class="form-control" id="sub_codigo" name="sub_codigo">
+                            <input type="text" class="form-control" id="sub_codigoS" name="sub_codigo">
                         </div>
                         <div class="form-group">
                             <label for="nombre">Descripción</label>
@@ -122,13 +122,13 @@
         <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Detalle de Residuo</h5>
+                    <h5 class="modal-title">Lista de Sub Códigos de Basilea</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <div class="table-responsive">
                         <input type="text" value="" hidden id="idCodigoBasilea">
-                        <table class="table">
+                        <table class="table" id="table" style="width: 100%;">
                             <thead>
                                 <tr>
                                     <th scope="col" style="font-size: 10px; text-align: center;">#</th>
@@ -206,11 +206,9 @@
 
     <script>
         let token = "{{ csrf_token() }}";
-
         $(document).ready(function() {
-            $('.table').DataTable();
-
             $('[data-bs-toggle="tooltip"]').tooltip();
+            $('#listado').DataTable();
         });
 
         $(document).ready(function() {
@@ -292,6 +290,7 @@
             // Add Residuo
             $('.addResiduoBtn').on('click', function() {
                 $('#puntoAcopioIdForResiduo').val($('#idCodigoBasilea').val());
+                $('#residuoForm')[0].reset();
                 $('#listadoResiduoModal').modal('hide');
                 $('#residuoModal').modal('show');
             });
@@ -311,19 +310,29 @@
                     data: {
                         punto_acopio_id: $('#puntoAcopioIdForResiduo').val(),
                         nombre: $('#nombreS').val(),
-                        sub_codigo: $('#sub_codigo').val(),
+                        sub_codigo: $('#sub_codigoS').val(), // Asegúrate de que este id es correcto
                         _token: '{{ csrf_token() }}',
                     },
                     success: function(response) {
                         Swal.fire({
                             icon: "success",
                             title: "Info",
-                            text: "Se guardo correctamente",
+                            text: "Se guardó correctamente",
                         });
-                        id ? $('#residuoModal').modal('hide') : location.reload();
+                        // Refrescar el DataTable
+                        $('#table').DataTable().ajax.reload();
+                        $('#residuoModal').modal('hide');
+                    },
+                    error: function() {
+                        Swal.fire({
+                            icon: "error",
+                            title: "Error",
+                            text: "Hubo un problema al guardar.",
+                        });
                     }
                 });
             });
+
 
             $('#residuoModal').on('hidden.bs.modal', function() {
                 // Opcionalmente, puedes cerrar el segundo modal y abrir el primero nuevamente
@@ -333,40 +342,53 @@
             //listar residuos
             $(document).on('click', '.listResiduosBtn', function(e) {
                 let id = $(this).data('item');
-                let idCodigoBasilea = $('#idCodigoBasilea').val(id);
-                $.post('{{ route('detalleSub.getAll') }}', {
-                        _token: token,
-                        id: id
+                $('#idCodigoBasilea').val(id); // Asegúrate de que esto se llame correctamente
+
+                // Inicializar el DataTable si no está ya inicializado
+                if ($.fn.DataTable.isDataTable('#table')) {
+                    $('#table').DataTable().destroy();
+                }
+
+                $('#table').DataTable({
+                    responsive: false,
+                    "ajax": {
+                        "type": "POST", // Cambia "Method" a "type"
+                        "url": '{{ route('detalleSub.getAll') }}',
+                        "data": function(d) { // Usa esta función para enviar datos adicionales
+                            d._token = token; // Incluye el token aquí
+                            d.id = id; // Agrega el id aquí
+                        },
+                        "dataSrc": ""
                     },
-                    function(data, textStatus, jqXHR) {
-                        let tbdoy = '';
-                        let contador = 1;
-                        $.each(data, function(i, v) {
-                            tbdoy += `<tr>`;
-                            tbdoy +=
-                                `<th style="font-size: 10px;text-align: center" scope="row">${contador}</th>`;
-                            tbdoy +=
-                                `<th style="font-size: 10px;text-align: center">${v.sub_codigo}</th>`;
-                            tbdoy +=
-                                `<th style="font-size: 10px;text-align: center">${v.nombre}</th>`;
-                            tbdoy += `<th style="font-size: 10px">
-                                        <button type="button" class="btn btn-icon btn-round btn-success editResiduoBtn" data-id="${v.id}"
-                                        data-idacopio="${v.pivot.id_codigo_basilea}">
-                                            <i class="bi bi-pencil-square"></i>
-                                        </button>
-                                       <button type="button" class="btn btn-icon btn-round btn-danger deleteResiduoBtn"
-                                        data-id="${v.id}" data-idacopio="${v.pivot.id_codigo_basilea}">
-                                            <i class="bi bi-trash-fill"></i></button>
-                                        </button>
-                                </th>`;
-                            tbdoy += `</tr>`;
-                            contador++;
-                        });
-                        $('#tbodyResiduo').html(tbdoy);
-                        $('#listadoResiduoModal').modal('show');
-                    },
-                );
+                    "order": [
+                        [0, "desc"]
+                    ],
+                    "columns": [{
+                            "data": "id"
+                        },
+                        {
+                            "data": "sub_codigo"
+                        },
+                        {
+                            "data": "nombre"
+                        },
+                        {
+                            "data": null,
+                            "render": function(data, type, row) {
+                                return `<button type="button" class="btn btn-icon btn-round btn-success editResiduoBtn" data-id="${row.id}" data-idacopio="${row.pivot.id_codigo_basilea}">
+                            <i class="bi bi-pencil-square"></i>
+                        </button>
+                        <button type="button" class="btn btn-icon btn-round btn-danger deleteResiduoBtn" data-id="${row.id}" data-idacopio="${row.pivot.id_codigo_basilea}">
+                            <i class="bi bi-trash-fill"></i>
+                        </button>`;
+                            },
+                        },
+                    ],
+                });
+
+                $('#listadoResiduoModal').modal('show');
             });
+
 
             // Edit Residuo
             $(document).on('click', '.editResiduoBtn', function(e) {
@@ -374,10 +396,10 @@
                 let idAcopio = $(this).data('idacopio');
 
                 $.get(`{{ env('APP_URL') }}/detalle-sub/${id}`, function(response) {
-
                     // Seleccionar los valores actuales
                     $('#residuoId').val(response.id);
-                    $('#nombreS').val(response.nombre)
+                    $('#sub_codigoS').val(response.sub_codigo);
+                    $('#nombreS').val(response.nombre);
                     $('#puntoAcopioIdForResiduo').val(idAcopio);
                     $('#listadoResiduoModal').modal('hide');
                     $('#residuoModal').modal('show');

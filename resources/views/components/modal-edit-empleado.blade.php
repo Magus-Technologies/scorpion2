@@ -17,33 +17,32 @@
                                 <li class="nav-item submenu" role="presentation">
                                     <a class="nav-link active" id="line-home-edt-tab" data-bs-toggle="pill"
                                         href="#line-home-edt" role="tab" aria-controls="pills-home-edt"
-                                        aria-selected="true">INFO. GENERAL</a>
+                                        aria-selected="true">INF. GENERAL</a>
                                 </li>
                                 <li class="nav-item submenu" role="presentation">
                                     <a class="nav-link" id="line-profile-edt-tab" data-bs-toggle="pill"
                                         href="#line-profile-edt" role="tab" aria-controls="pills-profile-edt"
-                                        aria-selected="false" tabindex="-1">INFO. LABORAL</a>
+                                        aria-selected="false" tabindex="-1">INF. LABORAL</a>
                                 </li>
                                 <li class="nav-item submenu" role="presentation">
                                     <a class="nav-link" id="line-contact-edt-tab" data-bs-toggle="pill"
                                         href="#line-contact-edt" role="tab" aria-controls="pills-contact-edt"
-                                        aria-selected="false" tabindex="-1">INFO. EDUCATIVA</a>
+                                        aria-selected="false" tabindex="-1">INF. EDUCATIVA</a>
                                 </li>
                                 <li class="nav-item submenu" role="presentation">
                                     <a class="nav-link" id="line-vivienda-edt-tab" data-bs-toggle="pill"
                                         href="#line-vivienda-edt" role="tab" aria-controls="pills-vivienda-edt"
-                                        aria-selected="false" tabindex="-1">CARAC. DE VIVIENDA</a>
+                                        aria-selected="false" tabindex="-1">INF. DE VIVIENDA</a>
                                 </li>
                                 <li class="nav-item submenu" role="presentation">
                                     <a class="nav-link" id="line-contacto-edt-tab" data-bs-toggle="pill"
                                         href="#line-contacto-edt" role="tab" aria-controls="pills-contacto-edt"
-                                        aria-selected="false" tabindex="-1">DOMICILIO/CONTACTO EMER.</a>
+                                        aria-selected="false" tabindex="-1">INF. DE CONTACTO</a>
                                 </li>
                                 <li class="nav-item submenu" role="presentation">
                                     <a class="nav-link" id="line-epp-edt-tab" data-bs-toggle="pill" href="#line-epp-edt"
                                         role="tab" aria-controls="pills-epp-edt" aria-selected="false"
-                                        tabindex="-1">TALLAS
-                                        DE EPPs</a>
+                                        tabindex="-1">INF. DE EPPs</a>
                                 </li>
                             </ul>
                             <div class="tab-content mt-3 mb-3" id="line-tabContent">
@@ -53,8 +52,8 @@
                                         <div class="mb-3 form-group col-md-4">
                                             <label for="dni" class="form-label">DNI</label>
                                             <div class="input-group">
-                                                <input type="text" class="form-control" id="edt-dni" name="dni"
-                                                    required>
+                                                <input type="text" class="form-control" id="edt-dni"
+                                                    name="dni" required>
                                                 <button class="btn btn-primary mt-2y" type="button" id="search-btn">
                                                     <i class="bi bi-search"></i>
                                                 </button>
@@ -149,13 +148,17 @@
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label for="image">Imagen</label>
-                                            <input type="file" class="form-control" id="edt-image" name="image" accept="image/*" onchange="edtpreviewImage(event)">
-                                            <img id="edt-image_preview" src="#" alt="Vista previa de la imagen" style="max-width:200px; display:none;">
+                                            <input type="file" class="form-control" id="edt-image" name="image"
+                                                accept="image/*" onchange="edtpreviewImage(event)">
+                                            <img id="edt-image_preview" src="#"
+                                                alt="Vista previa de la imagen"
+                                                style="max-width:200px; display:none;">
                                         </div>
-                                        
+
                                         <div class="form-group col-md-4">
                                             <label for="pdf">Documento PDF</label>
-                                            <input type="file" class="form-control" id="edt-pdf" name="pdf" accept="application/pdf">
+                                            <input type="file" class="form-control" id="edt-pdf" name="pdf"
+                                                accept="application/pdf">
                                             <div id="pdf_document_view"></div>
                                         </div>
                                     </div>
@@ -230,9 +233,11 @@
                                         <div class="form-group col-md-4">
                                             <label for="jornada">Jornada</label>
                                             <select class="form-control" id="edt-jornada" name="jornada">
+                                                <option value=" x2">5x2</option>
                                                 <option value="14x7">14x7</option>
+                                                <option value="20x10">20x10</option>
                                                 <option value="Externo">Externo</option>
-                                                <option value="Ordinario ">Ordinario </option>
+                                                <option value="Ordinario ">Otros</option>
                                             </select>
                                         </div>
                                         <div class="form-group col-md-4">
@@ -260,7 +265,7 @@
                                             <input type="text" class="form-control" id="edt-observaciones_cese"
                                                 name="observaciones_cese">
                                         </div>
-                                        <div class="form-group col-md-4">
+                                        <div class="form-group col-md-4" hidden>
                                             <label for="anios_servicio">Años de Servicio</label>
                                             <input type="number" class="form-control" id="edt-anios_servicio"
                                                 name="anios_servicio">
@@ -320,8 +325,13 @@
                                     <div class="row">
                                         <div class="form-group col-md-4">
                                             <label for="condicion_vivienda">Condición de Vivienda</label>
-                                            <input type="text" class="form-control" id="edt-condicion_vivienda"
-                                                name="condicion_vivienda">
+                                            <select class="form-control" name="edt-condicion_vivienda"
+                                                id="condicion_vivienda">
+                                                @foreach ($condicionesVivienda as $condicionVivienda)
+                                                    <option value="{{ $condicionVivienda->nombre }}">
+                                                        {{ $condicionVivienda->nombre }}</option>
+                                                @endforeach
+                                            </select>
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label for="material_vivienda">Material de la Vivienda</label>
@@ -407,8 +417,13 @@
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label for="parentesco">Parentesco</label>
-                                            <input type="text" class="form-control" id="edt-parentesco"
-                                                name="parentesco">
+                                            <select class="form-control" name="parentesco" id="edt-parentesco">
+                                                @foreach ($parentescos as $parentesco)
+                                                    <option value="{{ $parentesco->nombre }}">
+                                                        {{ $parentesco->nombre }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label for="atencion_salud">Atención de Salud</label>
@@ -428,8 +443,12 @@
                                     <div class="row">
                                         <div class="form-group col-md-4">
                                             <label for="overol">Overol</label>
-                                            <input type="text" class="form-control" id="edt-overol"
-                                                name="overol">
+                                            <select class="form-control" name="overol" id="edt-overol">
+                                                @foreach ($tallasRopa as $tallaRopa)
+                                                    <option value="{{ $tallaRopa->talla }}">{{ $tallaRopa->talla }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label for="polo_casaca">Polo / Casaca</label>
@@ -442,7 +461,7 @@
                                             </select>
                                         </div>
                                         <div class="form-group col-md-4">
-                                            <label for="zapato">Zapato</label>
+                                            <label for="zapato">Zapato / Botas</label>
                                             <select class="form-control" name="zapato" id="edt-zapato">
                                                 @foreach ($tallasZapato as $tallaZapato)
                                                     <option value="{{ $tallaZapato->talla }}">

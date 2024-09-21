@@ -3,12 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cargo;
+use App\Models\CondicionVivienda;
 use App\Models\Departamento;
 use App\Models\Empleado;
 use App\Models\Empleador;
 use App\Models\Empresa;
+use App\Models\Estadocivil;
 use App\Models\GradoInstruccion;
+use App\Models\Jornada;
 use App\Models\MotivosCese;
+use App\Models\Parentesco;
+use App\Models\Pension;
 use App\Models\Sede;
 use App\Models\ServiciosBasico;
 use App\Models\TallaRopa;
@@ -34,8 +39,13 @@ class EmpleadoController extends Controller
         $cargos = Cargo::all();
         $motivosCese = MotivosCese::all();
         $serviciosBasico = ServiciosBasico::all();
+        $condicionesVivienda = CondicionVivienda::all();
+        $parentescos = Parentesco::all();
+        $estadosCivil = Estadocivil::all();
+        $jornadas = Jornada::all();
+        $pensiones = Pension::all();
 
-        return view('modules.empleado', compact('tiposSangre', 'grados', 'tallasRopa', 'tallasZapato', 'departamentos', 'empresas', 'sedes', 'empleadores', 'cargos', 'motivosCese', 'serviciosBasico'));
+        return view('modules.empleado', compact('tiposSangre', 'grados', 'tallasRopa', 'tallasZapato', 'departamentos', 'empresas', 'sedes', 'empleadores', 'cargos', 'motivosCese', 'serviciosBasico', 'condicionesVivienda', 'parentescos', 'estadosCivil', 'jornadas', 'pensiones'));
     }
 
     public function show()
@@ -86,7 +96,7 @@ class EmpleadoController extends Controller
     {
         $empleado = Empleado::findOrFail($request->id);
 
-            // Actualizar campos excepto los archivos
+        // Actualizar campos excepto los archivos
         $empleado->update($request->except(['pdf_document', 'image']));
 
         // Actualizar PDF si se carga uno nuevo

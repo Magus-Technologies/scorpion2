@@ -14,31 +14,31 @@
                         <ul class="nav nav-tabs nav-line nav-color-secondary" id="line-tab" role="tablist">
                             <li class="nav-item submenu" role="presentation">
                                 <a class="nav-link active" id="line-home-tab" data-bs-toggle="pill" href="#line-home"
-                                    role="tab" aria-controls="pills-home" aria-selected="true">INFO. GENERAL</a>
+                                    role="tab" aria-controls="pills-home" aria-selected="true">INF. GENERAL</a>
                             </li>
                             <li class="nav-item submenu" role="presentation">
                                 <a class="nav-link" id="line-profile-tab" data-bs-toggle="pill" href="#line-profile"
                                     role="tab" aria-controls="pills-profile" aria-selected="false"
-                                    tabindex="-1">INFO. LABORAL</a>
+                                    tabindex="-1">INF. LABORAL</a>
                             </li>
                             <li class="nav-item submenu" role="presentation">
                                 <a class="nav-link" id="line-contact-tab" data-bs-toggle="pill" href="#line-contact"
                                     role="tab" aria-controls="pills-contact" aria-selected="false"
-                                    tabindex="-1">INFO. EDUCATIVA</a>
+                                    tabindex="-1">INF. EDUCATIVA</a>
                             </li>
                             <li class="nav-item submenu" role="presentation">
                                 <a class="nav-link" id="line-vivienda-tab" data-bs-toggle="pill" href="#line-vivienda"
                                     role="tab" aria-controls="pills-vivienda" aria-selected="false"
-                                    tabindex="-1">CARAC. DE VIVIENDA</a>
+                                    tabindex="-1">INF. DE VIVIENDA</a>
                             </li>
                             <li class="nav-item submenu" role="presentation">
                                 <a class="nav-link" id="line-contacto-tab" data-bs-toggle="pill" href="#line-contacto"
                                     role="tab" aria-controls="pills-contacto" aria-selected="false"
-                                    tabindex="-1">DOMICILIO/CONTACTO EMER.</a>
+                                    tabindex="-1">INF. DE CONTACTO</a>
                             </li>
                             <li class="nav-item submenu" role="presentation">
                                 <a class="nav-link" id="line-epp-tab" data-bs-toggle="pill" href="#line-epp"
-                                    role="tab" aria-controls="pills-epp" aria-selected="false" tabindex="-1">TALLAS
+                                    role="tab" aria-controls="pills-epp" aria-selected="false" tabindex="-1">INF.
                                     DE EPPs</a>
                             </li>
                         </ul>
@@ -104,14 +104,20 @@
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="estado_civil">Estado Civil</label>
-                                        <select class="form-control" id="estado_civil" name="estado_civil" required>
-                                            <option value="Soltero">Soltero (a)</option>
-                                            <option value="Conviviente">Conviviente</option>
-                                            <option value="Casado">Casado (a)</option>
-                                            <option value="Separado">Separado (a)</option>
-                                            <option value="Divorciado">Divorciado (a)</option>
-                                            <option value="Viudo">Viudo (a)</option>
-                                        </select>
+                                        <div class="input-group">
+                                            <select class="form-control" id="estado_civil" name="estado_civil"
+                                                required>
+                                                @foreach ($estadosCivil as $estadoCivil)
+                                                    <option value="{{ $estadoCivil->nombre }}">
+                                                        {{ $estadoCivil->nombre }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                            <button type="button" class="btn btn-secondary addTipoRegistro"
+                                                data-id="Estadocivil" data-tipo='estado_civil'>
+                                                +
+                                            </button>
+                                        </div>
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="numero_dependientes">Número de Dependientes</label>
@@ -141,14 +147,17 @@
                                         <input type="email" class="form-control" id="correo" name="correo">
                                     </div>
                                     <div class="form-group col-md-4">
-                                        <label for="pdf_document">Subir PDF (Opcional)</label>
-                                        <input type="file" class="form-control" id="pdf_document" name="pdf_document" accept="application/pdf">
+                                        <label for="pdf_document">Subir File de Personal</label>
+                                        <input type="file" class="form-control" id="pdf_document"
+                                            name="pdf_document" accept="application/pdf">
                                     </div>
-                                    
+
                                     <div class="form-group col-md-4">
-                                        <label for="image">Subir Imagen (Opcional)</label>
-                                        <input type="file" class="form-control" id="image" name="image" accept="image/*" onchange="previewImage(event)">
-                                        <img id="image_preview" src="#" alt="Vista previa de imagen" style="display:none; margin-top:10px; max-width:200px;">
+                                        <label for="image">Subir Fotografía del Personal</label>
+                                        <input type="file" class="form-control" id="image" name="image"
+                                            accept="image/*" onchange="previewImage(event)">
+                                        <img id="image_preview" src="#" alt="Vista previa de imagen"
+                                            style="display:none; margin-top:10px; max-width:200px;">
                                     </div>
                                 </div>
                             </div>
@@ -157,11 +166,18 @@
                                 <div class="row">
                                     <div class="form-group col-md-4">
                                         <label for="empresa">Empresa</label>
-                                        <select class="form-control" id="empresa" name="empresa" required>
-                                            @foreach ($empresas as $empresa)
-                                                <option value="{{ $empresa->nombre }}">{{ $empresa->nombre }}</option>
-                                            @endforeach
-                                        </select>
+                                        <div class="input-group">
+                                            <select class="form-control" id="empresa" name="empresa" required>
+                                                @foreach ($empresas as $empresa)
+                                                    <option value="{{ $empresa->nombre }}">{{ $empresa->nombre }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                            <button type="button" class="btn btn-secondary addTipoRegistro"
+                                                data-id="Empresa" data-tipo='empresa'>
+                                                +
+                                            </button>
+                                        </div>
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="sede">Sede/Planta</label>
@@ -173,20 +189,33 @@
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="empleador">Empleador</label>
-                                        <select class="form-control" id="empleador" name="empleador" required>
-                                            @foreach ($empleadores as $empleador)
-                                                <option value="{{ $empleador->nombre }}">{{ $empleador->nombre }}
-                                                </option>
-                                            @endforeach
-                                        </select>
+                                        <div class="input-group">
+                                            <select class="form-control" id="empleador" name="empleador" required>
+                                                @foreach ($empleadores as $empleador)
+                                                    <option value="{{ $empleador->nombre }}">{{ $empleador->nombre }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                            <button type="button" class="btn btn-secondary addTipoRegistro"
+                                                data-id="Empleador" data-tipo='empleador'>
+                                                +
+                                            </button>
+                                        </div>
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="cargo">Cargo</label>
-                                        <select class="form-control" id="cargo" name="cargo" required>
-                                            @foreach ($cargos as $cargo)
-                                                <option value="{{ $cargo->nombre }}">{{ $cargo->nombre }}</option>
-                                            @endforeach
-                                        </select>
+                                        <div class="input-group">
+                                            <select class="form-control" id="cargo" name="cargo" required>
+                                                @foreach ($cargos as $cargo)
+                                                    <option value="{{ $cargo->nombre }}">{{ $cargo->nombre }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                            <a type="button" class="btn btn-secondary"
+                                                href="{{ route('cargos.index') }}">
+                                                +
+                                            </a>
+                                        </div>
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="categoria">categoria</label>
@@ -215,11 +244,18 @@
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="jornada">Jornada</label>
-                                        <select class="form-control" id="jornada" name="jornada">
-                                            <option value="14x7">14x7</option>
-                                            <option value="Externo">Externo</option>
-                                            <option value="Ordinario ">Ordinario </option>
-                                        </select>
+                                        <div class="input-group">
+                                            <select class="form-control" id="jornada" name="jornada">
+                                                @foreach ($jornadas as $jornada)
+                                                    <option value="{{ $jornada->nombre }}">{{ $jornada->nombre }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                            <button type="button" class="btn btn-secondary addTipoRegistro"
+                                                data-id="Jornada" data-tipo='jornada'>
+                                                +
+                                            </button>
+                                        </div>
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="fecha_ingreso">Fecha de Ingreso</label>
@@ -233,29 +269,44 @@
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="motivo_cese">Motivo de Cese</label>
-                                        <select class="form-control" id="motivo_cese" name="motivo_cese">
-                                            @foreach ($motivosCese as $motivosCese)
-                                                <option value="{{ $motivosCese->nombre }}">{{ $motivosCese->nombre }}
-                                                </option>
-                                            @endforeach
-                                        </select>
+                                        <div class="input-group">
+                                            <select class="form-control" id="motivo_cese" name="motivo_cese">
+                                                @foreach ($motivosCese as $motivosCese)
+                                                    <option value="{{ $motivosCese->nombre }}">
+                                                        {{ $motivosCese->nombre }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                            <button type="button" class="btn btn-secondary addTipoRegistro"
+                                                data-id="MotivosCese" data-tipo='motivo_cese'>
+                                                +
+                                            </button>
+                                        </div>
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="observaciones_cese">Observaciones del Cese</label>
                                         <input type="text" class="form-control" id="observaciones_cese"
                                             name="observaciones_cese">
                                     </div>
-                                    <div class="form-group col-md-4">
+                                    <div class="form-group col-md-4" hidden>
                                         <label for="anios_servicio">Años de Servicio</label>
                                         <input type="number" class="form-control" id="anios_servicio"
                                             name="anios_servicio">
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="pensiones">Pensiones</label>
-                                        <select class="form-control" id="pensiones" name="pensiones" required>
-                                            <option value="ONP">ONP</option>
-                                            <option value="AFP">AFP</option>
-                                        </select>
+                                        <div class="input-group">
+                                            <select class="form-control" id="pensiones" name="pensiones" required>
+                                                @foreach ($pensiones as $pension)
+                                                    <option value="{{ $pension->nombre }}">{{ $pension->nombre }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                            <button type="button" class="btn btn-secondary addTipoRegistro"
+                                                data-id="MotivosCese" data-tipo='motivo_cese'>
+                                                +
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -301,8 +352,13 @@
                                 <div class="row">
                                     <div class="form-group col-md-4">
                                         <label for="condicion_vivienda">Condición de Vivienda</label>
-                                        <input type="text" class="form-control" id="condicion_vivienda"
-                                            name="condicion_vivienda">
+                                        <select class="form-control" name="condicion_vivienda"
+                                            id="condicion_vivienda">
+                                            @foreach ($condicionesVivienda as $condicionVivienda)
+                                                <option value="{{ $condicionVivienda->nombre }}">
+                                                    {{ $condicionVivienda->nombre }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="material_vivienda">Material de la Vivienda</label>
@@ -388,8 +444,12 @@
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="parentesco">Parentesco</label>
-                                        <input type="text" class="form-control" id="parentesco"
-                                            name="parentesco">
+                                        <select class="form-control" name="parentesco" id="parentesco">
+                                            @foreach ($parentescos as $parentesco)
+                                                <option value="{{ $parentesco->nombre }}">{{ $parentesco->nombre }}
+                                                </option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="atencion_salud">Atención de Salud</label>
@@ -408,7 +468,12 @@
                                 <div class="row">
                                     <div class="form-group col-md-4">
                                         <label for="overol">Overol</label>
-                                        <input type="text" class="form-control" id="overol" name="overol">
+                                        <select class="form-control" name="overol" id="overol">
+                                            @foreach ($tallasRopa as $tallaRopa)
+                                                <option value="{{ $tallaRopa->talla }}">{{ $tallaRopa->talla }}
+                                                </option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="polo_casaca">Polo / Casaca</label>
@@ -420,7 +485,7 @@
                                         </select>
                                     </div>
                                     <div class="form-group col-md-4">
-                                        <label for="zapato">Zapato</label>
+                                        <label for="zapato">Zapato / Botas</label>
                                         <select class="form-control" name="zapato" id="zapato">
                                             @foreach ($tallasZapato as $tallaZapato)
                                                 <option value="{{ $tallaZapato->talla }}">{{ $tallaZapato->talla }}

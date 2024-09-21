@@ -125,9 +125,15 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="{{ route('empleados.index') }}">
+                    <a href="{{ route('empresa.index') }}">
                         <i class="bi bi-truck"></i>
-                        <p>Crear Empleados</p>
+                        <p>Crear Empresa</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ route('vehiculos.index') }}">
+                        <i class="bi bi-truck"></i>
+                        <p>Vehiculos</p>
                     </a>
                 </li>
             </ul>

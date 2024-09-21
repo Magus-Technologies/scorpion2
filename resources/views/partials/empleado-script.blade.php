@@ -49,7 +49,11 @@
                             <a type="button" class="btn btn-secondary"
                                     href='{{ route('boleta.generate') }}' target="_blank">
                                    <i class="bi bi-file-fill"></i>
-                            </a>`;
+                            </a>
+                            <button type="button" class="btn btn-success generate-qr" data-id='${row.id}'>
+                                <i class="bi bi-qr-code"></i> 
+                            </button>
+                            `;
                     },
                 },
             ],
@@ -185,7 +189,8 @@
                     });
 
                     if (data.image) {
-                        $('#edt-image_preview').attr('src', '{{env('APP_URL')}}/storage/' + data.image).show();
+                        $('#edt-image_preview').attr('src', '{{ env('APP_URL') }}/storage/' + data
+                            .image).show();
                     } else {
                         $('#edt-image_preview').hide(); // Oculta la imagen si no existe
                     }
@@ -193,7 +198,7 @@
                     // Mostrar el botón para ver el PDF si existe
                     if (data.pdf_document) {
                         $('#pdf_document_view').html(
-                            `<a href="{{env('APP_URL')}}/storage/${data.pdf_document}" target="_blank" class="btn btn-info">Ver PDF</a>`
+                            `<a href="{{ env('APP_URL') }}/storage/${data.pdf_document}" target="_blank" class="btn btn-info">Ver PDF</a>`
                         );
                     } else {
                         $('#pdf_document_view').html(''); // Elimina el botón si no hay PDF
@@ -313,5 +318,51 @@
             };
             reader.readAsDataURL(event.target.files[0]);
         }
+
+        $(document).on('click', '.generate-qr', function() {
+            var id = $(this).data('id');
+
+            // Establecer la URL del QR generado desde Laravel
+            $('#qr-code').attr('src', '{{ env('APP_URL') }}/generate-qr/' + id);
+            $('#qr-modal').modal('show');
+        });
+
+        $(document).on('click', '.addTipoRegistro', function(e) {
+            $('#modelo').val($(this).data('id'));
+            $('#select').val($(this).data('tipo'));
+            $('#createEmpleadoModal').modal('hide');
+            $('#addTipoModal').modal('show');
+        })
+
+        $('#addTipoModal').on('hidden.bs.modal', function() {
+            $('#createEmpleadoModal').modal('show');
+        });
+
+        $('#saveTipoBtn').click(function() {
+            $.post("{{ route('auxiliares.store') }}", {
+                    _token: token,
+                    filtro: $('#modelo').val(),
+                    nombre: $('#nombreT').val(),
+                },
+                function(data) {
+                    // Si el guardado es exitoso
+                    if (data) {
+                        $('#addTipoModal').modal('hide');
+                        $('#createEmpleadoModal').modal('show');
+                        let options = ['por_peligrosidad', 'por_valorizacion', 'estado'];
+                        if (options.includes($('#select').val())) {
+                            $('#' + $('#select').val()).append(
+                                `<option value="${data.nombre}">${data.nombre}</option>`);
+                        } else {
+                            $('#' + $('#select').val()).append(
+                                `<option value="${data.id}">${data.nombre}</option>`);
+                        }
+
+                    } else {
+                        alert('Error al guardar el tipo');
+                    }
+                }
+            );
+        });
     </script>
 @endpush

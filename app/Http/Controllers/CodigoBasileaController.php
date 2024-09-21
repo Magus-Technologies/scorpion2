@@ -45,7 +45,7 @@ class CodigoBasileaController extends Controller
         // Busca coincidencias con el nombre del código basilea
         $resultados = CodigoBasilea::where('nombre', 'LIKE', '%' . $search . '%')->get();
 
-        // Devuelve los resultados en formato JSON
+        // Devuelve los resultados en formato JSON (vacío si no hay coincidencias)
         return response()->json($resultados);
     }
 

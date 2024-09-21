@@ -4,6 +4,7 @@ use App\Http\Controllers\ApiReniecController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AuxiliaresController;
 use App\Http\Controllers\BoletaController;
+use App\Http\Controllers\CargosController;
 use App\Http\Controllers\CodigoBasileaController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DetalleResiduoController;
@@ -11,10 +12,12 @@ use App\Http\Controllers\DetalleSubController;
 use App\Http\Controllers\DistritoController;
 use App\Http\Controllers\EmpleadoController;
 use App\Http\Controllers\EmpresaController;
+use App\Http\Controllers\GenerateQr;
 use App\Http\Controllers\ProvinciaController;
 use App\Http\Controllers\PuntoAcopioController;
 use App\Http\Controllers\RecoleccionController;
 use App\Http\Controllers\ResiduoController;
+use App\Http\Controllers\VehiculoController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -34,7 +37,7 @@ Route::middleware(['auth.custom'])->group(function () {
 
     Route::post('/get/provincia', [ProvinciaController::class, 'getProvincia'])->name('provincia.get');
     Route::post('/get/distrito', [DistritoController::class, 'getdistrito'])->name('distrito.get');
-    
+
     Route::get('/boleta-pago', [BoletaController::class, 'generatePDF'])->name('boleta.generate');
     Route::post('/api-reniec/dni', [ApiReniecController::class, 'getDni'])->name('apireniec.dni');
 
@@ -46,6 +49,8 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::resource('detalle-sub', DetalleSubController::class);
     Route::resource('codigos-basilea', CodigoBasileaController::class);
     Route::resource('empresa', EmpresaController::class);
+    Route::resource('cargos', CargosController::class);
+    Route::resource('vehiculos', VehiculoController::class);
 
     Route::get('/auxiliares', [AuxiliaresController::class, 'index'])->name('auxiliares.index');
     Route::get('/auxiliares/getAll', [AuxiliaresController::class, 'getAll'])->name('auxiliares.getAll');
@@ -66,4 +71,15 @@ Route::middleware(['auth.custom'])->group(function () {
 
     Route::get('/buscar-codigo-basilea', [CodigoBasileaController::class, 'buscarCodigo'])->name('codigo_basilea.buscar');
     Route::get('/codigos-basilea/{id}/subcodigos', [CodigoBasileaController::class, 'obtenerSubcodigos'])->name('codigos_basilea.subcodigos');
+
+    Route::get('cargos/get/all', [CargosController::class, 'showAll'])->name('cargos.showAll');
+    Route::post('cargos/delete', [CargosController::class, 'delete'])->name('cargos.delete');
+    Route::post('cargos/getOne', [CargosController::class, 'getOne'])->name('cargos.getOne');
+    Route::post('cargos/updateOne', [CargosController::class, 'updateOne'])->name('cargos.updateOne');
+
+    Route::get('vehiculos/get/all', [VehiculoController::class, 'showAll'])->name('vehiculos.showAll');
+    Route::get('vehiculos/documents/{id}', [VehiculoController::class, 'documents'])->name('vehiculos.documents');
+    Route::delete('vehiculos/delete/{id}', [VehiculoController::class, 'delete'])->name('vehiculos.delete');
+
+    Route::get('/generate-qr/{id}', [GenerateQr::class, 'generateQr']);
 });

@@ -230,6 +230,9 @@
 
         $(document).ready(function() {
             $('#tablaResiduos').DataTable();
+            $('#addTipoModal').on('hidden.bs.modal', function() {
+                $('#residuoModal').modal('show');
+            });
         });
 
         $('.addTipoRegistro').click(function() {
@@ -238,6 +241,10 @@
             $('#residuoModal').modal('hide');
             $('#addTipoModal').modal('show');
         })
+
+        $('#addTipoModal').on('hidden.bs.modal', function() {
+            $('#residuoModal').modal('show');
+        });
 
         $('#saveTipoBtn').click(function() {
             $.post("{{ route('auxiliares.store') }}", {
@@ -285,46 +292,65 @@
                             // Limpiar sugerencias anteriores
                             $('#codigo_basilea_suggestions').empty();
 
-                            // Mostrar las nuevas sugerencias
-                            data.forEach(function(codigo) {
-                                suggestions += '<option value="' + codigo.nombre + '">';
-                            });
+                            // Verificar si la respuesta contiene resultados
+                            if (data.length > 0) {
+                                // Mostrar las nuevas sugerencias
+                                data.forEach(function(codigo) {
+                                    suggestions += '<option value="' + codigo.nombre +
+                                        '">';
+                                });
 
-                            // Añadir sugerencias al datalist
-                            $('#codigo_basilea_suggestions').html(suggestions);
+                                // Añadir sugerencias al datalist
+                                $('#codigo_basilea_suggestions').html(suggestions);
+                            } else {
+                                // No hay resultados, opcionalmente puedes mostrar un mensaje o dejar vacío
+                                console.log('No se encontraron coincidencias');
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            console.error('Error en la solicitud AJAX:', error);
                         }
                     });
+                } else {
+                    // Si la longitud del input es menor a 2, limpia las sugerencias
+                    $('#codigo_basilea_suggestions').empty();
                 }
             });
 
-
-            $('#codigo_basilea').on('change blur', function() {
+            $('#codigo_basilea').on('change', function() {
                 let codigoSeleccionado = $(this).val();
+                let existeOpcion = $('#codigo_basilea_suggestions option').filter(function() {
+                    return $(this).val() === codigoSeleccionado;
+                }).length > 0;
 
-                // Enviar la solicitud AJAX para obtener los subcódigos
-                $.ajax({
-                    url: '{{ env('APP_URL') }}/codigos-basilea/' + codigoSeleccionado +
-                        '/subcodigos',
-                    type: 'GET',
-                    success: function(data) {
-                        let subCodigoSelect = $('#sub_cod_basilea');
-                        subCodigoSelect.empty(); // Limpiar las opciones anteriores
+                if (existeOpcion) {
+                    // Solo si se seleccionó una opción válida, se realiza la solicitud de subcódigos
+                    $.ajax({
+                        url: '{{ env('APP_URL') }}/codigos-basilea/' + codigoSeleccionado +
+                            '/subcodigos',
+                        type: 'GET',
+                        success: function(data) {
+                            let subCodigoSelect = $('#sub_cod_basilea');
+                            subCodigoSelect.empty(); // Limpiar las opciones anteriores
 
-                        // Añadir nueva opción predeterminada
-                        subCodigoSelect.append(
-                            '<option value="">Selecciona un subcódigo</option>');
+                            // Añadir nueva opción predeterminada
+                            subCodigoSelect.append(
+                                '<option value="">Selecciona un subcódigo</option>');
 
-                        // Rellenar el select con los subcódigos recibidos
-                        $.each(data, function(key, subcodigo) {
-                            subCodigoSelect.append('<option value="' + subcodigo.id +
-                                '">' + subcodigo.nombre + '</option>');
-                        });
-                    },
-                    error: function() {
-                        // Manejo de errores
-                        alert('Error al obtener los subcódigos');
-                    }
-                });
+                            // Rellenar el select con los subcódigos recibidos
+                            $.each(data, function(key, subcodigo) {
+                                subCodigoSelect.append('<option value="' + subcodigo
+                                    .id + '">' + subcodigo.nombre + '</option>');
+                            });
+                        },
+                        error: function() {
+                            // Manejo de errores
+                            alert('Error al obtener los subcódigos');
+                        }
+                    });
+                } else {
+                    console.log('El código ingresado no es válido.');
+                }
             });
             // Crear o editar residuo
             $('#residuoForm').on('submit', function(e) {
