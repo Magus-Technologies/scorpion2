@@ -98,13 +98,13 @@
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a href="#">
+                                <a href="{{ route('peligros.index') }}">
                                     <i class="bi bi-arrow-right-circle-fill"></i>
                                     <p>Peligros</p>
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a href="#">
+                                <a href="{{ route('riesgos.index') }}">
                                     <i class="bi bi-arrow-right-circle-fill"></i>
                                     <p>Riesgos</p>
                                 </a>

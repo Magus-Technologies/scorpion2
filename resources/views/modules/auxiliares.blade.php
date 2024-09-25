@@ -25,6 +25,7 @@
                                         <option value="PeligrosidadResiduo">POR PELIGROSIDAD DEL RESIDUOS</option>
                                         <option value="ValoracionResiduo">POR VALORIZACION DEL RESIDUOS</option>
                                         <option value="EstadoResiduo">ESTADO DEL RESIDUOS</option>
+                                        <option value="Area">ÁREAS</option>
                                         {{-- <option value="CodigoBasilea">CODIGO BASILEA</option> --}}
                                     </select>
                                     <button id="addBtn" class="btn btn-primary">Agregar</button>

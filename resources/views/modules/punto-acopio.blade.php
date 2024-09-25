@@ -42,7 +42,7 @@
                                                     <button data-bs-toggle="tooltip" title="Editar"
                                                         class="btn btn-warning editPuntoAcopioBtn"><i
                                                             class="bi bi-pencil-square"></i></button>
-                                                    <button data-bs-toggle="tooltip" title="Lista de sub códigos"
+                                                    <button data-bs-toggle="tooltip" title="Lista de Residuos"
                                                         class="btn btn-primary listResiduosBtn"
                                                         data-item="{{ $punto->id }}"><i
                                                             class="bi bi-list-task"></i></button>
@@ -229,16 +229,15 @@
         <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Detalle de Residuo</h5>
+                    <h5 class="modal-title">Detalle de Residuos del Punto de Acopio</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <div class="table-responsive">
-                        <table class="table">
+                        <table class="table" id="tableResiduo">
                             <input type="text" value="" hidden id="idPuntoAcopio">
                             <thead>
                                 <tr>
-                                    <th scope="col" style="font-size: 10px">#</th>
                                     <th scope="col" style="font-size: 10px">Tipo Residuo</th>
                                     <th scope="col" style="font-size: 10px">Contenedor</th>
                                     <th scope="col" style="font-size: 10px">Material</th>
@@ -251,15 +250,15 @@
                                     <th scope="col" style="font-size: 10px">Acciones</th>
                                 </tr>
                             </thead>
-                            <tbody id="tbodyResiduo">
+                            <tbody>
 
                             </tbody>
                         </table>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button data-bs-toggle="tooltip" title="Nuevo sub código" class="btn btn-info addResiduoBtn"><i
-                            class="bi bi-plus-circle"></i>Nuevo sub código</button>
+                    <button data-bs-toggle="tooltip" title="Nuevo Residuo" class="btn btn-info addResiduoBtn"><i
+                            class="bi bi-plus-circle"></i>Nuevo Residuo</button>
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
                 </div>
             </div>
@@ -541,7 +540,9 @@
                             title: "Info",
                             text: "Se guardo correctamente",
                         });
-                        id ? $('#residuoModal').modal('hide') : location.reload();
+                        $('#tableResiduo').DataTable().ajax.reload();
+                        // listado.ajax.reload();
+                        $('#residuoModal').modal('hide');
                     }
                 });
             });
@@ -555,47 +556,70 @@
             $(document).on('click', '.listResiduosBtn', function(e) {
                 let id = $(this).data('item');
                 let idPuntoAcopio = $('#idPuntoAcopio').val(id);
-                $.post('{{ route('detalleResiduo.getAll') }}', {
-                        _token: token,
-                        id: id
+
+                // Inicializar el DataTable si no está ya inicializado
+                if ($.fn.DataTable.isDataTable('#tableResiduo')) {
+                    $('#tableResiduo').DataTable().destroy();
+                }
+
+                $('#tableResiduo').DataTable({
+                    responsive: false,
+                    "ajax": {
+                        "type": "POST",
+                        "url": '{{ route('detalleResiduo.getAll') }}',
+                        "data": function(
+                            d) { // Usa esta función para enviar datos adicionales
+                            d._token = token; // Incluye el token aquí
+                            d.id = id; // Agrega el id aquí
+                        },
+                        "dataSrc": ""
                     },
-                    function(data, textStatus, jqXHR) {
-                        let tbdoy = '';
-                        let contador = 1;
-                        $.each(data, function(i, v) {
-                            tbdoy += `<tr>`;
-                            tbdoy += `<th style="font-size: 10px" scope="row">${contador}</th>`;
-                            tbdoy +=
-                                `<th style="font-size: 10px">${v.tipo_residuo.nombre}</th>`;
-                            tbdoy += `<th style="font-size: 10px">${v.contenedor.nombre}</th>`;
-                            tbdoy += `<th style="font-size: 10px">${v.material.nombre}</th>`;
-                            tbdoy += `<th style="font-size: 10px">${v.cantidad}</th>`;
-                            tbdoy += `<th style="font-size: 10px">${v.capacidad}</th>`;
-                            tbdoy += `<th style="font-size: 10px">${v.medida.abreviatura}</th>`;
-                            tbdoy += `<th style="font-size: 10px">${v.tapa ?? '-'}</th>`;
-                            tbdoy +=
-                                `<th style="font-size: 10px">${v.contenedores ?? '-'}</th>`;
-                            tbdoy += `<th style="font-size: 10px">${v.rotulacion ?? '-'}</th>`;
-                            tbdoy += `<th style="font-size: 10px">
-                                        <button type="button" class="btn btn-icon btn-round btn-success editResiduoBtn" data-id="${v.id}"
-                                        data-idacopio="${v.pivot.id_punto_acopio}">
+                    "columns": [{
+                            "data": "tipo_residuo.nombre"
+                        },
+                        {
+                            "data": "contenedor.nombre"
+                        },
+                        {
+                            "data": "material.nombre"
+                        },
+                        {
+                            "data": "cantidad"
+                        },
+                        {
+                            "data": "capacidad"
+                        },
+                        {
+                            "data": "medida.abreviatura"
+                        },
+                        {
+                            "data": "tapa"
+                        },
+                        {
+                            "data": "contenedores"
+                        },
+                        {
+                            "data": "rotulacion"
+                        },
+                        {
+                            "data": null,
+                            "render": function(data, type, row) {
+                                return `<button type="button" class="btn btn-icon btn-round btn-success editResiduoBtn" data-id="${row.id}"
+                                        data-idacopio="${row.pivot.id_punto_acopio}">
                                             <i class="bi bi-pencil-square"></i>
                                         </button>
                                        <button type="button" class="btn btn-icon btn-round btn-danger deleteResiduoBtn"
-                                        data-id="${v.id}" data-idacopio="${v.pivot.id_punto_acopio}">
+                                        data-id="${row.id}" data-idacopio="${row.pivot.id_punto_acopio}">
                                             <i class="bi bi-trash-fill"></i></button>
                                         </button>
-                                        <button type="button" class="btn btn-icon btn-round btn-warning editCondicion" data-id="${v.id}">
+                                        <button type="button" class="btn btn-icon btn-round btn-warning editCondicion" data-id="${row.id}">
                                             <i class="bi bi-exclamation-triangle-fill"></i>
-                                        </button>
-                                </th>`;
-                            tbdoy += `</tr>`;
-                            contador++;
-                        });
-                        $('#tbodyResiduo').html(tbdoy);
-                        $('#listadoResiduoModal').modal('show');
-                    },
-                );
+                                        </button>`;
+                            },
+                        },
+                    ],
+                });
+                $('#listadoResiduoModal').modal('show');
             });
 
             // Edit Residuo
@@ -667,7 +691,9 @@
                         _token: token,
                     },
                     success: function(response) {
-                        location.reload();
+                        $('#tableResiduo').DataTable().ajax.reload();
+                        $('#condicionModal').modal('hide');
+                        $('#listadoResiduoModal').modal('show');
                     }
                 });
             });
@@ -702,7 +728,7 @@
                                     text: "registro eliminado correctamente.",
                                     icon: "success"
                                 });
-                                location.reload();
+                                $('#tableResiduo').DataTable().ajax.reload();
                             }
                         });
                     }

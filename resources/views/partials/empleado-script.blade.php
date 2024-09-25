@@ -39,18 +39,18 @@
                 {
                     "data": null,
                     "render": function(data, type, row) {
-                        return ` <button type="button" class="btn btn-secondary edit-btn" data-id='${row.id}'>
+                        return ` <button type="button" class="btn btn-secondary edit-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Editar">
                                     <i class="bi bi-pencil-square" style="color: white;"></i>
                             </button>
                             <button type="button" class="btn btn-danger delete"
-                                    data-id='${row.id}'>
+                                    data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                                     <i class="bi bi-trash3-fill" style="color: white;"></i>
                             </button>
                             <a type="button" class="btn btn-secondary"
-                                    href='{{ route('boleta.generate') }}' target="_blank">
+                                    href='{{ route('boleta.generate') }}' target="_blank" data-bs-toggle="tooltip" title="Boleta">
                                    <i class="bi bi-file-fill"></i>
                             </a>
-                            <button type="button" class="btn btn-success generate-qr" data-id='${row.id}'>
+                            <button type="button" class="btn btn-success generate-qr" data-id='${row.id}' data-bs-toggle="tooltip" title="Generar Qr">
                                 <i class="bi bi-qr-code"></i> 
                             </button>
                             `;

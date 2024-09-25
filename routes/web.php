@@ -14,10 +14,12 @@ use App\Http\Controllers\DistritoController;
 use App\Http\Controllers\EmpleadoController;
 use App\Http\Controllers\EmpresaController;
 use App\Http\Controllers\GenerateQr;
+use App\Http\Controllers\PeligroController;
 use App\Http\Controllers\ProvinciaController;
 use App\Http\Controllers\PuntoAcopioController;
 use App\Http\Controllers\RecoleccionController;
 use App\Http\Controllers\ResiduoController;
+use App\Http\Controllers\RiesgoController;
 use App\Http\Controllers\VehiculoController;
 use Illuminate\Support\Facades\Route;
 
@@ -59,7 +61,7 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::post('/controles/getOne', [ControlesController::class, 'getOne'])->name('controles.getOne');
     Route::post('/controles/update', [ControlesController::class, 'update'])->name('controles.update');
     Route::post('/controles/delete', [ControlesController::class, 'destroy'])->name('controles.delete');
-    
+
     Route::get('/auxiliares', [AuxiliaresController::class, 'index'])->name('auxiliares.index');
     Route::get('/auxiliares/getAll', [AuxiliaresController::class, 'getAll'])->name('auxiliares.getAll');
     Route::post('/auxiliares/getOne', [AuxiliaresController::class, 'getOne'])->name('auxiliares.getOne');
@@ -79,6 +81,7 @@ Route::middleware(['auth.custom'])->group(function () {
 
     Route::get('/buscar-codigo-basilea', [CodigoBasileaController::class, 'buscarCodigo'])->name('codigo_basilea.buscar');
     Route::get('/codigos-basilea/{id}/subcodigos', [CodigoBasileaController::class, 'obtenerSubcodigos'])->name('codigos_basilea.subcodigos');
+    Route::get('/codigos-basilea/get/all', [CodigoBasileaController::class, 'getAll'])->name('codigos_basilea.getAll');
 
     Route::get('cargos/get/all', [CargosController::class, 'showAll'])->name('cargos.showAll');
     Route::post('cargos/delete', [CargosController::class, 'delete'])->name('cargos.delete');
@@ -90,4 +93,18 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::delete('vehiculos/delete/{id}', [VehiculoController::class, 'delete'])->name('vehiculos.delete');
 
     Route::get('/generate-qr/{id}', [GenerateQr::class, 'generateQr']);
+
+    Route::get('/riesgos', [RiesgoController::class, 'index'])->name('riesgos.index');
+    Route::get('/riesgos/getAll', [RiesgoController::class, 'getAll'])->name('riesgos.getAll');
+    Route::post('/riesgos/store', [RiesgoController::class, 'store'])->name('riesgos.store');
+    Route::post('/riesgos/getOne', [RiesgoController::class, 'getOne'])->name('riesgos.getOne');
+    Route::post('/riesgos/update', [RiesgoController::class, 'update'])->name('riesgos.update');
+    Route::post('/riesgos/delete', [RiesgoController::class, 'destroy'])->name('riesgos.delete');
+
+    Route::get('/peligros', [PeligroController::class, 'index'])->name('peligros.index');
+    Route::get('/peligros/getAll', [PeligroController::class, 'getAll'])->name('peligros.getAll');
+    Route::post('/peligros/store', [PeligroController::class, 'store'])->name('peligros.store');
+    Route::post('/peligros/getOne', [PeligroController::class, 'getOne'])->name('peligros.getOne');
+    Route::post('/peligros/update', [PeligroController::class, 'update'])->name('peligros.update');
+    Route::post('/peligros/delete', [PeligroController::class, 'destroy'])->name('peligros.delete');
 });

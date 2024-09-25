@@ -109,12 +109,12 @@
                                             <label for="estado_civil">Estado Civil</label>
                                             <select class="form-control" id="edt-estado_civil" name="estado_civil"
                                                 required>
-                                                <option value="Soltero">Soltero (a)</option>
-                                                <option value="Conviviente">Conviviente</option>
-                                                <option value="Casado">Casado (a)</option>
-                                                <option value="Separado">Separado (a)</option>
-                                                <option value="Divorciado">Divorciado (a)</option>
-                                                <option value="Viudo">Viudo (a)</option>
+                                                @foreach ($estadosCivil as $estadoCivil)
+                                                    <option value="{{ $estadoCivil->nombre }}">
+                                                        {{ $estadoCivil->nombre }}
+                                                    </option>
+                                                @endforeach
+                                                <option value="Otros">Otros</option>
                                             </select>
                                         </div>
                                         <div class="form-group col-md-4">
@@ -147,7 +147,7 @@
                                                 name="correo">
                                         </div>
                                         <div class="form-group col-md-4">
-                                            <label for="image">Imagen</label>
+                                            <label for="image">Fotografía del Personal</label>
                                             <input type="file" class="form-control" id="edt-image" name="image"
                                                 accept="image/*" onchange="edtpreviewImage(event)">
                                             <img id="edt-image_preview" src="#"
@@ -156,7 +156,7 @@
                                         </div>
 
                                         <div class="form-group col-md-4">
-                                            <label for="pdf">Documento PDF</label>
+                                            <label for="pdf">File de Personal</label>
                                             <input type="file" class="form-control" id="edt-pdf" name="pdf"
                                                 accept="application/pdf">
                                             <div id="pdf_document_view"></div>
@@ -193,6 +193,7 @@
                                                         {{ $empleador->nombre }}
                                                     </option>
                                                 @endforeach
+                                                <option value="Otros">Otros</option>
                                             </select>
                                         </div>
                                         <div class="form-group col-md-4">
@@ -233,11 +234,11 @@
                                         <div class="form-group col-md-4">
                                             <label for="jornada">Jornada</label>
                                             <select class="form-control" id="edt-jornada" name="jornada">
-                                                <option value=" x2">5x2</option>
-                                                <option value="14x7">14x7</option>
-                                                <option value="20x10">20x10</option>
-                                                <option value="Externo">Externo</option>
-                                                <option value="Ordinario ">Otros</option>
+                                                @foreach ($jornadas as $jornada)
+                                                    <option value="{{ $jornada->nombre }}">{{ $jornada->nombre }}
+                                                    </option>
+                                                @endforeach
+                                                <option value="Otros">Otros</option>
                                             </select>
                                         </div>
                                         <div class="form-group col-md-4">
@@ -274,8 +275,11 @@
                                             <label for="pensiones">Pensiones</label>
                                             <select class="form-control" id="edt-pensiones" name="pensiones"
                                                 required>
-                                                <option value="ONP">ONP</option>
-                                                <option value="AFP">AFP</option>
+                                                @foreach ($pensiones as $pension)
+                                                    <option value="{{ $pension->nombre }}">{{ $pension->nombre }}
+                                                    </option>
+                                                @endforeach
+                                                <option value="Otros">Otros</option>
                                             </select>
                                         </div>
                                     </div>

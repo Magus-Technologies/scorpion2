@@ -9,8 +9,7 @@ class CodigoBasileaController extends Controller
 {
     public function index()
     {
-        $codigos = CodigoBasilea::withCount('detallesSub')->get();
-        return view('modules.codigo-basilea', compact('codigos'));
+        return view('modules.codigo-basilea');
     }
 
     public function store(Request $request)
@@ -63,5 +62,11 @@ class CodigoBasileaController extends Controller
         }
 
         return response()->json([], 404);
+    }
+
+    public function getAll()
+    {
+        $codigos = CodigoBasilea::withCount('detallesSub')->get();
+        return response()->json($codigos);
     }
 }

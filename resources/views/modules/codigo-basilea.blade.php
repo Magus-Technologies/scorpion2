@@ -5,7 +5,7 @@
         <div class="page-inner">
             <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
                 <div>
-                    <h3 class="fw-bold mb-3">Codigo Basilea</h3>
+                    <h3 class="fw-bold mb-3">Código de Basilea</h3>
                 </div>
             </div>
             <div class="row">
@@ -13,7 +13,7 @@
                     <div class="card card-round">
                         <div class="card-header">
                             <div class="card-head-row">
-                                <div class="card-title">Codigo Basilea</div>
+                                <div class="card-title">Codigo de Basilea</div>
                                 <div class="card-tools">
                                     <button id="addPuntoAcopioBtn" class="btn btn-primary">Agregar Codigo Basilea</button>
                                 </div>
@@ -30,7 +30,7 @@
                                         </tr>
                                     </thead>
                                     <tbody id="puntosAcopioTable">
-                                        @foreach ($codigos as $codigo)
+                                        {{-- @foreach ($codigos as $codigo)
                                             <tr data-id="{{ $codigo->id }}">
                                                 <td style="text-align: left;">{{ $codigo->nombre }}</td>
                                                 <td>{{ $codigo->detalles_sub_count }}</td>
@@ -47,7 +47,7 @@
                                                             class="bi bi-trash-fill"></i></button>
                                                 </td>
                                             </tr>
-                                        @endforeach
+                                        @endforeach --}}
                                     </tbody>
                                 </table>
                             </div>
@@ -131,8 +131,7 @@
                         <table class="table" id="table" style="width: 100%;">
                             <thead>
                                 <tr>
-                                    <th scope="col" style="font-size: 10px; text-align: center;">#</th>
-                                    <th scope="col" style="font-size: 10px; text-align: center;">Sub Codigo</th>
+                                    <th scope="col" style="font-size: 10px; text-align: center;">Sub Código</th>
                                     <th scope="col" style="font-size: 10px; text-align: center;">Descripción</th>
                                     <th scope="col" style="font-size: 10px; text-align: center;">Acciones</th>
                                 </tr>
@@ -206,9 +205,41 @@
 
     <script>
         let token = "{{ csrf_token() }}";
+
+        let listado = $('#listado').DataTable({
+            responsive: false,
+            "ajax": {
+                "type": "GET",
+                "url": '{{ route('codigos_basilea.getAll') }}',
+                "dataSrc": ""
+            },
+            "columns": [{
+                    "data": "nombre",
+                    "className": "text-start"
+                },
+                {
+                    "data": "detalles_sub_count"
+                },
+                {
+                    "data": null,
+                    "render": function(data, type, row) {
+                        return `<button data-bs-toggle="tooltip" title="Editar"
+                                        class="btn btn-warning editPuntoAcopioBtn"><i
+                                            class="bi bi-pencil-square"></i></button>
+                                    <button data-bs-toggle="tooltip" title="Lista de sub códigos"
+                                        class="btn btn-primary listResiduosBtn"
+                                        data-item="${row.id}"><i
+                                            class="bi bi-list-task"></i></button>
+                                    <button data-bs-toggle="tooltip" title="Eliminar"
+                                        class="btn btn-danger deletePuntoAcopioBtn"><i
+                                            class="bi bi-trash-fill"></i></button>`;
+                    },
+                },
+            ],
+        });
+
         $(document).ready(function() {
             $('[data-bs-toggle="tooltip"]').tooltip();
-            $('#listado').DataTable();
         });
 
         $(document).ready(function() {
@@ -321,6 +352,7 @@
                         });
                         // Refrescar el DataTable
                         $('#table').DataTable().ajax.reload();
+                        listado.ajax.reload();
                         $('#residuoModal').modal('hide');
                     },
                     error: function() {
@@ -360,13 +392,7 @@
                         },
                         "dataSrc": ""
                     },
-                    "order": [
-                        [0, "desc"]
-                    ],
                     "columns": [{
-                            "data": "id"
-                        },
-                        {
                             "data": "sub_codigo"
                         },
                         {
