@@ -5,7 +5,7 @@
         <div class="page-inner">
             <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
                 <div>
-                    <h3 class="fw-bold mb-3">Riesgos</h3>
+                    <h3 class="fw-bold mb-3">Peligros</h3>
                 </div>
             </div>
             <div class="row">
@@ -13,7 +13,7 @@
                     <div class="card card-round">
                         <div class="card-header">
                             <div class="card-head-row">
-                                <div class="card-title">Listado de Riesgos</div>
+                                <div class="card-title">Listado de Peligros</div>
                                 <div class="card-tools">
                                     <button class="btn btn-label-success btn-round btn-sm me-2" data-bs-toggle="modal"
                                         data-bs-target="#createModal">
@@ -62,8 +62,9 @@
                         <div class="mb-3">
                             <label for="nombre" class="form-label">Tipo</label>
                             <select name="tipo" id="tipo" class="form-control">
-                                <option value="RIESGOS AMBIENTALES">RIESGOS AMBIENTALES</option>
-                                <option value="RIESGOS EN SST">RIESGOS EN SST</option>
+                                <option value="Seguridad">Seguridad</option>
+                                <option value="Salud">Salud</option>
+                                <option value="Medio Ambiente">Medio Ambiente</option>
                             </select>
                         </div>
                         <div class="mb-3">
@@ -98,8 +99,9 @@
                         <div class="mb-3">
                             <label for="nombre" class="form-label">Tipo</label>
                             <select name="tipo" id="tipoU" class="form-control">
-                                <option value="RIESGOS AMBIENTALES">RIESGOS AMBIENTALES</option>
-                                <option value="RIESGOS EN SST">RIESGOS EN SST</option>
+                                <option value="Seguridad">Seguridad</option>
+                                <option value="Salud">Salud</option>
+                                <option value="Medio Ambiente">Medio Ambiente</option>
                             </select>
                         </div>
                         <div class="mb-3">
