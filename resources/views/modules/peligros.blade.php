@@ -30,7 +30,6 @@
                                             <th>ID</th>
                                             <th>Tipo</th>
                                             <th>Nombre</th>
-                                            <th>Riesgos</th>
                                             <th>Acciones</th>
                                         </tr>
                                     </thead>
@@ -193,7 +192,7 @@
                 function(data, textStatus, jqXHR) {
                     $('#idModel').val(id);
                     $('#nombreU').val(data.nombre);
-                    $('#tipoU').val(data.jerarquia);
+                    $('#tipoU').val(data.tipo);
                     $('#descripcionU').val(data.descripcion);
                     $('#updateModal').modal('show');
                 },
@@ -242,7 +241,7 @@
                     _token: token,
                     idModel: $('#idModel').val(),
                     nombre: $('#nombreU').val(),
-                    tipo: $('#jerarquiaU').val(),
+                    tipo: $('#tipoU').val(),
                     descripcion: $('#descripcionU').val(),
                 },
                 success: function(response) {

@@ -85,7 +85,7 @@
                                             required>
                                     </div>
                                     <div class="form-group col-md-4">
-                                        <label for="sexo">Sexo</label>
+                                        <label for="sexo">Género</label>
                                         <select class="form-control" id="sexo" name="sexo" required>
                                             <option value="masculino">Masculino</option>
                                             <option value="femenino">Femenino</option>
