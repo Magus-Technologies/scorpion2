@@ -22,4 +22,9 @@ class Medida extends Model
     {
         return $this->hasMany(DetalleResiduo::class, 'id_medida', 'id');
     }
+
+    public function residuos()
+    {
+        return $this->hasMany(Residuo::class, 'um', 'id');
+    }
 }

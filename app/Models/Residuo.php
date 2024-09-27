@@ -27,4 +27,9 @@ class Residuo extends Model
     {
         return $this->belongsTo(TipoResiduo::class, 'tipo', 'id');
     }
+
+    public function unidad()
+    {
+        return $this->belongsTo(Medida::class, 'um', 'id');
+    }
 }

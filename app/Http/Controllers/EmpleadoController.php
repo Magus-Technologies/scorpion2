@@ -83,15 +83,6 @@ class EmpleadoController extends Controller
         return response()->json($empleado);
     }
 
-    // Actualizar los datos del empleado
-    // public function update(Request $request)
-    // {
-    //     $empleado = Empleado::findOrFail($request->id);
-    //     $empleado->update($request->all());
-
-    //     return redirect()->route('empleados.index')->with('success', 'Empleado actualizado exitosamente.');
-    // }
-
     public function update(Request $request)
     {
         $empleado = Empleado::findOrFail($request->id);

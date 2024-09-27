@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\CodigoBasilea;
+use App\Models\DetalleSub;
 use Illuminate\Http\Request;
 
 class CodigoBasileaController extends Controller
@@ -54,7 +55,6 @@ class CodigoBasileaController extends Controller
         $codigoBaselias = CodigoBasilea::with('detallesSub')
             ->where('nombre', $name)
             ->get();
-
         foreach ($codigoBaselias as $codigoBasilea) {
             // Accede a los detallesSub para cada código
             $detallesSub = $codigoBasilea->detallesSub;
@@ -62,6 +62,11 @@ class CodigoBasileaController extends Controller
         }
 
         return response()->json([], 404);
+    }
+
+    public function obtenerDescripcion(Request $request)
+    {
+        return response()->json(DetalleSub::find($request->id));
     }
 
     public function getAll()

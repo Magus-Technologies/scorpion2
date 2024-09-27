@@ -5,7 +5,7 @@
         <div class="page-inner">
             <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
                 <div>
-                    <h3 class="fw-bold mb-3">Empleados</h3>
+                    <h3 class="fw-bold mb-3">{{ strtoupper('Empleados') }}</h3>
                 </div>
             </div>
             <div class="row">
@@ -15,11 +15,13 @@
                             <div class="card-head-row">
                                 <div class="card-title">Listado de Empleados</div>
                                 <div class="card-tools">
-                                    <button class="btn btn-label-success btn-round btn-sm me-2" data-bs-toggle="modal"
+                                    <a class="btn btn-primary" href="{{route('dashboard')}}">
+                                        Retornar
+                                    </a>
+                                    <button class="btn btn-primary" data-bs-toggle="modal"
                                         data-bs-target="#createEmpleadoModal">
                                         Agregar Empleado
                                     </button>
-
                                 </div>
                             </div>
                         </div>
@@ -28,13 +30,16 @@
                                 <table class="table" id="table">
                                     <thead>
                                         <tr>
-                                            <th style="text-align: center;">DNI</th>
-                                            <th style="text-align: center;">Nombre Completo</th>
-                                            <th style="text-align: center;">Empresa</th>
-                                            <th style="text-align: center;">Sede/Planta</th>
-                                            <th style="text-align: center;">Cargo</th>
-                                            <th style="text-align: center;">Status</th>
-                                            <th style="text-align: center;">Acciones</th>
+                                            <th class="emcabezado">{{ strtoupper('DNI') }}</th>
+                                            <th class="emcabezado">{{ strtoupper('Nombre') }}
+                                                Completo</th>
+                                            <th class="emcabezado">{{ strtoupper('Empresa') }}</th>
+                                            <th class="emcabezado">{{ strtoupper('Sede') }}/Planta
+                                            </th>
+                                            <th class="emcabezado">{{ strtoupper('Cargo') }}</th>
+                                            <th class="emcabezado">{{ strtoupper('Status') }}</th>
+                                            <th class="emcabezado">{{ strtoupper('Acciones') }}
+                                            </th>
                                         </tr>
                                     </thead>
                                     <tbody>

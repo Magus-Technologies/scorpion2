@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Cotizacion extends Model
+{
+    use HasFactory;
+
+    protected $table = 'cotizaciones';
+
+    // En tu modelo Cotizacion
+    protected $casts = [
+        'created_at' => 'datetime',
+    ];
+
+
+    protected $fillable = [
+        'cotizacion_numero',
+        'gestor_comercial',
+        'empresa_compania',
+        'planta_instalacion',
+        'contacto',
+        'correo',
+        'telefono',
+        'servicio_cotizar',
+        'detalle_servicio',
+        'asignar_tarea_a',
+        'estado',
+    ];
+}

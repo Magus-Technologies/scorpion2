@@ -24,11 +24,11 @@
                                 <table class="table">
                                     <thead>
                                         <tr>
-                                            <th style="text-align: center">Código</th>
-                                            <th style="text-align: center">Descripción</th>
-                                            <th style="text-align: center">Área</th>
-                                            <th style="text-align: center">Contenedores</th>
-                                            <th style="text-align: center">Acciones</th>
+                                            <th class="emcabezado">Código</th>
+                                            <th class="emcabezado">Descripción</th>
+                                            <th class="emcabezado">Área</th>
+                                            <th class="emcabezado">Contenedores</th>
+                                            <th class="emcabezado">Acciones</th>
                                         </tr>
                                     </thead>
                                     <tbody id="puntosAcopioTable">
@@ -230,7 +230,11 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Detalle de Residuos del Punto de Acopio</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <div class="ms-auto">
+                        <button data-bs-toggle="tooltip" title="Nuevo Residuo" class="btn btn-info addResiduoBtn"><i
+                                class="bi bi-plus-circle"></i>Nuevo Residuo</button>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
                 </div>
                 <div class="modal-body">
                     <div class="table-responsive">
@@ -257,9 +261,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button data-bs-toggle="tooltip" title="Nuevo Residuo" class="btn btn-info addResiduoBtn"><i
-                            class="bi bi-plus-circle"></i>Nuevo Residuo</button>
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Retornar</button>
                 </div>
             </div>
         </div>
@@ -506,7 +508,7 @@
             });
 
             function setOptions(id, valores) {
-                let opt = '';
+                let opt = '<option value=""></option>';
                 $.each(valores, function(i, v) {
                     opt += `<option value="${v.id}">${v.nombre}</option>`;
                 });
@@ -574,6 +576,9 @@
                         },
                         "dataSrc": ""
                     },
+                    "language": {
+                        "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
+                    },
                     "columns": [{
                             "data": "tipo_residuo.nombre"
                         },
@@ -605,14 +610,14 @@
                             "data": null,
                             "render": function(data, type, row) {
                                 return `<button type="button" class="btn btn-icon btn-round btn-success editResiduoBtn" data-id="${row.id}"
-                                        data-idacopio="${row.pivot.id_punto_acopio}">
+                                        data-idacopio="${row.pivot.id_punto_acopio}" data-bs-toggle="tooltip" title="Editar">
                                             <i class="bi bi-pencil-square"></i>
                                         </button>
                                        <button type="button" class="btn btn-icon btn-round btn-danger deleteResiduoBtn"
-                                        data-id="${row.id}" data-idacopio="${row.pivot.id_punto_acopio}">
+                                        data-id="${row.id}" data-idacopio="${row.pivot.id_punto_acopio}" data-bs-toggle="tooltip" title="Eliminar">
                                             <i class="bi bi-trash-fill"></i></button>
                                         </button>
-                                        <button type="button" class="btn btn-icon btn-round btn-warning editCondicion" data-id="${row.id}">
+                                        <button type="button" class="btn btn-icon btn-round btn-warning editCondicion" data-id="${row.id}" data-bs-toggle="tooltip" title="Estado de accesorios">
                                             <i class="bi bi-exclamation-triangle-fill"></i>
                                         </button>`;
                             },

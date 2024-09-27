@@ -24,9 +24,9 @@
                                 <table class="table" id="table">
                                     <thead>
                                         <tr>
-                                            <th>ID</th>
-                                            <th>Nombre</th>
-                                            <th>Acciones</th>
+                                            <th class="emcabezado">ID</th>
+                                            <th class="emcabezado">Nombre</th>
+                                            <th class="emcabezado">Acciones</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -110,6 +110,9 @@
             "order": [
                 [0, "DESC"]
             ],
+            "language": {
+                "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
+            },
             "columns": [{
                     "data": "id"
                 },

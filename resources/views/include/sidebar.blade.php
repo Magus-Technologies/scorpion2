@@ -136,6 +136,12 @@
                         <p>Vehiculos</p>
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a href="{{ route('cotizaciones.index') }}">
+                        <i class="bi bi-truck"></i>
+                        <p>Cotizaciones</p>
+                    </a>
+                </li>
             </ul>
         </div>
     </div>

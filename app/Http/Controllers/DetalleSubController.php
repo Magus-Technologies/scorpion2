@@ -16,7 +16,16 @@ class DetalleSubController extends Controller
 
     public function store(Request $request)
     {
+        $codigoExistente = DetalleSub::where('sub_codigo', $request->sub_codigo)->first();
 
+        if ($codigoExistente) {
+            // Si el código ya existe, retorna una respuesta de error
+            return response()->json([
+                'message' => 'El código Basilea ya existe.',
+                'status' => 'error'
+            ], 400);
+        }
+        
         $detalle = DetalleSub::create([
             'nombre' => $request->nombre,
             'sub_codigo' => $request->sub_codigo
@@ -59,5 +68,4 @@ class DetalleSubController extends Controller
         $residuo->delete();
         return response()->json(['message' => 'Residuo eliminado con éxito']);
     }
-
 }

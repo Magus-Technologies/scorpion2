@@ -7,6 +7,7 @@ use App\Http\Controllers\BoletaController;
 use App\Http\Controllers\CargosController;
 use App\Http\Controllers\CodigoBasileaController;
 use App\Http\Controllers\ControlesController;
+use App\Http\Controllers\CotizacionesController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DetalleResiduoController;
 use App\Http\Controllers\DetalleSubController;
@@ -54,6 +55,7 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::resource('empresa', EmpresaController::class);
     Route::resource('cargos', CargosController::class);
     Route::resource('vehiculos', VehiculoController::class);
+    Route::resource('cotizaciones', CotizacionesController::class);
 
     Route::get('/controles', [ControlesController::class, 'index'])->name('controles.index');
     Route::get('/controles/getAll', [ControlesController::class, 'getAll'])->name('controles.getAll');
@@ -82,6 +84,7 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('/buscar-codigo-basilea', [CodigoBasileaController::class, 'buscarCodigo'])->name('codigo_basilea.buscar');
     Route::get('/codigos-basilea/{id}/subcodigos', [CodigoBasileaController::class, 'obtenerSubcodigos'])->name('codigos_basilea.subcodigos');
     Route::get('/codigos-basilea/get/all', [CodigoBasileaController::class, 'getAll'])->name('codigos_basilea.getAll');
+    Route::post('/codigos-basilea/get/descripcion', [CodigoBasileaController::class, 'obtenerDescripcion'])->name('codigos_basilea.obtenerDescripcion');
 
     Route::get('cargos/get/all', [CargosController::class, 'showAll'])->name('cargos.showAll');
     Route::post('cargos/delete', [CargosController::class, 'delete'])->name('cargos.delete');
@@ -107,4 +110,8 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::post('/peligros/getOne', [PeligroController::class, 'getOne'])->name('peligros.getOne');
     Route::post('/peligros/update', [PeligroController::class, 'update'])->name('peligros.update');
     Route::post('/peligros/delete', [PeligroController::class, 'destroy'])->name('peligros.delete');
+
+    Route::get('/cotizaciones', [CotizacionesController::class, 'index'])->name('cotizaciones.index');
+    Route::get('/cotizaciones/get/all', [CotizacionesController::class, 'getAll'])->name('cotizaciones.getAll');
+    Route::get('/cotizaciones/get/codigo/cotizacion', [CotizacionesController::class, 'getCodigoCotizacion'])->name('cotizaciones.getCodigoCotizacion');
 });

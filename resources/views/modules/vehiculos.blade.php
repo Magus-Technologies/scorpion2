@@ -40,14 +40,14 @@
                                 <table class="table table-striped table-bordered" id="vehiculos-table">
                                     <thead>
                                         <tr>
-                                            <th>ID</th>
-                                            <th>Placa</th>
-                                            <th>Marca</th>
-                                            <th>Categoria</th>
-                                            <th>Color</th>
-                                            <th>Año</th>
-                                            <th>Condición</th>
-                                            <th>Acciones</th>
+                                            <th class="emcabezado">ID</th>
+                                            <th class="emcabezado">Placa</th>
+                                            <th class="emcabezado">Marca</th>
+                                            <th class="emcabezado">Categoria</th>
+                                            <th class="emcabezado">Color</th>
+                                            <th class="emcabezado">Año</th>
+                                            <th class="emcabezado">Condición</th>
+                                            <th class="emcabezado">Acciones</th>
                                         </tr>
                                     </thead>
                                     <tbody></tbody>
@@ -61,35 +61,10 @@
     </div>
 
     @include('components.modal-create-vehiculo')
+    @include('components.modal-edit-vehiculo')
 
-    <div class="modal fade" id="updateModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h1 class="modal-title fs-5" id="exampleModalLabel">Detalle</h1>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <form id="updateForm">
-                    @csrf
-                    <div class="modal-body">
-                        <input type="text" id="idModel" value="" hidden>
-                        <input type="text" id="model" value="" hidden>
-                        <div class="mb-3">
-                            <label for="nombre" class="form-label">Nombre</label>
-                            <input type="text" class="form-control" id="nombreU" name="nombre" required>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary">Guardar</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
 
-    <div class="modal fade" id="documents-modal" tabindex="-1" aria-labelledby="documentsModalLabel"
-        aria-hidden="true">
+    <div class="modal fade" id="documents-modal" tabindex="-1" aria-labelledby="documentsModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
@@ -166,6 +141,9 @@
                 "url": '{{ route('vehiculos.showAll') }}', // Ruta que obtiene todos los vehículos
                 "dataSrc": ""
             },
+            "language": {
+                "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
+            },
             "order": [
                 [0, "DESC"]
             ],
@@ -196,7 +174,21 @@
                         return `
                     <button type="button" class="btn btn-info view-documents" data-id='${row.id}' data-bs-toggle="tooltip" title="Documentos del Vehículo">
                         <i class="bi bi-file-earmark-text"></i> </button>
-                    <button type="button" class="btn btn-secondary edit-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Editar">
+                    <button type="button" class="btn btn-secondary edit-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Editar"
+                        data-placa="${row.placa }"
+                        data-marca="${ row.marca}"
+                        data-categoria="${ row.categoria}"
+                        data-ano="${ row.ano}"
+                        data-color="${ row.color}"
+                        data-carroceria="${ row.carroceria}"
+                        data-ejes="${ row.ejes}"
+                        data-combustible="${ row.combustible}"
+                        data-carga_util_m3="${ row.carga_util_m3}"
+                        data-carga_util_ton="${ row.carga_util_ton}"
+                        data-condicion="${ row.condicion}"
+                        data-placa_remolque="${ row.placaRemolque }"
+                        data-ubicacion="${ row.ubicacion}"
+                    >
                         <i class="bi bi-pencil-square" style="color: white;"></i>
                     </button>
                     <button type="button" class="btn btn-danger delete-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
@@ -286,17 +278,37 @@
         $(document).on('click', '.edit-btn', function(e) {
             let id = $(this).data('id');
             let filtro = $('#filtro').val();
-            $.post("{{ route('cargos.getOne') }}", {
-                    _token: token,
-                    id: id,
-                },
-                function(data, textStatus, jqXHR) {
-                    $('#idModel').val(id);
-                    $('#model').val(filtro);
-                    $('#nombreU').val(data.nombre);
-                    $('#updateModal').modal('show');
-                },
-            );
+
+            const placa = $(this).data('placa');
+            const marca = $(this).data('marca');
+            const categoria = $(this).data('categoria');
+            const ano = $(this).data('ano');
+            const color = $(this).data('color');
+            const carroceria = $(this).data('carroceria');
+            const ejes = $(this).data('ejes');
+            const combustible = $(this).data('combustible');
+            const carga_util_m3 = $(this).data('carga_util_m3');
+            const carga_util_ton = $(this).data('carga_util_ton');
+            const condicion = $(this).data('condicion');
+            const placaRemolque = $(this).data('placa_remolque');
+            const ubicacion = $(this).data('ubicacion');
+
+            // Llenar los campos del formulario en el modal
+            $('#edt-placa').val(placa);
+            $('#edt-marca').val(marca);
+            $('#edt-categoria').val(categoria);
+            $('#edt-ano').val(ano);
+            $('#edt-color').val(color);
+            $('#edt-carroceria').val(carroceria);
+            $('#edt-ejes').val(ejes);
+            $('#edt-combustible').val(combustible);
+            $('#edt-carga_util_m3').val(carga_util_m3);
+            $('#edt-carga_util_ton').val(carga_util_ton);
+            $('#edt-condicion').val(condicion);
+            $('#edt-placaRemolque').val(placaRemolque);
+            $('#edt-ubicacion').val(ubicacion);
+
+            $('#updateModal').modal('show');
         });
 
         $(document).on('click', '.delete', function(e) {

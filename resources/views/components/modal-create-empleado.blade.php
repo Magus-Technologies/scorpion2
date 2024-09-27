@@ -64,9 +64,9 @@
                                     <div class="form-group col-md-4">
                                         <label for="status">Status</label>
                                         <select class="form-control" id="status" name="status" required>
-                                            <option value="activo">Activo</option>
-                                            <option value="inactivo">Inactivo</option>
-                                            <option value="Otros">Otros</option>
+                                            <option value="ACTIVO">ACTIVO</option>
+                                            <option value="INACTIVO">INACTIVO</option>
+                                            <option value="OTROS">OTROS</option>
                                         </select>
                                     </div>
                                     <div class="form-group col-md-4">
@@ -87,9 +87,9 @@
                                     <div class="form-group col-md-4">
                                         <label for="sexo">Género</label>
                                         <select class="form-control" id="sexo" name="sexo" required>
-                                            <option value="masculino">Masculino</option>
-                                            <option value="femenino">Femenino</option>
-                                            <option value="otro">Otro</option>
+                                            <option value="MASCULINO">MASCULINO</option>
+                                            <option value="FEMENINO">FEMENINO</option>
+                                            <option value="OTRO">OTRO</option>
                                         </select>
                                     </div>
                                     <div class="form-group col-md-4">
@@ -97,7 +97,7 @@
                                         <select class="form-control" id="grupo_sanguineo" name="grupo_sanguineo"
                                             required>
                                             @foreach ($tiposSangre as $tipoSangre)
-                                                <option value="{{ $tipoSangre->nombre }}">{{ $tipoSangre->nombre }}
+                                                <option value="{{ strtoupper($tipoSangre->nombre) }}">{{ strtoupper($tipoSangre->nombre) }}
                                                 </option>
                                             @endforeach
                                         </select>
@@ -106,8 +106,8 @@
                                         <label for="estado_civil">Estado Civil</label>
                                         <select class="form-control" id="estado_civil" name="estado_civil" required>
                                             @foreach ($estadosCivil as $estadoCivil)
-                                                <option value="{{ $estadoCivil->nombre }}">
-                                                    {{ $estadoCivil->nombre }}
+                                                <option value="{{ strtoupper($estadoCivil->nombre) }}">
+                                                    {{ strtoupper($estadoCivil->nombre) }}
                                                 </option>
                                             @endforeach
                                             <option value="Otros">Otros</option>
@@ -128,8 +128,8 @@
                                         <label for="asignacion_familiar">Asignación Familiar</label>
                                         <select class="form-control" id="asignacion_familiar"
                                             name="asignacion_familiar">
-                                            <option value="Si">Si</option>
-                                            <option value="No">No</option>
+                                            <option value="SI">SI</option>
+                                            <option value="NO">NO</option>
                                         </select>
                                     </div>
                                     <div class="form-group col-md-4">
@@ -141,13 +141,13 @@
                                         <input type="email" class="form-control" id="correo" name="correo">
                                     </div>
                                     <div class="form-group col-md-4">
-                                        <label for="pdf_document">Subir File de Personal</label>
+                                        <label for="pdf_document">File de Personal</label>
                                         <input type="file" class="form-control" id="pdf_document"
                                             name="pdf_document" accept="application/pdf">
                                     </div>
 
                                     <div class="form-group col-md-4">
-                                        <label for="image">Subir Fotografía del Personal</label>
+                                        <label for="image">Fotografía del Personal</label>
                                         <input type="file" class="form-control" id="image" name="image"
                                             accept="image/*" onchange="previewImage(event)">
                                         <img id="image_preview" src="#" alt="Vista previa de imagen"
@@ -163,7 +163,7 @@
                                         <div class="input-group">
                                             <select class="form-control" id="empresa" name="empresa" required>
                                                 @foreach ($empresas as $empresa)
-                                                    <option value="{{ $empresa->nombre }}">{{ $empresa->nombre }}
+                                                    <option value="{{ strtoupper($empresa->nombre) }}">{{ strtoupper($empresa->nombre) }}
                                                     </option>
                                                 @endforeach
                                             </select>
@@ -177,7 +177,7 @@
                                         <label for="sede">Sede/Planta</label>
                                         <select class="form-control" id="sede" name="sede" required>
                                             @foreach ($sedes as $sedes)
-                                                <option value="{{ $sedes->nombre }}">{{ $sedes->nombre }}</option>
+                                                <option value="{{ strtoupper($sedes->nombre) }}">{{ strtoupper($sedes->nombre) }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -185,7 +185,7 @@
                                         <label for="empleador">Empleador</label>
                                         <select class="form-control" id="empleador" name="empleador" required>
                                             @foreach ($empleadores as $empleador)
-                                                <option value="{{ $empleador->nombre }}">{{ $empleador->nombre }}
+                                                <option value="{{ strtoupper($empleador->nombre) }}">{{ strtoupper($empleador->nombre) }}
                                                 </option>
                                             @endforeach
                                             <option value="Otros">Otros</option>
@@ -196,7 +196,7 @@
                                         <div class="input-group">
                                             <select class="form-control" id="cargo" name="cargo" required>
                                                 @foreach ($cargos as $cargo)
-                                                    <option value="{{ $cargo->nombre }}">{{ $cargo->nombre }}
+                                                    <option value="{{ strtoupper($cargo->nombre) }}">{{ strtoupper($cargo->nombre) }}
                                                     </option>
                                                 @endforeach
                                             </select>
@@ -209,36 +209,36 @@
                                     <div class="form-group col-md-4">
                                         <label for="categoria">categoria</label>
                                         <select class="form-control" name="categoria" id="categoria" required>
-                                            <option value="Empleado">Empleado</option>
-                                            <option value="Obrero">Obrero</option>
+                                            <option value="EMPLEADO">EMPLEADO</option>
+                                            <option value="OBRERO">OBRERO</option>
                                         </select>
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="tipo_contrato">Tipo de Contrato</label>
                                         <select class="form-control" id="tipo_contrato" name="tipo_contrato"
                                             required>
-                                            <option value="Indeterminado">Indeterminado</option>
-                                            <option value="Necesidad de Mercado">Necesidad de Mercado</option>
-                                            <option value="De Obra o Servicio">De Obra o Servicio</option>
-                                            <option value="Otros">Otros</option>
+                                            <option value="INDETERMINADO">INDETERMINADO</option>
+                                            <option value="NECESIDAD DE MERCADO">NECESIDAD DE MERCADO</option>
+                                            <option value="DE OBRA O SERVICIO">DE OBRA O SERVICIO</option>
+                                            <option value="OTROS">OTROS</option>
                                         </select>
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="personal_confianza">Personal de Confianza</label>
                                         <select class="form-control" id="personal_confianza"
                                             name="personal_confianza" required>
-                                            <option value="Si">Si</option>
-                                            <option value="No">No</option>
+                                            <option value="SI">SI</option>
+                                            <option value="NO">NO</option>
                                         </select>
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="jornada">Jornada</label>
                                         <select class="form-control" id="jornada" name="jornada">
                                             @foreach ($jornadas as $jornada)
-                                                <option value="{{ $jornada->nombre }}">{{ $jornada->nombre }}
+                                                <option value="{{ strtoupper($jornada->nombre) }}">{{ strtoupper($jornada->nombre) }}
                                                 </option>
                                             @endforeach
-                                            <option value="Otros">Otros</option>
+                                            <option value="OTROS">OTROS</option>
                                         </select>
                                     </div>
                                     <div class="form-group col-md-4">
@@ -255,11 +255,11 @@
                                         <label for="motivo_cese">Motivo de Cese</label>
                                         <select class="form-control" id="motivo_cese" name="motivo_cese">
                                             @foreach ($motivosCese as $motivosCese)
-                                                <option value="{{ $motivosCese->nombre }}">
-                                                    {{ $motivosCese->nombre }}
-                                                </option>
+                                            <option value="{{ strtoupper($motivosCese->nombre) }}">
+                                                {{ strtoupper($motivosCese->nombre) }}
+                                            </option>
                                             @endforeach
-                                            <option value="Otros">Otros</option>
+                                            <option value="OTROS">OTROS</option>
                                         </select>
                                     </div>
                                     <div class="form-group col-md-4">
@@ -276,10 +276,10 @@
                                         <label for="pensiones">Pensiones</label>
                                         <select class="form-control" id="pensiones" name="pensiones" required>
                                             @foreach ($pensiones as $pension)
-                                                <option value="{{ $pension->nombre }}">{{ $pension->nombre }}
+                                                <option value="{{ strtoupper($pension->nombre) }}">{{ strtoupper($pension->nombre) }}
                                                 </option>
                                             @endforeach
-                                            <option value="Otros">Otros</option>
+                                            <option value="OTROS">OTROS</option>
                                         </select>
                                     </div>
                                 </div>
@@ -291,7 +291,7 @@
                                         <label for="grado_instruccion">Grado de Instrucción</label>
                                         <select class="form-control" name="grado_instruccion" id="grado_instruccion">
                                             @foreach ($grados as $grado)
-                                                <option value="{{ $grado->id }}">{{ $grado->nivel }}</option>
+                                                <option value="{{ $grado->id }}">{{ strtoupper($grado->nivel) }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -329,8 +329,8 @@
                                         <select class="form-control" name="condicion_vivienda"
                                             id="condicion_vivienda">
                                             @foreach ($condicionesVivienda as $condicionVivienda)
-                                                <option value="{{ $condicionVivienda->nombre }}">
-                                                    {{ $condicionVivienda->nombre }}</option>
+                                                <option value="{{ strtoupper($condicionVivienda->nombre) }}">
+                                                    {{ strtoupper($condicionVivienda->nombre) }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -358,8 +358,8 @@
                                         <label for="servicios">Servicios Básicos</label>
                                         <select class="form-control" name="servicios" id="servicios">
                                             @foreach ($serviciosBasico as $serviciosBasico)
-                                                <option value="{{ $serviciosBasico->nombre }}">
-                                                    {{ $serviciosBasico->nombre }}
+                                                <option value="{{ strtoupper($serviciosBasico->nombre) }}">
+                                                    {{ strtoupper($serviciosBasico->nombre) }}
                                                 </option>
                                             @endforeach
                                         </select>
@@ -379,7 +379,7 @@
                                         <select class="form-control" name="departamento" id="departamento">
                                             @foreach ($departamentos as $departamento)
                                                 <option value="{{ $departamento->dep_cod }}">
-                                                    {{ $departamento->dep_nombre }}
+                                                    {{ strtoupper($departamento->dep_nombre) }}
                                                 </option>
                                             @endforeach
                                         </select>
@@ -420,7 +420,7 @@
                                         <label for="parentesco">Parentesco</label>
                                         <select class="form-control" name="parentesco" id="parentesco">
                                             @foreach ($parentescos as $parentesco)
-                                                <option value="{{ $parentesco->nombre }}">{{ $parentesco->nombre }}
+                                                <option value="{{ strtoupper($parentesco->nombre) }}">{{ strtoupper($parentesco->nombre) }}
                                                 </option>
                                             @endforeach
                                         </select>

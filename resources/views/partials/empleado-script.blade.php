@@ -18,6 +18,9 @@
             "order": [
                 [0, "desc"]
             ],
+            "language": {
+                "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
+            },
             "columns": [{
                     "data": "dni"
                 },
@@ -39,18 +42,18 @@
                 {
                     "data": null,
                     "render": function(data, type, row) {
-                        return ` <button type="button" class="btn btn-secondary edit-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Editar">
+                        return ` <button type="button" class="btn action-btn edit-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Editar">
                                     <i class="bi bi-pencil-square" style="color: white;"></i>
                             </button>
-                            <button type="button" class="btn btn-danger delete"
+                            <button type="button" class="btn action-btn delete"
                                     data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                                     <i class="bi bi-trash3-fill" style="color: white;"></i>
                             </button>
-                            <a type="button" class="btn btn-secondary"
-                                    href='{{ route('boleta.generate') }}' target="_blank" data-bs-toggle="tooltip" title="Boleta">
+                            <a type="button" class="btn action-btn"
+                                    href='{{ route('boleta.generate') }}' target="_blank" data-bs-toggle="tooltip" title="Imprimir Ficha de Personal">
                                    <i class="bi bi-file-fill"></i>
                             </a>
-                            <button type="button" class="btn btn-success generate-qr" data-id='${row.id}' data-bs-toggle="tooltip" title="Generar Qr">
+                            <button type="button" class="btn action-btn generate-qr" data-id='${row.id}' data-bs-toggle="tooltip" title="Generar Qr">
                                 <i class="bi bi-qr-code"></i> 
                             </button>
                             `;

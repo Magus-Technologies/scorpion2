@@ -24,30 +24,12 @@
                                 <table class="table" id="listado">
                                     <thead>
                                         <tr>
-                                            <th style="text-align: center">Descripción</th>
-                                            <th style="text-align: center">SC</th>
-                                            <th style="text-align: center">Acciones</th>
+                                            <th class="emcabezado">Descripción</th>
+                                            <th class="emcabezado">SC</th>
+                                            <th class="emcabezado">Acciones</th>
                                         </tr>
                                     </thead>
                                     <tbody id="puntosAcopioTable">
-                                        {{-- @foreach ($codigos as $codigo)
-                                            <tr data-id="{{ $codigo->id }}">
-                                                <td style="text-align: left;">{{ $codigo->nombre }}</td>
-                                                <td>{{ $codigo->detalles_sub_count }}</td>
-                                                <td>
-                                                    <button data-bs-toggle="tooltip" title="Editar"
-                                                        class="btn btn-warning editPuntoAcopioBtn"><i
-                                                            class="bi bi-pencil-square"></i></button>
-                                                    <button data-bs-toggle="tooltip" title="Lista de sub códigos"
-                                                        class="btn btn-primary listResiduosBtn"
-                                                        data-item="{{ $codigo->id }}"><i
-                                                            class="bi bi-list-task"></i></button>
-                                                    <button data-bs-toggle="tooltip" title="Eliminar"
-                                                        class="btn btn-danger deletePuntoAcopioBtn"><i
-                                                            class="bi bi-trash-fill"></i></button>
-                                                </td>
-                                            </tr>
-                                        @endforeach --}}
                                     </tbody>
                                 </table>
                             </div>
@@ -123,7 +105,12 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Lista de Sub Códigos de Basilea</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <div class="ms-auto">
+                        <button data-bs-toggle="tooltip" title="Nuevo sub código" class="btn btn-info addResiduoBtn">
+                            <i class="bi bi-plus-circle"></i>Nuevo sub código
+                        </button>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
                 </div>
                 <div class="modal-body">
                     <div class="table-responsive">
@@ -143,8 +130,6 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button data-bs-toggle="tooltip" title="Nuevo sub código" class="btn btn-info addResiduoBtn"><i
-                            class="bi bi-plus-circle"></i>Nuevo sub código</button>
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
                 </div>
             </div>
@@ -213,6 +198,9 @@
                 "url": '{{ route('codigos_basilea.getAll') }}',
                 "dataSrc": ""
             },
+            "language": {
+                "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
+            },
             "columns": [{
                     "data": "nombre",
                     "className": "text-start"
@@ -274,7 +262,7 @@
             });
 
             // Edit Punto Acopio
-            $('.editPuntoAcopioBtn').on('click', function() {
+            $(document).on('click', '.editPuntoAcopioBtn', function(e) {
                 let id = $(this).closest('tr').data('id');
                 $.get(`{{ env('APP_URL') }}/codigos-basilea/${id}`, function(data) {
                     $('#puntoAcopioId').val(id);
@@ -286,7 +274,7 @@
             });
 
             // Delete Punto Acopio
-            $('.deletePuntoAcopioBtn').on('click', function() {
+            $(document).on('click', '.deletePuntoAcopioBtn', function(e) {
                 let id = $(this).closest('tr').data('id');
                 Swal.fire({
                     title: "Esta seguro",
@@ -355,11 +343,19 @@
                         listado.ajax.reload();
                         $('#residuoModal').modal('hide');
                     },
-                    error: function() {
+                    error: function(xhr) {
+                        let errorMessage = 'Hubo un problema al guardar.';
+
+                        // Verificar si hay un mensaje de error en la respuesta
+                        if (xhr.status === 400 && xhr.responseJSON && xhr.responseJSON
+                            .message) {
+                            errorMessage = xhr.responseJSON.message;
+                        }
+
                         Swal.fire({
                             icon: "error",
                             title: "Error",
-                            text: "Hubo un problema al guardar.",
+                            text: errorMessage,
                         });
                     }
                 });
@@ -391,6 +387,9 @@
                             d.id = id; // Agrega el id aquí
                         },
                         "dataSrc": ""
+                    },
+                    "language": {
+                        "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
                     },
                     "columns": [{
                             "data": "sub_codigo"
