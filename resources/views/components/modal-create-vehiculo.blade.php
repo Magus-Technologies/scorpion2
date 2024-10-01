@@ -137,8 +137,8 @@
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="direccion_actual">Placa de remolque</label>
-                                        <input type="text" name="placaRemolque" class="form-control"
-                                            id="placaRemolque" required>
+                                        <input type="text" name="placa_remolque" class="form-control"
+                                            id="placa_remolque" required>
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="ubicacion">Ubicación:</label>

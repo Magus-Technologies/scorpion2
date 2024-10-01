@@ -107,4 +107,60 @@ class VehiculoController extends Controller
 
         return response()->json(['success' => 'Vehículo eliminado con éxito']);
     }
+
+    public function update(Request $request)
+    {
+        // Obtener el id del registro que se va a actualizar
+        $id = $request->input('id');
+
+        // Buscar el registro por su id
+        $vehiculo = Vehiculo::findOrFail($id);
+
+        // Manejar archivos y almacenar rutas
+        $data = $request->except([
+            'foto_placa',
+            'inspeccion_tecnica_archivo',
+            'soat_archivo',
+            'seguro_vehicular_archivo',
+            'gps_archivo',
+            'tuc_archivo',
+            'certificado_habilitacion_archivo',
+            'resolucion_habilitacion_archivo',
+            'poliza_responsabilidad_civil_archivo'
+        ]);
+
+        // Subida de archivos
+        if ($request->hasFile('foto_placa')) {
+            $data['foto_placa'] = $request->file('foto_placa')->store('vehiculos', 'public');
+        }
+        if ($request->hasFile('inspeccion_tecnica_archivo')) {
+            $data['inspeccion_tecnica_archivo'] = $request->file('inspeccion_tecnica_archivo')->store('vehiculos', 'public');
+        }
+        if ($request->hasFile('soat_archivo')) {
+            $data['soat_archivo'] = $request->file('soat_archivo')->store('vehiculos', 'public');
+        }
+        if ($request->hasFile('seguro_vehicular_archivo')) {
+            $data['seguro_vehicular_archivo'] = $request->file('seguro_vehicular_archivo')->store('vehiculos', 'public');
+        }
+        if ($request->hasFile('gps_archivo')) {
+            $data['gps_archivo'] = $request->file('gps_archivo')->store('vehiculos', 'public');
+        }
+        if ($request->hasFile('tuc_archivo')) {
+            $data['tuc_archivo'] = $request->file('tuc_archivo')->store('vehiculos', 'public');
+        }
+        if ($request->hasFile('certificado_habilitacion_archivo')) {
+            $data['certificado_habilitacion_archivo'] = $request->file('certificado_habilitacion_archivo')->store('vehiculos', 'public');
+        }
+        if ($request->hasFile('resolucion_habilitacion_archivo')) {
+            $data['resolucion_habilitacion_archivo'] = $request->file('resolucion_habilitacion_archivo')->store('vehiculos', 'public');
+        }
+        if ($request->hasFile('poliza_responsabilidad_civil_archivo')) {
+            $data['poliza_responsabilidad_civil_archivo'] = $request->file('poliza_responsabilidad_civil_archivo')->store('vehiculos', 'public');
+        }
+
+        // Actualizar el registro en la base de datos
+        $vehiculo->update($data);
+
+        return response()->json(['success' => 'Vehículo actualizado exitosamente']);
+    }
 }

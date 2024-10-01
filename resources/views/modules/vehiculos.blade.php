@@ -294,6 +294,7 @@
             const ubicacion = $(this).data('ubicacion');
 
             // Llenar los campos del formulario en el modal
+            $('#edt-id').val(id);
             $('#edt-placa').val(placa);
             $('#edt-marca').val(marca);
             $('#edt-categoria').val(categoria);
@@ -346,21 +347,30 @@
 
         $('#updateForm').on('submit', function(e) {
             e.preventDefault();
+
+            var formData = new FormData(this);
+            formData.append('_token', '{{ csrf_token() }}');
             $.ajax({
-                url: '{{ route('cargos.updateOne') }}',
-                type: 'POST',
-                data: {
-                    _token: token,
-                    id: $('#idModel').val(),
-                    nombre: $('#nombreU').val(),
-                },
+                url: '{{ route('vehiculos.update') }}', // Asegúrate de que la ruta sea la correcta para actualizar
+                method: 'POST', // Cambia a PUT si usas métodos RESTful correctos
+                data: formData,
+                processData: false,
+                contentType: false,
                 success: function(response) {
+                    Swal.fire({
+                        title: 'Vehículo actualizado!',
+                        text: response.success,
+                        icon: 'success'
+                    });
                     $('#updateModal').modal('hide');
-                    tabla.ajax.reload();
+                    tabla.ajax.reload(); // Recarga la tabla para mostrar los cambios
                 },
                 error: function(error) {
-                    console.log(error);
-                    alert('Error al guardar el residuo');
+                    Swal.fire({
+                        title: 'Error!',
+                        text: 'Hubo un problema al actualizar el vehículo',
+                        icon: 'error'
+                    });
                 }
             });
         });

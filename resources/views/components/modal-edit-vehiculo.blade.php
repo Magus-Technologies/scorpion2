@@ -2,33 +2,33 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h1 class="modal-title fs-5" id="exampleModalLabel">Crear Vehiculo</h1>
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Editar Vehiculo</h1>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form id="updateForm" enctype="multipart/form-data">
-                @csrf
+                <input type="text" id="edt-id" name="id" hidden>
                 <div class="modal-body">
                     <div class="card-body">
                         <ul class="nav nav-tabs nav-line nav-color-secondary" id="line-tab" role="tablist">
                             <li class="nav-item submenu" role="presentation">
-                                <a class="nav-link active" id="line-home-tab" data-bs-toggle="pill" href="#line-home"
+                                <a class="nav-link active" id="line-home-tab" data-bs-toggle="pill" href="#line-edt-home"
                                     role="tab" aria-controls="pills-home" aria-selected="true">Datos del
                                     Vehículo</a>
                             </li>
                             <li class="nav-item submenu" role="presentation">
-                                <a class="nav-link" id="line-profile-tab" data-bs-toggle="pill" href="#line-profile"
+                                <a class="nav-link" id="line-profile-tab" data-bs-toggle="pill" href="#line-edt-profile"
                                     role="tab" aria-controls="pills-profile" aria-selected="false"
                                     tabindex="-1">Documentos</a>
                             </li>
                             <li class="nav-item submenu" role="presentation">
-                                <a class="nav-link" id="line-profile-tab" data-bs-toggle="pill" href="#line-seguros"
+                                <a class="nav-link" id="line-profile-tab" data-bs-toggle="pill" href="#line-edt-seguros"
                                     role="tab" aria-controls="pills-seguros" aria-selected="false"
                                     tabindex="-1">Seguros</a>
                             </li>
                         </ul>
                         <div class="tab-content mt-3 mb-3" id="line-tabContent">
-                            <div class="tab-pane fade active show" id="line-home" role="tabpanel"
-                                aria-labelledby="line-home-tab">
+                            <div class="tab-pane fade active show" id="line-edt-home" role="tabpanel"
+                                aria-labelledby="line-edt-home-tab">
                                 <div class="row">
                                     <div class="form-group col-md-4">
                                         <label for="direccion_actual">Placa Vehicular</label>
@@ -139,8 +139,8 @@
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="direccion_actual">Placa de remolque</label>
-                                        <input type="text" name="placaRemolque" class="form-control"
-                                            id="edt-placaRemolque" required>
+                                        <input type="text" name="placa_remolque" class="form-control"
+                                            id="edt-placa_remolque" required>
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="ubicacion">Ubicación:</label>
@@ -151,7 +151,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="tab-pane fade" id="line-profile" role="tabpanel"
+                            <div class="tab-pane fade" id="line-edt-profile" role="tabpanel"
                                 aria-labelledby="line-profile-tab">
                                 <div class="row">
                                     <!-- Inspecciones y otros documentos -->
@@ -180,7 +180,7 @@
                                     @endforeach
                                 </div>
                             </div>
-                            <div class="tab-pane fade" id="line-seguros" role="tabpanel"
+                            <div class="tab-pane fade" id="line-edt-seguros" role="tabpanel"
                                 aria-labelledby="line-seguros-tab">
                                 <div class="row">
                                     <!-- Inspecciones y otros documentos -->

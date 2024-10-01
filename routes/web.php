@@ -94,6 +94,7 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('vehiculos/get/all', [VehiculoController::class, 'showAll'])->name('vehiculos.showAll');
     Route::get('vehiculos/documents/{id}', [VehiculoController::class, 'documents'])->name('vehiculos.documents');
     Route::delete('vehiculos/delete/{id}', [VehiculoController::class, 'delete'])->name('vehiculos.delete');
+    Route::POST('vehiculos/update', [VehiculoController::class, 'update'])->name('vehiculos.update');
 
     Route::get('/generate-qr/{id}', [GenerateQr::class, 'generateQr']);
 

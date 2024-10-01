@@ -186,8 +186,8 @@
                     // Llena el formulario con los datos obtenidos
                     $.each(data, function(i, v) {
                         if (i !== 'image' && i !==
-                            'pdf_document') { // Excluir los inputs de archivos
-                            $('#edt-' + i).val(v);
+                            'pdf_document') {
+                            $('#edt-' + i).val(v)
                         }
                     });
 
@@ -252,6 +252,40 @@
                 }
             });
         });
+
+        $('#edt-provincia').change(function() {
+            let prov = $(this).val();
+            $.post("{{ route('distrito.get') }}", {
+                    _token: token,
+                    prov: prov
+                },
+                function(data, textStatus, jqXHR) {
+                    let opt = '';
+
+                    $.each(data, function(i, v) {
+                        opt += `<option value="${v.dis_id}">${v.dis_nombre}</option>`;
+                    });
+                    $('#edt-distrito').html(opt);
+                },
+            );
+        }); 
+
+        $('#edt-departamento').change(function() {
+                let dep = $(this).val();
+                $.post("{{ route('provincia.get') }}", {
+                        _token: token,
+                        dep: dep
+                    },
+                    function(data, textStatus, jqXHR) {
+                        let opt = '';
+
+                        $.each(data, function(i, v) {
+                            opt += `<option value="${v.pro_id}">${v.pro_nombre}</option>`;
+                        });
+                        $('#provincia').html(opt);
+                    },
+                );
+            });
 
         $(document).on('click', '.delete', function() {
             let id = $(this).data('id');
