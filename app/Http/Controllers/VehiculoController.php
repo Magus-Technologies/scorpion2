@@ -35,38 +35,41 @@ class VehiculoController extends Controller
             'tuc_archivo',
             'certificado_habilitacion_archivo',
             'resolucion_habilitacion_archivo',
-            'poliza_responsabilidad_civil_archivo'
+            'poliza_responsabilidad_civil_archivo',
+            'tarjeta_propiedad_archivo'
         ]);
 
         // Subida de archivos
         if ($request->hasFile('foto_placa')) {
-            $data['foto_placa'] = $request->file('foto_placa')->store('vehiculos', 'public');
+            $data['foto_placa'] = $request->file('foto_placa')->store('vehiculos', 'custom_public');
         }
         if ($request->hasFile('inspeccion_tecnica_archivo')) {
-            $data['inspeccion_tecnica_archivo'] = $request->file('inspeccion_tecnica_archivo')->store('vehiculos', 'public');
+            $data['inspeccion_tecnica_archivo'] = $request->file('inspeccion_tecnica_archivo')->store('vehiculos', 'custom_public');
         }
         if ($request->hasFile('soat_archivo')) {
-            $data['soat_archivo'] = $request->file('soat_archivo')->store('vehiculos', 'public');
+            $data['soat_archivo'] = $request->file('soat_archivo')->store('vehiculos', 'custom_public');
         }
         if ($request->hasFile('seguro_vehicular_archivo')) {
-            $data['seguro_vehicular_archivo'] = $request->file('seguro_vehicular_archivo')->store('vehiculos', 'public');
+            $data['seguro_vehicular_archivo'] = $request->file('seguro_vehicular_archivo')->store('vehiculos', 'custom_public');
         }
         if ($request->hasFile('gps_archivo')) {
-            $data['gps_archivo'] = $request->file('gps_archivo')->store('vehiculos', 'public');
+            $data['gps_archivo'] = $request->file('gps_archivo')->store('vehiculos', 'custom_public');
         }
         if ($request->hasFile('tuc_archivo')) {
-            $data['tuc_archivo'] = $request->file('tuc_archivo')->store('vehiculos', 'public');
+            $data['tuc_archivo'] = $request->file('tuc_archivo')->store('vehiculos', 'custom_public');
         }
         if ($request->hasFile('certificado_habilitacion_archivo')) {
-            $data['certificado_habilitacion_archivo'] = $request->file('certificado_habilitacion_archivo')->store('vehiculos', 'public');
+            $data['certificado_habilitacion_archivo'] = $request->file('certificado_habilitacion_archivo')->store('vehiculos', 'custom_public');
         }
         if ($request->hasFile('resolucion_habilitacion_archivo')) {
-            $data['resolucion_habilitacion_archivo'] = $request->file('resolucion_habilitacion_archivo')->store('vehiculos', 'public');
+            $data['resolucion_habilitacion_archivo'] = $request->file('resolucion_habilitacion_archivo')->store('vehiculos', 'custom_public');
         }
         if ($request->hasFile('poliza_responsabilidad_civil_archivo')) {
-            $data['poliza_responsabilidad_civil_archivo'] = $request->file('poliza_responsabilidad_civil_archivo')->store('vehiculos', 'public');
+            $data['poliza_responsabilidad_civil_archivo'] = $request->file('poliza_responsabilidad_civil_archivo')->store('vehiculos', 'custom_public');
         }
-
+        if ($request->hasFile('tarjeta_propiedad_archivo')) {
+            $data['tarjeta_propiedad_archivo'] = $request->file('tarjeta_propiedad_archivo')->store('vehiculos', 'custom_public');
+        }
         // Crear el registro en la base de datos
         Vehiculo::create($data);
 
@@ -131,36 +134,42 @@ class VehiculoController extends Controller
 
         // Subida de archivos
         if ($request->hasFile('foto_placa')) {
-            $data['foto_placa'] = $request->file('foto_placa')->store('vehiculos', 'public');
+            $data['foto_placa'] = $request->file('foto_placa')->store('vehiculos', 'custom_public');
         }
         if ($request->hasFile('inspeccion_tecnica_archivo')) {
-            $data['inspeccion_tecnica_archivo'] = $request->file('inspeccion_tecnica_archivo')->store('vehiculos', 'public');
+            $data['inspeccion_tecnica_archivo'] = $request->file('inspeccion_tecnica_archivo')->store('vehiculos', 'custom_public');
         }
         if ($request->hasFile('soat_archivo')) {
-            $data['soat_archivo'] = $request->file('soat_archivo')->store('vehiculos', 'public');
+            $data['soat_archivo'] = $request->file('soat_archivo')->store('vehiculos', 'custom_public');
         }
         if ($request->hasFile('seguro_vehicular_archivo')) {
-            $data['seguro_vehicular_archivo'] = $request->file('seguro_vehicular_archivo')->store('vehiculos', 'public');
+            $data['seguro_vehicular_archivo'] = $request->file('seguro_vehicular_archivo')->store('vehiculos', 'custom_public');
         }
         if ($request->hasFile('gps_archivo')) {
-            $data['gps_archivo'] = $request->file('gps_archivo')->store('vehiculos', 'public');
+            $data['gps_archivo'] = $request->file('gps_archivo')->store('vehiculos', 'custom_public');
         }
         if ($request->hasFile('tuc_archivo')) {
-            $data['tuc_archivo'] = $request->file('tuc_archivo')->store('vehiculos', 'public');
+            $data['tuc_archivo'] = $request->file('tuc_archivo')->store('vehiculos', 'custom_public');
         }
         if ($request->hasFile('certificado_habilitacion_archivo')) {
-            $data['certificado_habilitacion_archivo'] = $request->file('certificado_habilitacion_archivo')->store('vehiculos', 'public');
+            $data['certificado_habilitacion_archivo'] = $request->file('certificado_habilitacion_archivo')->store('vehiculos', 'custom_public');
         }
         if ($request->hasFile('resolucion_habilitacion_archivo')) {
-            $data['resolucion_habilitacion_archivo'] = $request->file('resolucion_habilitacion_archivo')->store('vehiculos', 'public');
+            $data['resolucion_habilitacion_archivo'] = $request->file('resolucion_habilitacion_archivo')->store('vehiculos', 'custom_public');
         }
         if ($request->hasFile('poliza_responsabilidad_civil_archivo')) {
-            $data['poliza_responsabilidad_civil_archivo'] = $request->file('poliza_responsabilidad_civil_archivo')->store('vehiculos', 'public');
+            $data['poliza_responsabilidad_civil_archivo'] = $request->file('poliza_responsabilidad_civil_archivo')->store('vehiculos', 'custom_public');
         }
 
         // Actualizar el registro en la base de datos
         $vehiculo->update($data);
 
         return response()->json(['success' => 'Vehículo actualizado exitosamente']);
+    }
+
+    public function getOne(Request $request)
+    {
+        $vehiculo = Vehiculo::find($request->id);
+        return response()->json($vehiculo);
     }
 }

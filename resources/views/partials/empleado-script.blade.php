@@ -99,11 +99,11 @@
             });
 
             $.ajax({
-                url: '{{ route('apireniec.dni') }}',
+                url: '{{ route('apidocumento.dni') }}',
                 method: 'POST',
                 data: {
                     _token: '{{ csrf_token() }}',
-                    dni: dni
+                    documento: dni
                 },
                 success: function(response) {
                     Swal.close(); // Cerrar la alerta de carga

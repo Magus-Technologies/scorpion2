@@ -146,10 +146,10 @@
                 {
                     "data": null,
                     "render": function(data, type, row) {
-                        return ` <button type="button" class="btn btn-secondary edit-btn" data-id='${row.id}'>
+                        return ` <button type="button" class="btn action-btn edit-btn" data-id='${row.id}'>
                             <i class="bi bi-pencil-square" style="color: white;"></i>
                     </button>
-                    <button type="button" class="btn btn-danger delete"
+                    <button type="button" class="btn action-btn delete"
                             data-id='${row.id}'>
                             <i class="bi bi-trash3-fill" style="color: white;"></i>
                     </button>`;

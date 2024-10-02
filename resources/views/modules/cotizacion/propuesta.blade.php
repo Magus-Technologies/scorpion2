@@ -92,6 +92,7 @@
                     @csrf
                     <div class="modal-body">
                         <input type="hidden" id="propuestaId">
+                        <input type="hidden" id="id_cotizacion" name="id_cotizacion">
                         <div class="card-body">
                             <ul class="nav nav-tabs nav-line nav-color-secondary" id="line-tab" role="tablist">
                                 <li class="nav-item submenu" role="presentation">
@@ -117,24 +118,24 @@
                                         <div class="form-group col-md-6">
                                             <label for="cotizacion_numero">Cotización Nro.</label>
                                             <input type="text" class="form-control" id="cotizacion_numero"
-                                                name="cotizacion_numero" required>
+                                                name="cotizacion_numero" required readonly>
                                         </div>
                                         <div class="form-group col-md-6">
                                             <label for="planta_instalacion">Planta / Instalación:</label>
                                             <input type="text" class="form-control" id="planta_instalacion"
-                                                name="planta_instalacion" required>
+                                                name="planta_instalacion" required readonly>
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-6">
                                             <label for="contacto">Contacto:</label>
                                             <input type="text" name="contacto" class="form-control" id="contacto"
-                                                required>
+                                                required readonly>
                                         </div>
                                         <div class="form-group col-md-6">
                                             <label for="correo">Correo:</label>
                                             <input type="text" name="correo" class="form-control" id="correo"
-                                                required>
+                                                required readonly>
                                         </div>
                                     </div>
                                 </div>
@@ -143,30 +144,38 @@
                                     <div class="row">
                                         <div class="form-group col-md-4">
                                             <label for="tipo_doc">Tipo de documento:</label>
-                                            <input type="text" class="form-control" id="tipo_doc"
-                                                name="tipo_doc" required>
+                                            <select class="form-control" name="tipo_doc" id="tipo_doc" required>
+                                                <option value="Factura">Factura</option>
+                                                <option value="Boleta de Venta">Boleta de Venta</option>
+                                            </select>
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label for="condicion_pago">Condiciones de pago:</label>
-                                            <input type="text" class="form-control" id="condicion_pago"
-                                                name="condicion_pago" required>
+                                            <select class="form-control" name="condicion_pago" id="condicion_pago"
+                                                required>
+                                                <option value="Al contado">Al contado</option>
+                                                <option value="Crédito a 15 días">Crédito a 15 días</option>
+                                                <option value="Crédito a 30 días">Crédito a 30 días</option>
+                                            </select>
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label for="fecha_emision">Fecha de emisión:</label>
-                                            <input type="text" name="fecha_emision" class="form-control" id="fecha_emision"
-                                                required>
+                                            <input type="date" name="fecha_emision" class="form-control"
+                                                id="fecha_emision" required>
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-4">
                                             <label for="moneda">Moneda:</label>
-                                            <input type="text" class="form-control" id="moneda"
-                                                name="moneda" required>
+                                            <select class="form-control" name="moneda" id="moneda" required>
+                                                <option value="Soles (S/)">Soles (S/)</option>
+                                                <option value=" Dólares (US$)"> Dólares (US$)</option>
+                                            </select>
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label for="tipo_cambio">Tipo de cambio:</label>
                                             <input type="text" class="form-control" id="tipo_cambio"
-                                                name="tipo_cambio" required>
+                                                name="tipo_cambio" required value="0">
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label for="igv">IGV (%):</label>
@@ -179,41 +188,54 @@
                                     aria-labelledby="line-servicio-tab">
                                     <div class="row">
                                         <div class="form-group col-md-4">
-                                            <label for="tipo_doc">Servicio a cotizar:</label>
-                                            <input type="text" class="form-control" id="tipo_doc"
-                                                name="tipo_doc" required>
+                                            <label for="servicio_cotizar">Servicio a cotizar:</label>
+                                            <input type="text" class="form-control" id="servicio_cotizar"
+                                                name="servicio_cotizar" required>
                                         </div>
-                                        <div class="form-group col-md-6">
-                                            <label for="condicion_pago">Subir propuesta técnica y económica (PDF):</label>
-                                            <input type="text" class="form-control" id="condicion_pago"
-                                                name="condicion_pago" required>
+                                        <div class="form-group col-md-4">
+                                            <label for="detalle_servicio">Detalle del servicio:</label>
+                                            <input type="text" class="form-control" id="detalle_servicio"
+                                                name="detalle_servicio" required>
+                                        </div>
+                                        <div class="form-group col-md-4">
+                                            <label for="propuesta_pdf">Subir propuesta técnica y económica (PDF):</label>
+                                            <input type="file" name="propuesta_pdf" id="propuesta_pdf"
+                                                class="form-control" accept="application/pdf">
                                         </div>
                                     </div>
+                                    <div class="row" id="pdf_propuesta" style="display: none;">
+                                        <div class="form-group col-md-4">
+                                            <a href="" class="btn btn-primary" id="btn_propuesta"
+                                                Target="_blank">Ver Propuesta
+                                                Tecnica</a>
+                                        </div>
+                                    </div>
+                                    <hr>
                                     <div class="row">
                                         <div class="form-group col-md-4">
-                                            <label for="moneda">Detalle del servicio:</label>
-                                            <input type="text" class="form-control" id="moneda"
-                                                name="moneda" required>
+                                            <label for="costo_unitario">Costo unitario:</label>
+                                            <input type="text" class="form-control" id="costo_unitario"
+                                                name="costo_unitario" required>
                                         </div>
                                         <div class="form-group col-md-4">
-                                            <label for="tipo_cambio">Tipo de cambio:</label>
-                                            <input type="text" class="form-control" id="tipo_cambio"
-                                                name="tipo_cambio" required>
-                                        </div>
-                                        <div class="form-group col-md-4">
-                                            <label for="igv">IGV (%):</label>
-                                            <input type="text" name="igv" class="form-control" id="igv"
+                                            <label for="tipo_cambio">IGV:</label>
+                                            <input type="text" class="form-control" id="igvC" name="igvC"
                                                 required>
+                                        </div>
+                                        <div class="form-group col-md-4">
+                                            <label for="costo_total">Costo total:</label>
+                                            <input type="text" name="costo_total" class="form-control"
+                                                id="costo_total" required>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
                         <button type="submit" class="btn btn-primary">Guardar</button>
+                        <button type="button" class="btn btn-primary sendPropuesta">Enviar propuesta</button>
                     </div>
                 </form>
             </div>
@@ -234,7 +256,7 @@
         var tabla = $('#table').DataTable({
             responsive: false,
             "ajax": {
-                "url": '{{ route('cotizaciones.getAll') }}',
+                "url": '{{ route('propuesta.getAll') }}',
                 "data": function(d) {
                     d.empresa = $('#empresa').val(); // Obtener valor de Empresa
                     d.estado = $('#estado').val(); // Obtener valor de Estado
@@ -258,10 +280,10 @@
                     "data": "servicio_cotizar"
                 },
                 {
-                    "data": "fecha_creada"
+                    "data": "fecha_solicitud"
                 },
                 {
-                    "data": "asignar_tarea_a"
+                    "data": "fecha_atencion"
                 },
                 {
                     "data": null,
@@ -282,16 +304,39 @@
                 {
                     "data": null,
                     "render": function(data, type, row) {
-                        return `
-                        <button type="button" class="btn action-btn edit-btn" data-id='${row.id}'>
-                            <i class="bi bi-pencil-square" style="color: white;"></i>
-                        </button>
-                        <button type="button" class="btn action-btn delete" data-id='${row.id}'>
-                            <i class="bi bi-trash3-fill" style="color: white;"></i>
-                        </button>
-                        <button type="button" class="btn action-btn btnPropuesta" data-id='${row.id}'>
-                            <i class="bi bi-file-earmark-fill"></i>
-                        </button>`;
+                        let costo = 0;
+                        if (row.costo_total) {
+                            costo = row.costo_total;
+                        }
+                        return costo;
+                    }
+                },
+                {
+                    "data": null,
+                    "render": function(data, type, row) {
+                        let buttons = '';
+                        if (row.fecha_atencion) {
+                            buttons += `
+                                 <button type="button" class="btn action-btn edit-btn" data-id='${row.id}' data-propuestaId='${row.propuestaId}' data-bs-toggle="tooltip" title="Editar">
+                                    <i class="bi bi-pencil-square" style="color: white;"></i>
+                                </button>
+                                <button type="button" class="btn action-btn delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                                    <i class="bi bi-trash3-fill" style="color: white;"></i>
+                                </button>
+                                `;
+                        }
+
+                        if (!row.fecha_atencion) {
+                            buttons += `<button type="button" class="btn action-btn btnPropuesta" data-id='${row.id}' data-bs-toggle="tooltip" title="Generar Propuesta">
+                                    <i class="bi bi-file-earmark-fill"></i>
+                                </button>`
+                        }
+                        
+                        if (row.estado == 2) {
+                            buttons = '';
+                        }
+
+                        return buttons;
                     }
                 },
             ]
@@ -308,19 +353,23 @@
         });
 
         $(document).on('click', '.btnPropuesta', function(e) {
-            $('#cotizacionModal').modal('show');
-            // $.get("{{ route('cotizaciones.getCodigoCotizacion') }}",
-            //     function(data, textStatus, jqXHR) {
-            //         $('#cotizacionNumero').val(data);
-
-            //     },
-            // );
+            let id = $(this).data('id');
+            $.get("{{ env('APP_URL') }}/propuesta/get/cotizacion/" + id,
+                function(data, textStatus, jqXHR) {
+                    $('#id_cotizacion').val(id);
+                    $.each(data, function(i, v) {
+                        $('#' + i).val(v);
+                    });
+                    $('#cotizacionNumero').val(data);
+                    $('#cotizacionModal').modal('show');
+                },
+            );
         });
 
         flatpickr("#daterange", {
             mode: "range",
             dateFormat: "d/m/Y",
-            defaultDate: [new Date().toLocaleDateString('en-GB'), new Date().toLocaleDateString('en-GB')],
+            defaultDate: null, // No hay fecha por defecto
         });
 
         $(document).ready(function() {
@@ -328,28 +377,18 @@
             // Crear o editar cotizacionForm
             $('#cotizacionForm').on('submit', function(e) {
                 e.preventDefault();
-
-                let id = $('#residuoId').val();
-                let url = id ? `{{ env('APP_URL') }}/cotizaciones/${id}` :
-                    '{{ env('APP_URL') }}/cotizaciones';
+                var formData = new FormData(this);
+                let id = $('#propuestaId').val();
+                let url = id ? `{{ env('APP_URL') }}/propuesta/${id}` :
+                    '{{ env('APP_URL') }}/propuesta';
                 let method = id ? 'PUT' : 'POST';
 
                 $.ajax({
                     url: url,
                     type: method,
-                    data: {
-                        _token: token,
-                        cotizacion_numero: $('#cotizacionNumero').val(),
-                        gestor_comercial: $('#gestorComercial').val(),
-                        empresa_compania: $('#empresaC').val(),
-                        planta_instalacion: $('#planta').val(),
-                        contacto: $('#contacto').val(),
-                        correo: $('#correo').val(),
-                        telefono: $('#telefono').val(),
-                        servicio_cotizar: $('#servicio').val(),
-                        detalle_servicio: $('#detalle').val(),
-                        asignar_tarea_a: $('#asignarTarea').val(),
-                    },
+                    data: formData,
+                    processData: false,
+                    contentType: false,
                     success: function(response) {
                         $('#cotizacionModal').modal('hide');
                         tabla.ajax.reload();
@@ -361,26 +400,38 @@
                 });
             });
 
-
-
             $(document).on('click', '.edit-btn', function(e) {
                 let id = $(this).data('id');
+                let propuestaId = $(this).data('id');
 
                 $.ajax({
-                    url: `{{ env('APP_URL') }}/cotizaciones/${id}`,
+                    url: `{{ env('APP_URL') }}/propuesta/${id}`,
                     type: 'GET',
                     success: function(cotizacion) {
-
-                        $('#cotizacionNumero').val(cotizacion.cotizacion_numero);
-                        $('#gestorComercial').val(cotizacion.gestor_comercial);
-                        $('#empresa').val(cotizacion.empresa_compania);
-                        $('#planta').val(cotizacion.planta_instalacion);
+                        $('#propuestaId').val(propuestaId);
+                        $('#id_cotizacion').val(id);
+                        let propuesta = cotizacion.propuestas_economicas[0];
+                        $('#cotizacion_numero').val(cotizacion.cotizacion_numero);
+                        $('#planta_instalacion').val(cotizacion.planta_instalacion);
                         $('#contacto').val(cotizacion.contacto);
                         $('#correo').val(cotizacion.correo);
-                        $('#telefono').val(cotizacion.telefono);
-                        $('#servicio').val(cotizacion.servicio_cotizar);
-                        $('#detalle').val(cotizacion.detalle_servicio);
-                        $('#asignarTarea').val(cotizacion.asignar_tarea_a);
+                        $('#tipo_doc').val(propuesta.tipo_doc);
+                        $('#fecha_emision').val(propuesta.fecha_emision);
+                        $('#moneda').val(propuesta.moneda);
+                        $('#tipo_cambio').val(propuesta.tipo_cambio);
+                        $('#igv').val(propuesta.igv);
+                        $('#servicio_cotizar').val(cotizacion.servicio_cotizar);
+                        $('#detalle_servicio').val(cotizacion.detalle_servicio);
+                        $('#costo_unitario').val(propuesta.costo_unitario);
+                        $('#costo_total').val(propuesta.costo_total);
+                        $('#igvC').val(propuesta.costo_total - propuesta.costo_unitario);
+
+                        if (propuesta.propuesta_pdf) {
+                            $('#pdf_propuesta').show();
+                            $('#btn_propuesta').attr('href', '{{ env('APP_URL') }}/storage/' +
+                                propuesta
+                                .propuesta_pdf);
+                        }
 
                         $('#cotizacionModalLabel').text('Editar Residuo');
                         $('#cotizacionModal').modal('show');
@@ -428,6 +479,72 @@
                 });
 
             });
+        });
+
+        $('.sendPropuesta').on('click', function() {
+            const correo = $('#correo').val();
+            const cotizacionId = $('#id_cotizacion').val();
+
+            // Mostrar SweetAlert con spinner de carga
+            Swal.fire({
+                title: 'Enviando...',
+                text: 'Por favor, espera mientras enviamos la propuesta.',
+                allowOutsideClick: false, // Evita que se cierre si se hace clic afuera
+                didOpen: () => {
+                    Swal.showLoading(); // Muestra el spinner de carga
+                }
+            });
+
+            $.ajax({
+                url: '{{ route('sendPropuesta') }}',
+                method: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}', // Incluir el token CSRF
+                    correo: correo,
+                    cotizacion_id: cotizacionId,
+                },
+                success: function(response) {
+                    // Al finalizar el envío, cerrar el spinner y mostrar un mensaje de éxito
+                    Swal.fire({
+                        icon: 'success',
+                        title: '¡Enviado!',
+                        text: response.message,
+                    });
+                    $('#cotizacionModal').modal('hide');
+                    tabla.ajax.reload();
+                },
+                error: function(xhr) {
+                    // En caso de error, cerrar el spinner y mostrar un mensaje de error
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Error al enviar el correo: ' + xhr.responseJSON.message,
+                    });
+                }
+            });
+        });
+
+        // Función para calcular IGV y costo total
+        function calcularValores() {
+            // Obtener los elementos del DOM
+            const costoUnitario = parseFloat(document.getElementById('costo_unitario').value) || 0;
+            const igvPorcentaje = parseFloat(document.getElementById('igv').value) || 0;
+
+            // Calcular IGV
+            const igvC = (costoUnitario * igvPorcentaje) / 100;
+
+            // Calcular costo total
+            const costoTotal = costoUnitario + igvC;
+
+            // Asignar valores a los campos correspondientes
+            document.getElementById('igvC').value = igvC.toFixed(2); // Redondear a 2 decimales
+            document.getElementById('costo_total').value = costoTotal.toFixed(2); // Redondear a 2 decimales
+        }
+
+        // Asignar eventos al campo costo unitario y al campo IGV
+        document.addEventListener('DOMContentLoaded', (event) => {
+            document.getElementById('costo_unitario').addEventListener('input', calcularValores);
+            document.getElementById('igv').addEventListener('input', calcularValores);
         });
     </script>
 @endsection

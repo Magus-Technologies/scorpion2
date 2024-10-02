@@ -21,7 +21,7 @@
         <div class="page-inner">
             <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
                 <div>
-                    <h3 class="fw-bold mb-3">Vehiculos</h3>
+                    <h3 class="fw-bold mb-3">VEHÍCULOS</h3>
                 </div>
             </div>
             <div class="row">
@@ -172,29 +172,15 @@
                     "data": null,
                     "render": function(data, type, row) {
                         return `
-                    <button type="button" class="btn btn-info view-documents" data-id='${row.id}' data-bs-toggle="tooltip" title="Documentos del Vehículo">
+                    <button type="button" class="btn action-btn view-documents" data-id='${row.id}' data-bs-toggle="tooltip" title="Documentos del Vehículo">
                         <i class="bi bi-file-earmark-text"></i> </button>
-                    <button type="button" class="btn btn-secondary edit-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Editar"
-                        data-placa="${row.placa }"
-                        data-marca="${ row.marca}"
-                        data-categoria="${ row.categoria}"
-                        data-ano="${ row.ano}"
-                        data-color="${ row.color}"
-                        data-carroceria="${ row.carroceria}"
-                        data-ejes="${ row.ejes}"
-                        data-combustible="${ row.combustible}"
-                        data-carga_util_m3="${ row.carga_util_m3}"
-                        data-carga_util_ton="${ row.carga_util_ton}"
-                        data-condicion="${ row.condicion}"
-                        data-placa_remolque="${ row.placaRemolque }"
-                        data-ubicacion="${ row.ubicacion}"
-                    >
+                    <button type="button" class="btn action-btn edit-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Editar">
                         <i class="bi bi-pencil-square" style="color: white;"></i>
                     </button>
-                    <button type="button" class="btn btn-danger delete-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                    <button type="button" class="btn action-btn delete-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                         <i class="bi bi-trash3-fill" style="color: white;"></i>
                     </button>
-                    <button type="button" class="btn btn-success generate-qr" data-id='${row.id}' data-bs-toggle="tooltip" title="Generar Qr">
+                    <button type="button" class="btn action-btn generate-qr" data-id='${row.id}' data-bs-toggle="tooltip" title="Generar Qr">
                         <i class="bi bi-qr-code"></i> 
                     </button>`;
                     }
@@ -278,38 +264,117 @@
         $(document).on('click', '.edit-btn', function(e) {
             let id = $(this).data('id');
             let filtro = $('#filtro').val();
+            $.get("{{ route('vehiculos.getOne') }}", {
+                    id: id
+                },
+                function(data, textStatus, jqXHR) {
+                    // Llenar los campos del formulario en el modal
+                    $('#edt-id').val(data.id);
+                    $('#edt-placa').val(data.placa);
+                    $('#edt-marca').val(data.marca);
+                    $('#edt-categoria').val(data.categoria);
+                    $('#edt-ano').val(data.ano);
+                    $('#edt-color').val(data.color);
+                    $('#edt-carroceria').val(data.carroceria);
+                    $('#edt-ejes').val(data.ejes);
+                    $('#edt-combustible').val(data.combustible);
+                    $('#edt-carga_util_m3').val(data.carga_util_m3);
+                    $('#edt-carga_util_ton').val(data.carga_util_ton);
+                    $('#edt-condicion').val(data.condicion);
+                    $('#edt-placaRemolque').val(data.placaRemolque);
+                    $('#edt-ubicacion').val(data.ubicacion);
 
-            const placa = $(this).data('placa');
-            const marca = $(this).data('marca');
-            const categoria = $(this).data('categoria');
-            const ano = $(this).data('ano');
-            const color = $(this).data('color');
-            const carroceria = $(this).data('carroceria');
-            const ejes = $(this).data('ejes');
-            const combustible = $(this).data('combustible');
-            const carga_util_m3 = $(this).data('carga_util_m3');
-            const carga_util_ton = $(this).data('carga_util_ton');
-            const condicion = $(this).data('condicion');
-            const placaRemolque = $(this).data('placa_remolque');
-            const ubicacion = $(this).data('ubicacion');
+                    $('#edt-tarjeta_propiedad_inicio').val(data.tarjeta_propiedad_inicio);
+                    $('#edt-tarjeta_propiedad_inicio').val(data.tarjeta_propiedad_vencimiento);
+                    if (data.tarjeta_propiedad_archivo) {
+                        $('#tarjeta_propiedad-link').attr('href', '{{ env('APP_URL') }}/storage/' + data
+                            .tarjeta_propiedad_archivo);
+                        $('#tarjeta_propiedad-link').show();
+                    }
 
-            // Llenar los campos del formulario en el modal
-            $('#edt-id').val(id);
-            $('#edt-placa').val(placa);
-            $('#edt-marca').val(marca);
-            $('#edt-categoria').val(categoria);
-            $('#edt-ano').val(ano);
-            $('#edt-color').val(color);
-            $('#edt-carroceria').val(carroceria);
-            $('#edt-ejes').val(ejes);
-            $('#edt-combustible').val(combustible);
-            $('#edt-carga_util_m3').val(carga_util_m3);
-            $('#edt-carga_util_ton').val(carga_util_ton);
-            $('#edt-condicion').val(condicion);
-            $('#edt-placaRemolque').val(placaRemolque);
-            $('#edt-ubicacion').val(ubicacion);
+                    $('#edt-inspeccion_tecnica_inicio').val(data.tarjeta_propiedad_inicio);
+                    $('#edt-inspeccion_tecnica_vencimiento').val(data.inspeccion_tecnica_vencimiento);
+                    if (data.inspeccion_tecnica_archivo) {
+                        $('#tarjeta_propiedad-link').attr('href', '{{ env('APP_URL') }}/storage/' + data
+                            .inspeccion_tecnica_archivo);
+                        $('#tarjeta_propiedad-link').show();
+                    }
 
-            $('#updateModal').modal('show');
+                    $('#edt-soat_inicio').val(data.soat_inicio);
+                    $('#edt-soat_vencimiento').val(data.soat_vencimiento);
+                    if (data.soat_archivo) {
+                        $('#soat_archivo-link').attr('href', '{{ env('APP_URL') }}/storage/' + data
+                            .soat_archivo);
+                        $('#soat_archivo-link').show();
+                    }
+
+                    $('#edt-seguro_vehicular_inicio').val(data.seguro_vehicular_inicio);
+                    $('#edt-seguro_vehicular_vencimiento').val(data.seguro_vehicular_vencimiento);
+                    if (data.seguro_vehicular_archivo) {
+                        $('#seguro_vehicular_archivo-link').attr('href', '{{ env('APP_URL') }}/storage/' + data
+                            .seguro_vehicular_archivo);
+                        $('#seguro_vehicular_archivo-link').show();
+                    }
+
+                    $('#edt-gps_inicio').val(data.gps_inicio);
+                    $('#edt-gps_vencimiento').val(data.gps_vencimiento);
+                    if (data.gps_archivo) {
+                        $('#gps_archivo-link').attr('href', '{{ env('APP_URL') }}/storage/' + data
+                            .gps_archivo);
+                        $('#gps_archivo-link').show();
+                    }
+
+                    $('#edt-tuc_inicio').val(data.tuc_inicio);
+                    $('#edt-tuc_vencimiento').val(data.tuc_vencimiento);
+                    if (data.tuc_archivo) {
+                        $('#tuc_archivo-link').attr('href', '{{ env('APP_URL') }}/storage/' + data
+                            .tuc_archivo);
+                        $('#tuc_archivo-link').show();
+                    }
+
+                    $('#edt-certificado_habilitacion_inicio').val(data.certificado_habilitacion_inicio);
+                    $('#edt-certificado_habilitacion_vencimiento').val(data
+                        .certificado_habilitacion_vencimiento);
+                    if (data.certificado_habilitacion_archivo) {
+                        $('#certificado_habilitacion_archivo-link').attr('href',
+                            '{{ env('APP_URL') }}/storage/' + data
+                            .certificado_habilitacion_archivo);
+                        $('#certificado_habilitacion_archivo-link').show();
+                    }
+
+                    $('#edt-resolucion_habilitacion_inicio').val(data.resolucion_habilitacion_inicio);
+                    $('#edt-resolucion_habilitacion_vencimiento').val(data
+                        .resolucion_habilitacion_vencimiento);
+                    if (data.resolucion_habilitacion_archivo) {
+                        $('#resolucion_habilitacion_archivo-link').attr('href',
+                            '{{ env('APP_URL') }}/storage/' + data
+                            .resolucion_habilitacion_archivo);
+                        $('#certificado_habilitacion_archivo-link').show();
+                    }
+
+                    $('#edt-poliza_responsabilidad_civil_inicio').val(data.poliza_responsabilidad_civil_inicio);
+                    $('#edt-poliza_responsabilidad_civil_vencimiento').val(data
+                        .poliza_responsabilidad_civil_vencimiento);
+                    if (data.poliza_responsabilidad_civil_archivo) {
+                        $('#poliza_responsabilidad_civil_archivo-link').attr('href',
+                            '{{ env('APP_URL') }}/storage/' + data
+                            .poliza_responsabilidad_civil_archivo);
+                        $('#poliza_responsabilidad_civil_archivo-link').show();
+                    }
+
+                    $('#edt-tarjeta_propiedad_inicio').val(data.tarjeta_propiedad_inicio);
+                    $('#edt-tarjeta_propiedad_vencimiento').val(data
+                        .tarjeta_propiedad_vencimiento);
+                    if (data.poliza_responsabilidad_civil_archivo) {
+                        $('#tarjeta_propiedad_archivo-link').attr('href',
+                            '{{ env('APP_URL') }}/storage/' + data
+                            .tarjeta_propiedad_archivo);
+                        $('#tarjeta_propiedad_archivo-link').show();
+                    }
+
+                    $('#updateModal').modal('show');
+                },
+            );
         });
 
         $(document).on('click', '.delete', function(e) {

@@ -11,8 +11,9 @@
                     <div class="card-body">
                         <ul class="nav nav-tabs nav-line nav-color-secondary" id="line-tab" role="tablist">
                             <li class="nav-item submenu" role="presentation">
-                                <a class="nav-link active" id="line-home-tab" data-bs-toggle="pill" href="#line-edt-home"
-                                    role="tab" aria-controls="pills-home" aria-selected="true">Datos del
+                                <a class="nav-link active" id="line-home-tab" data-bs-toggle="pill"
+                                    href="#line-edt-home" role="tab" aria-controls="pills-home"
+                                    aria-selected="true">Datos del
                                     Vehículo</a>
                             </li>
                             <li class="nav-item submenu" role="presentation">
@@ -157,23 +158,28 @@
                                     <!-- Inspecciones y otros documentos -->
                                     @foreach (['Tarjeta Propiedad', 'Inspeccion Tecnica', 'GPS', 'TUC', 'Certificado Habilitacion', 'Resolucion Habilitacion'] as $doc)
                                         <div class="row">
-                                            <label>{{ $doc }}:</label>
+                                            <label>{{ $doc }}: <a href="" target="_blank"
+                                                    id="{{ strtolower(str_replace(' ', '_', $doc)) }}-link"
+                                                    style="display: none;">ver pdf</a></label>
                                             <div class="form-group col-md-4">
                                                 <label for="inicio">Inicio:</label>
                                                 <input type="date"
                                                     name="{{ strtolower(str_replace(' ', '_', $doc)) }}_inicio"
+                                                    id="edt-{{ strtolower(str_replace(' ', '_', $doc)) }}_inicio"
                                                     class="form-control">
                                             </div>
                                             <div class="form-group col-md-4">
                                                 <label for="vence">Vence:</label>
                                                 <input type="date"
                                                     name="{{ strtolower(str_replace(' ', '_', $doc)) }}_vencimiento"
+                                                    id="edt-{{ strtolower(str_replace(' ', '_', $doc)) }}_vencimiento"
                                                     class="form-control">
                                             </div>
                                             <div class="form-group col-md-4">
                                                 <label for="inicio">Archivo:</label>
                                                 <input type="file"
                                                     name="{{ strtolower(str_replace(' ', '_', $doc)) }}_archivo"
+                                                    id="edt-{{ strtolower(str_replace(' ', '_', $doc)) }}_archivo"
                                                     class="form-control" accept="application/pdf">
                                             </div>
                                         </div>
@@ -186,23 +192,28 @@
                                     <!-- Inspecciones y otros documentos -->
                                     @foreach (['SOAT', 'Seguro Vehicular', 'Poliza Responsabilidad Civil'] as $doc)
                                         <div class="row">
-                                            <label>{{ $doc }}:</label>
+                                            <label>{{ $doc }}: <a href="" target="_blank"
+                                                    id="{{ strtolower(str_replace(' ', '_', $doc)) }}-link"
+                                                    style="display: none;">ver pdf</a></label>
                                             <div class="form-group col-md-4">
                                                 <label for="inicio">Inicio:</label>
                                                 <input type="date"
                                                     name="{{ strtolower(str_replace(' ', '_', $doc)) }}_inicio"
+                                                    id="edt-{{ strtolower(str_replace(' ', '_', $doc)) }}_inicio"
                                                     class="form-control">
                                             </div>
                                             <div class="form-group col-md-4">
                                                 <label for="vence">Vence:</label>
                                                 <input type="date"
                                                     name="{{ strtolower(str_replace(' ', '_', $doc)) }}_vencimiento"
+                                                    id="edt-{{ strtolower(str_replace(' ', '_', $doc)) }}_vencimiento"
                                                     class="form-control">
                                             </div>
                                             <div class="form-group col-md-4">
                                                 <label for="inicio">Archivo:</label>
                                                 <input type="file"
                                                     name="{{ strtolower(str_replace(' ', '_', $doc)) }}_archivo"
+                                                    id="edt-{{ strtolower(str_replace(' ', '_', $doc)) }}_archivo"
                                                     class="form-control" accept="application/pdf">
                                             </div>
                                         </div>

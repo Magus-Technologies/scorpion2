@@ -207,7 +207,8 @@
                             24));
 
                         if (row.estado == 2) estado = 'Atendido';
-                        else if (row.estado == 3) estado = 'Ejecutado';
+                        else if (row.estado == 3) estado = 'En proceso';
+                        else if (row.estado == 4) estado = 'Ejecutado';
 
                         let classEstado = (diferenciaDias > 7) ? 'text-danger' : '';
                         return `<span class="${classEstado}">${estado}</span>`;
@@ -216,13 +217,24 @@
                 {
                     "data": null,
                     "render": function(data, type, row) {
-                        return `
-                        <button type="button" class="btn btn-secondary edit-btn" data-id='${row.id}'>
-                            <i class="bi bi-pencil-square" style="color: white;"></i>
-                        </button>
-                        <button type="button" class="btn btn-danger delete" data-id='${row.id}'>
-                            <i class="bi bi-trash3-fill" style="color: white;"></i>
-                        </button>`;
+                        let buttons = '';
+                        if (row.estado == 1) {
+                            buttons += `
+                                <button type="button" class="btn action-btn edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
+                                    <i class="bi bi-pencil-square" style="color: white;"></i>
+                                </button>
+                                <button type="button" class="btn action-btn delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                                    <i class="bi bi-trash3-fill" style="color: white;"></i>
+                                </button>`;
+                        }
+
+                        if (row.estado == 2) {
+                            buttons += `
+                                <button type="button" class="btn action-btn aprobarCotizacion" data-id='${row.id}' data-bs-toggle="tooltip" title="Aprobar cotización">
+                                    <i class="bi bi-file-earmark-fill"></i>
+                                </button>`;
+                        }
+                        return buttons;
                     }
                 },
             ]
@@ -250,7 +262,7 @@
         flatpickr("#daterange", {
             mode: "range",
             dateFormat: "d/m/Y",
-            defaultDate: [new Date().toLocaleDateString('en-GB'), new Date().toLocaleDateString('en-GB')],
+            defaultDate: null, // No hay fecha por defecto
         });
 
         $(document).ready(function() {
@@ -348,6 +360,44 @@
                                     icon: "success"
                                 });
                                 location.reload();
+                            },
+                            error: function(error) {
+                                tabla.ajax.reload();
+                                alert('Error al eliminar el residuo');
+                            }
+                        });
+                    }
+                });
+
+            });
+
+            $(document).on('click', '.aprobarCotizacion', function(e) {
+                let id = $(this).data('id');
+                Swal.fire({
+                    title: "Esta seguro",
+                    text: "¿Desea aprobar la Cotización?",
+                    icon: "info",
+                    showCancelButton: true,
+                    confirmButtonColor: "#3085d6",
+                    cancelButtonColor: "#d33",
+                    confirmButtonText: "Aprobar",
+                    cancelButtonText: "Cancelar"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: `{{ route('cotizaciones.updateEstado') }}`,
+                            type: 'PUT',
+                            data: {
+                                _token: token,
+                                id: id
+                            },
+                            success: function(response) {
+                                Swal.fire({
+                                    title: "Aprobado!",
+                                    text: "Cotizacion Aprobado correctamente.",
+                                    icon: "success"
+                                });
+                                tabla.ajax.reload();
                             },
                             error: function(error) {
                                 tabla.ajax.reload();

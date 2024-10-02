@@ -148,6 +148,7 @@
                                         <div class="form-group col-md-6">
                                             <label for="frecuencia">Frecuencia de recolección</label>
                                             <select name="frecuencia" id="frecuencia" class="form-control" required>
+                                                <option value="">--Seleccionar--</option>
                                                 <option value="Diario">Diario</option>
                                                 <option value="Interdiario">Interdiario</option>
                                                 <option value="Semanal">Semanal</option>
@@ -165,33 +166,61 @@
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="form-group col-md-2">
-                                            <label for="Lun">Lun</label>
-                                            <input class="form-control" type="text" name="lun" id="lun">
+                                        <div class="form-check col-md-1">
+                                            <label class="form-check-label" for="Lun">
+                                                Lun
+                                            </label>
+                                            <input class="form-check-input" type="checkbox" value="1"
+                                                name="lun" id="lun">
+                                            <input type="hidden" name="lun" value="0">
                                         </div>
-                                        <div class="form-group col-md-2">
-                                            <label for="Mar">Mar</label>
-                                            <input class="form-control" type="text" name="mar" id="mar">
+                                        <div class="form-check col-md-1">
+                                            <label class="form-check-label" for="mar">
+                                                Mar
+                                            </label>
+                                            <input class="form-check-input" type="checkbox" value=""
+                                                name="mar" id="mar">
+                                            <input type="hidden" name="mar" value="0">
                                         </div>
-                                        <div class="form-group col-md-2">
-                                            <label for="Mie">Mie</label>
-                                            <input class="form-control" type="text" name="mie" id="mie">
+                                        <div class="form-check col-md-1">
+                                            <label class="form-check-label" for="mie">
+                                                Mie
+                                            </label>
+                                            <input class="form-check-input" type="checkbox" value=""
+                                                name="mie" id="mie">
+                                            <input type="hidden" name="mie" value="0">
                                         </div>
-                                        <div class="form-group col-md-2">
-                                            <label for="Jue">Jue</label>
-                                            <input class="form-control" type="text" name="jue" id="jue">
+                                        <div class="form-check col-md-1">
+                                            <label class="form-check-label" for="jue">
+                                                Jue
+                                            </label>
+                                            <input class="form-check-input" type="checkbox" value=""
+                                                name="jue" id="jue">
+                                            <input type="hidden" name="jue" value="0">
                                         </div>
-                                        <div class="form-group col-md-2">
-                                            <label for="Vie">Vie</label>
-                                            <input class="form-control" type="text" name="vie" id="vie">
+                                        <div class="form-check col-md-1">
+                                            <label class="form-check-label" for="vie">
+                                                Vie
+                                            </label>
+                                            <input class="form-check-input" type="checkbox" value=""
+                                                name="vie" id="vie">
+                                            <input type="hidden" name="vie" value="0">
                                         </div>
-                                        <div class="form-group col-md-2">
-                                            <label for="Sáb">Sáb</label>
-                                            <input class="form-control" type="text" name="sab" id="sab">
+                                        <div class="form-check col-md-1">
+                                            <label class="form-check-label" for="sab">
+                                                Sáb
+                                            </label>
+                                            <input class="form-check-input" type="checkbox" value=""
+                                                name="sab" id="sab">
+                                            <input type="hidden" name="sab" value="0">
                                         </div>
-                                        <div class="form-group col-md-2">
-                                            <label for="Dom">Dom</label>
-                                            <input class="form-control" type="text" name="dom" id="Dom">
+                                        <div class="form-check col-md-2">
+                                            <label class="form-check-label" for="dom">
+                                                Dom
+                                            </label>
+                                            <input class="form-check-input" type="checkbox" value=""
+                                                name="dom" id="dom">
+                                            <input type="hidden" name="dom" value="0">
                                         </div>
                                     </div>
                                 </div>
@@ -895,5 +924,17 @@
             };
             reader.readAsDataURL(event.target.files[0]);
         }
+
+        $(document).ready(function() {
+            $('#frecuencia').on('change', function() {
+                if ($(this).val() === 'Diario') {
+                    // Marcar todos los checkboxes si seleccionan "Diario"
+                    $('input[type="checkbox"]').prop('checked', true);
+                } else {
+                    // Desmarcar todos los checkboxes si seleccionan otra opción
+                    $('input[type="checkbox"]').prop('checked', false);
+                }
+            });
+        });
     </script>
 @endsection

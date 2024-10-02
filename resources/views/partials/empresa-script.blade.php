@@ -42,26 +42,28 @@
                 {
                     "data": null,
                     "render": function(data, type, row) {
-                        return ` <button type="button" class="btn btn-secondary edit-btn" data-id='${row.id}'>
+                        return ` <button type="button" class="btn action-btn edit-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Editar">
                                     <i class="bi bi-pencil-square" style="color: white;"></i>
                             </button>
-                            <button type="button" class="btn btn-danger delete"
-                                    data-id='${row.id}'>
+                            <button type="button" class="btn action-btn delete"
+                                    data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                                     <i class="bi bi-trash3-fill" style="color: white;"></i>
                             </button>
-                            <a type="button" class="btn btn-secondary"
-                                    href='{{ route('boleta.generate') }}' target="_blank">
-                                   <i class="bi bi-file-fill"></i>
-                            </a>`;
+                            `;
                     },
                 },
             ],
 
         });
 
-        $('#search-btn').on('click', function() {
-            var dni = $('#dni').val();
-            if (!dni) {
+        $('.search-btn').on('click', function() {
+            // Obtener el valor del input correspondiente al botón clickeado
+            let documento = $(this).siblings('.documento').val(); // Cambiado a siblings
+            let tipo = $(this).data('tipo');
+            let razon = $(this).data('razon');
+            let dirreccion = $(this).data('dirreccion');
+
+            if (!documento) {
                 Swal.fire({
                     icon: 'warning',
                     title: 'Campo Vacío',
@@ -94,21 +96,26 @@
                 }
             });
 
+            let ruta = tipo == 'ruc' ? '{{ route('apidocumento.ruc') }}' : '{{ route('apidocumento.dni') }}'
+
             $.ajax({
-                url: '{{ route('apireniec.dni') }}',
+                url: ruta,
                 method: 'POST',
                 data: {
                     _token: '{{ csrf_token() }}',
-                    dni: dni
+                    documento: documento
                 },
                 success: function(response) {
                     Swal.close(); // Cerrar la alerta de carga
-                    console.log(response)
-                    let datos;
-                    if (response.success) {
-                        datos = response.nombre ? `${response.nombre}` :
-                            `${response.nombres} ${response.apellidoPaterno} ${response.apellidoMaterno}`
-                        $('#nombre_completo').val(datos);
+                    if (response) {
+                        if (tipo == 'ruc') {
+                            $('#' + razon).val(response.razonSocial);
+                            $('#' + dirreccion).val(response.direccion);
+                        } else {
+                            datos = response.nombre ? `${response.nombre}` :
+                                `${response.nombres} ${response.apellidoPaterno} ${response.apellidoMaterno}`
+                            $('#' + razon).val(datos);
+                        }
                     } else {
                         Swal.fire({
                             icon: 'info',
@@ -245,76 +252,6 @@
 
                     // Abre el modal
                     $('#editEmpleadoModal').modal('show');
-                }
-            });
-        });
-
-        $('.search-btn').click(function() {
-            var dni = $('#dni_empresa').val();
-            if (!dni) {
-                Swal.fire({
-                    icon: 'warning',
-                    title: 'Campo Vacío',
-                    text: 'Por favor, ingrese el DNI.'
-                });
-                return;
-            }
-
-            // Mostrar mensaje de carga con temporizador
-            Swal.fire({
-                title: 'Buscando...',
-                html: 'Por favor, espere <b></b>.',
-                timer: 5000, // Tiempo máximo para la solicitud en milisegundos
-                timerProgressBar: true,
-                allowOutsideClick: false,
-                didOpen: () => {
-                    Swal.showLoading();
-                    const timer = Swal.getPopup().querySelector("b");
-                    timerInterval = setInterval(() => {
-                        timer.textContent =
-                            `${Math.round(Swal.getTimerLeft() / 1000)} segundos`;
-                    }, 100);
-                },
-                willClose: () => {
-                    clearInterval(timerInterval);
-                }
-            }).then((result) => {
-                if (result.dismiss === Swal.DismissReason.timer) {
-                    console.log("La alerta se cerró por el temporizador.");
-                }
-            });
-
-            $.ajax({
-                url: '{{ route('apireniec.dni') }}',
-                method: 'POST',
-                data: {
-                    _token: '{{ csrf_token() }}',
-                    dni: dni
-                },
-                success: function(response) {
-                    Swal.close(); // Cerrar la alerta de carga
-                    console.log(response)
-                    let datos;
-                    if (response.success) {
-                        datos = response.nombre ? `${response.nombre}` :
-                            `${response.nombres} ${response.apellidoPaterno} ${response.apellidoMaterno}`
-                        $('#nombres_empresa').val(datos);
-                    } else {
-                        Swal.fire({
-                            icon: 'info',
-                            title: 'Datos no encontrados',
-                            text: 'No se encontraron datos para el DNI proporcionado.'
-                        });
-                    }
-                },
-                error: function(xhr) {
-                    Swal.close(); // Cerrar la alerta de carga
-                    console.error('Error:', xhr.responseText);
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error',
-                        text: 'Hubo un error al buscar el DNI.'
-                    });
                 }
             });
         });

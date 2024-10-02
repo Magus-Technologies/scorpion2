@@ -83,11 +83,11 @@
                         <input type="hidden" id="puntoAcopioIdForResiduo">
                         <div class="form-group">
                             <label for="nombre">Sub Código</label>
-                            <input type="text" class="form-control" id="sub_codigoS" name="sub_codigo">
+                            <input type="text" class="form-control" id="sub_codigoS" name="sub_codigo" required>
                         </div>
                         <div class="form-group">
                             <label for="nombre">Descripción</label>
-                            <input type="text" class="form-control" id="nombreS" name="nombre">
+                            <input type="text" class="form-control" id="nombreS" name="nombre" required>
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
@@ -212,14 +212,14 @@
                     "data": null,
                     "render": function(data, type, row) {
                         return `<button data-bs-toggle="tooltip" title="Editar"
-                                        class="btn btn-warning editPuntoAcopioBtn"><i
+                                        class="btn action-btn editPuntoAcopioBtn" data-item="${row.id}"><i
                                             class="bi bi-pencil-square"></i></button>
                                     <button data-bs-toggle="tooltip" title="Lista de sub códigos"
-                                        class="btn btn-primary listResiduosBtn"
+                                        class="btn action-btn listResiduosBtn"
                                         data-item="${row.id}"><i
                                             class="bi bi-list-task"></i></button>
                                     <button data-bs-toggle="tooltip" title="Eliminar"
-                                        class="btn btn-danger deletePuntoAcopioBtn"><i
+                                        class="btn action-btn deletePuntoAcopioBtn"><i
                                             class="bi bi-trash-fill"></i></button>`;
                     },
                 },
@@ -234,6 +234,7 @@
             // Add Punto Acopio
             $('#addPuntoAcopioBtn').on('click', function() {
                 $('#puntoAcopioId').val('');
+                $('#nombre').val('');
                 $('#codigo').val('');
                 $('#descripcion').val('');
                 $('#puntoAcopioModal').modal('show');
@@ -263,7 +264,7 @@
 
             // Edit Punto Acopio
             $(document).on('click', '.editPuntoAcopioBtn', function(e) {
-                let id = $(this).closest('tr').data('id');
+                let id = $(this).data('item');
                 $.get(`{{ env('APP_URL') }}/codigos-basilea/${id}`, function(data) {
                     $('#puntoAcopioId').val(id);
                     $.each(data, function(i, v) {

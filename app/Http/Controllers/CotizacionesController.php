@@ -92,21 +92,21 @@ class CotizacionesController extends Controller
 
     public function store(Request $request)
     {
-        $residuo = Cotizacion::create($request->all());
-        return response()->json($residuo);
+        $cotizacion = Cotizacion::create($request->all());
+        return response()->json($cotizacion);
     }
 
     public function show($id)
     {
-        $residuo = Cotizacion::findOrFail($id);
-        return response()->json($residuo);
+        $cotizacion = Cotizacion::findOrFail($id);
+        return response()->json($cotizacion);
     }
 
     public function update(Request $request, $id)
     {
-        $residuo = Cotizacion::findOrFail($id);
-        $residuo->update($request->all());
-        return response()->json($residuo);
+        $cotizacion = Cotizacion::findOrFail($id);
+        $cotizacion->update($request->all());
+        return response()->json($cotizacion);
     }
 
     public function destroy($id)
@@ -114,5 +114,13 @@ class CotizacionesController extends Controller
         $residuo = Cotizacion::findOrFail($id);
         $residuo->delete();
         return response()->json(['message' => 'Residuo eliminado con éxito']);
+    }
+
+    public function updateEstado(Request $request)
+    {
+        $cotizacion = Cotizacion::findOrFail($request->id);
+        $cotizacion->estado = 3;
+        $cotizacion->save();
+        return response()->json($cotizacion);
     }
 }

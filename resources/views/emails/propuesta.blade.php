@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .header {
+            font-weight: bold;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: red;
+        }
+
+        .total {
+            font-weight: bold;
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Propuesta Económica</h1>
+
+    <table>
+        <tr>
+            <th class="header">Cotización Nro.</th>
+            <td>{{ $cotizacion_numero }}</td>
+            <th class="header">Empresa / Compañía</th>
+            <td>{{ $empresa_compania }}</td>
+        </tr>
+        <tr>
+            <th class="header">Contacto</th>
+            <td>{{ $contacto }}</td>
+            <th class="header">Planta / Instalación</th>
+            <td>{{ $planta }}</td>
+        </tr>
+        <tr>
+            <th class="header">Tipo de documento</th>
+            <td><span class="highlight">{{ $tipo_documento }}</span></td>
+            <th class="header">Condiciones de pago</th>
+            <td><span class="highlight">{{ $condiciones_pago }}</span></td>
+        </tr>
+        <tr>
+            <th class="header">Moneda</th>
+            <td>{{ $moneda }}</td>
+            <th class="header">Tipo de cambio</th>
+            <td>{{ $tipo_cambio }}</td>
+        </tr>
+        <tr>
+            <th class="header">Fecha de emisión</th>
+            <td>{{ $fecha_emision }}</td>
+            <th class="header">IGV (%)</th>
+            <td>{{ $igv }}</td>
+        </tr>
+        <tr>
+            <th class="header">Servicio a cotizar</th>
+            <td colspan="3">{{ $servicio_cotizar }}</td>
+        </tr>
+        <tr>
+            <th class="header">Detalle del servicio</th>
+            <td colspan="3">{{ $detalle_servicio }}</td>
+        </tr>
+        <tr>
+            <th class="header">Costo unitario</th>
+            <td>{{ $costo_unitario }}</td>
+            <th class="header">IGV</th>
+            <td>{{ $igv_total }}</td>
+        </tr>
+        <tr>
+            <th class="header">Costo total</th>
+            <td colspan="3" class="total">{{ $costo_total }}</td>
+        </tr>
+    </table>
+
+    <p><a href="{{ $pdf_link }}">Descargar propuesta técnica y económica (PDF)</a></p>
+</body>
+
+</html>

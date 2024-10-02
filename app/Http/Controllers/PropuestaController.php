@@ -2,8 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\PropuestaMail;
 use App\Models\Cotizacion;
+use App\Models\PropuestaEconomica;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class PropuestaController extends Controller
 {
@@ -14,34 +18,45 @@ class PropuestaController extends Controller
 
     public function getAll(Request $request)
     {
-        $query = Cotizacion::query();
+        // Cambia a leftJoin para incluir todas las cotizaciones
+        $query = Cotizacion::select(
+            'cotizaciones.id',
+            'cotizaciones.cotizacion_numero',
+            'cotizaciones.empresa_compania',
+            'cotizaciones.servicio_cotizar',
+            'cotizaciones.created_at as fecha_solicitud',
+            'propuesta_economica.created_at as fecha_atencion',
+            'cotizaciones.estado',
+            'propuesta_economica.costo_total',
+            'propuesta_economica.id as propuestaId'
+        )
+            ->leftJoin('propuesta_economica', 'propuesta_economica.id_cotizacion', '=', 'cotizaciones.id'); // Cambiado a leftJoin
 
         // Filtros según los parámetros del request
         if ($request->empresa) {
-            $query->where('empresa_compania', $request->empresa);
+            $query->where('cotizaciones.empresa_compania', $request->empresa);
         }
 
         if ($request->estado) {
-            $query->where('estado', $request->estado);
+            $query->where('cotizaciones.estado', $request->estado);
         }
 
         // Verificar si el rango de fechas está presente y tiene el formato esperado
         if ($request->fecha_range) {
             $fechas = explode(' to ', $request->fecha_range);
 
-            // Verificar que se hayan pasado dos fechas
             if (count($fechas) === 2) {
                 try {
                     $startDate = \Carbon\Carbon::createFromFormat('d/m/Y', trim($fechas[0]))->startOfDay();
                     $endDate = \Carbon\Carbon::createFromFormat('d/m/Y', trim($fechas[1]))->endOfDay();
-                    $query->whereBetween('created_at', [$startDate, $endDate]);
+                    $query->whereBetween('cotizaciones.created_at', [$startDate, $endDate]);
                 } catch (\Exception $e) {
                     return response()->json(['error' => 'Formato de fecha inválido'], 400);
                 }
             } else {
                 try {
                     $singleDate = \Carbon\Carbon::createFromFormat('d/m/Y', trim($fechas[0]))->startOfDay();
-                    $query->whereDate('created_at', $singleDate);
+                    $query->whereDate('cotizaciones.created_at', $singleDate);
                 } catch (\Exception $e) {
                     return response()->json(['error' => 'Formato de fecha inválido'], 400);
                 }
@@ -53,51 +68,48 @@ class PropuestaController extends Controller
 
         // Formatear las cotizaciones
         $cotizaciones = $cotizaciones->map(function ($cotizacion) {
-            // Convertir a array y agregar fecha_creada
-            $cotizacionArray = $cotizacion->toArray();
-            $cotizacionArray['fecha_creada'] = $cotizacion->created_at->format('d/m/Y');
-            return $cotizacionArray;
+            return [
+                'id' => $cotizacion->id,
+                'propuestaId' => $cotizacion->propuestaId,
+                'cotizacion_numero' => $cotizacion->cotizacion_numero,
+                'empresa_compania' => $cotizacion->empresa_compania,
+                'servicio_cotizar' => $cotizacion->servicio_cotizar,
+                'fecha_solicitud' => \Carbon\Carbon::parse($cotizacion->fecha_solicitud)->format('d/m/Y'), // Asegúrate de que sea un objeto Carbon
+                'fecha_atencion' => $cotizacion->fecha_atencion ? \Carbon\Carbon::parse($cotizacion->fecha_atencion)->format('d/m/Y') : null, // Manejo de fecha_atencion
+                'estado' => $cotizacion->estado,
+                'costo_total' => $cotizacion->costo_total,
+            ];
         });
 
         return response()->json($cotizaciones);
     }
 
-    public function getCodigoCotizacion()
+    public function getCotizacion($id)
     {
         // Obtener la última cotización
-        $lastCotizacion = Cotizacion::orderBy('id', 'desc')->first();
+        $cotizacion = Cotizacion::find($id);
 
-        // Inicializar el número de la cotización
-        $nextNumber = 1; // Por defecto es 1
-
-        // Si existe una cotización anterior, extraemos el número
-        if ($lastCotizacion) {
-            // Usar una expresión regular para obtener el número antes del guion
-            preg_match('/(\d+)-/', $lastCotizacion->cotizacion_numero, $matches);
-
-            // Si se encontró un número, incrementamos
-            if (isset($matches[1])) {
-                $nextNumber = intval($matches[1]) + 1;
-            }
-        }
-
-        // Obtener el año actual
-        $currentYear = date('Y');
-
-        // Formatear el código en el formato deseado
-        return response()->json(str_pad($nextNumber, 3, '0', STR_PAD_LEFT) . '-' . $currentYear);
+        return response()->json($cotizacion);
     }
 
 
     public function store(Request $request)
     {
-        $residuo = Cotizacion::create($request->all());
-        return response()->json($residuo);
+        $propuesta = PropuestaEconomica::create($request->except(['cotizacion_numero', 'planta_instalacion', 'contacto', 'correo', 'propuesta_pdf']));
+
+        if ($request->hasFile('propuesta_pdf')) {
+            // Guardar la imagen en la carpeta 'puntos_acopio' dentro del disco 'custom_public'
+            $imagePath = $request->file('propuesta_pdf')->store('propuesta', 'custom_public');
+
+            // Actualizar el registro con la ruta de la imagen
+            $propuesta->update(['propuesta_pdf' => $imagePath]);
+        }
+        return response()->json($propuesta);
     }
 
     public function show($id)
     {
-        $residuo = Cotizacion::findOrFail($id);
+        $residuo = Cotizacion::with('propuestasEconomicas')->findOrFail($id);
         return response()->json($residuo);
     }
 
@@ -113,5 +125,45 @@ class PropuestaController extends Controller
         $residuo = Cotizacion::findOrFail($id);
         $residuo->delete();
         return response()->json(['message' => 'Residuo eliminado con éxito']);
+    }
+
+    public function sendPropuesta(Request $request)
+    {
+        // Valida el correo electrónico
+        $request->validate([
+            'correo' => 'required|email',
+            'cotizacion_id' => 'required|exists:cotizaciones,id',
+        ]);
+
+        $cotizacion = Cotizacion::with('propuestasEconomicas')->findOrFail($request->cotizacion_id);
+        $propuesta = $cotizacion->propuestasEconomicas->first();
+
+        $data = [
+            'cotizacion_numero' => $cotizacion->cotizacion_numero,
+            'empresa_compania' => $cotizacion->empresa_compania,
+            'contacto' => $cotizacion->contacto,
+            'planta' => $cotizacion->planta_instalacion,
+            'tipo_documento' => $propuesta->tipo_doc,
+            'condiciones_pago' => $propuesta->condicion_pago,
+            'moneda' => $propuesta->moneda,
+            'tipo_cambio' => $propuesta->tipo_cambio,
+            'fecha_emision' => $propuesta->fecha_emision,
+            'igv' => $propuesta->igv,
+            'servicio_cotizar' => $cotizacion->servicio_cotizar,
+            'detalle_servicio' => $cotizacion->detalle_servicio,
+            'costo_unitario' => $propuesta->costo_unitario,
+            'igv_total' => $propuesta->costo_total - $propuesta->costo_unitario,
+            'costo_total' => $propuesta->costo_total,
+            'pdf_link' => env('APP_URL') . '/storage/' . $propuesta->propuesta_pdf,
+        ];
+
+        // Enviar el correo
+        Mail::to($request->correo)->send(new PropuestaMail($data));
+
+        $cotizacion = Cotizacion::find($request->cotizacion_id);
+        $cotizacion->estado = 2;
+        $cotizacion->save();
+
+        return response()->json(['message' => 'Correo enviado con éxito']);
     }
 }

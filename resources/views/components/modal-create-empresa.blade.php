@@ -55,9 +55,11 @@
                                     <div class="mb-3 form-group col-md-4">
                                         <label for="dni" class="form-label">Ruc</label>
                                         <div class="input-group">
-                                            <input type="text" class="form-control" id="ruc_empresa"
+                                            <input type="text" class="form-control documento" id="ruc_empresa"
                                                 name="ruc_empresa" required>
-                                            <button class="btn btn-primary mt-2y" type="button" id="search-btn">
+                                            <button class="btn btn-primary mt-2y search-btn" type="button"
+                                                data-tipo="ruc" data-razon="razon_social_empresa"
+                                                data-dirreccion="direccion_empresa">
                                                 <i class="bi bi-search"></i>
                                             </button>
                                         </div>
@@ -65,7 +67,7 @@
                                     <div class="form-group col-md-4">
                                         <label for="fecha_fin_contrato">Razón Social</label>
                                         <input type="text" class="form-control" id="razon_social_empresa"
-                                            name="razon_social_empresa">
+                                            name="razon_social_empresa" readonly>
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="fecha_fin_contrato">Dirección</label>
@@ -74,7 +76,7 @@
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="fecha_fin_contrato">Correo</label>
-                                        <input type="text" class="form-control" id="correo_empresa"
+                                        <input type="email" class="form-control" id="correo_empresa"
                                             name="correo_empresa">
                                     </div>
                                     <div class="form-group col-md-4">
@@ -90,10 +92,11 @@
                                     <div class="mb-3 form-group col-md-4">
                                         <label for="dni" class="form-label">DNI / C.E.</label>
                                         <div class="input-group">
-                                            <input type="text" class="form-control" id="dni_empresa"
+                                            <input type="text" class="form-control documento" id="dni_empresa"
                                                 name="dni_empresa" required>
-                                            <button class="btn btn-primary mt-2y search-btn" type="button" id="search-btn"
-                                                >
+                                            <button class="btn btn-primary mt-2y search-btn" type="button"
+                                                id="search-btn" data-tipo="dni" data-razon="nombres_empresa"
+                                                data-dirreccion="">
                                                 <i class="bi bi-search"></i>
                                             </button>
                                         </div>
@@ -101,7 +104,7 @@
                                     <div class="mb-3 form-group col-md-4">
                                         <label for="dni" class="form-label">Nombres y Apellidos</label>
                                         <input type="text" class="form-control" id="nombres_empresa"
-                                            name="nombres_empresa" required>
+                                            name="nombres_empresa" required readonly>
                                     </div>
                                 </div>
                             </div>
@@ -173,13 +176,20 @@
                                     </div>
                                     <div class="mb-3 form-group col-md-4">
                                         <label for="dni" class="form-label">DNI / C.E.</label>
-                                        <input type="text" class="form-control" id="dni_planta" name="dni_planta"
-                                            required>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control documento" id="dni_planta"
+                                                name="dni_planta" required>
+                                            <button class="btn btn-primary mt-2y search-btn" type="button"
+                                                id="search-btn" data-tipo="dni" data-razon="nombres_planta"
+                                                data-dirreccion="">
+                                                <i class="bi bi-search"></i>
+                                            </button>
+                                        </div>
                                     </div>
                                     <div class="mb-3 form-group col-md-4">
                                         <label for="dni" class="form-label">Datos del Responsable</label>
                                         <input type="text" class="form-control" id="nombres_planta"
-                                            name="nombres_planta" required>
+                                            name="nombres_planta" required readonly>
                                     </div>
                                     <div class="mb-3 form-group col-md-4">
                                         <label for="dni" class="form-label">Cargo</label>
@@ -241,16 +251,24 @@
                                         <h5>Rersponsable del Área
                                         </h5>
                                     </div>
+                                    <div class="mb-3 form-group col-md-4">
+                                        <label for="dni" class="form-label">DNI / C.E.</label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control documento" id="dni_area"
+                                                name="dni_area" required>
+                                            <button class="btn btn-primary mt-2y search-btn" type="button"
+                                                id="search-btn" data-tipo="dni" data-razon="responsable_area"
+                                                data-dirreccion="">
+                                                <i class="bi bi-search"></i>
+                                            </button>
+                                        </div>
+                                    </div>
                                     <div class="form-group col-md-4">
-                                        <label for="anios_experencia">DNI / CE</label>
-                                        <input type="number" class="form-control" id="dni_area" name="dni_area">
-                                    </div>
-                                    <div class="form-group col-md-2">
                                         <label for="anios_cargo">Datos del Responsable</label>
-                                        <input type="number" class="form-control" id="responsable_area"
-                                            name="anios_cargo">
+                                        <input type="text" class="form-control" id="responsable_area"
+                                            name="responsable_area">
                                     </div>
-                                    <div class="form-group col-md-2">
+                                    <div class="form-group col-md-4">
                                         <label for="anios_cargo">Cargo</label>
                                         <input type="number" class="form-control" id="cargo_area"
                                             name="cargo_area">

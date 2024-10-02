@@ -14,6 +14,7 @@ class Material extends Model
     public $timestamps = false;
     protected $fillable = [
         'nombre',
+        'descripcion',
     ];
 
     // Relación con DetalleResiduo

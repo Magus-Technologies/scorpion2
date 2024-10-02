@@ -1,10 +1,11 @@
 <?php
 
-use App\Http\Controllers\ApiReniecController;
+use App\Http\Controllers\ApiDocumentosController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AuxiliaresController;
 use App\Http\Controllers\BoletaController;
 use App\Http\Controllers\CargosController;
+use App\Http\Controllers\CargosEmpresaController;
 use App\Http\Controllers\CodigoBasileaController;
 use App\Http\Controllers\ControlesController;
 use App\Http\Controllers\CotizacionesController;
@@ -44,7 +45,8 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::post('/get/distrito', [DistritoController::class, 'getdistrito'])->name('distrito.get');
 
     Route::get('/boleta-pago', [BoletaController::class, 'generatePDF'])->name('boleta.generate');
-    Route::post('/api-reniec/dni', [ApiReniecController::class, 'getDni'])->name('apireniec.dni');
+    Route::post('/api/documento/dni', [ApiDocumentosController::class, 'getDni'])->name('apidocumento.dni');
+    Route::post('/api/documento/ruc', [ApiDocumentosController::class, 'getRuc'])->name('apidocumento.ruc');
 
     Route::get('/recoleccion', [RecoleccionController::class, 'index'])->name('recoleccion.index');
 
@@ -55,6 +57,7 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::resource('codigos-basilea', CodigoBasileaController::class);
     Route::resource('empresa', EmpresaController::class);
     Route::resource('cargos', CargosController::class);
+    Route::resource('cargos-empresa', CargosEmpresaController::class);
     Route::resource('vehiculos', VehiculoController::class);
     Route::resource('cotizaciones', CotizacionesController::class);
     Route::resource('propuesta', PropuestaController::class);
@@ -93,6 +96,12 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::post('cargos/getOne', [CargosController::class, 'getOne'])->name('cargos.getOne');
     Route::post('cargos/updateOne', [CargosController::class, 'updateOne'])->name('cargos.updateOne');
 
+    Route::get('cargos/empresa/get/all', [CargosController::class, 'showAll'])->name('cargos-empresa.showAll');
+    Route::post('cargos/empresa/delete', [CargosController::class, 'delete'])->name('cargos-empresa.delete');
+    Route::post('cargos/empresa/getOne', [CargosController::class, 'getOne'])->name('cargos-empresa.getOne');
+    Route::post('cargos/empresa/updateOne', [CargosController::class, 'updateOne'])->name('cargos-empresa.updateOne');
+
+    Route::get('vehiculos/get/one', [VehiculoController::class, 'getOne'])->name('vehiculos.getOne');
     Route::get('vehiculos/get/all', [VehiculoController::class, 'showAll'])->name('vehiculos.showAll');
     Route::get('vehiculos/documents/{id}', [VehiculoController::class, 'documents'])->name('vehiculos.documents');
     Route::delete('vehiculos/delete/{id}', [VehiculoController::class, 'delete'])->name('vehiculos.delete');
@@ -117,4 +126,9 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('/cotizaciones', [CotizacionesController::class, 'index'])->name('cotizaciones.index');
     Route::get('/cotizaciones/get/all', [CotizacionesController::class, 'getAll'])->name('cotizaciones.getAll');
     Route::get('/cotizaciones/get/codigo/cotizacion', [CotizacionesController::class, 'getCodigoCotizacion'])->name('cotizaciones.getCodigoCotizacion');
+    Route::put('/cotizaciones/update/estado', [CotizacionesController::class, 'updateEstado'])->name('cotizaciones.updateEstado');
+
+    Route::get('/propuesta/get/cotizacion/{id}', [PropuestaController::class, 'getCotizacion'])->name('propuesta.getCotizacion');
+    Route::get('/propuesta/get/all', [PropuestaController::class, 'getAll'])->name('propuesta.getAll');
+    Route::post('/send-propuesta', [PropuestaController::class, 'sendPropuesta'])->name('sendPropuesta');
 });

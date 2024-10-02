@@ -21,8 +21,17 @@ class PuntoAcopioController extends Controller
     public function store(Request $request)
     {
         try {
-            // Crear el nuevo registro sin la imagen primero
-            $puntoAcopio = PuntoAcopio::create($request->except('image'));
+            // Crear el nuevo registro, incluyendo los días de la semana
+            $puntoAcopio = PuntoAcopio::create([
+                'lun' => $request->input('lun', 0),
+                'mar' => $request->input('mar', 0),
+                'mie' => $request->input('mie', 0),
+                'jue' => $request->input('jue', 0),
+                'vie' => $request->input('vie', 0),
+                'sab' => $request->input('sab', 0),
+                'dom' => $request->input('dom', 0),
+                // Otros campos del formulario
+            ]);
 
             // Verificar si se ha subido una imagen
             if ($request->hasFile('image')) {

@@ -46,11 +46,11 @@
                                                 <td>{{ $residuo->estado }}</td>
                                                 <td>{{ $residuo->unidad->nombre }}</td>
                                                 <td>
-                                                    <button class="btn action-btn editResiduoBtn" data-bs-toggle="tooltip" title="Editar"
-                                                        data-id="{{ $residuo->id }}"><i
+                                                    <button class="btn action-btn editResiduoBtn" data-bs-toggle="tooltip"
+                                                        title="Editar" data-id="{{ $residuo->id }}"><i
                                                             class="bi bi-pencil-square"></i></button>
-                                                    <button class="btn action-btn deleteResiduoBtn" data-bs-toggle="tooltip" title="Borrar"
-                                                        data-id="{{ $residuo->id }}"><i
+                                                    <button class="btn action-btn deleteResiduoBtn" data-bs-toggle="tooltip"
+                                                        title="Borrar" data-id="{{ $residuo->id }}"><i
                                                             class="bi bi-trash-fill"></i></button>
                                                 </td>
                                             </tr>
@@ -385,11 +385,12 @@
                         $('#por_valorizacion').val(residuo.por_valorizacion);
                         $('#estado').val(residuo.estado);
                         $('#codigo_basilea').val(residuo.codigo_basilea);
-                        $('#sub_cod_basilea').val(residuo.sub_cod_basilea);
                         $('#um').val(residuo.um);
                         $('#descripcion').val(residuo.descripcion);
                         $('#created_at').val(residuo.created_at);
                         $('#updated_at').val(residuo.updated_at);
+
+                        cargarSubCodigos(residuo.codigo_basilea, residuo.sub_cod_basilea);
 
                         $('#residuoModalLabel').text('Editar Residuo');
                         $('#residuoModal').modal('show');
@@ -400,6 +401,34 @@
                     }
                 });
             });
+
+            function cargarSubCodigos(codigoBasilea, subCodSeleccionado) {
+                // Primero, busca los subcódigos
+                $.ajax({
+                    url: '{{ env('APP_URL') }}/codigos-basilea/' + codigoBasilea + '/subcodigos',
+                    type: 'GET',
+                    success: function(data) {
+                        let subCodigoSelect = $('#sub_cod_basilea');
+                        subCodigoSelect.empty(); // Limpiar las opciones anteriores
+
+                        // Añadir nueva opción predeterminada
+                        subCodigoSelect.append('<option value="">Selecciona un subcódigo</option>');
+
+                        // Rellenar el select con los subcódigos recibidos
+                        $.each(data, function(key, subcodigo) {
+                            subCodigoSelect.append('<option value="' + subcodigo.id + '">' +
+                                subcodigo.sub_codigo + '</option>');
+                        });
+
+                        // Seleccionar el subcódigo correspondiente, si existe
+                        subCodigoSelect.val(subCodSeleccionado);
+                    },
+                    error: function() {
+                        // Manejo de errores
+                        alert('Error al obtener los subcódigos');
+                    }
+                });
+            }
 
             // Eliminar residuo
             $('.deleteResiduoBtn').on('click', function() {

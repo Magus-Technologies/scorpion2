@@ -118,28 +118,78 @@
                         </ul>
                     </div>
                 </li>
-                <li class="nav-item">
-                    <a href="{{ route('empleados.index') }}">
-                        <i class="bi bi-truck"></i>
-                        <p>Crear Empleado</p>
+                <li class="nav-item submenu">
+                    <a data-bs-toggle="collapse" href="#config" class="" aria-expanded="true">
+                        <i class="bi bi-gear-fill"></i>
+                        <p>Configuración</p>
+                        <span class="caret"></span>
                     </a>
-                </li>
-                <li class="nav-item">
-                    <a href="{{ route('empresa.index') }}">
-                        <i class="bi bi-truck"></i>
-                        <p>Crear Empresa</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="{{ route('vehiculos.index') }}">
-                        <i class="bi bi-truck"></i>
-                        <p>Vehiculos</p>
-                    </a>
+                    <div class="collapse" id="config" style="">
+                        <ul class="nav nav-collapse">
+                            <li class="submenu">
+                                <a data-bs-toggle="collapse" href="#subnav1" class="collapsed" aria-expanded="false">
+                                    <span class="sub-item"><i class="bi bi-archive-fill"></i> Accesos</span>
+                                    <span class="caret"></span>
+                                </a>
+                                <div class="collapse" id="subnav1" style="">
+                                    <ul class="nav nav-collapse subnav">
+                                    </ul>
+                                </div>
+                            </li>
+                            <li class="submenu">
+                                <a data-bs-toggle="collapse" href="#subnav2" class="collapsed" aria-expanded="false">
+                                    <span class="sub-item"><i class="bi bi-archive-fill"></i> Estructura</span>
+                                    <span class="caret"></span>
+                                </a>
+                                <div class="collapse" id="subnav2" style="">
+                                    <ul class="nav nav-collapse subnav">
+                                        <li class="nav-item">
+                                            <a href="{{ route('empleados.index') }}">
+                                                <span class="sub-item"><i class="bi bi-person-fill-add"></i>
+                                                    <p>Crear Empleado</p>
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a href="{{ route('empresa.index') }}">
+                                                <span class="sub-item"><i class="bi bi-person-lines-fill"></i>
+                                                    <p>Crear Empresa</p>
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a href="{{ route('vehiculos.index') }}">
+                                                <span class="sub-item"><i class="bi bi-car-front-fill"></i>
+                                                    <p>Vehiculos</p>
+                                                </span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li class="submenu">
+                                <a data-bs-toggle="collapse" href="#subnav3" class="collapsed" aria-expanded="false">
+                                    <span class="sub-item"><i class="bi bi-archive-fill"></i> Procesos</span>
+                                    <span class="caret"></span>
+                                </a>
+                                <div class="collapse" id="subnav3" style="">
+                                    <ul class="nav nav-collapse subnav">
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
                 </li>
                 <li class="nav-item">
                     <a href="{{ route('cotizaciones.index') }}">
-                        <i class="bi bi-truck"></i>
+                        <i class="bi bi-clipboard-minus-fill"></i>
                         <p>Cotizaciones</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ route('propuesta.index') }}">
+                        <i class="bi bi-clipboard2-pulse-fill"></i>
+                        <p>Propuesta Económica</p>
                     </a>
                 </li>
             </ul>
