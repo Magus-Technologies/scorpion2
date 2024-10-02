@@ -162,7 +162,7 @@
         $('#filtro').change(function() {
             // Obtener el texto del option seleccionado
             var selectedText = $(this).find("option:selected").text();
-
+            $('#filtroAdd').val($(this).val());
             // Actualizar el título de la tarjeta
             $('.card-title').html(selectedText);
             tabla.ajax.reload();
