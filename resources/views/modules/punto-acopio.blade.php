@@ -37,7 +37,7 @@
                                     <tbody id="puntosAcopioTable">
                                         @foreach ($puntosAcopio as $punto)
                                             <tr data-id="{{ $punto->id }}">
-                                                <td>{{ $punto->nombre }}</td>
+                                                <td>{{ $punto->codigo }}</td>
                                                 <td>{{ $punto->descripcion }}</td>
                                                 <td>{{ $punto->area }}</td>
                                                 <td>{{ $punto->detalles_residuos_count }}</td>
