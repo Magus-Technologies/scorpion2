@@ -5,7 +5,7 @@
         <div class="page-inner">
             <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
                 <div>
-                    <h3 class="fw-bold mb-3">Puntos de Acopio</h3>
+                    <h3 class="fw-bold mb-3">PUNTOS DE ACOPIO</h3>
                 </div>
             </div>
             <div class="row">
@@ -15,7 +15,10 @@
                             <div class="card-head-row">
                                 <div class="card-title">Listado de Puntos de Acopio</div>
                                 <div class="card-tools">
-                                    <button id="addPuntoAcopioBtn" class="btn btn-primary">Agregar Punto de Acopio</button>
+                                    <a class="btn btn-primary" href="{{ route('dashboard') }}">
+                                        Retornar
+                                    </a>
+                                    <button id="addPuntoAcopioBtn" class="btn btn-primary">Agregar</button>
                                 </div>
                             </div>
                         </div>
@@ -40,15 +43,20 @@
                                                 <td>{{ $punto->detalles_residuos_count }}</td>
                                                 <td>
                                                     <button data-bs-toggle="tooltip" title="Editar"
-                                                        class="btn btn-warning editPuntoAcopioBtn"><i
+                                                        class="btn action-btn editPuntoAcopioBtn"><i
                                                             class="bi bi-pencil-square"></i></button>
+                                                    <button data-bs-toggle="tooltip" title="Eliminar"
+                                                        class="btn action-btn deletePuntoAcopioBtn"><i
+                                                            class="bi bi-trash-fill"></i></button>
                                                     <button data-bs-toggle="tooltip" title="Lista de Residuos"
-                                                        class="btn btn-primary listResiduosBtn"
+                                                        class="btn action-btn listResiduosBtn"
                                                         data-item="{{ $punto->id }}"><i
                                                             class="bi bi-list-task"></i></button>
-                                                    <button data-bs-toggle="tooltip" title="Eliminar"
-                                                        class="btn btn-danger deletePuntoAcopioBtn"><i
-                                                            class="bi bi-trash-fill"></i></button>
+                                                    <button type="button" class="btn action-btn generate-qr"
+                                                        data-id='{{ $punto->id }}' data-bs-toggle="tooltip"
+                                                        title="Código Qr">
+                                                        <i class="bi bi-qr-code"></i>
+                                                    </button>
                                                 </td>
                                             </tr>
                                         @endforeach
@@ -70,106 +78,210 @@
                     <h5 class="modal-title">Punto de Acopio</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body">
-                    <form id="puntoAcopioForm">
+                <form id="puntoAcopioForm" enctype="multipart/form-data">
+                    @csrf
+                    <div class="modal-body">
                         <input type="hidden" id="puntoAcopioId">
-                        <div class="form-group">
-                            <label for="nombre">Nombre</label>
-                            <input type="text" class="form-control" id="nombre" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="area">Área</label>
-                            <div class="input-group">
-                                <select name="area" id="area" class="form-control">
-                                    @foreach ($areas as $area)
-                                        <option value="{{ $area->nombre }}">{{ $area->nombre }}</option>
-                                    @endforeach
-                                </select>
-                                <button type="button" class="btn btn-secondary addTipoRegistro" data-id="Area"
-                                    data-tipo='area'>
-                                    +
-                                </button>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="descripcion">Descripción</label>
-                            <input type="text" class="form-control" id="descripcion" required>
-                        </div>
-                        <span>Condiciones del Punto de Acopio</span>
-                        <hr>
-                        <div class="row">
-                            <div class="form-group col-md-6">
-                                <label for="techo" class="form-label">Techo:</label>
-                                <select name="techo" id="techo" class="form-control">
-                                    @foreach ($condicionesContenedor as $condicion)
-                                        <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label for="puerta" class="form-label">Puerta:</label>
-                                <select name="puerta" id="puerta" class="form-control">
-                                    @foreach ($condicionesContenedor as $condicion)
-                                        <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
+                        <div class="card-body">
+                            <ul class="nav nav-tabs nav-line nav-color-secondary" id="line-tab" role="tablist">
+                                <li class="nav-item submenu" role="presentation">
+                                    <a class="nav-link active" id="line-home-tab" data-bs-toggle="pill" href="#line-home"
+                                        role="tab" aria-controls="pills-home" aria-selected="true">INFORMACIÓN
+                                        GENERAL</a>
+                                </li>
+                                <li class="nav-item submenu" role="presentation">
+                                    <a class="nav-link" id="line-profile-tab" data-bs-toggle="pill" href="#line-profile"
+                                        role="tab" aria-controls="pills-profile" aria-selected="false"
+                                        tabindex="-1">INFRAESTRUCTURA</a>
+                                </li>
+                            </ul>
+                            <div class="tab-content mt-3 mb-3" id="line-tabContent">
+                                <div class="tab-pane fade active show" id="line-home" role="tabpanel"
+                                    aria-labelledby="line-home-tab">
+                                    <div class="row">
+                                        <div class="form-group col-md-6">
+                                            <label for="codigo">Código</label>
+                                            <input type="text" class="form-control" id="codigo" name="codigo"
+                                                required>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label for="descripcion">Descripción</label>
+                                            <input type="text" class="form-control" id="descripcion"
+                                                name="descripcion" required>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="form-group col-md-6">
+                                            <label for="lat">Coordenadas de ubicación:</label>
+                                            <input type="text" name="lat" class="form-control" id="lat"
+                                                required>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label for="lon"></label>
+                                            <input type="text" name="lon" class="form-control" id="lon"
+                                                required>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="form-group col-md-6">
+                                            <label for="area">Área</label>
+                                            <div class="input-group">
+                                                <select name="area" id="area" name="area"
+                                                    class="form-control">
+                                                    @foreach ($areas as $area)
+                                                        <option value="{{ $area->nombre }}">{{ $area->nombre }}</option>
+                                                    @endforeach
+                                                </select>
+                                                <button type="button" class="btn btn-secondary addTipoRegistro"
+                                                    data-id="Area" data-tipo='area'>
+                                                    +
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label for="foto">Fotografía:</label>
+                                            <input type="file" class="form-control" id="image" name="image"
+                                                accept="image/*" onchange="previewImage(event)">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="form-group col-md-6">
+                                            <label for="frecuencia">Frecuencia de recolección</label>
+                                            <select name="frecuencia" id="frecuencia" class="form-control" required>
+                                                <option value="Diario">Diario</option>
+                                                <option value="Interdiario">Interdiario</option>
+                                                <option value="Semanal">Semanal</option>
+                                                <option value="Quincenal">Quincenal</option>
+                                                <option value="Mensual">Mensual</option>
+                                                <option value="Trimestral">Trimestral</option>
+                                                <option value="Semestral">Semestral</option>
+                                                <option value="Anual">Anual</option>
+                                                <option value="Otros">Otros</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6 d-flex justify-content-center">
+                                            <img id="image_preview" src="#" alt="Vista previa de imagen"
+                                                style="display:none; max-width:80px;">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="form-group col-md-2">
+                                            <label for="Lun">Lun</label>
+                                            <input class="form-control" type="text" name="lun" id="lun">
+                                        </div>
+                                        <div class="form-group col-md-2">
+                                            <label for="Mar">Mar</label>
+                                            <input class="form-control" type="text" name="mar" id="mar">
+                                        </div>
+                                        <div class="form-group col-md-2">
+                                            <label for="Mie">Mie</label>
+                                            <input class="form-control" type="text" name="mie" id="mie">
+                                        </div>
+                                        <div class="form-group col-md-2">
+                                            <label for="Jue">Jue</label>
+                                            <input class="form-control" type="text" name="jue" id="jue">
+                                        </div>
+                                        <div class="form-group col-md-2">
+                                            <label for="Vie">Vie</label>
+                                            <input class="form-control" type="text" name="vie" id="vie">
+                                        </div>
+                                        <div class="form-group col-md-2">
+                                            <label for="Sáb">Sáb</label>
+                                            <input class="form-control" type="text" name="sab" id="sab">
+                                        </div>
+                                        <div class="form-group col-md-2">
+                                            <label for="Dom">Dom</label>
+                                            <input class="form-control" type="text" name="dom" id="Dom">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="line-profile" role="tabpanel"
+                                    aria-labelledby="line-profile-tab">
+                                    <div class="row">
+                                        <div class="form-group col-md-6">
+                                            <label for="techo" class="form-label">Techo:</label>
+                                            <select name="techo" id="techo" class="form-control">
+                                                @foreach ($condicionesContenedor as $condicion)
+                                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label for="puerta" class="form-label">Puerta:</label>
+                                            <select name="puerta" id="puerta" class="form-control">
+                                                @foreach ($condicionesContenedor as $condicion)
+                                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
 
-                            <div class="form-group col-md-6">
-                                <label for="rejas_cerco" class="form-label">Rejas/cerco</label>
-                                <select name="rejas_cerco" id="rejas_cerco" class="form-control">
-                                    @foreach ($condicionesContenedor as $condicion)
-                                        <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label for="seguros" class="form-label">Seguros</label>
-                                <select name="seguros" id="seguros" class="form-control">
-                                    @foreach ($condicionesContenedor as $condicion)
-                                        <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label for="rampa_base" class="form-label">Rampa/Base</label>
-                                <select name="rampa_base" id="rampa_base" class="form-control">
-                                    @foreach ($condicionesContenedor as $condicion)
-                                        <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label for="bandejas" class="form-label">Bandejas</label>
-                                <select name="bandejas" id="bandejas" class="form-control">
-                                    @foreach ($condicionesContenedor as $condicion)
-                                        <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label for="panel_cartillas" class="form-label">Panel/Cartillas</label>
-                                <select name="panel_cartillas" id="panel_cartillas" class="form-control">
-                                    @foreach ($condicionesContenedor as $condicion)
-                                        <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label for="senalitica" class="form-label">Señalética</label>
-                                <select name="senalitica" id="senalitica" class="form-control">
-                                    @foreach ($condicionesContenedor as $condicion)
-                                        <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
-                                    @endforeach
-                                </select>
+                                        <div class="form-group col-md-6">
+                                            <label for="rejas_cerco" class="form-label">Rejas/cerco</label>
+                                            <select name="rejas_cerco" id="rejas_cerco" class="form-control">
+                                                @foreach ($condicionesContenedor as $condicion)
+                                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label for="seguros" class="form-label">Seguros</label>
+                                            <select name="seguros" id="seguros" class="form-control">
+                                                @foreach ($condicionesContenedor as $condicion)
+                                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label for="rampa_base" class="form-label">Rampa/Base</label>
+                                            <select name="rampa_base" id="rampa_base" class="form-control">
+                                                @foreach ($condicionesContenedor as $condicion)
+                                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label for="bandejas" class="form-label">Bandejas</label>
+                                            <select name="bandejas" id="bandejas" class="form-control">
+                                                @foreach ($condicionesContenedor as $condicion)
+                                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label for="panel_cartillas" class="form-label">Panel/Cartillas</label>
+                                            <select name="panel_cartillas" id="panel_cartillas" class="form-control">
+                                                @foreach ($condicionesContenedor as $condicion)
+                                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label for="senalitica" class="form-label">Señalética</label>
+                                            <select name="senalitica" id="senalitica" class="form-control">
+                                                @foreach ($condicionesContenedor as $condicion)
+                                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                            <button type="submit" class="btn btn-primary">Guardar</button>
-                        </div>
-                    </form>
-                </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
@@ -335,6 +447,23 @@
         </div>
     </div>
 
+    <div class="modal fade" id="qr-modal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Punto de Acopio Qr</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" style="display: flex; justify-content: center;">
+                    <img id="qr-code" src="" alt="Código QR" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <!-- DataTables CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css">
@@ -397,6 +526,11 @@
             // Save Punto Acopio
             $('#puntoAcopioForm').on('submit', function(e) {
                 e.preventDefault();
+
+                // Crear el FormData del formulario
+                let formData = new FormData(this);
+
+                // Obtener el ID para determinar si es crear o actualizar
                 let id = $('#puntoAcopioId').val();
                 let url = id ? `{{ env('APP_URL') }}/puntos-acopio/${id}` :
                     '{{ env('APP_URL') }}/puntos-acopio';
@@ -405,20 +539,9 @@
                 $.ajax({
                     url: url,
                     type: type,
-                    data: {
-                        nombre: $('#nombre').val(),
-                        descripcion: $('#descripcion').val(),
-                        area: $('#area').val(),
-                        techo: $('#techo').val(),
-                        puerta: $('#puerta').val(),
-                        rejas_cerco: $('#rejas_cerco').val(),
-                        seguros: $('#seguros').val(),
-                        rampa_base: $('#rampa_base').val(),
-                        bandejas: $('#bandejas').val(),
-                        panel_cartillas: $('#panel_cartillas').val(),
-                        senalitica: $('#senalitica').val(),
-                        _token: token,
-                    },
+                    data: formData,
+                    processData: false, // No procesar los datos como una cadena de consulta
+                    contentType: false, // Dejar que el navegador determine el tipo de contenido
                     success: function(response) {
                         Swal.fire({
                             title: 'Éxito',
@@ -449,9 +572,22 @@
                 let id = $(this).closest('tr').data('id');
                 $.get(`{{ env('APP_URL') }}/puntos-acopio/${id}`, function(data) {
                     $('#puntoAcopioId').val(id);
+
+                    // Asignar valores a los campos, excluyendo el campo de imagen
                     $.each(data, function(i, v) {
-                        $('#' + i).val(v);
+                        // Excluir el campo de archivo (image)
+                        if (i !== 'image') {
+                            $('#' + i).val(v);
+                        }
                     });
+
+                    // Mostrar la imagen cargada en una etiqueta <img> (puedes añadir este elemento en el HTML)
+                    if (data.image) {
+                        $('#image_preview').attr('src',
+                            `{{ env('APP_URL') }}/storage/${data.image}`);
+                        $('#image_preview').show();
+                    }
+
                     $('#puntoAcopioModal').modal('show');
                 });
             });
@@ -741,5 +877,23 @@
 
             });
         });
+
+        $(document).on('click', '.generate-qr', function() {
+            var id = $(this).data('id');
+
+            // Establecer la URL del QR generado desde Laravel
+            $('#qr-code').attr('src', '{{ env('APP_URL') }}/generate-qr/' + id);
+            $('#qr-modal').modal('show');
+        });
+
+        function previewImage(event) {
+            var reader = new FileReader();
+            reader.onload = function() {
+                var output = document.getElementById('image_preview');
+                output.src = reader.result;
+                output.style.display = 'block';
+            };
+            reader.readAsDataURL(event.target.files[0]);
+        }
     </script>
 @endsection

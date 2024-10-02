@@ -1,0 +1,117 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Cotizacion;
+use Illuminate\Http\Request;
+
+class PropuestaController extends Controller
+{
+    public function index()
+    {
+        return view('modules.cotizacion.propuesta');
+    }
+
+    public function getAll(Request $request)
+    {
+        $query = Cotizacion::query();
+
+        // Filtros según los parámetros del request
+        if ($request->empresa) {
+            $query->where('empresa_compania', $request->empresa);
+        }
+
+        if ($request->estado) {
+            $query->where('estado', $request->estado);
+        }
+
+        // Verificar si el rango de fechas está presente y tiene el formato esperado
+        if ($request->fecha_range) {
+            $fechas = explode(' to ', $request->fecha_range);
+
+            // Verificar que se hayan pasado dos fechas
+            if (count($fechas) === 2) {
+                try {
+                    $startDate = \Carbon\Carbon::createFromFormat('d/m/Y', trim($fechas[0]))->startOfDay();
+                    $endDate = \Carbon\Carbon::createFromFormat('d/m/Y', trim($fechas[1]))->endOfDay();
+                    $query->whereBetween('created_at', [$startDate, $endDate]);
+                } catch (\Exception $e) {
+                    return response()->json(['error' => 'Formato de fecha inválido'], 400);
+                }
+            } else {
+                try {
+                    $singleDate = \Carbon\Carbon::createFromFormat('d/m/Y', trim($fechas[0]))->startOfDay();
+                    $query->whereDate('created_at', $singleDate);
+                } catch (\Exception $e) {
+                    return response()->json(['error' => 'Formato de fecha inválido'], 400);
+                }
+            }
+        }
+
+        // Obtener las cotizaciones
+        $cotizaciones = $query->get();
+
+        // Formatear las cotizaciones
+        $cotizaciones = $cotizaciones->map(function ($cotizacion) {
+            // Convertir a array y agregar fecha_creada
+            $cotizacionArray = $cotizacion->toArray();
+            $cotizacionArray['fecha_creada'] = $cotizacion->created_at->format('d/m/Y');
+            return $cotizacionArray;
+        });
+
+        return response()->json($cotizaciones);
+    }
+
+    public function getCodigoCotizacion()
+    {
+        // Obtener la última cotización
+        $lastCotizacion = Cotizacion::orderBy('id', 'desc')->first();
+
+        // Inicializar el número de la cotización
+        $nextNumber = 1; // Por defecto es 1
+
+        // Si existe una cotización anterior, extraemos el número
+        if ($lastCotizacion) {
+            // Usar una expresión regular para obtener el número antes del guion
+            preg_match('/(\d+)-/', $lastCotizacion->cotizacion_numero, $matches);
+
+            // Si se encontró un número, incrementamos
+            if (isset($matches[1])) {
+                $nextNumber = intval($matches[1]) + 1;
+            }
+        }
+
+        // Obtener el año actual
+        $currentYear = date('Y');
+
+        // Formatear el código en el formato deseado
+        return response()->json(str_pad($nextNumber, 3, '0', STR_PAD_LEFT) . '-' . $currentYear);
+    }
+
+
+    public function store(Request $request)
+    {
+        $residuo = Cotizacion::create($request->all());
+        return response()->json($residuo);
+    }
+
+    public function show($id)
+    {
+        $residuo = Cotizacion::findOrFail($id);
+        return response()->json($residuo);
+    }
+
+    public function update(Request $request, $id)
+    {
+        $residuo = Cotizacion::findOrFail($id);
+        $residuo->update($request->all());
+        return response()->json($residuo);
+    }
+
+    public function destroy($id)
+    {
+        $residuo = Cotizacion::findOrFail($id);
+        $residuo->delete();
+        return response()->json(['message' => 'Residuo eliminado con éxito']);
+    }
+}

@@ -13,7 +13,7 @@ class PuntoAcopio extends Model
     protected $primaryKey = 'id';
     public $timestamps = false;
     protected $fillable = [
-        'nombre',
+        'codigo',
         'descripcion',
         'area',
         'techo',
@@ -24,6 +24,17 @@ class PuntoAcopio extends Model
         'bandejas',
         'panel_cartillas',
         'senalitica',
+        'lat',
+        'lon',
+        'frecuencia',
+        'image',
+        'lun',
+        'mar',
+        'mie',
+        'jue',
+        'vie',
+        'sab',
+        'dom',
     ];
 
     // Define the relationship with DetalleResiduo through PuntoAcopioResiduo

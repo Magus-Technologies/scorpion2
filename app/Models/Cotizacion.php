@@ -11,11 +11,9 @@ class Cotizacion extends Model
 
     protected $table = 'cotizaciones';
 
-    // En tu modelo Cotizacion
     protected $casts = [
         'created_at' => 'datetime',
     ];
-
 
     protected $fillable = [
         'cotizacion_numero',
@@ -30,4 +28,10 @@ class Cotizacion extends Model
         'asignar_tarea_a',
         'estado',
     ];
+
+    // Relación con PropuestaEconomica
+    public function propuestasEconomicas()
+    {
+        return $this->hasMany(PropuestaEconomica::class, 'id_cotizacion');
+    }
 }

@@ -16,6 +16,7 @@ use App\Http\Controllers\EmpleadoController;
 use App\Http\Controllers\EmpresaController;
 use App\Http\Controllers\GenerateQr;
 use App\Http\Controllers\PeligroController;
+use App\Http\Controllers\PropuestaController;
 use App\Http\Controllers\ProvinciaController;
 use App\Http\Controllers\PuntoAcopioController;
 use App\Http\Controllers\RecoleccionController;
@@ -56,6 +57,7 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::resource('cargos', CargosController::class);
     Route::resource('vehiculos', VehiculoController::class);
     Route::resource('cotizaciones', CotizacionesController::class);
+    Route::resource('propuesta', PropuestaController::class);
 
     Route::get('/controles', [ControlesController::class, 'index'])->name('controles.index');
     Route::get('/controles/getAll', [ControlesController::class, 'getAll'])->name('controles.getAll');

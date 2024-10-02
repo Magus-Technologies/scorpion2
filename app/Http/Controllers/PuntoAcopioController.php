@@ -21,8 +21,19 @@ class PuntoAcopioController extends Controller
     public function store(Request $request)
     {
         try {
-            // Crear el nuevo registro
-            $puntoAcopio = PuntoAcopio::create($request->all());
+            // Crear el nuevo registro sin la imagen primero
+            $puntoAcopio = PuntoAcopio::create($request->except('image'));
+
+            // Verificar si se ha subido una imagen
+            if ($request->hasFile('image')) {
+                // Guardar la imagen en la carpeta 'puntos_acopio' dentro del disco 'custom_public'
+                $imagePath = $request->file('image')->store('puntos_acopio', 'custom_public');
+
+                // Actualizar el registro con la ruta de la imagen
+                $puntoAcopio->update(['image' => $imagePath]);
+            }
+
+            // Devolver la respuesta JSON con el registro creado
             return response()->json($puntoAcopio);
         } catch (\Illuminate\Database\QueryException $e) {
             // Manejar errores de base de datos
@@ -33,7 +44,7 @@ class PuntoAcopioController extends Controller
             }
         } catch (\Exception $e) {
             // Manejar otros errores
-            return response()->json(['error' => 'Error al procesar la solicitud.'], 500);
+            return response()->json(['error' => 'Error al procesar la solicitud.' . $e], 500);
         }
     }
 
