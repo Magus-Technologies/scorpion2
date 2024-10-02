@@ -137,7 +137,8 @@
                                 </div>
                             </li>
                             <li class="submenu">
-                                <a data-bs-toggle="collapse" href="#subnav2" class="collapsed" aria-expanded="false">
+                                <a data-bs-toggle="collapse" href="#subnav2" class="collapsed"
+                                    aria-expanded="false">
                                     <span class="sub-item"><i class="bi bi-archive-fill"></i> Estructura</span>
                                     <span class="caret"></span>
                                 </a>
@@ -158,9 +159,23 @@
                                             </a>
                                         </li>
                                         <li class="nav-item">
+                                            <a href="{{ route('areas.index') }}">
+                                                <span class="sub-item"><i class="bi bi-pin-map-fill"></i>
+                                                    <p>Áreas</p>
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
                                             <a href="{{ route('cargos.index') }}">
-                                                <span class="sub-item"><i class="bi bi-person-lines-fill"></i>
+                                                <span class="sub-item"><i class="bi bi-list-columns-reverse"></i>
                                                     <p>Cargos</p>
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a href="{{ route('ubicacion-geografica.index') }}">
+                                                <span class="sub-item"><i class="bi bi-geo-alt"></i>
+                                                    <p>Ubicación Geografíca</p>
                                                 </span>
                                             </a>
                                         </li>
@@ -175,7 +190,8 @@
                                 </div>
                             </li>
                             <li class="submenu">
-                                <a data-bs-toggle="collapse" href="#subnav3" class="collapsed" aria-expanded="false">
+                                <a data-bs-toggle="collapse" href="#subnav3" class="collapsed"
+                                    aria-expanded="false">
                                     <span class="sub-item"><i class="bi bi-archive-fill"></i> Procesos</span>
                                     <span class="caret"></span>
                                 </a>

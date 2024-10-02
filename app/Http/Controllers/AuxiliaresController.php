@@ -9,7 +9,7 @@ class AuxiliaresController extends Controller
 {
     public function index()
     {
-        return view('modules.auxiliares');
+        return view('modules.recoleccion-residuos.auxiliares');
     }
 
     public function getAll(Request $request)

@@ -20,7 +20,7 @@ class VehiculoController extends Controller
         $condiciones = Condicion::all();
         $combustibles = Combustible::all();
 
-        return view('modules.vehiculos', compact('marcasCarro', 'categorias', 'carrocerias', 'condiciones', 'combustibles'));
+        return view('modules.estructura.vehiculos', compact('marcasCarro', 'categorias', 'carrocerias', 'condiciones', 'combustibles'));
     }
 
     public function store(Request $request)

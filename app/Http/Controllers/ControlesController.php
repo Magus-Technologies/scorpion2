@@ -9,7 +9,7 @@ class ControlesController extends Controller
 {
     public function index()
     {
-        return view('modules.controles');
+        return view('modules.orden-trabajo.controles');
     }
 
     public function getAll()

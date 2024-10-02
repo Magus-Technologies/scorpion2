@@ -21,7 +21,7 @@ class ResiduoController extends Controller
         $valoraciones = ValoracionResiduo::all();
         $estados = EstadoResiduo::all();
 
-        return view('modules.residuos', compact('residuos', 'medidas', 'tipoResiduo', 'peligrosidades', 'valoraciones', 'estados'));
+        return view('modules.recoleccion-residuos.residuos', compact('residuos', 'medidas', 'tipoResiduo', 'peligrosidades', 'valoraciones', 'estados'));
     }
 
     public function store(Request $request)

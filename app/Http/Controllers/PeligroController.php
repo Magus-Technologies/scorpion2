@@ -9,7 +9,7 @@ class PeligroController extends Controller
 {
     public function index()
     {
-        return view('modules.peligros');
+        return view('modules.orden-trabajo.peligros');
     }
 
     public function getAll()

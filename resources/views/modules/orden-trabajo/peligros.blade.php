@@ -5,7 +5,7 @@
         <div class="page-inner">
             <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
                 <div>
-                    <h3 class="fw-bold mb-3">Categorías</h3>
+                    <h3 class="fw-bold mb-3">PELIGROS</h3>
                 </div>
             </div>
             <div class="row">
@@ -13,9 +13,14 @@
                     <div class="card card-round">
                         <div class="card-header">
                             <div class="card-head-row">
-                                <div class="card-title">Listado de cargos</div>
-                                <div class="card-tools" style="display: flex;">
-                                    <button id="addBtn" class="btn btn-primary">Agregar</button>
+                                <div class="card-title">Listado de Peligros</div>
+                                <div class="card-tools">
+                                    <a class="btn btn-primary" href="{{ route('dashboard') }}">
+                                        Retornar
+                                    </a>
+                                    <button class="btn btn-primary" id="agregarModal">
+                                        Agregar
+                                    </button>
                                 </div>
                             </div>
                         </div>
@@ -24,9 +29,9 @@
                                 <table class="table" id="table">
                                     <thead>
                                         <tr>
-                                            <th class="emcabezado">Nombre</th>
+                                            <th class="emcabezado">ID</th>
                                             <th class="emcabezado">Tipo</th>
-                                            <th class="emcabezado">Descripción</th>
+                                            <th class="emcabezado">Nombre</th>
                                             <th class="emcabezado">Acciones</th>
                                         </tr>
                                     </thead>
@@ -51,10 +56,21 @@
                 <form id="createForm">
                     @csrf
                     <div class="modal-body">
-                        <input type="text" id="filtroAdd" value="" hidden>
                         <div class="mb-3">
                             <label for="nombre" class="form-label">Nombre</label>
                             <input type="text" class="form-control" id="nombre" name="nombre" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Tipo</label>
+                            <select name="tipo" id="tipo" class="form-control">
+                                <option value="Seguridad">Seguridad</option>
+                                <option value="Salud">Salud</option>
+                                <option value="Medio Ambiente">Medio Ambiente</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="descripcion" class="form-label">Descripcion</label>
+                            <textarea class="form-control" id="descripcion" name="descripcion"></textarea>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -76,11 +92,22 @@
                 <form id="updateForm">
                     @csrf
                     <div class="modal-body">
-                        <input type="text" id="idModel" value="" hidden>
-                        <input type="text" id="model" value="" hidden>
+                        <input type="text" name="idModel" id="idModel" hidden>
                         <div class="mb-3">
                             <label for="nombre" class="form-label">Nombre</label>
                             <input type="text" class="form-control" id="nombreU" name="nombre" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Tipo</label>
+                            <select name="tipo" id="tipoU" class="form-control">
+                                <option value="Seguridad">Seguridad</option>
+                                <option value="Salud">Salud</option>
+                                <option value="Medio Ambiente">Medio Ambiente</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="descripcion" class="form-label">Descripcion</label>
+                            <textarea class="form-control" id="descripcionU" name="descripcion"></textarea>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -105,7 +132,7 @@
         var tabla = $('.table').DataTable({
             responsive: false,
             "ajax": {
-                "url": '{{ route('cargos.showAll') }}',
+                "url": '{{ route('peligros.getAll') }}',
                 "dataSrc": ""
             },
             "order": [
@@ -114,18 +141,23 @@
             "language": {
                 "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
             },
-            "columns": [
+            "columns": [{
+                    "data": "id"
+                },
                 {
-                    "data": "nombre"
+                    "data": "tipo"
+                },
+                {
+                    "data": "nombre",
                 },
                 {
                     "data": null,
                     "render": function(data, type, row) {
-                        return ` <button type="button" class="btn btn-secondary edit-btn" data-id='${row.id}'>
+                        return ` <button type="button" class="btn action-btn edit-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Editar">
                             <i class="bi bi-pencil-square" style="color: white;"></i>
                     </button>
-                    <button type="button" class="btn btn-danger delete"
-                            data-id='${row.id}'>
+                    <button type="button" class="btn action-btn delete"
+                            data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                             <i class="bi bi-trash3-fill" style="color: white;"></i>
                     </button>`;
                     },
@@ -134,21 +166,21 @@
 
         });
 
-
-
-        $(document).on('click', '#addBtn', function(e) {
-            let filtro = $('#filtroAdd').val();
+        $('#agregarModal').click(function() {
+            $('#createForm')[0].reset();
             $('#createModal').modal('show');
-        });
+        })
 
         $('#createForm').on('submit', function(e) {
             e.preventDefault();
             $.ajax({
-                url: '{{ route('cargos.store') }}',
+                url: '{{ route('peligros.store') }}',
                 type: 'POST',
                 data: {
                     _token: token,
                     nombre: $('#nombre').val(),
+                    tipo: $('#tipo').val(),
+                    descripcion: $('#descripcion').val(),
                 },
                 success: function(response) {
                     $('#createModal').modal('hide');
@@ -163,15 +195,15 @@
 
         $(document).on('click', '.edit-btn', function(e) {
             let id = $(this).data('id');
-            let filtro = $('#filtro').val();
-            $.post("{{ route('cargos.getOne') }}", {
+            $.post("{{ route('peligros.getOne') }}", {
                     _token: token,
-                    id: id,
+                    id: id
                 },
                 function(data, textStatus, jqXHR) {
                     $('#idModel').val(id);
-                    $('#model').val(filtro);
                     $('#nombreU').val(data.nombre);
+                    $('#tipoU').val(data.tipo);
+                    $('#descripcionU').val(data.descripcion);
                     $('#updateModal').modal('show');
                 },
             );
@@ -191,7 +223,7 @@
             }).then((result) => {
                 if (result.isConfirmed) {
                     $.ajax({
-                        url: '{{ route('cargos.delete') }}',
+                        url: '{{ route('peligros.delete') }}',
                         type: 'POST',
                         data: {
                             _token: token,
@@ -213,12 +245,14 @@
         $('#updateForm').on('submit', function(e) {
             e.preventDefault();
             $.ajax({
-                url: '{{ route('cargos.updateOne') }}',
+                url: '{{ route('peligros.update') }}',
                 type: 'POST',
                 data: {
                     _token: token,
-                    id: $('#idModel').val(),
+                    idModel: $('#idModel').val(),
                     nombre: $('#nombreU').val(),
+                    tipo: $('#tipoU').val(),
+                    descripcion: $('#descripcionU').val(),
                 },
                 success: function(response) {
                     $('#updateModal').modal('hide');

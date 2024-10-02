@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ApiDocumentosController;
+use App\Http\Controllers\AreaController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AuxiliaresController;
 use App\Http\Controllers\BoletaController;
@@ -23,6 +24,7 @@ use App\Http\Controllers\PuntoAcopioController;
 use App\Http\Controllers\RecoleccionController;
 use App\Http\Controllers\ResiduoController;
 use App\Http\Controllers\RiesgoController;
+use App\Http\Controllers\UbicacionGreograficaController;
 use App\Http\Controllers\VehiculoController;
 use Illuminate\Support\Facades\Route;
 
@@ -57,6 +59,7 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::resource('codigos-basilea', CodigoBasileaController::class);
     Route::resource('empresa', EmpresaController::class);
     Route::resource('cargos', CargosController::class);
+    Route::resource('areas', AreaController::class);
     Route::resource('vehiculos', VehiculoController::class);
     Route::resource('cotizaciones', CotizacionesController::class);
     Route::resource('propuesta', PropuestaController::class);
@@ -97,10 +100,10 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::post('cargos/getOne', [CargosController::class, 'getOne'])->name('cargos.getOne');
     Route::post('cargos/updateOne', [CargosController::class, 'updateOne'])->name('cargos.updateOne');
 
-    Route::get('cargos/empresa/get/all', [CargosController::class, 'showAll'])->name('cargos-empresa.showAll');
-    Route::post('cargos/empresa/delete', [CargosController::class, 'delete'])->name('cargos-empresa.delete');
-    Route::post('cargos/empresa/getOne', [CargosController::class, 'getOne'])->name('cargos-empresa.getOne');
-    Route::post('cargos/empresa/updateOne', [CargosController::class, 'updateOne'])->name('cargos-empresa.updateOne');
+    Route::get('areas/get/all', [AreaController::class, 'showAll'])->name('areas.showAll');
+    Route::post('areas/delete', [AreaController::class, 'delete'])->name('areas.delete');
+    Route::post('areas/getOne', [AreaController::class, 'getOne'])->name('areas.getOne');
+    Route::post('areas/updateOne', [AreaController::class, 'updateOne'])->name('areas.updateOne');
 
     Route::get('vehiculos/get/one', [VehiculoController::class, 'getOne'])->name('vehiculos.getOne');
     Route::get('vehiculos/get/all', [VehiculoController::class, 'showAll'])->name('vehiculos.showAll');
@@ -132,4 +135,7 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('/propuesta/get/cotizacion/{id}', [PropuestaController::class, 'getCotizacion'])->name('propuesta.getCotizacion');
     Route::get('/propuesta/get/all', [PropuestaController::class, 'getAll'])->name('propuesta.getAll');
     Route::post('/send-propuesta', [PropuestaController::class, 'sendPropuesta'])->name('sendPropuesta');
+    
+    Route::get('/ubicacion/geografica', [UbicacionGreograficaController::class, 'index'])->name('ubicacion-geografica.index');
+    Route::get('/ubicacion/geografica/showAll', [UbicacionGreograficaController::class, 'showAll'])->name('ubicacion-geografica.showAll');
 });

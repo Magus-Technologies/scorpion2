@@ -5,7 +5,7 @@
         <div class="page-inner">
             <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
                 <div>
-                    <h3 class="fw-bold mb-3">Riesgos</h3>
+                    <h3 class="fw-bold mb-3">CARGOS</h3>
                 </div>
             </div>
             <div class="row">
@@ -13,12 +13,12 @@
                     <div class="card card-round">
                         <div class="card-header">
                             <div class="card-head-row">
-                                <div class="card-title">Listado de Riesgos</div>
-                                <div class="card-tools">
-                                    <button class="btn btn-label-success btn-round btn-sm me-2" data-bs-toggle="modal"
-                                        data-bs-target="#createModal">
-                                        Agregar
-                                    </button>
+                                <div class="card-title">Listado de Cargos</div>
+                                <div class="card-tools" style="display: flex;">
+                                    <a class="btn btn-primary" href="{{route('dashboard')}}">
+                                        Retornar
+                                    </a>
+                                    <button id="addBtn" class="btn btn-primary">Agregar</button>
                                 </div>
                             </div>
                         </div>
@@ -27,9 +27,9 @@
                                 <table class="table" id="table">
                                     <thead>
                                         <tr>
-                                            <th class="emcabezado">ID</th>
-                                            <th class="emcabezado">Tipo</th>
                                             <th class="emcabezado">Nombre</th>
+                                            <th class="emcabezado">Tipo</th>
+                                            <th class="emcabezado">Descripción</th>
                                             <th class="emcabezado">Acciones</th>
                                         </tr>
                                     </thead>
@@ -54,20 +54,22 @@
                 <form id="createForm">
                     @csrf
                     <div class="modal-body">
+                        <input type="text" id="filtroAdd" value="" hidden>
                         <div class="mb-3">
                             <label for="nombre" class="form-label">Nombre</label>
                             <input type="text" class="form-control" id="nombre" name="nombre" required>
                         </div>
                         <div class="mb-3">
-                            <label for="nombre" class="form-label">Tipo</label>
-                            <select name="tipo" id="tipo" class="form-control">
-                                <option value="RIESGOS AMBIENTALES">RIESGOS AMBIENTALES</option>
-                                <option value="RIESGOS EN SST">RIESGOS EN SST</option>
+                            <label for="tipo" class="form-label">Tipo</label>
+                            <select class="form-control" id="tipo_cargo" name="tipo_cargo" required>
+                                @foreach ($tiposCago as $tipoCago)
+                                    <option value="{{$tipoCago->nombre}}">{{$tipoCago->nombre}}</option>
+                                @endforeach
                             </select>
                         </div>
                         <div class="mb-3">
-                            <label for="descripcion" class="form-label">Descripcion</label>
-                            <textarea class="form-control" id="descripcion" name="descripcion"></textarea>
+                            <label for="descripcion" class="form-label">Descripción</label>
+                            <input type="text" class="form-control" id="descripcion" name="descripcion">
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -89,21 +91,23 @@
                 <form id="updateForm">
                     @csrf
                     <div class="modal-body">
-                        <input type="text" name="idModel" id="idModel" hidden>
+                        <input type="text" id="idModel" value="" hidden>
+                        <input type="text" id="model" value="" hidden>
                         <div class="mb-3">
                             <label for="nombre" class="form-label">Nombre</label>
                             <input type="text" class="form-control" id="nombreU" name="nombre" required>
                         </div>
                         <div class="mb-3">
-                            <label for="nombre" class="form-label">Tipo</label>
-                            <select name="tipo" id="tipoU" class="form-control">
-                                <option value="RIESGOS AMBIENTALES">RIESGOS AMBIENTALES</option>
-                                <option value="RIESGOS EN SST">RIESGOS EN SST</option>
+                            <label for="tipo" class="form-label">Tipo</label>
+                            <select class="form-control" id="tipo_cargoU" name="tipo_cargo" required>
+                                @foreach ($tiposCago as $tipoCago)
+                                    <option value="{{$tipoCago->nombre}}">{{$tipoCago->nombre}}</option>
+                                @endforeach
                             </select>
                         </div>
                         <div class="mb-3">
-                            <label for="descripcion" class="form-label">Descripcion</label>
-                            <textarea class="form-control" id="descripcionU" name="descripcion"></textarea>
+                            <label for="descripcion" class="form-label">Descripción</label>
+                            <input type="text" class="form-control" id="descripcionU" name="descripcion">
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -128,7 +132,7 @@
         var tabla = $('.table').DataTable({
             responsive: false,
             "ajax": {
-                "url": '{{ route('riesgos.getAll') }}',
+                "url": '{{ route('cargos.showAll') }}',
                 "dataSrc": ""
             },
             "order": [
@@ -137,23 +141,24 @@
             "language": {
                 "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
             },
-            "columns": [{
-                    "data": "id"
+            "columns": [
+                {
+                    "data": "nombre"
                 },
                 {
-                    "data": "tipo"
+                    "data": "tipo_cargo"
                 },
                 {
-                    "data": "nombre",
+                    "data": "descripcion"
                 },
                 {
                     "data": null,
                     "render": function(data, type, row) {
-                        return ` <button type="button" class="btn btn-secondary edit-btn" data-id='${row.id}'>
+                        return ` <button type="button" class="btn action-btn edit-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Editar">
                             <i class="bi bi-pencil-square" style="color: white;"></i>
                     </button>
-                    <button type="button" class="btn btn-danger delete"
-                            data-id='${row.id}'>
+                    <button type="button" class="btn action-btn delete"
+                            data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                             <i class="bi bi-trash3-fill" style="color: white;"></i>
                     </button>`;
                     },
@@ -162,15 +167,22 @@
 
         });
 
+
+
+        $(document).on('click', '#addBtn', function(e) {
+            let filtro = $('#filtroAdd').val();
+            $('#createModal').modal('show');
+        });
+
         $('#createForm').on('submit', function(e) {
             e.preventDefault();
             $.ajax({
-                url: '{{ route('riesgos.store') }}',
+                url: '{{ route('cargos.store') }}',
                 type: 'POST',
                 data: {
                     _token: token,
                     nombre: $('#nombre').val(),
-                    tipo: $('#tipo').val(),
+                    tipo_cargo: $('#tipo_cargo').val(),
                     descripcion: $('#descripcion').val(),
                 },
                 success: function(response) {
@@ -186,15 +198,15 @@
 
         $(document).on('click', '.edit-btn', function(e) {
             let id = $(this).data('id');
-            $.post("{{ route('riesgos.getOne') }}", {
+            let filtro = $('#filtro').val();
+            $.post("{{ route('cargos.getOne') }}", {
                     _token: token,
-                    id: id
+                    id: id,
                 },
                 function(data, textStatus, jqXHR) {
                     $('#idModel').val(id);
+                    $('#model').val(filtro);
                     $('#nombreU').val(data.nombre);
-                    $('#tipoU').val(data.tipo);
-                    $('#descripcionU').val(data.descripcion);
                     $('#updateModal').modal('show');
                 },
             );
@@ -214,7 +226,7 @@
             }).then((result) => {
                 if (result.isConfirmed) {
                     $.ajax({
-                        url: '{{ route('riesgos.delete') }}',
+                        url: '{{ route('cargos.delete') }}',
                         type: 'POST',
                         data: {
                             _token: token,
@@ -236,13 +248,13 @@
         $('#updateForm').on('submit', function(e) {
             e.preventDefault();
             $.ajax({
-                url: '{{ route('riesgos.update') }}',
+                url: '{{ route('cargos.updateOne') }}',
                 type: 'POST',
                 data: {
                     _token: token,
-                    idModel: $('#idModel').val(),
+                    id: $('#idModel').val(),
                     nombre: $('#nombreU').val(),
-                    tipo: $('#tipoU').val(),
+                    tipo_cargo: $('#tipo_cargoU').val(),
                     descripcion: $('#descripcionU').val(),
                 },
                 success: function(response) {

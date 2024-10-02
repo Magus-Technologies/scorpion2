@@ -10,7 +10,7 @@ class CodigoBasileaController extends Controller
 {
     public function index()
     {
-        return view('modules.codigo-basilea');
+        return view('modules.recoleccion-residuos.codigo-basilea');
     }
 
     public function store(Request $request)

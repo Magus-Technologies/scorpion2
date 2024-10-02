@@ -9,7 +9,7 @@ class RiesgoController extends Controller
 {
     public function index()
     {
-        return view('modules.riesgos');
+        return view('modules.orden-trabajo.riesgos');
     }
 
     public function getAll()

@@ -5,7 +5,7 @@
         <div class="page-inner">
             <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
                 <div>
-                    <h3 class="fw-bold mb-3">Peligros</h3>
+                    <h3 class="fw-bold mb-3">RIESGOS</h3>
                 </div>
             </div>
             <div class="row">
@@ -13,10 +13,12 @@
                     <div class="card card-round">
                         <div class="card-header">
                             <div class="card-head-row">
-                                <div class="card-title">Listado de Peligros</div>
+                                <div class="card-title">Listado de Riesgos</div>
                                 <div class="card-tools">
-                                    <button class="btn btn-label-success btn-round btn-sm me-2" data-bs-toggle="modal"
-                                        data-bs-target="#createModal">
+                                    <a class="btn btn-primary" href="{{ route('dashboard') }}">
+                                        Retornar
+                                    </a>
+                                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createModal">
                                         Agregar
                                     </button>
                                 </div>
@@ -61,9 +63,8 @@
                         <div class="mb-3">
                             <label for="nombre" class="form-label">Tipo</label>
                             <select name="tipo" id="tipo" class="form-control">
-                                <option value="Seguridad">Seguridad</option>
-                                <option value="Salud">Salud</option>
-                                <option value="Medio Ambiente">Medio Ambiente</option>
+                                <option value="RIESGOS AMBIENTALES">RIESGOS AMBIENTALES</option>
+                                <option value="RIESGOS EN SST">RIESGOS EN SST</option>
                             </select>
                         </div>
                         <div class="mb-3">
@@ -98,9 +99,8 @@
                         <div class="mb-3">
                             <label for="nombre" class="form-label">Tipo</label>
                             <select name="tipo" id="tipoU" class="form-control">
-                                <option value="Seguridad">Seguridad</option>
-                                <option value="Salud">Salud</option>
-                                <option value="Medio Ambiente">Medio Ambiente</option>
+                                <option value="RIESGOS AMBIENTALES">RIESGOS AMBIENTALES</option>
+                                <option value="RIESGOS EN SST">RIESGOS EN SST</option>
                             </select>
                         </div>
                         <div class="mb-3">
@@ -130,7 +130,7 @@
         var tabla = $('.table').DataTable({
             responsive: false,
             "ajax": {
-                "url": '{{ route('peligros.getAll') }}',
+                "url": '{{ route('riesgos.getAll') }}',
                 "dataSrc": ""
             },
             "order": [
@@ -151,10 +151,10 @@
                 {
                     "data": null,
                     "render": function(data, type, row) {
-                        return ` <button type="button" class="btn btn-secondary edit-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Editar">
+                        return ` <button type="button" class="btn action-btn edit-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Editar">
                             <i class="bi bi-pencil-square" style="color: white;"></i>
                     </button>
-                    <button type="button" class="btn btn-danger delete"
+                    <button type="button" class="btn action-btn delete"
                             data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                             <i class="bi bi-trash3-fill" style="color: white;"></i>
                     </button>`;
@@ -167,7 +167,7 @@
         $('#createForm').on('submit', function(e) {
             e.preventDefault();
             $.ajax({
-                url: '{{ route('peligros.store') }}',
+                url: '{{ route('riesgos.store') }}',
                 type: 'POST',
                 data: {
                     _token: token,
@@ -188,7 +188,7 @@
 
         $(document).on('click', '.edit-btn', function(e) {
             let id = $(this).data('id');
-            $.post("{{ route('peligros.getOne') }}", {
+            $.post("{{ route('riesgos.getOne') }}", {
                     _token: token,
                     id: id
                 },
@@ -216,7 +216,7 @@
             }).then((result) => {
                 if (result.isConfirmed) {
                     $.ajax({
-                        url: '{{ route('peligros.delete') }}',
+                        url: '{{ route('riesgos.delete') }}',
                         type: 'POST',
                         data: {
                             _token: token,
@@ -238,7 +238,7 @@
         $('#updateForm').on('submit', function(e) {
             e.preventDefault();
             $.ajax({
-                url: '{{ route('peligros.update') }}',
+                url: '{{ route('riesgos.update') }}',
                 type: 'POST',
                 data: {
                     _token: token,

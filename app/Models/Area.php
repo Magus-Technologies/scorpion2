@@ -10,5 +10,5 @@ class Area extends Model
     use HasFactory;
     protected $table = 'areas';
     public $timestamps = false;
-    protected $fillable = ['nombre', 'descripcion'];
+    protected $fillable = ['nombre', 'descripcion', 'tipo'];
 }

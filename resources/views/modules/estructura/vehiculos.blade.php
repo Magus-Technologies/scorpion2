@@ -31,6 +31,9 @@
                             <div class="card-head-row">
                                 <div class="card-title">Listado de Vehiculos</div>
                                 <div class="card-tools" style="display: flex;">
+                                    <a class="btn btn-primary" href="{{ route('dashboard') }}">
+                                        Retornar
+                                    </a>
                                     <button id="addBtn" class="btn btn-primary">Agregar</button>
                                 </div>
                             </div>

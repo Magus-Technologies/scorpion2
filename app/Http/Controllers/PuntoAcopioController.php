@@ -15,7 +15,7 @@ class PuntoAcopioController extends Controller
         $puntosAcopio = PuntoAcopio::withCount('detallesResiduos')->get();
         $areas = Area::all();
         $condicionesContenedor = CondicionContenedor::all();
-        return view('modules.punto-acopio', compact('puntosAcopio', 'areas', 'condicionesContenedor'));
+        return view('modules.recoleccion-residuos.punto-acopio', compact('puntosAcopio', 'areas', 'condicionesContenedor'));
     }
 
     public function store(Request $request)

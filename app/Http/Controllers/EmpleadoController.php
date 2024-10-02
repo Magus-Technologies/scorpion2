@@ -45,7 +45,7 @@ class EmpleadoController extends Controller
         $jornadas = Jornada::all();
         $pensiones = Pension::all();
 
-        return view('modules.empleado', compact('tiposSangre', 'grados', 'tallasRopa', 'tallasZapato', 'departamentos', 'empresas', 'sedes', 'empleadores', 'cargos', 'motivosCese', 'serviciosBasico', 'condicionesVivienda', 'parentescos', 'estadosCivil', 'jornadas', 'pensiones'));
+        return view('modules.estructura.empleado', compact('tiposSangre', 'grados', 'tallasRopa', 'tallasZapato', 'departamentos', 'empresas', 'sedes', 'empleadores', 'cargos', 'motivosCese', 'serviciosBasico', 'condicionesVivienda', 'parentescos', 'estadosCivil', 'jornadas', 'pensiones'));
     }
 
     public function show()

@@ -8,6 +8,6 @@ class RecoleccionController extends Controller
 {
     public function index()
     {
-        return view('modules.recoleccion');
+        return view('modules.recoleccion-residuos.recoleccion');
     }
 }

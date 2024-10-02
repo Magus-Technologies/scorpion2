@@ -15,7 +15,10 @@
                             <div class="card-head-row">
                                 <div class="card-title">Listado de controles</div>
                                 <div class="card-tools">
-                                    <button class="btn btn-label-success btn-round btn-sm me-2" data-bs-toggle="modal"
+                                    <a class="btn btn-primary" href="{{ route('dashboard') }}">
+                                        Retornar
+                                    </a>
+                                    <button class="btn btn-primary" data-bs-toggle="modal"
                                         data-bs-target="#createModal">
                                         Agregar
                                     </button>
@@ -155,11 +158,11 @@
                 {
                     "data": null,
                     "render": function(data, type, row) {
-                        return ` <button type="button" class="btn btn-secondary edit-btn" data-id='${row.id}'>
+                        return ` <button type="button" class="btn action-btn edit-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Editar">
                             <i class="bi bi-pencil-square" style="color: white;"></i>
                     </button>
-                    <button type="button" class="btn btn-danger delete"
-                            data-id='${row.id}'>
+                    <button type="button" class="btn action-btn delete"
+                            data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                             <i class="bi bi-trash3-fill" style="color: white;"></i>
                     </button>`;
                     },

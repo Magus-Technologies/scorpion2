@@ -3,13 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cargo;
+use App\Models\TipoCargo;
 use Illuminate\Http\Request;
 
 class CargosController extends Controller
 {
     public function index()
     {
-        return view('modules.cargos');
+        $tiposCago = TipoCargo::all();
+        return view('modules.estructura.cargos', compact('tiposCago'));
     }
 
     public function showAll()
