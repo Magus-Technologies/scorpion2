@@ -14,5 +14,7 @@ class Cargo extends Model
     public $timestamps = false;
     protected $fillable = [
         'nombre',
+        'tipo_cargo',
+        'descripcion',
     ];
 }

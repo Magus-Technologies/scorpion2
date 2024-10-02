@@ -57,10 +57,11 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::resource('codigos-basilea', CodigoBasileaController::class);
     Route::resource('empresa', EmpresaController::class);
     Route::resource('cargos', CargosController::class);
-    Route::resource('cargos-empresa', CargosEmpresaController::class);
     Route::resource('vehiculos', VehiculoController::class);
     Route::resource('cotizaciones', CotizacionesController::class);
     Route::resource('propuesta', PropuestaController::class);
+
+    Route::post('/puntos-acopio/{id}', [PuntoAcopioController::class, 'update']);
 
     Route::get('/controles', [ControlesController::class, 'index'])->name('controles.index');
     Route::get('/controles/getAll', [ControlesController::class, 'getAll'])->name('controles.getAll');

@@ -146,14 +146,21 @@
                                         <li class="nav-item">
                                             <a href="{{ route('empleados.index') }}">
                                                 <span class="sub-item"><i class="bi bi-person-fill-add"></i>
-                                                    <p>Crear Empleado</p>
+                                                    <p>Empleado</p>
                                                 </span>
                                             </a>
                                         </li>
                                         <li class="nav-item">
                                             <a href="{{ route('empresa.index') }}">
                                                 <span class="sub-item"><i class="bi bi-person-lines-fill"></i>
-                                                    <p>Crear Empresa</p>
+                                                    <p>Empresa</p>
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a href="{{ route('cargos.index') }}">
+                                                <span class="sub-item"><i class="bi bi-person-lines-fill"></i>
+                                                    <p>Cargos</p>
                                                 </span>
                                             </a>
                                         </li>

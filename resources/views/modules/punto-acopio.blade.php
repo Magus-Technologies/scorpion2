@@ -502,7 +502,7 @@
 
     <script>
         let token = "{{ csrf_token() }}";
-
+        let csrfToken = '{{ csrf_token() }}';
         $(document).ready(function() {
             $('.table').DataTable();
             $('[data-bs-toggle="tooltip"]').tooltip();
@@ -558,12 +558,13 @@
 
                 // Crear el FormData del formulario
                 let formData = new FormData(this);
+                formData.append('_token', csrfToken); // Agregar el token CSRF
 
                 // Obtener el ID para determinar si es crear o actualizar
                 let id = $('#puntoAcopioId').val();
                 let url = id ? `{{ env('APP_URL') }}/puntos-acopio/${id}` :
                     '{{ env('APP_URL') }}/puntos-acopio';
-                let type = id ? 'PUT' : 'POST';
+                let type = id ? 'POST' : 'POST';
 
                 $.ajax({
                     url: url,
@@ -578,7 +579,7 @@
                             icon: 'success',
                             confirmButtonText: 'OK'
                         }).then(() => {
-                            location.reload();
+                            location.reload(); // Recargar la página
                         });
                     },
                     error: function(xhr) {

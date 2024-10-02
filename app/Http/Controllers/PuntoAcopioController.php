@@ -21,17 +21,8 @@ class PuntoAcopioController extends Controller
     public function store(Request $request)
     {
         try {
-            // Crear el nuevo registro, incluyendo los días de la semana
-            $puntoAcopio = PuntoAcopio::create([
-                'lun' => $request->input('lun', 0),
-                'mar' => $request->input('mar', 0),
-                'mie' => $request->input('mie', 0),
-                'jue' => $request->input('jue', 0),
-                'vie' => $request->input('vie', 0),
-                'sab' => $request->input('sab', 0),
-                'dom' => $request->input('dom', 0),
-                // Otros campos del formulario
-            ]);
+            // Crear el nuevo registro sin la imagen primero
+            $puntoAcopio = PuntoAcopio::create($request->except('image'));
 
             // Verificar si se ha subido una imagen
             if ($request->hasFile('image')) {
@@ -65,7 +56,16 @@ class PuntoAcopioController extends Controller
     public function update(Request $request, $id)
     {
         $puntoAcopio = PuntoAcopio::findOrFail($id);
-        $puntoAcopio->update($request->all());
+
+        $puntoAcopio->update($request->except('image'));
+
+        if ($request->hasFile('image')) {
+            // Guardar la imagen en la carpeta 'puntos_acopio' dentro del disco 'custom_public'
+            $imagePath = $request->file('image')->store('puntos_acopio', 'custom_public');
+
+            // Actualizar el registro con la ruta de la imagen
+            $puntoAcopio->update(['image' => $imagePath]);
+        }
         return response()->json($puntoAcopio);
     }
 
