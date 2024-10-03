@@ -117,7 +117,7 @@
                                                 required>
                                         </div>
                                         <div class="form-group col-md-6">
-                                            <label for="lon"></label>
+                                            <label for="lat">Coordenadas de ubicación:</label>
                                             <input type="text" name="lon" class="form-control" id="lon"
                                                 required>
                                         </div>
@@ -162,65 +162,58 @@
                                         </div>
                                         <div class="form-group col-md-6 d-flex justify-content-center">
                                             <img id="image_preview" src="#" alt="Vista previa de imagen"
-                                                style="display:none; max-width:80px;">
+                                                style="display:none; max-width:120px;">
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="form-check col-md-1">
                                             <label class="form-check-label" for="Lun">
-                                                Lun
+                                                L
                                             </label>
                                             <input class="form-check-input" type="checkbox" value="1"
                                                 name="lun" id="lun">
-                                            <input type="hidden" name="lun" value="0">
                                         </div>
                                         <div class="form-check col-md-1">
                                             <label class="form-check-label" for="mar">
-                                                Mar
+                                                M
                                             </label>
                                             <input class="form-check-input" type="checkbox" value=""
                                                 name="mar" id="mar">
-                                            <input type="hidden" name="mar" value="0">
                                         </div>
                                         <div class="form-check col-md-1">
                                             <label class="form-check-label" for="mie">
-                                                Mie
+                                                M
                                             </label>
                                             <input class="form-check-input" type="checkbox" value=""
                                                 name="mie" id="mie">
-                                            <input type="hidden" name="mie" value="0">
                                         </div>
                                         <div class="form-check col-md-1">
                                             <label class="form-check-label" for="jue">
-                                                Jue
+                                                J
                                             </label>
                                             <input class="form-check-input" type="checkbox" value=""
                                                 name="jue" id="jue">
-                                            <input type="hidden" name="jue" value="0">
                                         </div>
                                         <div class="form-check col-md-1">
                                             <label class="form-check-label" for="vie">
-                                                Vie
+                                                V
                                             </label>
                                             <input class="form-check-input" type="checkbox" value=""
                                                 name="vie" id="vie">
-                                            <input type="hidden" name="vie" value="0">
                                         </div>
                                         <div class="form-check col-md-1">
                                             <label class="form-check-label" for="sab">
-                                                Sáb
+                                                S
                                             </label>
                                             <input class="form-check-input" type="checkbox" value=""
                                                 name="sab" id="sab">
-                                            <input type="hidden" name="sab" value="0">
                                         </div>
-                                        <div class="form-check col-md-2">
+                                        <div class="form-check col-md-1">
                                             <label class="form-check-label" for="dom">
-                                                Dom
+                                                D
                                             </label>
                                             <input class="form-check-input" type="checkbox" value=""
                                                 name="dom" id="dom">
-                                            <input type="hidden" name="dom" value="0">
                                         </div>
                                     </div>
                                 </div>
@@ -560,6 +553,15 @@
                 let formData = new FormData(this);
                 formData.append('_token', csrfToken); // Agregar el token CSRF
 
+                // Asegurar que se envíen los valores correctos de los checkboxes
+                $('#puntoAcopioForm input[type="checkbox"]').each(function() {
+                    if (!this.checked) {
+                        formData.append(this.name, 0); // Si no está marcado, agregar como 0
+                    } else {
+                        formData.append(this.name, 1); // Si está marcado, agregar como 1
+                    }
+                });
+
                 // Obtener el ID para determinar si es crear o actualizar
                 let id = $('#puntoAcopioId').val();
                 let url = id ? `{{ env('APP_URL') }}/puntos-acopio/${id}` :
@@ -575,23 +577,19 @@
                     success: function(response) {
                         Swal.fire({
                             title: 'Éxito',
-                            text: 'Registro guardado con éxito',
+                            text: 'Los datos se guardaron correctamente.',
                             icon: 'success',
                             confirmButtonText: 'OK'
                         }).then(() => {
                             location.reload(); // Recargar la página
                         });
                     },
-                    error: function(xhr) {
-                        let errorMessage = 'Hubo un problema al guardar el registro.';
-                        if (xhr.status === 400) {
-                            errorMessage = xhr.responseJSON.error;
-                        }
+                    error: function(response) {
                         Swal.fire({
                             title: 'Error',
-                            text: errorMessage,
+                            text: 'Ocurrió un error al guardar los datos.',
                             icon: 'error',
-                            confirmButtonText: 'OK'
+                            confirmButtonText: 'Aceptar'
                         });
                     }
                 });
@@ -603,15 +601,28 @@
                 $.get(`{{ env('APP_URL') }}/puntos-acopio/${id}`, function(data) {
                     $('#puntoAcopioId').val(id);
 
-                    // Asignar valores a los campos, excluyendo el campo de imagen
+                    // Asignar valores a los campos, excluyendo el campo de imagen y manejando los checkbox
                     $.each(data, function(i, v) {
                         // Excluir el campo de archivo (image)
                         if (i !== 'image') {
-                            $('#' + i).val(v);
+                            let $element = $('#' + i);
+
+                            // Comprobar si el elemento es un checkbox
+                            if ($element.is(':checkbox')) {
+                                // Marcar o desmarcar el checkbox según el valor (1 o true para marcado)
+                                if (v == 1 || v === true) {
+                                    $element.prop('checked', true);
+                                } else {
+                                    $element.prop('checked', false);
+                                }
+                            } else {
+                                // Para los demás tipos de campos
+                                $element.val(v);
+                            }
                         }
                     });
 
-                    // Mostrar la imagen cargada en una etiqueta <img> (puedes añadir este elemento en el HTML)
+                    // Mostrar la imagen cargada en una etiqueta <img>
                     if (data.image) {
                         $('#image_preview').attr('src',
                             `{{ env('APP_URL') }}/storage/${data.image}`);

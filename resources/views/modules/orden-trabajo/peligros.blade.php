@@ -29,7 +29,6 @@
                                 <table class="table" id="table">
                                     <thead>
                                         <tr>
-                                            <th class="emcabezado">ID</th>
                                             <th class="emcabezado">Tipo</th>
                                             <th class="emcabezado">Nombre</th>
                                             <th class="emcabezado">Acciones</th>
@@ -141,9 +140,7 @@
             "language": {
                 "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
             },
-            "columns": [{
-                    "data": "id"
-                },
+            "columns": [
                 {
                     "data": "tipo"
                 },
