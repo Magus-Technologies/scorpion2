@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Distrito extends Model
 {
     use HasFactory;
+
     protected $table = 'dir_distrito';
     protected $primaryKey = 'dis_id';
     protected $fillable = [
@@ -16,4 +17,14 @@ class Distrito extends Model
         'pro_cod',
         'dep_codigo',
     ];
+
+    public function provincia()
+    {
+        return $this->belongsTo(Provincia::class, 'pro_cod', 'pro_cod');
+    }
+    
+    public function departamento()
+    {
+        return $this->belongsTo(Departamento::class, 'dep_codigo', 'dep_cod');
+    }
 }

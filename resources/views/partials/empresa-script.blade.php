@@ -1,43 +1,27 @@
 @push('empresa-script')
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <!-- DataTables CSS -->
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css">
-    <!-- DataTables JS -->
-    <script src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
     <script>
         let token = "{{ csrf_token() }}";
 
-        var tabla = $('.table').DataTable({
+        var tabla = $('#table').DataTable({
             responsive: false,
             "ajax": {
-                "url": '{{ route('empleados.show') }}',
+                "url": '{{ route('organizacion.getAll') }}',
                 "dataSrc": ""
             },
             "order": [
                 [0, "desc"]
             ],
             "language": {
-                "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
+                "url": "{{ asset('/js/Spanish.json') }}"
             },
             "columns": [{
-                    "data": "dni"
+                    "data": "ruc"
                 },
                 {
-                    "data": "nombre_completo"
+                    "data": "razon_social"
                 },
                 {
-                    "data": "empresa",
-                },
-                {
-                    "data": "sede",
-                },
-                {
-                    "data": "cargo"
-                },
-                {
-                    "data": "status"
+                    "data": "direccion",
                 },
                 {
                     "data": null,
@@ -49,6 +33,8 @@
                                     data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                                     <i class="bi bi-trash3-fill" style="color: white;"></i>
                             </button>
+                            <button data-bs-toggle="tooltip" title="Lista de Empresa" class="btn action-btn listResiduosBtn"
+                                data-item="${row.id}"><i class="bi bi-list-task"></i></button>
                             `;
                     },
                 },
@@ -58,7 +44,7 @@
 
         $('.search-btn').on('click', function() {
             // Obtener el valor del input correspondiente al botón clickeado
-            let documento = $(this).siblings('.documento').val(); // Cambiado a siblings
+            let documento = $(this).siblings('.documento').val();
             let tipo = $(this).data('tipo');
             let razon = $(this).data('razon');
             let dirreccion = $(this).data('dirreccion');
@@ -72,31 +58,17 @@
                 return;
             }
 
-            // Mostrar mensaje de carga con temporizador
+            // Mostrar mensaje de carga sin temporizador
             Swal.fire({
                 title: 'Buscando...',
-                html: 'Por favor, espere <b></b>.',
-                timer: 5000, // Tiempo máximo para la solicitud en milisegundos
-                timerProgressBar: true,
+                html: 'Por favor, espere.',
                 allowOutsideClick: false,
                 didOpen: () => {
-                    Swal.showLoading();
-                    const timer = Swal.getPopup().querySelector("b");
-                    timerInterval = setInterval(() => {
-                        timer.textContent =
-                            `${Math.round(Swal.getTimerLeft() / 1000)} segundos`;
-                    }, 100);
-                },
-                willClose: () => {
-                    clearInterval(timerInterval);
-                }
-            }).then((result) => {
-                if (result.dismiss === Swal.DismissReason.timer) {
-                    console.log("La alerta se cerró por el temporizador.");
+                    Swal.showLoading(); // Mostrar el indicador de carga
                 }
             });
 
-            let ruta = tipo == 'ruc' ? '{{ route('apidocumento.ruc') }}' : '{{ route('apidocumento.dni') }}'
+            let ruta = tipo == 'ruc' ? '{{ route('apidocumento.ruc') }}' : '{{ route('apidocumento.dni') }}';
 
             $.ajax({
                 url: ruta,
@@ -106,14 +78,14 @@
                     documento: documento
                 },
                 success: function(response) {
-                    Swal.close(); // Cerrar la alerta de carga
+                    Swal.close(); // Cerrar el mensaje de carga cuando la solicitud sea exitosa
                     if (response) {
                         if (tipo == 'ruc') {
                             $('#' + razon).val(response.razonSocial);
                             $('#' + dirreccion).val(response.direccion);
                         } else {
-                            datos = response.nombre ? `${response.nombre}` :
-                                `${response.nombres} ${response.apellidoPaterno} ${response.apellidoMaterno}`
+                            let datos = response.nombre ? `${response.nombre}` :
+                                `${response.nombres} ${response.apellidoPaterno} ${response.apellidoMaterno}`;
                             $('#' + razon).val(datos);
                         }
                     } else {
@@ -125,7 +97,7 @@
                     }
                 },
                 error: function(xhr) {
-                    Swal.close(); // Cerrar la alerta de carga
+                    Swal.close(); // Cerrar el mensaje de carga si hay un error
                     console.error('Error:', xhr.responseText);
                     Swal.fire({
                         icon: 'error',
@@ -136,122 +108,62 @@
             });
         });
 
-        $('#fecha_nacimiento').on('input', function() {
-            var fecha_nacimineto = $('#fecha_nacimiento').val();
-            fecha_nacimineto = new Date(fecha_nacimineto)
-            var edad = calcularEdad(fecha_nacimineto);
-            $('#edad').val(edad);
-        });
-        $(document).ready(function() {
-            $('#departamento').change(function() {
-                let dep = $(this).val();
-                $.post("{{ route('provincia.get') }}", {
-                        _token: token,
-                        dep: dep
-                    },
-                    function(data, textStatus, jqXHR) {
-                        let opt = '';
+        $('#formOranizacion').on('submit', function(e) {
+            e.preventDefault();
 
-                        $.each(data, function(i, v) {
-                            opt += `<option value="${v.pro_id}">${v.pro_nombre}</option>`;
-                        });
-                        $('#provincia').html(opt);
-                    },
-                );
-            });
+            let id = $('#id_organizacion').val();
 
-            $('#provincia').change(function() {
-                let prov = $(this).val();
-                $.post("{{ route('distrito.get') }}", {
-                        _token: token,
-                        prov: prov
-                    },
-                    function(data, textStatus, jqXHR) {
-                        let opt = '';
+            let formData = new FormData(this);
+            formData.append('_token', token); // Agregar el token CSRF
 
-                        $.each(data, function(i, v) {
-                            opt += `<option value="${v.dis_id}">${v.dis_nombre}</option>`;
-                        });
-                        $('#distrito').html(opt);
-                    },
-                );
+            let url = id ? `{{ env('APP_URL') }}/organizacion/${id}` :
+                '{{ env('APP_URL') }}/organizacion';
+            let method = id ? 'POST' : 'POST';
+
+            $.ajax({
+                url: url,
+                type: method,
+                data: formData,
+                processData: false, // No procesar los datos como una cadena de consulta
+                contentType: false, // Dejar que el navegador determine el tipo de contenido
+                success: function(response) {
+                    Swal.fire({
+                        title: 'Éxito',
+                        text: 'Registro guardado con éxito',
+                        icon: 'success',
+                        confirmButtonText: 'OK'
+                    }).then(() => {
+                        $('#createOrganizacionModal').modal('hide');
+                        tabla.ajax.reload();
+                    });
+                },
+                error: function(xhr) {
+                    let errorMessage = 'Hubo un problema al guardar el registro.';
+                    if (xhr.status === 400) {
+                        errorMessage = xhr.responseJSON.error;
+                    }
+                    Swal.fire({
+                        title: 'Error',
+                        text: errorMessage,
+                        icon: 'error',
+                        confirmButtonText: 'OK'
+                    });
+                }
             });
         });
 
         $(document).on('click', '.edit-btn', function() {
-            var empleadoId = $(this).data('id');
-
+            var id = $(this).data('id');
             // Realiza una petición AJAX para obtener los datos del empleado
             $.ajax({
-                url: '{{ env('APP_URL') }}/empleados/' + empleadoId + '/edit',
+                url: '{{ env('APP_URL') }}/organizacion/' + id,
                 method: 'GET',
                 success: function(data) {
-                    // Llena el formulario con los datos obtenidos
-                    $.each(data, function(i, v) {
-                        if (i !== 'image' && i !==
-                            'pdf_document') { // Excluir los inputs de archivos
-                            $('#edt-' + i).val(v);
-                        }
-                    });
-
-                    if (data.image) {
-                        $('#edt-image_preview').attr('src', '{{ env('APP_URL') }}/storage/' + data
-                            .image).show();
-                    } else {
-                        $('#edt-image_preview').hide(); // Oculta la imagen si no existe
-                    }
-
-                    // Mostrar el botón para ver el PDF si existe
-                    if (data.pdf_document) {
-                        $('#pdf_document_view').html(
-                            `<a href="{{ env('APP_URL') }}/storage/${data.pdf_document}" target="_blank" class="btn btn-info">Ver PDF</a>`
-                        );
-                    } else {
-                        $('#pdf_document_view').html(''); // Elimina el botón si no hay PDF
-                    }
-
-                    // Manejar la selección de departamento, provincia y distrito
-                    $('#edt-departamento').val(data.departamento).trigger('change');
-
-                    // Esperar a que las opciones de provincia se carguen antes de seleccionar la provincia
-                    $.post("{{ route('provincia.get') }}", {
-                            _token: token,
-                            dep: data.departamento
-                        },
-                        function(provincias) {
-                            let options = '';
-                            $.each(provincias, function(i, v) {
-                                options +=
-                                    `<option value="${v.pro_id}">${v.pro_nombre}</option>`;
-                            });
-                            $('#edt-provincia').html(options).val(data.provincia);
-                        }
-                    );
-
-                    // Esperar a que las opciones de distrito se carguen antes de seleccionar el distrito
-                    $.post("{{ route('distrito.get') }}", {
-                            _token: token,
-                            prov: data.provincia
-                        },
-                        function(distritos) {
-                            let options = '';
-                            $.each(distritos, function(i, v) {
-                                options +=
-                                    `<option value="${v.dis_id}">${v.dis_nombre}</option>`;
-                            });
-                            $('#edt-distrito').html(options).val(data.distrito);
-                        }
-                    );
-
-                    // $('#edt-referencia').val(data.referencia);
-                    // $('#edt-ubicacion_google_maps').val(data.ubicacion_google_maps);
-                    // $('#edt-correo').val(data.correo);
-                    // $('#edt-contacto_emergencia').val(data.contacto_emergencia);
-                    // $('#edt-contacto_parentesco').val(data.contacto_parentesco);
-                    // $('#edt-parentesco').val(data.parentesco);
-
-                    // Abre el modal
-                    $('#editEmpleadoModal').modal('show');
+                    $('#id_organizacion').val(id);
+                    $('#ruc_grupo').val(data.ruc);
+                    $('#razon_social_grupo').val(data.razon_social);
+                    $('#direccion_grupo').val(data.direccion);
+                    $('#createOrganizacionModal').modal('show');
                 }
             });
         });
@@ -260,7 +172,7 @@
             let id = $(this).data('id');
             Swal.fire({
                 title: "Esta seguro",
-                text: "¿Desea eliminar la empresa?",
+                text: "¿Desea eliminar la Organizacion?",
                 icon: "warning",
                 showCancelButton: true,
                 confirmButtonColor: "#3085d6",
@@ -270,11 +182,10 @@
             }).then((result) => {
                 if (result.isConfirmed) {
                     $.ajax({
-                        url: '{{ route('empleado.delete') }}',
-                        type: 'post',
+                        url: `{{ env('APP_URL') }}/organizacion/${id}`,
+                        type: 'DELETE',
                         data: {
                             _token: token,
-                            id: id
                         },
                         success: function(data) {
                             Swal.fire({
@@ -290,39 +201,178 @@
             });
         });
 
-        function calcularEdad(fechaNacimiento) {
-            if (fechaNacimiento) {
-                var nacimiento = new Date(fechaNacimiento);
-                var hoy = new Date();
+        $(document).on('click', '.listResiduosBtn', function(e) {
+            let id = $(this).data('item');
+            $('#idOrganizacion').val(id);
 
-                var edad = hoy.getFullYear() - nacimiento.getFullYear();
-                var mes = hoy.getMonth() - nacimiento.getMonth();
-
-                if (mes < 0 || (mes === 0 && hoy.getDate() < nacimiento.getDate())) {
-                    edad--;
-                }
+            // Inicializar el DataTable si no está ya inicializado
+            if ($.fn.DataTable.isDataTable('#tableResiduo')) {
+                $('#tableResiduo').DataTable().destroy();
             }
-            return edad;
-        }
 
-        function edtpreviewImage(event) {
-            var reader = new FileReader();
-            reader.onload = function() {
-                var output = document.getElementById('edt-image_preview');
-                output.src = reader.result;
-                output.style.display = 'block';
-            };
-            reader.readAsDataURL(event.target.files[0]);
-        }
+            $('#tableResiduo').DataTable({
+                responsive: false,
+                "ajax": {
+                    "type": "POST",
+                    "url": '{{ route('empresa.getAll') }}',
+                    "data": function(
+                        d) { // Usa esta función para enviar datos adicionales
+                        d._token = token; // Incluye el token aquí
+                        d.id = id; // Agrega el id aquí
+                    },
+                    "dataSrc": ""
+                },
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
+                },
+                "columns": [{
+                        "data": "razon_social"
+                    },
+                    {
+                        "data": "ruc"
+                    },
+                    {
+                        "data": "direccion"
+                    },
+                    {
+                        "data": "telefono"
+                    },
+                    {
+                        "data": "correo"
+                    },
+                    {
+                        "data": "condicion"
+                    },
+                    {
+                        "data": "dni"
+                    },
+                    {
+                        "data": "nombre"
+                    },
+                    {
+                        "data": null,
+                        "render": function(data, type, row) {
+                            return `<button type="button" class="btn btn-icon btn-round btn-success editEmpresaBtn" data-id="${row.id}"
+                                        data-bs-toggle="tooltip" title="Editar">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </button>
+                                       <button type="button" class="btn btn-icon btn-round btn-danger deleteEmpresaBtn"
+                                        data-id="${row.id}" data-bs-toggle="tooltip" title="Eliminar">
+                                            <i class="bi bi-trash-fill"></i></button>
+                                        </button>
+                                        <a data-bs-toggle="tooltip" title="Planta / instalación" href="{{ env('APP_URL') }}/planta/${row.id}" 
+                                        class="btn action-btn"><i class="bi bi-buildings"></i></a>
+                                        `;
+                        },
+                    },
+                ],
+            });
+            $('#listadoEmpresaModal').modal('show');
+        });
 
-        function previewImage(event) {
-            var reader = new FileReader();
-            reader.onload = function() {
-                var output = document.getElementById('image_preview');
-                output.src = reader.result;
-                output.style.display = 'block';
-            };
-            reader.readAsDataURL(event.target.files[0]);
-        }
+        $('.addEmpresa').on('click', function() {
+            $('#idOrganizacionN').val($('#idOrganizacion').val());
+            $('#listadoEmpresaModal').modal('hide');
+            $('#createEmpresaModal').modal('show');
+        });
+
+        $('#formEmpresa').on('submit', function(e) {
+            e.preventDefault();
+
+            let id = $('#idEmpresa').val();
+
+            let formData = new FormData(this);
+            formData.append('_token', token); // Agregar el token CSRF
+
+            let url = id ? `{{ env('APP_URL') }}/empresa/${id}` :
+                '{{ env('APP_URL') }}/empresa';
+            let method = id ? 'POST' : 'POST';
+
+            $.ajax({
+                url: url,
+                type: method,
+                data: formData,
+                processData: false, // No procesar los datos como una cadena de consulta
+                contentType: false, // Dejar que el navegador determine el tipo de contenido
+                success: function(response) {
+                    Swal.fire({
+                        title: 'Éxito',
+                        text: 'Registro guardado con éxito',
+                        icon: 'success',
+                        confirmButtonText: 'OK'
+                    }).then(() => {
+                        $('#listadoEmpresaModal').modal('show');
+                        $('#createEmpresaModal').modal('hide');
+                        $('#tableResiduo').DataTable().ajax.reload();
+                    });
+                },
+                error: function(xhr) {
+                    let errorMessage = 'Hubo un problema al guardar el registro.';
+                    if (xhr.status === 400) {
+                        errorMessage = xhr.responseJSON.error;
+                    }
+                    Swal.fire({
+                        title: 'Error',
+                        text: errorMessage,
+                        icon: 'error',
+                        confirmButtonText: 'OK'
+                    });
+                }
+            });
+        });
+
+        $(document).on('click', '.editEmpresaBtn', function(e) {
+            let id = $(this).data('id');
+            let idOrganizacion = $('#idOrganizacion').val();
+
+            $.get(`{{ env('APP_URL') }}/empresa/${id}`, function(response) {
+                $('#ruc_empresa').val(response.ruc);
+                $('#razon_social_empresa').val(response.razon_social);
+                $('#direccion_empresa').val(response.direccion);
+                $('#telefono_empresa').val(response.telefono);
+                $('#correo_empresa').val(response.correo);
+                $('#condicion_empresa').val(response.condicion);
+                $('#dni_empresa').val(response.dni);
+                $('#nombres_empresa').val(response.nombre);
+
+                $('#idOrganizacionN').val(idOrganizacion);
+                $('#idEmpresa').val(id);
+                $('#listadoEmpresaModal').modal('hide');
+                $('#createEmpresaModal').modal('show');
+            });
+        });
+
+        $(document).on('click', '.deleteEmpresaBtn', function() {
+            let id = $(this).data('id');
+            Swal.fire({
+                title: "Esta seguro",
+                text: "¿Desea eliminar la Empresa?",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "Eliminar",
+                cancelButtonText: "Cancelar"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: `{{ env('APP_URL') }}/empresa/${id}`,
+                        type: 'DELETE',
+                        data: {
+                            _token: token,
+                        },
+                        success: function(data) {
+                            Swal.fire({
+                                title: "Eliminado!",
+                                text: "Empresa eliminado correctamente.",
+                                icon: "success"
+                            });
+                            $('#tableResiduo').DataTable().ajax.reload();
+                        }
+                    });
+
+                }
+            });
+        });
     </script>
 @endpush

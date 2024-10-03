@@ -15,6 +15,9 @@
                             <div class="card-head-row">
                                 <div class="card-title">Listado de Residuos</div>
                                 <div class="card-tools">
+                                    <a class="btn btn-primary" href="{{ route('dashboard') }}">
+                                        Retornar
+                                    </a>
                                     <button type="button" class="btn btn-primary" data-bs-toggle="modal"
                                         data-bs-target="#residuoModal">
                                         Añadir Residuo

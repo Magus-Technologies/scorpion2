@@ -3,32 +3,27 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-
-use App\Models\Cargo;
-use App\Models\Departamento;
 use App\Models\Empleado;
 use App\Models\EmpresaGlobal;
-use App\Models\GradoInstruccion;
-use App\Models\MotivosCese;
-use App\Models\Sede;
-use App\Models\ServiciosBasico;
-use App\Models\TallaRopa;
-use App\Models\TallaZapato;
-use App\Models\TipoSangre;
-use Illuminate\Support\Facades\Storage;
+use App\Models\Organizacion;
 
 class EmpresaController extends Controller
 {
     // Listar empleados
     public function index()
     {
-        return view('modules.empresa');
+        return view('modules.estructura.empresa');
     }
 
-    public function show()
+    public function getAll(Request $request)
     {
-        $empleados = Empleado::all();
-        return response()->json([]);
+        $empresas = EmpresaGlobal::where('id_organizacion', $request->id)->get();
+        return response()->json($empresas);
+    }
+
+    public function show($id)
+    {
+        return response()->json(EmpresaGlobal::find($id));
     }
 
     // Guardar un nuevo empleado
@@ -38,5 +33,21 @@ class EmpresaController extends Controller
         EmpresaGlobal::create($request->all());
 
         return redirect()->route('empresa.index')->with('success', 'Empresa creada con éxito.');
+    }
+
+    public function update(Request $request, $id)
+    {
+        $puntoAcopio = EmpresaGlobal::findOrFail($id);
+
+        $puntoAcopio->update($request->all());
+
+        return response()->json($puntoAcopio);
+    }
+
+    public function destroy($id)
+    {
+        $puntoAcopio = EmpresaGlobal::findOrFail($id);
+        $puntoAcopio->delete();
+        return response()->json(['message' => 'Residuo eliminado con éxito']);
     }
 }

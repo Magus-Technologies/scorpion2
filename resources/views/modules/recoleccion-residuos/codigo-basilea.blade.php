@@ -15,6 +15,9 @@
                             <div class="card-head-row">
                                 <div class="card-title">Codigo de Basilea</div>
                                 <div class="card-tools">
+                                    <a class="btn btn-primary" href="{{ route('dashboard') }}">
+                                        Retornar
+                                    </a>
                                     <button id="addPuntoAcopioBtn" class="btn btn-primary">Agregar Codigo Basilea</button>
                                 </div>
                             </div>

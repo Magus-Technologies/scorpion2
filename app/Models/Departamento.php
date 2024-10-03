@@ -15,4 +15,9 @@ class Departamento extends Model
         'dep_nombre',
         'dep_cod',
     ];
+
+    public function provincias()
+    {
+        return $this->hasMany(Provincia::class, 'dep_codigo', 'dep_cod');
+    }
 }

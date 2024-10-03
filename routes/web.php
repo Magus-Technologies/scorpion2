@@ -2,11 +2,11 @@
 
 use App\Http\Controllers\ApiDocumentosController;
 use App\Http\Controllers\AreaController;
+use App\Http\Controllers\AreaEmpresaController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AuxiliaresController;
 use App\Http\Controllers\BoletaController;
 use App\Http\Controllers\CargosController;
-use App\Http\Controllers\CargosEmpresaController;
 use App\Http\Controllers\CodigoBasileaController;
 use App\Http\Controllers\ControlesController;
 use App\Http\Controllers\CotizacionesController;
@@ -17,7 +17,9 @@ use App\Http\Controllers\DistritoController;
 use App\Http\Controllers\EmpleadoController;
 use App\Http\Controllers\EmpresaController;
 use App\Http\Controllers\GenerateQr;
+use App\Http\Controllers\OrganizacionController;
 use App\Http\Controllers\PeligroController;
+use App\Http\Controllers\PlantaController;
 use App\Http\Controllers\PropuestaController;
 use App\Http\Controllers\ProvinciaController;
 use App\Http\Controllers\PuntoAcopioController;
@@ -63,6 +65,7 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::resource('vehiculos', VehiculoController::class);
     Route::resource('cotizaciones', CotizacionesController::class);
     Route::resource('propuesta', PropuestaController::class);
+    Route::resource('organizacion', OrganizacionController::class);
 
     Route::post('/puntos-acopio/{id}', [PuntoAcopioController::class, 'update']);
 
@@ -109,7 +112,7 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('vehiculos/get/all', [VehiculoController::class, 'showAll'])->name('vehiculos.showAll');
     Route::get('vehiculos/documents/{id}', [VehiculoController::class, 'documents'])->name('vehiculos.documents');
     Route::delete('vehiculos/delete/{id}', [VehiculoController::class, 'delete'])->name('vehiculos.delete');
-    Route::POST('vehiculos/update', [VehiculoController::class, 'update'])->name('vehiculos.update');
+    Route::post('vehiculos/update', [VehiculoController::class, 'update'])->name('vehiculos.update');
 
     Route::get('/generate-qr/{id}', [GenerateQr::class, 'generateQr']);
 
@@ -135,7 +138,28 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('/propuesta/get/cotizacion/{id}', [PropuestaController::class, 'getCotizacion'])->name('propuesta.getCotizacion');
     Route::get('/propuesta/get/all', [PropuestaController::class, 'getAll'])->name('propuesta.getAll');
     Route::post('/send-propuesta', [PropuestaController::class, 'sendPropuesta'])->name('sendPropuesta');
-    
+
     Route::get('/ubicacion/geografica', [UbicacionGreograficaController::class, 'index'])->name('ubicacion-geografica.index');
     Route::get('/ubicacion/geografica/showAll', [UbicacionGreograficaController::class, 'showAll'])->name('ubicacion-geografica.showAll');
+
+    Route::get('organizacion/get/all', [OrganizacionController::class, 'getAll'])->name('organizacion.getAll');
+    Route::post('organizacion/update', [OrganizacionController::class, 'update'])->name('organizacion.update');
+
+    Route::post('/empresa/getAll', [EmpresaController::class, 'getAll'])->name('empresa.getAll');
+    Route::post('/empresa/{id}', [EmpresaController::class, 'update']);
+
+    Route::get('planta/{id}', [PlantaController::class, 'index'])->name('planta.index');
+    Route::post('/planta', [PlantaController::class, 'store']);
+    Route::get('/planta/show/{id}', [PlantaController::class, 'show']);
+    Route::get('/planta/get/all', [PlantaController::class, 'getAll'])->name('planta.getAll');
+    Route::post('/planta/{id}', [PlantaController::class, 'update']);
+    Route::delete('/planta/{id}', [PlantaController::class, 'destroy']);
+    Route::get('/planta/get/ubigeoCod', [PlantaController::class, 'ubigeoCod'])->name('planta.ubigeoCod');
+
+    Route::get('area/empresa/{id}', [AreaEmpresaController::class, 'index'])->name('areaEmpresa.index');
+    Route::post('/area/empresa', [AreaEmpresaController::class, 'store']);
+    Route::get('/area/empresa/show/{id}', [AreaEmpresaController::class, 'show']);
+    Route::get('/area/empresa/get/all', [AreaEmpresaController::class, 'getAll'])->name('areaEmpresa.getAll');
+    Route::post('/area/empresa/{id}', [AreaEmpresaController::class, 'update']);
+    Route::delete('/area/empresa/{id}', [AreaEmpresaController::class, 'destroy']);
 });

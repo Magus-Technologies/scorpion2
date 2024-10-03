@@ -15,7 +15,7 @@
                             <div class="card-head-row">
                                 <div class="card-title">Listado de Empleados</div>
                                 <div class="card-tools">
-                                    <a class="btn btn-primary" href="{{route('dashboard')}}">
+                                    <a class="btn btn-primary" href="{{ route('dashboard') }}">
                                         Retornar
                                     </a>
                                     <button class="btn btn-primary" data-bs-toggle="modal"
@@ -97,6 +97,12 @@
     @include('components.modal-create-empleado')
     @include('components.modal-edit-empleado')
 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css">
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     @include('partials.empleado-script')
     @stack('empleado-script')
