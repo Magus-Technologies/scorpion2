@@ -16,17 +16,10 @@
                                 <div class="card-title">TIPO DE RESIDUOS</div>
                                 <div class="card-tools" style="display: flex;">
                                     <select name="filtro" id="filtro" class="form-control">
-                                        <option value="TipoResiduo">TIPO DE RESIDUOS</option>
-                                        <option value="CondicionUso">PELIGROSIDAD DE RESIDUOS</option>
-                                        <option value="Contenedor">TIPO DE CONTENEDORES DE RESIDUOS</option>
-                                        <option value="Material">TIPO DE MATERIAL DE CONTENEDORES</option>
-                                        <option value="ElementoAcopio">INFRAESTRUCTURA DE PUNTOS DE ACOPIO</option>
-                                        <option value="CondicionContenedor">CONDICIÓN DE LOS CONTENEDORES DE RESIDUOS</option>
-                                        <option value="PeligrosidadResiduo">CARACTERÍSTICA DE RESIDUOS</option>
-                                        <option value="ValoracionResiduo">CONDICIÓN DE RESIDUOS</option>
-                                        <option value="EstadoResiduo">ESTADO DE RESIDUOS</option>
-                                        <option value="Area">ÁREAS / LOCACIONES</option>
-                                        {{-- <option value="CodigoBasilea">CODIGO BASILEA</option> --}}
+                                        <option value="MarcasCarro">Marcas Vehículo</option>
+                                        <option value="Carroceria">CARROCERÍA</option>
+                                        <option value="TipoCargo">TIPO DE CARGO</option>
+                                        <option value="TipoArea">TIPO DE ÁREA</option>
                                     </select>
                                     <button id="addBtn" class="btn btn-primary">Agregar</button>
                                 </div>

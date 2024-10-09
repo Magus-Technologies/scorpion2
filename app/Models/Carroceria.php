@@ -14,5 +14,6 @@ class Carroceria extends Model
     public $timestamps = false;
     protected $fillable = [
         'nombre',
+        'descripcion',
     ];
 }

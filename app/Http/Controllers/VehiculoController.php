@@ -7,6 +7,7 @@ use App\Models\Categoria;
 use App\Models\Combustible;
 use App\Models\Condicion;
 use App\Models\MarcasCarro;
+use App\Models\Planta;
 use App\Models\Vehiculo;
 use Illuminate\Http\Request;
 
@@ -19,8 +20,8 @@ class VehiculoController extends Controller
         $carrocerias = Carroceria::all();
         $condiciones = Condicion::all();
         $combustibles = Combustible::all();
-
-        return view('modules.estructura.vehiculos', compact('marcasCarro', 'categorias', 'carrocerias', 'condiciones', 'combustibles'));
+        $plantas = Planta::all();
+        return view('modules.estructura.vehiculos', compact('marcasCarro', 'categorias', 'carrocerias', 'condiciones', 'combustibles', 'plantas'));
     }
 
     public function store(Request $request)

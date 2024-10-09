@@ -5,6 +5,7 @@ use App\Http\Controllers\AreaController;
 use App\Http\Controllers\AreaEmpresaController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AuxiliaresController;
+use App\Http\Controllers\AuxiliaresEstructuraController;
 use App\Http\Controllers\BoletaController;
 use App\Http\Controllers\CargosController;
 use App\Http\Controllers\CodigoBasileaController;
@@ -16,7 +17,9 @@ use App\Http\Controllers\DetalleSubController;
 use App\Http\Controllers\DistritoController;
 use App\Http\Controllers\EmpleadoController;
 use App\Http\Controllers\EmpresaController;
+use App\Http\Controllers\EstructuraController;
 use App\Http\Controllers\GenerateQr;
+use App\Http\Controllers\OrdenTrabajoController;
 use App\Http\Controllers\OrganizacionController;
 use App\Http\Controllers\PeligroController;
 use App\Http\Controllers\PlantaController;
@@ -26,7 +29,9 @@ use App\Http\Controllers\PuntoAcopioController;
 use App\Http\Controllers\RecoleccionController;
 use App\Http\Controllers\ResiduoController;
 use App\Http\Controllers\RiesgoController;
+use App\Http\Controllers\ServiciosController;
 use App\Http\Controllers\UbicacionGreograficaController;
+use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\VehiculoController;
 use Illuminate\Support\Facades\Route;
 
@@ -66,6 +71,9 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::resource('cotizaciones', CotizacionesController::class);
     Route::resource('propuesta', PropuestaController::class);
     Route::resource('organizacion', OrganizacionController::class);
+    Route::resource('servicios', ServiciosController::class);
+    Route::resource('estructura-auxiliares', AuxiliaresEstructuraController::class);
+    Route::resource('usuarios', UsuarioController::class);
 
     Route::post('/puntos-acopio/{id}', [PuntoAcopioController::class, 'update']);
 
@@ -129,11 +137,20 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::post('/peligros/getOne', [PeligroController::class, 'getOne'])->name('peligros.getOne');
     Route::post('/peligros/update', [PeligroController::class, 'update'])->name('peligros.update');
     Route::post('/peligros/delete', [PeligroController::class, 'destroy'])->name('peligros.delete');
+    Route::post('/peligros/get/one/riesgo', [PeligroController::class, 'getOneRiesgo'])->name('peligros.getOneRiesgo');
+    Route::put('/peligros/control/{id}', [PeligroController::class, 'updateControl']);
+    Route::post('/peligros/control', [PeligroController::class, 'storeControl']);
+    Route::get('/detalle-control-peligro/{id}', [PeligroController::class, 'detalleControl']);
+    Route::delete('/detalle-control-peligro/{id}', [PeligroController::class, 'deleteControl']);
 
     Route::get('/cotizaciones', [CotizacionesController::class, 'index'])->name('cotizaciones.index');
     Route::get('/cotizaciones/get/all', [CotizacionesController::class, 'getAll'])->name('cotizaciones.getAll');
     Route::get('/cotizaciones/get/codigo/cotizacion', [CotizacionesController::class, 'getCodigoCotizacion'])->name('cotizaciones.getCodigoCotizacion');
     Route::put('/cotizaciones/update/estado', [CotizacionesController::class, 'updateEstado'])->name('cotizaciones.updateEstado');
+    Route::get('/cotizaciones/get/planta', [CotizacionesController::class, 'getPlanta'])->name('cotizacion.getPlanta');
+    
+    Route::get('/servicios/get/all', [ServiciosController::class, 'getAll'])->name('servicios.getAll');
+    Route::get('/servicios/show/cotizacion/{id}', [ServiciosController::class, 'showCotizacion']);
 
     Route::get('/propuesta/get/cotizacion/{id}', [PropuestaController::class, 'getCotizacion'])->name('propuesta.getCotizacion');
     Route::get('/propuesta/get/all', [PropuestaController::class, 'getAll'])->name('propuesta.getAll');
@@ -162,4 +179,11 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('/area/empresa/get/all', [AreaEmpresaController::class, 'getAll'])->name('areaEmpresa.getAll');
     Route::post('/area/empresa/{id}', [AreaEmpresaController::class, 'update']);
     Route::delete('/area/empresa/{id}', [AreaEmpresaController::class, 'destroy']);
+
+    Route::get('estructura/organizacional', [EstructuraController::class, 'index'])->name('estructura.index');
+
+    Route::get('usuarios/get/all', [UsuarioController::class, 'getAll'])->name('usuarios.getAll');
+    Route::post('/usuarios/{id}', [UsuarioController::class, 'update']);
+
+    Route::get('/orden/get/detalle', [OrdenTrabajoController::class, 'getDetalleOrden'])->name('orden.getDetalleOrden');
 });

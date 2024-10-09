@@ -17,4 +17,10 @@ class Peligro extends Model
         'tipo',
         'descripcion'
     ];
+
+     // Relación con PeligroRiesgo
+     public function riesgos()
+     {
+         return $this->hasMany(PeligroRiesgo::class, 'id_peligro');
+     }
 }

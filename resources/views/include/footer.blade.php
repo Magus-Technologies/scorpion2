@@ -8,7 +8,7 @@
             <a href="https://magustechnologies.com/">MagusTechnologies</a>
         </div>
         <div>
-            RRHH.
+            Scorpion.
         </div>
     </div>
 </footer>

@@ -16,4 +16,9 @@ class Organizacion extends Model
         'razon_social',
         'direccion',
     ];
+
+    public function empresas()
+    {
+        return $this->hasMany(EmpresaGlobal::class, 'id_organizacion');
+    }
 }

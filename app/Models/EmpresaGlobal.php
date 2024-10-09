@@ -20,4 +20,14 @@ class EmpresaGlobal extends Model
         'dni',
         'nombre'
     ];
+
+    public function plantas()
+    {
+        return $this->hasMany(Planta::class, 'id_empresa');
+    }
+
+    public function organizacion()
+    {
+        return $this->belongsTo(Organizacion::class, 'id_organizacion');
+    }
 }

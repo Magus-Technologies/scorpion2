@@ -8,6 +8,7 @@ use App\Models\Departamento;
 use App\Models\Empleado;
 use App\Models\Empleador;
 use App\Models\Empresa;
+use App\Models\EmpresaGlobal;
 use App\Models\Estadocivil;
 use App\Models\GradoInstruccion;
 use App\Models\Jornada;
@@ -33,7 +34,7 @@ class EmpleadoController extends Controller
         $tallasRopa = TallaRopa::all();
         $tallasZapato = TallaZapato::all();
         $departamentos = Departamento::all();
-        $empresas = Empresa::all();
+        $empresas = EmpresaGlobal::all();
         $sedes = Sede::all();
         $empleadores = Empleador::all();
         $cargos = Cargo::all();

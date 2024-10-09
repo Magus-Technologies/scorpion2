@@ -1,5 +1,4 @@
 @push('empleado-script')
-   
     <script>
         let token = "{{ csrf_token() }}";
 
@@ -262,24 +261,24 @@
                     $('#edt-distrito').html(opt);
                 },
             );
-        }); 
+        });
 
         $('#edt-departamento').change(function() {
-                let dep = $(this).val();
-                $.post("{{ route('provincia.get') }}", {
-                        _token: token,
-                        dep: dep
-                    },
-                    function(data, textStatus, jqXHR) {
-                        let opt = '';
+            let dep = $(this).val();
+            $.post("{{ route('provincia.get') }}", {
+                    _token: token,
+                    dep: dep
+                },
+                function(data, textStatus, jqXHR) {
+                    let opt = '';
 
-                        $.each(data, function(i, v) {
-                            opt += `<option value="${v.pro_id}">${v.pro_nombre}</option>`;
-                        });
-                        $('#provincia').html(opt);
-                    },
-                );
-            });
+                    $.each(data, function(i, v) {
+                        opt += `<option value="${v.pro_id}">${v.pro_nombre}</option>`;
+                    });
+                    $('#provincia').html(opt);
+                },
+            );
+        });
 
         $(document).on('click', '.delete', function() {
             let id = $(this).data('id');
@@ -393,6 +392,40 @@
                         alert('Error al guardar el tipo');
                     }
                 }
+            );
+        });
+
+        $('#empresa').change(function() {
+            let selectedOption = $(this).find('option:selected');
+            let dataId = selectedOption.data('id');
+            $.get("{{ route('cotizacion.getPlanta') }}", {
+                    id: dataId
+                },
+                function(data, textStatus, jqXHR) {
+                    let opt = '';
+                    $.each(data, function(i, v) {
+                        opt =
+                            `<option value="${v.denominacion_planta}">${v.denominacion_planta}</option>`;
+                    });
+                    $('#sede').html(opt);
+                },
+            );
+        });
+
+        $('#edt-empresa').change(function() {
+            let selectedOption = $(this).find('option:selected');
+            let dataId = selectedOption.data('id');
+            $.get("{{ route('cotizacion.getPlanta') }}", {
+                    id: dataId
+                },
+                function(data, textStatus, jqXHR) {
+                    let opt = '';
+                    $.each(data, function(i, v) {
+                        opt =
+                            `<option value="${v.denominacion_planta}">${v.denominacion_planta}</option>`;
+                    });
+                    $('#edt-sede').html(opt);
+                },
             );
         });
     </script>

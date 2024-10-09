@@ -97,7 +97,8 @@
                                         <select class="form-control" id="grupo_sanguineo" name="grupo_sanguineo"
                                             required>
                                             @foreach ($tiposSangre as $tipoSangre)
-                                                <option value="{{ strtoupper($tipoSangre->nombre) }}">{{ strtoupper($tipoSangre->nombre) }}
+                                                <option value="{{ strtoupper($tipoSangre->nombre) }}">
+                                                    {{ strtoupper($tipoSangre->nombre) }}
                                                 </option>
                                             @endforeach
                                         </select>
@@ -162,9 +163,11 @@
                                         <label for="empresa">Empresa</label>
                                         <div class="input-group">
                                             <select class="form-control" id="empresa" name="empresa" required>
+                                                <option value="">--Elegir--</option>
                                                 @foreach ($empresas as $empresa)
-                                                    <option value="{{ strtoupper($empresa->nombre) }}">{{ strtoupper($empresa->nombre) }}
-                                                    </option>
+                                                    <option data-id="{{ $empresa->id }}"
+                                                        value="{{ $empresa->razon_social }}">
+                                                        {{ $empresa->razon_social }}</option>
                                                 @endforeach
                                             </select>
                                             <button type="button" class="btn btn-secondary addTipoRegistro"
@@ -176,16 +179,15 @@
                                     <div class="form-group col-md-4">
                                         <label for="sede">Sede/Planta</label>
                                         <select class="form-control" id="sede" name="sede" required>
-                                            @foreach ($sedes as $sedes)
-                                                <option value="{{ strtoupper($sedes->nombre) }}">{{ strtoupper($sedes->nombre) }}</option>
-                                            @endforeach
+                                            @
                                         </select>
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="empleador">Empleador</label>
                                         <select class="form-control" id="empleador" name="empleador" required>
                                             @foreach ($empleadores as $empleador)
-                                                <option value="{{ strtoupper($empleador->nombre) }}">{{ strtoupper($empleador->nombre) }}
+                                                <option value="{{ strtoupper($empleador->nombre) }}">
+                                                    {{ strtoupper($empleador->nombre) }}
                                                 </option>
                                             @endforeach
                                             <option value="Otros">Otros</option>
@@ -196,7 +198,8 @@
                                         <div class="input-group">
                                             <select class="form-control" id="cargo" name="cargo" required>
                                                 @foreach ($cargos as $cargo)
-                                                    <option value="{{ strtoupper($cargo->nombre) }}">{{ strtoupper($cargo->nombre) }}
+                                                    <option value="{{ strtoupper($cargo->nombre) }}">
+                                                        {{ strtoupper($cargo->nombre) }}
                                                     </option>
                                                 @endforeach
                                             </select>
@@ -235,7 +238,8 @@
                                         <label for="jornada">Jornada</label>
                                         <select class="form-control" id="jornada" name="jornada">
                                             @foreach ($jornadas as $jornada)
-                                                <option value="{{ strtoupper($jornada->nombre) }}">{{ strtoupper($jornada->nombre) }}
+                                                <option value="{{ strtoupper($jornada->nombre) }}">
+                                                    {{ strtoupper($jornada->nombre) }}
                                                 </option>
                                             @endforeach
                                             <option value="OTROS">OTROS</option>
@@ -255,9 +259,9 @@
                                         <label for="motivo_cese">Motivo de Cese</label>
                                         <select class="form-control" id="motivo_cese" name="motivo_cese">
                                             @foreach ($motivosCese as $motivosCese)
-                                            <option value="{{ strtoupper($motivosCese->nombre) }}">
-                                                {{ strtoupper($motivosCese->nombre) }}
-                                            </option>
+                                                <option value="{{ strtoupper($motivosCese->nombre) }}">
+                                                    {{ strtoupper($motivosCese->nombre) }}
+                                                </option>
                                             @endforeach
                                             <option value="OTROS">OTROS</option>
                                         </select>
@@ -276,7 +280,8 @@
                                         <label for="pensiones">Pensiones</label>
                                         <select class="form-control" id="pensiones" name="pensiones" required>
                                             @foreach ($pensiones as $pension)
-                                                <option value="{{ strtoupper($pension->nombre) }}">{{ strtoupper($pension->nombre) }}
+                                                <option value="{{ strtoupper($pension->nombre) }}">
+                                                    {{ strtoupper($pension->nombre) }}
                                                 </option>
                                             @endforeach
                                             <option value="OTROS">OTROS</option>
@@ -291,7 +296,8 @@
                                         <label for="grado_instruccion">Grado de Instrucción</label>
                                         <select class="form-control" name="grado_instruccion" id="grado_instruccion">
                                             @foreach ($grados as $grado)
-                                                <option value="{{ $grado->id }}">{{ strtoupper($grado->nivel) }}</option>
+                                                <option value="{{ $grado->id }}">{{ strtoupper($grado->nivel) }}
+                                                </option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -420,7 +426,8 @@
                                         <label for="parentesco">Parentesco</label>
                                         <select class="form-control" name="parentesco" id="parentesco">
                                             @foreach ($parentescos as $parentesco)
-                                                <option value="{{ strtoupper($parentesco->nombre) }}">{{ strtoupper($parentesco->nombre) }}
+                                                <option value="{{ strtoupper($parentesco->nombre) }}">
+                                                    {{ strtoupper($parentesco->nombre) }}
                                                 </option>
                                             @endforeach
                                         </select>

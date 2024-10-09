@@ -104,12 +104,21 @@
                             <div class="form-group col-md-6">
                                 <label for="empresa" class="form-label">Empresa / Compañía <span
                                         class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="empresaC" required>
+                                {{-- <input type="text" class="form-control" id="empresaC" required> --}}
+                                <select class="form-control" name="empresaC" id="empresaC" required>
+                                    <option value="">--Elegir--</option>
+                                    @foreach ($empresas as $empresa)
+                                        <option data-id="{{ $empresa->id }}" value="{{ $empresa->razon_social }}">
+                                            {{ $empresa->razon_social }}</option>
+                                    @endforeach
+                                </select>
                             </div>
                             <div class="form-group col-md-6">
                                 <label for="planta" class="form-label">Planta / Instalación <span
                                         class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="planta" required>
+                                <select class="form-control" name="planta" id="planta" required>
+
+                                </select>
                             </div>
                         </div>
                         <div class="row">
@@ -141,7 +150,12 @@
                             <div class="form-group col-md-6">
                                 <label for="asignarTarea" class="form-label">Asignar tarea a <span
                                         class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="asignarTarea" required>
+                                <select class="form-control" id="asignarTarea">
+                                    @foreach ($empleados as $empleado)
+                                        <option value="{{ $empleado->nombre_completo }}">{{ $empleado->nombre_completo }}
+                                        </option>
+                                    @endforeach
+                                </select>
                             </div>
                         </div>
                         <div class="modal-footer">
@@ -407,6 +421,23 @@
                     }
                 });
 
+            });
+
+            $('#empresaC').change(function() {
+                let selectedOption = $(this).find('option:selected');
+                let dataId = selectedOption.data('id');
+                $.get("{{ route('cotizacion.getPlanta') }}", {
+                        id: dataId
+                    },
+                    function(data, textStatus, jqXHR) {
+                        let opt = '';
+                        $.each(data, function(i, v) {
+                            opt =
+                                `<option value="${v.denominacion_planta}">${v.denominacion_planta}</option>`;
+                        });
+                        $('#planta').html(opt);
+                    },
+                );
             });
         });
     </script>

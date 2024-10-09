@@ -53,7 +53,7 @@
                                             <label for="dni" class="form-label">DNI</label>
                                             <div class="input-group">
                                                 <input type="text" class="form-control" id="edt-dni"
-                                                    name="dni" >
+                                                    name="dni">
                                                 <button class="btn btn-primary mt-2y" type="button" id="search-btn">
                                                     <i class="bi bi-search"></i>
                                                 </button>
@@ -62,11 +62,11 @@
                                         <div class="form-group col-md-4">
                                             <label for="nombre_completo">Nombre Completo</label>
                                             <input type="text" class="form-control" id="edt-nombre_completo"
-                                                name="nombre_completo" >
+                                                name="nombre_completo">
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label for="status">Status</label>
-                                            <select class="form-control" id="edt-status" name="status" >
+                                            <select class="form-control" id="edt-status" name="status">
                                                 <option value="ACTIVO">ACTIVO</option>
                                                 <option value="INACTIVO">INACTIVO</option>
                                                 <option value="OTROS">OTROS</option>
@@ -80,16 +80,16 @@
                                         <div class="form-group col-md-4">
                                             <label for="fecha_nacimiento">Fecha de Nacimiento</label>
                                             <input type="date" class="form-control" id="edt-fecha_nacimiento"
-                                                name="fecha_nacimiento" >
+                                                name="fecha_nacimiento">
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label for="edad">Edad (Años)</label>
-                                            <input type="number" class="form-control" id="edt-edad" name="edad"
-                                                >
+                                            <input type="number" class="form-control" id="edt-edad"
+                                                name="edad">
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label for="sexo">Género</label>
-                                            <select class="form-control" id="edt-sexo" name="sexo" >
+                                            <select class="form-control" id="edt-sexo" name="sexo">
                                                 <option value="MASCULINO">MASCULINO</option>
                                                 <option value="FEMENINO">FEMENINO</option>
                                                 <option value="OTRO">OTRO</option>
@@ -98,7 +98,7 @@
                                         <div class="form-group col-md-4">
                                             <label for="grupo_sanguineo">Grupo Sanguíneo</label>
                                             <select class="form-control" id="edt-grupo_sanguineo"
-                                                name="grupo_sanguineo" >
+                                                name="grupo_sanguineo">
                                                 @foreach ($tiposSangre as $tipoSangre)
                                                     <option value="{{ strtoupper($tipoSangre->nombre) }}">
                                                         {{ strtoupper($tipoSangre->nombre) }}
@@ -108,8 +108,7 @@
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label for="estado_civil">Estado Civil</label>
-                                            <select class="form-control" id="edt-estado_civil" name="estado_civil"
-                                                >
+                                            <select class="form-control" id="edt-estado_civil" name="estado_civil">
                                                 @foreach ($estadosCivil as $estadoCivil)
                                                     <option value="{{ strtoupper($estadoCivil->nombre) }}">
                                                         {{ strtoupper($estadoCivil->nombre) }}
@@ -121,7 +120,7 @@
                                         <div class="form-group col-md-4">
                                             <label for="numero_dependientes">Número de Dependientes</label>
                                             <select class="form-control" name="numero_dependientes"
-                                                id="edt-numero_dependientes" >
+                                                id="edt-numero_dependientes">
                                                 <option value="0">0</option>
                                                 <option value="1">1</option>
                                                 <option value="2">2</option>
@@ -170,12 +169,12 @@
                                         <div class="form-group col-md-4">
                                             <label for="empresa">Empresa</label>
                                             <div class="input-group">
-                                                <select class="form-control" id="edt-empresa" name="empresa"
-                                                    >
+                                                <select class="form-control" id="edt-empresa" name="empresa">
+                                                    <option value="">--Elegir--</option>
                                                     @foreach ($empresas as $empresa)
-                                                        <option value="{{ strtoupper($empresa->nombre) }}">
-                                                            {{ strtoupper($empresa->nombre) }}
-                                                        </option>
+                                                        <option data-id="{{ $empresa->id }}"
+                                                            value="{{ $empresa->razon_social }}">
+                                                            {{ $empresa->razon_social }}</option>
                                                     @endforeach
                                                 </select>
                                                 <button type="button" class="btn btn-secondary addTipoRegistro"
@@ -186,17 +185,13 @@
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label for="sede">Sede/Planta</label>
-                                            <select class="form-control" id="edt-sede" name="sede" >
-                                                @foreach ($sedes as $sedes)
-                                                    <option value="{{ strtoupper($sedes->nombre) }}">
-                                                        {{ strtoupper($sedes->nombre) }}</option>
-                                                @endforeach
+                                            <select class="form-control" id="edt-sede" name="sede">
+                                                
                                             </select>
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label for="empleador">Empleador</label>
-                                            <select class="form-control" id="edt-empleador" name="empleador"
-                                                >
+                                            <select class="form-control" id="edt-empleador" name="empleador">
                                                 @foreach ($empleadores as $empleador)
                                                     <option value="{{ strtoupper($empleador->nombre) }}">
                                                         {{ strtoupper($empleador->nombre) }}
@@ -208,7 +203,7 @@
                                         <div class="form-group col-md-4">
                                             <label for="cargo">Cargo</label>
                                             <div class="input-group">
-                                                <select class="form-control" id="edt-cargo" name="cargo" >
+                                                <select class="form-control" id="edt-cargo" name="cargo">
                                                     @foreach ($cargos as $cargo)
                                                         <option value="{{ strtoupper($cargo->nombre) }}">
                                                             {{ strtoupper($cargo->nombre) }}
@@ -223,16 +218,14 @@
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label for="categoria">categoria</label>
-                                            <select class="form-control" name="categoria" id="edt-categoria"
-                                                >
+                                            <select class="form-control" name="categoria" id="edt-categoria">
                                                 <option value="EMPLEADO">EMPLEADO</option>
                                                 <option value="OBRERO">OBRERO</option>
                                             </select>
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label for="tipo_contrato">Tipo de Contrato</label>
-                                            <select class="form-control" id="edt-tipo_contrato" name="tipo_contrato"
-                                                >
+                                            <select class="form-control" id="edt-tipo_contrato" name="tipo_contrato">
                                                 <option value="INDETERMINADO">INDETERMINADO</option>
                                                 <option value="NECESIDAD DE MERCADO">NECESIDAD DE MERCADO</option>
                                                 <option value="DE OBRA O SERVICIO">DE OBRA O SERVICIO</option>
@@ -242,7 +235,7 @@
                                         <div class="form-group col-md-4">
                                             <label for="personal_confianza">Personal de Confianza</label>
                                             <select class="form-control" id="edt-personal_confianza"
-                                                name="personal_confianza" >
+                                                name="personal_confianza">
                                                 <option value="SI">SI</option>
                                                 <option value="NO">NO</option>
                                             </select>
@@ -261,7 +254,7 @@
                                         <div class="form-group col-md-4">
                                             <label for="fecha_ingreso">Fecha de Ingreso</label>
                                             <input type="date" class="form-control" id="edt-fecha_ingreso"
-                                                name="fecha_ingreso" >
+                                                name="fecha_ingreso">
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label for="fecha_fin_contrato">Fecha de Cese</label>
@@ -291,8 +284,7 @@
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label for="pensiones">Pensiones</label>
-                                            <select class="form-control" id="edt-pensiones" name="pensiones"
-                                                >
+                                            <select class="form-control" id="edt-pensiones" name="pensiones">
                                                 @foreach ($pensiones as $pension)
                                                     <option value="{{ strtoupper($pension->nombre) }}">
                                                         {{ strtoupper($pension->nombre) }}
@@ -360,7 +352,7 @@
                                         <div class="form-group col-md-4">
                                             <label for="material_vivienda">Material de la Vivienda</label>
                                             <select class="form-control" id="edt-material_vivienda"
-                                                name="material_vivienda" >
+                                                name="material_vivienda">
                                                 <option value="LADRILLO">LADRILLO</option>
                                                 <option value="ADOBE">ADOBE</option>
                                                 <option value="CONCRETO">CONCRETO</option>
@@ -452,7 +444,7 @@
                                         <div class="form-group col-md-4">
                                             <label for="atencion_salud">Atención de Salud</label>
                                             <select class="form-control" id="edt-atencion_salud"
-                                                name="atencion_salud" >
+                                                name="atencion_salud">
                                                 <option value="ESSALUD">ESSALUD</option>
                                                 <option value="MINSA">MINSA</option>
                                                 <option value="CONSULTORIO PARTICULAR">CONSULTORIO PARTICULAR

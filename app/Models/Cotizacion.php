@@ -34,4 +34,10 @@ class Cotizacion extends Model
     {
         return $this->hasMany(PropuestaEconomica::class, 'id_cotizacion');
     }
+
+    // Relación con servicio
+    public function servicio()
+    {
+        return $this->hasMany(Servicio::class, 'id_cotizacion');
+    }
 }

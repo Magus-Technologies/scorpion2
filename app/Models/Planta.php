@@ -36,6 +36,16 @@ class Planta extends Model
         'resolucion_planta',
     ];
 
+    public function areas()
+    {
+        return $this->hasMany(AreaEmpresa::class, 'id_planta');
+    }
+
+    public function empresa()
+    {
+        return $this->belongsTo(EmpresaGlobal::class, 'id_empresa');
+    }
+
     public function departamento()
     {
         return $this->belongsTo(Departamento::class, 'departamento_planta', 'dep_cod');
@@ -49,5 +59,11 @@ class Planta extends Model
     public function distrito()
     {
         return $this->belongsTo(Distrito::class, 'distrito_planta', 'dis_id');
+    }
+
+    // Relación con Usuario (Una Sede puede tener muchos Usuarios)
+    public function usuarios()
+    {
+        return $this->hasMany(Usuario::class, 'planta');
     }
 }

@@ -21,4 +21,9 @@ class AreaEmpresa extends Model
         'correo_area',
         'telefono_area',
     ];
+
+    public function planta()
+    {
+        return $this->belongsTo(Planta::class, 'id_planta');
+    }
 }

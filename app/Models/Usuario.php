@@ -17,7 +17,19 @@ class Usuario extends Model
         'estado',
         'rol',
         'correo',
-        'celular'
+        'celular',
+        'planta'
     ];
-    
+
+    // Relación con Rol
+    public function rol()
+    {
+        return $this->belongsTo(Rol::class, 'rol');
+    }
+
+    // Relación con Sede
+    public function planta()
+    {
+        return $this->belongsTo(Planta::class, 'planta');
+    }
 }

@@ -14,5 +14,6 @@ class MarcasCarro extends Model
     public $timestamps = false;
     protected $fillable = [
         'nombre',
+        'descripcion',
     ];
 }

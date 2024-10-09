@@ -143,8 +143,9 @@
                                     <div class="form-group col-md-4">
                                         <label for="ubicacion">Ubicación:</label>
                                         <select name="ubicacion" id="ubicacion" class="form-control" required>
-                                            <option value="PLANTA">PLANTA</option>
-                                            <option value="INSTALACIÓN">INSTALACIÓN</option>
+                                            @foreach ($plantas as $planta)
+                                                <option value="{{$planta->denominacion_planta}}">{{$planta->denominacion_planta}}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </div>

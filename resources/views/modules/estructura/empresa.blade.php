@@ -18,8 +18,7 @@
                                     <a class="btn btn-primary" href="{{ route('dashboard') }}">
                                         Retornar
                                     </a>
-                                    <button class="btn btn-primary" data-bs-toggle="modal"
-                                        data-bs-target="#createOrganizacionModal">
+                                    <button class="btn btn-primary" id="addEmpresa">
                                         Agregar Empresa
                                     </button>
                                 </div>
@@ -144,8 +143,8 @@
                 <form id="formEmpresa" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="modal-body">
-                        <input type="text" name="id_organizacion" id="idOrganizacionN">
-                        <input type="text" name="id_empresa" id="idEmpresa">
+                        <input type="text" name="id_organizacion" id="idOrganizacionN" hidden>
+                        <input type="text" name="id_empresa" id="idEmpresa" hidden>
                         <div class="row">
                             <div class="mb-3 form-group col-md-4">
                                 <label for="dni" class="form-label">Ruc</label>

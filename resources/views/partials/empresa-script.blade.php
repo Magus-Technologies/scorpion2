@@ -42,6 +42,11 @@
 
         });
 
+        $('#addEmpresa').click(function() {
+            $('#formOranizacion')[0].reset();
+            $('#createOrganizacionModal').modal('show');
+        });
+
         $('.search-btn').on('click', function() {
             // Obtener el valor del input correspondiente al botón clickeado
             let documento = $(this).siblings('.documento').val();
@@ -271,6 +276,7 @@
         });
 
         $('.addEmpresa').on('click', function() {
+            $('#formEmpresa')[0].reset();
             $('#idOrganizacionN').val($('#idOrganizacion').val());
             $('#listadoEmpresaModal').modal('hide');
             $('#createEmpresaModal').modal('show');

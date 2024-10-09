@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Planta;
 use App\Models\Usuario;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -41,6 +42,8 @@ class AuthController extends Controller
             $request->session()->put('usuario', $user->usuario);
             $request->session()->put('nombre', $user->nombre);
             $request->session()->put('rol', $user->rol);
+            $request->session()->put('id_planta', $user->planta);
+            $request->session()->put('planta', Planta::all());
 
             // Redirigir al usuario según su rol
             if ($user->rol == 1) {

@@ -133,6 +133,13 @@
                                 </a>
                                 <div class="collapse" id="subnav1" style="">
                                     <ul class="nav nav-collapse subnav">
+                                        <li class="nav-item">
+                                            <a href="{{ route('usuarios.index') }}">
+                                                <span class="sub-item"><i class="bi bi-person-fill-add"></i>
+                                                    <p>Usuarios</p>
+                                                </span>
+                                            </a>
+                                        </li>
                                     </ul>
                                 </div>
                             </li>
@@ -155,6 +162,13 @@
                                             <a href="{{ route('empresa.index') }}">
                                                 <span class="sub-item"><i class="bi bi-person-lines-fill"></i>
                                                     <p>Empresa</p>
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a href="{{ route('estructura.index') }}">
+                                                <span class="sub-item"><i class="bi bi-person-lines-fill"></i>
+                                                    <p>Esstructura</p>
                                                 </span>
                                             </a>
                                         </li>
@@ -186,6 +200,13 @@
                                                 </span>
                                             </a>
                                         </li>
+                                        <li class="nav-item">
+                                            <a href="{{ route('estructura-auxiliares.index') }}">
+                                                <span class="sub-item"><i class="bi bi-gear-fill"></i></i>
+                                                    <p>Auxiliares</p>
+                                                </span>
+                                            </a>
+                                        </li>
                                     </ul>
                                 </div>
                             </li>
@@ -213,6 +234,12 @@
                     <a href="{{ route('propuesta.index') }}">
                         <i class="bi bi-clipboard2-pulse-fill"></i>
                         <p>Propuesta Económica</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ route('servicios.index') }}">
+                        <i class="bi bi-clipboard2-pulse-fill"></i>
+                        <p>Servicios</p>
                     </a>
                 </li>
             </ul>

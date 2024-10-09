@@ -118,6 +118,115 @@
         </div>
     </div>
 
+    <div class="modal fade" id="listadoResiduoModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Peligros</h5>
+                    <div class="ms-auto">
+                        <button data-bs-toggle="tooltip" title="Nuevo Residuo" class="btn btn-info addResiduoBtn"><i
+                                class="bi bi-plus-circle"></i>Nuevo Riesgo/Control</button>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="table-responsive">
+                        <table class="table" id="tableResiduo">
+                            <input type="text" value="" hidden id="idPeligro">
+                            <thead>
+                                <tr>
+                                    <th scope="col" style="font-size: 10px">Riesgo</th>
+                                    <th scope="col" style="font-size: 10px">Control de Eliminación</th>
+                                    <th scope="col" style="font-size: 10px">Control de Sustitución</th>
+                                    <th scope="col" style="font-size: 10px">Control de Ingeniería</th>
+                                    <th scope="col" style="font-size: 10px">Control Administrativo</th>
+                                    <th scope="col" style="font-size: 10px">Control de EPP</th>
+                                    <th scope="col" style="font-size: 10px">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Retornar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="riesgoModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Detalle</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="riesgoForm">
+                    @csrf
+                    <div class="modal-body">
+                        <input type="text" name="idPeligroForm" id="idPeligroForm" hidden>
+                        <input type="text" name="idPeligroControl" id="idPeligroControl" hidden>
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Riesgo</label>
+                            <select class="form-control" name="id_peligro" id="id_peligro">
+                                @foreach ($riesgos as $riesgo)
+                                    <option value="{{ $riesgo->id }}">{{ $riesgo->nombre }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Control de Eliminación</label>
+                            <select class="form-control" name="id_control_eliminacion" id="id_control_eliminacion">
+                                @foreach ($eliminaciones as $eli)
+                                    <option value="{{ $eli->id }}">{{ $eli->nombre }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Control de Sustitución</label>
+                            <select class="form-control" name="id_control_sustitucion" id="id_control_sustitucion">
+                                @foreach ($sustituciones as $susti)
+                                    <option value="{{ $susti->id }}">{{ $susti->nombre }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Control de ingeniería</label>
+                            <select class="form-control" name="id_control_ingenieria" id="id_control_ingenieria">
+                                @foreach ($ingenierias as $inge)
+                                    <option value="{{ $inge->id }}">{{ $inge->nombre }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Control Administrativo</label>
+                            <select class="form-control" name="id_control_administrativo" id="id_control_administrativo">
+                                @foreach ($administrativos as $admin)
+                                    <option value="{{ $admin->id }}">{{ $admin->nombre }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Control de EPP</label>
+                            <select class="form-control" name="id_control_epp" id="id_control_epp">
+                                @foreach ($epps as $epp)
+                                    <option value="{{ $epp->id }}">{{ $epp->nombre }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <!-- DataTables CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css">
@@ -128,7 +237,7 @@
     <script>
         let token = "{{ csrf_token() }}";
 
-        var tabla = $('.table').DataTable({
+        var tabla = $('#table').DataTable({
             responsive: false,
             "ajax": {
                 "url": '{{ route('peligros.getAll') }}',
@@ -140,8 +249,7 @@
             "language": {
                 "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
             },
-            "columns": [
-                {
+            "columns": [{
                     "data": "tipo"
                 },
                 {
@@ -156,7 +264,12 @@
                     <button type="button" class="btn action-btn delete"
                             data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                             <i class="bi bi-trash3-fill" style="color: white;"></i>
-                    </button>`;
+                    </button>
+                    <button type="button" class="btn action-btn agregarRiesgo"
+                            data-id='${row.id}' data-bs-toggle="tooltip" title="Agregar Riesgo">
+                            <i class="bi bi-list-task"></i>
+                    </button>
+                    `;
                     },
                 },
             ],
@@ -260,6 +373,165 @@
                     alert('Error al guardar el residuo');
                 }
             });
+        });
+
+        $(document).on('click', '.agregarRiesgo', function(e) {
+            let id = $(this).data('id');
+            $('#idPeligro').val(id);
+
+            // Inicializar el DataTable si no está ya inicializado
+            if ($.fn.DataTable.isDataTable('#tableResiduo')) {
+                $('#tableResiduo').DataTable().destroy();
+            }
+
+            $('#tableResiduo').DataTable({
+                responsive: false,
+                "ajax": {
+                    "type": "POST",
+                    "url": '{{ route('peligros.getOneRiesgo') }}',
+                    "data": function(
+                        d) { // Usa esta función para enviar datos adicionales
+                        d._token = token; // Incluye el token aquí
+                        d.id = id; // Agrega el id aquí
+                    },
+                    "dataSrc": ""
+                },
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
+                },
+                "columns": [{
+                        "data": "peligro.nombre"
+                    },
+                    {
+                        "data": "control_eliminacion.nombre"
+                    },
+                    {
+                        "data": "control_sustitucion.nombre"
+                    },
+                    {
+                        "data": "control_ingenieria.nombre"
+                    },
+                    {
+                        "data": "control_administrativo.nombre"
+                    },
+                    {
+                        "data": "control_epp.nombre"
+                    },
+                    {
+                        "data": null,
+                        "render": function(data, type, row) {
+                            return `<button type="button" class="btn btn-icon btn-round btn-success editResiduoBtn" data-id="${row.id}" data-peligro="${row.id_peligro}"
+                                         data-bs-toggle="tooltip" title="Editar">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </button>
+                                       <button type="button" class="btn btn-icon btn-round btn-danger deleteResiduoBtn"
+                                        data-id="${row.id}"  data-bs-toggle="tooltip" title="Eliminar">
+                                            <i class="bi bi-trash-fill"></i></button>
+                                        </button>
+                                       `;
+                        },
+                    },
+                ],
+            });
+            $('#listadoResiduoModal').modal('show');
+        });
+
+        $('.addResiduoBtn').on('click', function() {
+            $('#idPeligroForm').val($('#idPeligro').val());
+            $('#listadoResiduoModal').modal('hide');
+            $('#riesgoModal').modal('show');
+        });
+
+        $('#riesgoForm').on('submit', function(e) {
+            e.preventDefault();
+            let id = $('#idPeligroControl').val();
+            let url = id ? `{{ env('APP_URL') }}/peligros/control/${id}` :
+                '{{ env('APP_URL') }}/peligros/control';
+            let type = id ? 'PUT' : 'POST';
+
+            $.ajax({
+                url: url,
+                type: type,
+                data: {
+                    id_peligro: $('#idPeligroForm').val(),
+                    id_control_eliminacion: $('#id_control_eliminacion').val(),
+                    id_control_sustitucion: $('#id_control_sustitucion').val(),
+                    id_control_ingenieria: $('#id_control_ingenieria').val(),
+                    id_control_administrativo: $('#id_control_administrativo').val(),
+                    id_control_epp: $('#id_control_epp').val(),
+                    _token: '{{ csrf_token() }}',
+                },
+                success: function(response) {
+                    Swal.fire({
+                        icon: "success",
+                        title: "Info",
+                        text: "Se guardo correctamente",
+                    });
+                    $('#tableResiduo').DataTable().ajax.reload();
+                    // listado.ajax.reload();
+                    $('#riesgoModal').modal('hide');
+                    $('#listadoResiduoModal').modal('show');
+                }
+            });
+        });
+
+        $('#riesgoModal').on('hidden.bs.modal', function() {
+            // Opcionalmente, puedes cerrar el segundo modal y abrir el primero nuevamente
+            $('#listadoResiduoModal').modal('show');
+        });
+
+        // Edit Residuo
+        $(document).on('click', '.editResiduoBtn', function(e) {
+            let id = $(this).data('id');
+            let idPeligro = $(this).data('peligro');
+            $.get(`{{ env('APP_URL') }}/detalle-control-peligro/${id}`, function(response) {
+                $('#idPeligroForm').val(idPeligro);
+                $('#idPeligroControl').val(id);
+                $('#id_control_eliminacion').val(response.id_control_eliminacion),
+                    $('#id_control_sustitucion').val(response.id_control_sustitucion),
+                    $('#id_control_ingenieria').val(response.id_control_ingenieria),
+                    $('#id_control_administrativo').val(response.id_control_administrativo),
+                    $('#id_control_epp').val(response.id_control_epp),
+                    $('#riesgoModal').modal('show');
+                $('#listadoResiduoModal').modal('hide');
+            });
+        });
+
+        $(document).on('click', '.deleteResiduoBtn', function(e) {
+            let id = $(this).data('id');
+            let idAcopio = $(this).data('idacopio');
+
+            Swal.fire({
+                title: "Esta seguro",
+                text: "¿Desea eliminar el registro?",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "Eliminar",
+                cancelButtonText: "Cancelar"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: `{{ env('APP_URL') }}/detalle-control-peligro/${id}`,
+                        type: 'DELETE',
+                        data: {
+                            _token: token,
+                            id: id,
+                            idAcopio: idAcopio,
+                        },
+                        success: function(response) {
+                            Swal.fire({
+                                title: "Eliminado!",
+                                text: "registro eliminado correctamente.",
+                                icon: "success"
+                            });
+                            $('#tableResiduo').DataTable().ajax.reload();
+                        }
+                    });
+                }
+            });
+
         });
     </script>
 @endsection

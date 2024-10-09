@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cotizacion;
+use App\Models\Empleado;
+use App\Models\EmpresaGlobal;
+use App\Models\Planta;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -10,7 +13,9 @@ class CotizacionesController extends Controller
 {
     public function index()
     {
-        return view('modules.cotizacion.index');
+        $empresas = EmpresaGlobal::all();
+        $empleados = Empleado::where('categoria', 'OBRERO')->get();
+        return view('modules.cotizacion.index', compact('empresas', 'empleados'));
     }
 
     public function getAll(Request $request)
@@ -120,7 +125,13 @@ class CotizacionesController extends Controller
     {
         $cotizacion = Cotizacion::findOrFail($request->id);
         $cotizacion->estado = 3;
+        $cotizacion->fecha_aprobacion = Carbon::now();
         $cotizacion->save();
         return response()->json($cotizacion);
+    }
+
+    public function getPlanta(Request $request)
+    {
+        return response()->json(Planta::where('id_empresa', $request->id)->get());
     }
 }
