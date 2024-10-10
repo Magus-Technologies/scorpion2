@@ -18,7 +18,7 @@
                                     <select name="filtro" id="filtro" class="form-control">
                                         <option value="MarcasCarro">Marcas Vehículo</option>
                                         <option value="Carroceria">CARROCERÍA</option>
-                                        <option value="TipoCargo">TIPO DE CARGO</option>
+                                        <option value="Cargos">TIPO DE CARGO</option>
                                         <option value="TipoArea">TIPO DE ÁREA</option>
                                     </select>
                                     <button id="addBtn" class="btn btn-primary">Agregar</button>

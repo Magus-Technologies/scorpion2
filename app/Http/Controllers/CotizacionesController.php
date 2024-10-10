@@ -132,6 +132,12 @@ class CotizacionesController extends Controller
 
     public function getPlanta(Request $request)
     {
-        return response()->json(Planta::where('id_empresa', $request->id)->get());
+        if(!$request->id){
+            $id = EmpresaGlobal::where('razon_social', $request->nombre)->first()->id;
+        }else{
+            $id = $request->id;
+        }
+        return response()->json(Planta::where('id_empresa', $id)->get());
+        
     }
 }

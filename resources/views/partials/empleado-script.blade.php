@@ -203,6 +203,19 @@
                     // Manejar la selección de departamento, provincia y distrito
                     $('#edt-departamento').val(data.departamento).trigger('change');
 
+                    $.get("{{ route('cotizacion.getPlanta') }}", {
+                            nombre: data.empresa
+                        },
+                        function(data, textStatus, jqXHR) {
+                            let opt = '';
+                            $.each(data, function(i, v) {
+                                opt +=
+                                    `<option value="${v.denominacion_planta}">${v.denominacion_planta}</option>`;
+                            });
+                            $('#edt-sede').html(opt);
+                        },
+                    );
+
                     // Esperar a que las opciones de provincia se carguen antes de seleccionar la provincia
                     $.post("{{ route('provincia.get') }}", {
                             _token: token,
