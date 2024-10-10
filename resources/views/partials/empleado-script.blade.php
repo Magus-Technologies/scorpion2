@@ -404,7 +404,7 @@
                 function(data, textStatus, jqXHR) {
                     let opt = '';
                     $.each(data, function(i, v) {
-                        opt =
+                        opt +=
                             `<option value="${v.denominacion_planta}">${v.denominacion_planta}</option>`;
                     });
                     $('#sede').html(opt);
@@ -421,7 +421,7 @@
                 function(data, textStatus, jqXHR) {
                     let opt = '';
                     $.each(data, function(i, v) {
-                        opt =
+                        opt +=
                             `<option value="${v.denominacion_planta}">${v.denominacion_planta}</option>`;
                     });
                     $('#edt-sede').html(opt);
