@@ -178,8 +178,7 @@
                 success: function(data) {
                     // Llena el formulario con los datos obtenidos
                     $.each(data, function(i, v) {
-                        if (i !== 'image' && i !==
-                            'pdf_document') {
+                        if (i !== 'image' && i !== 'pdf_document') {
                             $('#edt-' + i).val(v)
                         }
                     });
@@ -191,7 +190,6 @@
                         $('#edt-image_preview').hide(); // Oculta la imagen si no existe
                     }
 
-                    // Mostrar el botón para ver el PDF si existe
                     if (data.pdf_document) {
                         $('#pdf_document_view').html(
                             `<a href="{{ env('APP_URL') }}/storage/${data.pdf_document}" target="_blank" class="btn btn-info">Ver PDF</a>`
@@ -203,20 +201,26 @@
                     // Manejar la selección de departamento, provincia y distrito
                     $('#edt-departamento').val(data.departamento).trigger('change');
 
+                    // Cargar las opciones del select de planta y luego asignar el valor
                     $.get("{{ route('cotizacion.getPlanta') }}", {
                             nombre: data.empresa
                         },
-                        function(data, textStatus, jqXHR) {
+                        function(response) {
                             let opt = '';
-                            $.each(data, function(i, v) {
+                            $.each(response, function(i, v) {
                                 opt +=
                                     `<option value="${v.denominacion_planta}">${v.denominacion_planta}</option>`;
                             });
                             $('#edt-sede').html(opt);
-                        },
+
+                            // Verificar que el valor esté en las opciones antes de seleccionarlo
+                            if (response.some(planta => planta.denominacion_planta === data.sede)) {
+                                $('#edt-sede').val(data.sede).trigger('change');
+                            }
+                        }
                     );
-                    $('#edt-sede').val(data.sede).trigger('change');
-                    // Esperar a que las opciones de provincia se carguen antes de seleccionar la provincia
+
+                    // Cargar las opciones de provincia y seleccionar
                     $.post("{{ route('provincia.get') }}", {
                             _token: token,
                             dep: data.departamento
@@ -231,7 +235,7 @@
                         }
                     );
 
-                    // Esperar a que las opciones de distrito se carguen antes de seleccionar el distrito
+                    // Cargar las opciones de distrito y seleccionar
                     $.post("{{ route('distrito.get') }}", {
                             _token: token,
                             prov: data.provincia
@@ -245,13 +249,6 @@
                             $('#edt-distrito').html(options).val(data.distrito);
                         }
                     );
-
-                    // $('#edt-referencia').val(data.referencia);
-                    // $('#edt-ubicacion_google_maps').val(data.ubicacion_google_maps);
-                    // $('#edt-correo').val(data.correo);
-                    // $('#edt-contacto_emergencia').val(data.contacto_emergencia);
-                    // $('#edt-contacto_parentesco').val(data.contacto_parentesco);
-                    // $('#edt-parentesco').val(data.parentesco);
 
                     // Abre el modal
                     $('#editEmpleadoModal').modal('show');
