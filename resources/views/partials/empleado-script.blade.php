@@ -215,7 +215,7 @@
                             $('#edt-sede').html(opt);
                         },
                     );
-
+                    $('#edt-sede').val(data.sede).trigger('change');
                     // Esperar a que las opciones de provincia se carguen antes de seleccionar la provincia
                     $.post("{{ route('provincia.get') }}", {
                             _token: token,
