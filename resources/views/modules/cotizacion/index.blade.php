@@ -17,7 +17,7 @@
                             <div class="card-head-row">
                                 <div class="card-title">Solicitud de Cotización</div>
                                 <div class="card-tools">
-                                    <a class="btn btn-primary" href="{{ route('empresa.index') }}">
+                                    <a class="btn btn-primary" href="{{ route('dashboard') }}">
                                         Retornar
                                     </a>
                                     <button type="button" class="btn btn-primary" id="cotizacionAdd">
