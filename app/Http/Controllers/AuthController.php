@@ -41,18 +41,12 @@ class AuthController extends Controller
             $request->session()->put('usuario_id', $user->id);
             $request->session()->put('usuario', $user->usuario);
             $request->session()->put('nombre', $user->nombre);
-            $request->session()->put('id_rol', $user->rol);
+            $request->session()->put('id_rol', $user->id_rol);
             $request->session()->put('id_planta', $user->planta);
             $request->session()->put('planta', Planta::all());
 
             // Redirigir al usuario según su rol
-            if ($user->rol == 1) {
-                return redirect()->intended(route('dashboard'));
-            } elseif ($user->rol == 2) {
-                return redirect()->intended(route('dashboard'));
-            } else {
-                return redirect()->intended(route('dashboard'));
-            }
+            return redirect()->intended(route('dashboard'));
         } else {
             // Autenticación fallida: mostrar mensaje de error
             $errorMessage = __('auth.failed');
