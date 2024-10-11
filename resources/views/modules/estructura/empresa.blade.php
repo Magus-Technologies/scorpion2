@@ -32,6 +32,7 @@
                                             <th class="emcabezado">RUC</th>
                                             <th class="emcabezado">Razón Social</th>
                                             <th class="emcabezado">Dirección</th>
+                                            <th class="emcabezado">N°Empresas</th>
                                             <th class="emcabezado">Acciones</th>
                                         </tr>
                                     </thead>
@@ -52,7 +53,7 @@
         <div class="modal-dialog modal-xl">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h1 class="modal-title fs-5" id="createEmpleadoModalLabel">Grupo/Organización</h1>
+                    <h1 class="modal-title fs-5" id="createEmpleadoModalLabel">Grupo / Organización</h1>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <form id="formOranizacion" method="POST" enctype="multipart/form-data">
@@ -104,19 +105,14 @@
                 </div>
                 <div class="modal-body">
                     <div class="table-responsive">
-                        <table class="table" id="tableResiduo">
+                        <table class="table" id="tableResiduo" style="width: 100%">
                             <input type="text" value="" hidden id="idOrganizacion">
                             <thead>
                                 <tr>
-                                    <th scope="col" style="font-size: 10px">Razón Social</th>
-                                    <th scope="col" style="font-size: 10px">RUC</th>
-                                    <th scope="col" style="font-size: 10px">Dirección</th>
-                                    <th scope="col" style="font-size: 10px">Telefono</th>
-                                    <th scope="col" style="font-size: 10px">Correo</th>
-                                    <th scope="col" style="font-size: 10px">Condición</th>
-                                    <th scope="col" style="font-size: 10px">DNI / C.E.</th>
-                                    <th scope="col" style="font-size: 10px">Nombres y Apellidos</th>
-                                    <th scope="col" style="font-size: 10px">Acciones</th>
+                                    <th class="emcabezado">Razón Social</th>
+                                    <th class="emcabezado">RUC</th>
+                                    <th class="emcabezado">Dirección</th>
+                                    <th class="emcabezado">Acciones</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -149,8 +145,8 @@
                             <div class="mb-3 form-group col-md-4">
                                 <label for="dni" class="form-label">Ruc</label>
                                 <div class="input-group">
-                                    <input type="text" class="form-control documento" id="ruc_empresa"
-                                        name="ruc" required>
+                                    <input type="text" class="form-control documento" id="ruc_empresa" name="ruc"
+                                        required>
                                     <button class="btn btn-primary mt-2y search-btn" type="button" data-tipo="ruc"
                                         data-razon="razon_social_empresa" data-dirreccion="direccion_empresa">
                                         <i class="bi bi-search"></i>
@@ -159,18 +155,16 @@
                             </div>
                             <div class="form-group col-md-4">
                                 <label for="fecha_fin_contrato">Razón Social</label>
-                                <input type="text" class="form-control" id="razon_social_empresa"
-                                    name="razon_social" readonly>
+                                <input type="text" class="form-control" id="razon_social_empresa" name="razon_social"
+                                    readonly>
                             </div>
                             <div class="form-group col-md-4">
                                 <label for="direccion">Dirección</label>
-                                <input type="text" class="form-control" id="direccion_empresa"
-                                    name="direccion">
+                                <input type="text" class="form-control" id="direccion_empresa" name="direccion">
                             </div>
                             <div class="form-group col-md-4">
                                 <label for="fecha_fin_contrato">Telefono</label>
-                                <input type="text" class="form-control" id="telefono_empresa"
-                                    name="telefono">
+                                <input type="text" class="form-control" id="telefono_empresa" name="telefono">
                             </div>
                             <div class="form-group col-md-4">
                                 <label for="correo">Correo</label>
@@ -189,8 +183,8 @@
                             <div class="mb-3 form-group col-md-4">
                                 <label for="dni" class="form-label">DNI / C.E.</label>
                                 <div class="input-group">
-                                    <input type="text" class="form-control documento" id="dni_empresa"
-                                        name="dni" required>
+                                    <input type="text" class="form-control documento" id="dni_empresa" name="dni"
+                                        required>
                                     <button class="btn btn-primary mt-2y search-btn" type="button" id="search-btn"
                                         data-tipo="dni" data-razon="nombres_empresa" data-dirreccion="">
                                         <i class="bi bi-search"></i>
@@ -199,8 +193,8 @@
                             </div>
                             <div class="mb-3 form-group col-md-4">
                                 <label for="dni" class="form-label">Nombres y Apellidos</label>
-                                <input type="text" class="form-control" id="nombres_empresa" name="nombre"
-                                    required readonly>
+                                <input type="text" class="form-control" id="nombres_empresa" name="nombre" required
+                                    readonly>
                             </div>
                         </div>
                     </div>

@@ -30,13 +30,13 @@
                                 <table class="table" id="table">
                                     <thead>
                                         <tr>
-                                            <th class="emcabezado">Denominación de la planta</th>
-                                            <th class="emcabezado">Tipo de planta</th>
-                                            <th class="emcabezado">Dirección de planta</th>
+                                            <th class="emcabezado">Denominación</th>
+                                            <th class="emcabezado">Tipo</th>
+                                            <th class="emcabezado">Dirección</th>
                                             <th class="emcabezado">Distrito</th>
                                             <th class="emcabezado">Provincia</th>
                                             <th class="emcabezado">Departamento</th>
-                                            <th class="emcabezado">Ubigeo</th>
+                                            {{-- <th class="emcabezado">Ubigeo</th>
                                             <th class="emcabezado">Norte</th>
                                             <th class="emcabezado">Sur</th>
                                             <th class="emcabezado">Zona</th>
@@ -50,7 +50,7 @@
                                             <th class="emcabezado">IGA aprobado</th>
                                             <th class="emcabezado">Institución que aprueba</th>
                                             <th class="emcabezado">Fecha de aprobación</th>
-                                            <th class="emcabezado">Número de resolución</th>
+                                            <th class="emcabezado">Número de resolución</th> --}}
                                             <th class="emcabezado">Acciones</th>
                                         </tr>
                                     </thead>
@@ -71,7 +71,7 @@
         <div class="modal-dialog modal-xl">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h1 class="modal-title fs-5" id="createPlantaModalLabel">Crear Empresa</h1>
+                    <h1 class="modal-title fs-5" id="createPlantaModalLabel">Crear Planta</h1>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <form id="formPlanta" method="POST" enctype="multipart/form-data">
@@ -145,7 +145,7 @@
                                 <label for="anios_cargo">Sector / Subsector</label>
                                 <select class="form-control" id="sector_planta" name="sector_planta">
                                     @foreach ($sectores as $sector)
-                                        <option value="{{ $sector->tipo_sector }}">{{ $sector->tipo_sector }}</option>
+                                        <option value="{{ $sector->nombre }}">{{ $sector->nombre }}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -171,11 +171,7 @@
                             </div>
                             <div class="mb-3 form-group col-md-4">
                                 <label for="dni" class="form-label">Cargo</label>
-                                <select class="form-control" id="cargo_planta" name="cargo_planta" required>
-                                    @foreach ($cargos as $cargo)
-                                        <option value="{{ $cargo->nombre }}">{{ $cargo->nombre }}</option>
-                                    @endforeach
-                                </select>
+                                <input type="text" class="form-control" id="cargo_planta" name="cargo_planta" required>
                             </div>
                             <div class="mb-3 form-group col-md-4">
                                 <label for="dni" class="form-label">Correo electrónico</label>
@@ -191,24 +187,24 @@
                             <div class="row">
                                 <h5>Datos del Instrumento de Gestión</h5>
                             </div>
-                            <div class="mb-3 form-group col-md-4">
+                            <div class="mb-3 form-group col-md-3">
                                 <label for="dni" class="form-label">Cuenta con IGA aprobado</label>
                                 <select class="form-control" name="iga_planta" id="iga_planta">
                                     <option value="si">Sí</option>
                                     <option value="no">No</option>
                                 </select>
                             </div>
-                            <div class="mb-3 form-group col-md-4">
+                            <div class="mb-3 form-group col-md-3">
                                 <label for="dni" class="form-label">Institución que aprueba</label>
                                 <input type="text" class="form-control" id="institucion_planta"
                                     name="institucion_planta" required>
                             </div>
-                            <div class="mb-3 form-group col-md-4">
+                            <div class="mb-3 form-group col-md-3">
                                 <label for="dni" class="form-label">Fecha de aprobación</label>
                                 <input type="date" class="form-control" id="fecha_aprobacion_planta"
                                     name="fecha_aprobacion_planta" required>
                             </div>
-                            <div class="mb-3 form-group col-md-4">
+                            <div class="mb-3 form-group col-md-3">
                                 <label for="dni" class="form-label">Número de resolución</label>
                                 <input type="text" class="form-control" id="resolucion_planta"
                                     name="resolucion_planta" required>
@@ -268,51 +264,51 @@
                 {
                     "data": "departamento.dep_nombre"
                 },
-                {
-                    "data": "ubigeo_planta"
-                },
-                {
-                    "data": "norte_planta"
-                },
-                {
-                    "data": "sur_planta"
-                },
-                {
-                    "data": "zona_planta"
-                },
-                {
-                    "data": "actividad_planta"
-                },
-                {
-                    "data": "sector_planta"
-                },
-                {
-                    "data": "dni_planta"
-                },
-                {
-                    "data": "nombres_planta"
-                },
-                {
-                    "data": "cargo_planta"
-                },
-                {
-                    "data": "correo_planta"
-                },
-                {
-                    "data": "telefono_planta"
-                },
-                {
-                    "data": "iga_planta"
-                },
-                {
-                    "data": "institucion_planta"
-                },
-                {
-                    "data": "fecha_aprobacion_planta"
-                },
-                {
-                    "data": "resolucion_planta"
-                },
+                // {
+                //     "data": "ubigeo_planta"
+                // },
+                // {
+                //     "data": "norte_planta"
+                // },
+                // {
+                //     "data": "sur_planta"
+                // },
+                // {
+                //     "data": "zona_planta"
+                // },
+                // {
+                //     "data": "actividad_planta"
+                // },
+                // {
+                //     "data": "sector_planta"
+                // },
+                // {
+                //     "data": "dni_planta"
+                // },
+                // {
+                //     "data": "nombres_planta"
+                // },
+                // {
+                //     "data": "cargo_planta"
+                // },
+                // {
+                //     "data": "correo_planta"
+                // },
+                // {
+                //     "data": "telefono_planta"
+                // },
+                // {
+                //     "data": "iga_planta"
+                // },
+                // {
+                //     "data": "institucion_planta"
+                // },
+                // {
+                //     "data": "fecha_aprobacion_planta"
+                // },
+                // {
+                //     "data": "resolucion_planta"
+                // },
                 {
                     "data": null,
                     "render": function(data, type, row) {

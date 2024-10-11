@@ -24,6 +24,9 @@
                     "data": "direccion",
                 },
                 {
+                    "data": "empresas_count"
+                },
+                {
                     "data": null,
                     "render": function(data, type, row) {
                         return ` <button type="button" class="btn action-btn edit-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Editar">
@@ -238,21 +241,6 @@
                     },
                     {
                         "data": "direccion"
-                    },
-                    {
-                        "data": "telefono"
-                    },
-                    {
-                        "data": "correo"
-                    },
-                    {
-                        "data": "condicion"
-                    },
-                    {
-                        "data": "dni"
-                    },
-                    {
-                        "data": "nombre"
                     },
                     {
                         "data": null,

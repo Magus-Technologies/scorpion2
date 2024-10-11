@@ -28,7 +28,7 @@ class OrganizacionController extends Controller
 
     public function getAll()
     {
-        return response()->json(Organizacion::all());
+        return response()->json(Organizacion::withCount('empresas')->get());
     }
 
     public function show($id)

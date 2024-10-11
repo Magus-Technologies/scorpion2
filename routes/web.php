@@ -163,7 +163,7 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('/ubicacion/geografica/showAll', [UbicacionGreograficaController::class, 'showAll'])->name('ubicacion-geografica.showAll');
 
     Route::get('organizacion/get/all', [OrganizacionController::class, 'getAll'])->name('organizacion.getAll');
-    Route::post('organizacion/update', [OrganizacionController::class, 'update'])->name('organizacion.update');
+    Route::post('organizacion/{id}', [OrganizacionController::class, 'update'])->name('organizacion.update');
 
     Route::post('/empresa/getAll', [EmpresaController::class, 'getAll'])->name('empresa.getAll');
     Route::post('/empresa/{id}', [EmpresaController::class, 'update']);

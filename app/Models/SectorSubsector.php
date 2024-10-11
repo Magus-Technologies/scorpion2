@@ -12,7 +12,8 @@ class SectorSubsector extends Model
     protected $table = 'sectores_subsectores';
 
     protected $fillable = [
-        'tipo_sector',
+        'nombre',
         'autoridad_sectorial',
+        'descripcion',
     ];
 }
