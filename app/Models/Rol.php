@@ -19,6 +19,6 @@ class Rol extends Model
      // Relación con Usuario (Un Rol puede tener muchos Usuarios)
      public function usuarios()
      {
-         return $this->hasMany(Usuario::class, 'rol_id');
+         return $this->hasMany(Usuario::class, 'rol');
      }
 }

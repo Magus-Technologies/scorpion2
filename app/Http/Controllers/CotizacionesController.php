@@ -6,6 +6,7 @@ use App\Models\Cotizacion;
 use App\Models\Empleado;
 use App\Models\EmpresaGlobal;
 use App\Models\Planta;
+use App\Models\ServicioEmpresa;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -14,8 +15,10 @@ class CotizacionesController extends Controller
     public function index()
     {
         $empresas = EmpresaGlobal::all();
-        $empleados = Empleado::where('categoria', 'OBRERO')->get();
-        return view('modules.cotizacion.index', compact('empresas', 'empleados'));
+        $obreros = Empleado::where('categoria', 'OBRERO')->get();
+        $empleados = Empleado::where('categoria', 'EMPLEADO')->get();
+        $servicios = ServicioEmpresa::all();
+        return view('modules.cotizacion.index', compact('empresas', 'obreros', 'empleados', 'servicios'));
     }
 
     public function getAll(Request $request)
@@ -132,12 +135,11 @@ class CotizacionesController extends Controller
 
     public function getPlanta(Request $request)
     {
-        if(!$request->id){
+        if (!$request->id) {
             $id = EmpresaGlobal::where('razon_social', $request->nombre)->first()->id;
-        }else{
+        } else {
             $id = $request->id;
         }
         return response()->json(Planta::where('id_empresa', $id)->get());
-        
     }
 }

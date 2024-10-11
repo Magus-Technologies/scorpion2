@@ -29,7 +29,7 @@ class UsuarioController extends Controller
         $usuario->usuario = $request->usuario;
         $usuario->clave = sha1($request->clave); // Clave encriptada con SHA1
         $usuario->nombre = $request->nombre;
-        $usuario->rol = $request->rol;
+        $usuario->id_rol = $request->rol;
         $usuario->correo = $request->correo;
         $usuario->celular = $request->celular;
         $usuario->planta = $request->planta;
@@ -54,7 +54,7 @@ class UsuarioController extends Controller
             $usuario->clave = sha1($request->clave);
         }
         $usuario->nombre = $request->nombre;
-        $usuario->rol = $request->rol;
+        $usuario->id_rol = $request->rol;
         $usuario->correo = $request->correo;
         $usuario->celular = $request->celular;
         $usuario->planta = $request->planta;

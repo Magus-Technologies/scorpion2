@@ -41,7 +41,7 @@ class AuthController extends Controller
             $request->session()->put('usuario_id', $user->id);
             $request->session()->put('usuario', $user->usuario);
             $request->session()->put('nombre', $user->nombre);
-            $request->session()->put('rol', $user->rol);
+            $request->session()->put('id_rol', $user->rol);
             $request->session()->put('id_planta', $user->planta);
             $request->session()->put('planta', Planta::all());
 

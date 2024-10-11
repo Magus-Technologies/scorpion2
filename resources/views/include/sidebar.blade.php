@@ -218,6 +218,13 @@
                                 </a>
                                 <div class="collapse" id="subnav3" style="">
                                     <ul class="nav nav-collapse subnav">
+                                        <li class="nav-item">
+                                            <a href="{{ route('servicios-empresa.index') }}">
+                                                <span class="sub-item"><i class="bi bi-gear-fill"></i></i>
+                                                    <p>Servicios</p>
+                                                </span>
+                                            </a>
+                                        </li>
                                     </ul>
                                 </div>
                             </li>
@@ -240,6 +247,12 @@
                     <a href="{{ route('servicios.index') }}">
                         <i class="bi bi-clipboard2-pulse-fill"></i>
                         <p>Servicios</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ route('orden-sup.index') }}">
+                        <i class="bi bi-clipboard2-pulse-fill"></i>
+                        <p>Ordenes Trabajo Sup</p>
                     </a>
                 </li>
             </ul>

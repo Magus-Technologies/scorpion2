@@ -1,0 +1,731 @@
+@extends('layout')
+
+@section('content')
+    <!-- Flatpickr CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <div class="container">
+        <div class="page-inner">
+            <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
+                <div>
+                    <h3 class="fw-bold mb-3">ORDENES DE TRABAJO</h3>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card card-round">
+                        <div class="card-header">
+                            <div class="card-head-row">
+                                <div class="card-title">Lista de Ordenes de Trabajo</div>
+                                <div class="card-tools">
+                                    <a class="btn btn-primary" href="{{ route('empresa.index') }}">
+                                        Retornar
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-tools">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="daterange">Rango de Fechas</label>
+                                        <input type="text" id="daterange" class="form-control"
+                                            placeholder="Seleccione un rango de fechas" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table id="table" class="display">
+                                    <thead>
+                                        <tr>
+                                            <th class="emcabezado">Servicios</th>
+                                            <th class="emcabezado">Fecha de programada</th>
+                                            <th class="emcabezado">Frecuencia</th>
+                                            <th class="emcabezado">Responsable de la actividad</th>
+                                            <th class="emcabezado">Cliente</th>
+                                            <th class="emcabezado">Ubicación (planta / instalación)</th>
+                                            <th class="emcabezado">Estado</th>
+                                            <th class="emcabezado">Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="ordenModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Crear Orden Trabajo</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="OrdenForm">
+                    @csrf
+                    <input type="text" id="id_orden" hidden>
+                    <input type="text" id="id_cotizacion" hidden>
+                    <input type="text" id="id_servicio" hidden>
+                    <div class="modal-body">
+                        <div class="card-body">
+                            <ul class="nav nav-tabs nav-line nav-color-secondary" id="line-tab" role="tablist">
+                                <li class="nav-item submenu" role="presentation">
+                                    <a class="nav-link active" id="line-home-tab" data-bs-toggle="pill" href="#line-home"
+                                        role="tab" aria-controls="pills-home" aria-selected="true">Datos</a>
+                                </li>
+                                <li class="nav-item submenu" role="presentation">
+                                    <a class="nav-link" id="line-profile-tab" data-bs-toggle="pill" href="#line-profile"
+                                        role="tab" aria-controls="pills-profile" aria-selected="false"
+                                        tabindex="-1">Personal Asignado</a>
+                                </li>
+                                <li class="nav-item submenu" role="presentation">
+                                    <a class="nav-link" id="line-profile-tab" data-bs-toggle="pill" href="#line-seguros"
+                                        role="tab" aria-controls="pills-seguros" aria-selected="false"
+                                        tabindex="-1">Lugares</a>
+                                </li>
+                                <li class="nav-item submenu" role="presentation">
+                                    <a class="nav-link" id="line-profile-tab" data-bs-toggle="pill" href="#line-controles"
+                                        role="tab" aria-controls="pills-controles" aria-selected="false"
+                                        tabindex="-1">Análisis de riesgos</a>
+                                </li>
+                            </ul>
+                            <div class="tab-content mt-3 mb-3" id="line-tabContent">
+                                <div class="tab-pane fade active show" id="line-home" role="tabpanel"
+                                    aria-labelledby="line-home-tab">
+                                    <div class="row">
+                                        <div class="row">
+                                            <div class="form-group col-md-6">
+                                                <label for="cotizacionNumero" class="form-label">Orden de trabajo
+                                                    No.</label>
+                                                <input type="text" class="form-control" id="ordenNumero"
+                                                    value="" readonly>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="form-group col-md-6">
+                                                <label for="gestorComercial" class="form-label">Fecha de ejecución<span
+                                                        class="text-danger">*</span></label>
+                                                <input type="date" class="form-control" id="fecha_ejecucion"
+                                                    value="{{ now()->format('Y-m-d') }}" readonly>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label for="planta" class="form-label">Hora de inicio<span
+                                                        class="text-danger">*</span></label>
+                                                <input type="time" class="form-control" id="hora_inicio" required>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="form-group col-md-6">
+                                                <label for="empresa" class="form-label">Empresa / Compañía</label>
+                                                <input type="text" class="form-control" id="empresaO" readonly>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label for="planta" class="form-label">Planta / Instalación<span
+                                                        class="text-danger">*</span></label>
+                                                <input type="text" class="form-control" id="plantaO" readonly>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="form-group col-md-6">
+                                                <label for="servicioE" class="form-label">Servicio a ejecutar:</label>
+                                                <input type="text" class="form-control" id="servicioO" readonly>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label for="Correo" class="form-label">Detalle del servicio</label>
+                                                <input type="text" class="form-control" id="detalleO" readonly>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="form-group col-md-6">
+                                                <label for="servicioE" class="form-label">Supervisor / responsable</label>
+                                                <select class="form-control" id="supervisor_responsable">
+                                                    @foreach ($supervisores as $supervisor)
+                                                        <option value="{{ $supervisor->id }}">{{ $supervisor->nombre }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label for="Correo" class="form-label">Vehículo asignado</label>
+                                                <select class="form-control" id="vehiculo_asignado">
+                                                    <option value="">--Elegir--</option>
+                                                    @foreach ($vehiculos as $vehiculo)
+                                                        <option value="{{ $vehiculo->placa }}">{{ $vehiculo->placa }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="form-group col-md-6">
+                                                <label for="servicioE" class="form-label">Líder de la actividad</label>
+                                                <select class="form-control" id="lider_activdad">
+                                                    @foreach ($supervisores as $supervisor)
+                                                        <option value="{{ $supervisor->id }}">{{ $supervisor->nombre }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="line-profile" role="tabpanel"
+                                    aria-labelledby="line-profile-tab">
+                                    <div class="row">
+                                        <div class="row align-items-center mb-3">
+                                            <div class="col-md-8">
+                                                <label for="nuevoUsuario" class="form-label">Agregar Usuario</label>
+                                                <select class="form-control" id="nuevoUsuario">
+                                                    @foreach ($supervisores as $supervisor)
+                                                        <option data-rol="{{ $supervisor->rol->nombre ?? '' }}"
+                                                            data-id='{{ $supervisor->id }}'
+                                                            value="{{ $supervisor->nombre }}">
+                                                            {{ $supervisor->nombre }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label for="botonAgregarUsuario" class="form-label">&nbsp;</label>
+                                                <button type="button" class="btn btn-primary w-100"
+                                                    id="botonAgregarUsuario">Agregar
+                                                    Usuario</button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Tabla para listar usuarios -->
+                                        <div class="table-responsive">
+                                            <table class="table mt-3">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="text-align: center;">Personal Asignado</th>
+                                                        <th style="text-align: center;">Cargo</th>
+                                                        <th style="text-align: center;">Acciones</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="tablaUsuarios">
+                                                    <!-- Aquí se agregarán los usuarios -->
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="line-seguros" role="tabpanel"
+                                    aria-labelledby="line-seguros-tab">
+                                    <div class="row">
+                                        <div class="row align-items-center mb-3">
+                                            <div class="col-md-8">
+                                                <label for="nuevoPunto" class="form-label">Agregar Punto Acopio</label>
+                                                <select class="form-control" id="nuevoPunto">
+                                                    @foreach ($puntosAcopio as $puntoAcopio)
+                                                        <option data-nombre="{{ $puntoAcopio->descripcion }}"
+                                                            value="{{ $puntoAcopio->codigo }}">
+                                                            {{ $puntoAcopio->codigo }} / {{ $puntoAcopio->descripcion }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label for="botonAgregarUsuario" class="form-label">&nbsp;</label>
+                                                <button type="button" class="btn btn-primary w-100"
+                                                    id="botonAgregarPunto">Agregar
+                                                    Punto Acopio</button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Tabla para listar usuarios -->
+                                        <table class="table mt-3">
+                                            <thead>
+                                                <tr>
+                                                    <th style="text-align: center;">Código</th>
+                                                    <th style="text-align: center;">Descripción</th>
+                                                    <th style="text-align: center;">Acciones</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="tablaPuntos">
+                                                <!-- Aquí se agregarán los usuarios -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="line-controles" role="tabpanel"
+                                    aria-labelledby="line-controles-tab">
+                                    <div class="row">
+                                        <div class="row align-items-center mb-3">
+                                            <div class="col-md-8">
+                                                <label for="nuevoPunto" class="form-label">Agregar Riesgo</label>
+                                                <select class="form-control" id="nuevoRiesgo">
+                                                    @foreach ($peligros as $peligro)
+                                                        <option data-id="{{ $peligro->id }}"
+                                                            data-nombre="{{ $peligro->nombre }}"
+                                                            data-tipo="{{ $peligro->tipo }}"
+                                                            data-eliminar="{{ $peligro->eliminacion ?? '' }}"
+                                                            data-sustituir="{{ $peligro->sustitucion ?? '' }}"
+                                                            data-ingenieria="{{ $peligro->ingenieria ?? '' }}"
+                                                            data-administrativo="{{ $peligro->administrativo ?? '' }}"
+                                                            data-epp="{{ $peligro->epp ?? '' }}"
+                                                            value="{{ $peligro->id }}">{{ $peligro->nombre }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label for="botonAgregarUsuario" class="form-label">&nbsp;</label>
+                                                <button type="button" class="btn btn-primary w-100"
+                                                    id="botonAgregarRiesgo">Agregar Riesgo</button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Tabla para listar usuarios -->
+                                        <div class="table-responsive">
+                                            <table class="table mt-3">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="text-align: center;">Descripción</th>
+                                                        <th style="text-align: center;">Tipo</th>
+                                                        <th colspan="5" style="text-align: center;">MEDIDAS DE CONTROL
+                                                        </th>
+                                                        <th style="text-align: center;">Acciones</th>
+                                                    </tr>
+                                                    <tr>
+                                                        <th></th>
+                                                        <th></th>
+                                                        <th>ELIMINAR</th>
+                                                        <th>SUSTITUIR</th>
+                                                        <th>INGENIERÍA</th>
+                                                        <th>ADMINISTRATIVOS</th>
+                                                        <th>EPP</th>
+                                                        <th></th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="tablaRiesgo">
+                                                    <!-- Aquí se agregarán los usuarios -->
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css">
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Flatpickr JS -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+        let token = "{{ csrf_token() }}";
+
+        var tabla = $('#table').DataTable({
+            responsive: false,
+            "ajax": {
+                "url": '{{ route('orden-sup.getAll') }}',
+                "data": function(d) {
+                    d.fecha_range = $('#daterange').val(); // Obtener rango de fechas
+                },
+                "dataSrc": ""
+            },
+            "order": [
+                [0, "DESC"]
+            ],
+            "language": {
+                "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
+            },
+            "columns": [{
+                    "data": "cotizacion.servicio_cotizar"
+                },
+                {
+                    "data": "fecha_programada"
+                },
+                {
+                    "data": "frecuencia",
+                },
+                {
+                    "data": "responsable"
+                },
+                {
+                    "data": "cotizacion.empresa_compania"
+                },
+                {
+                    "data": "cotizacion.planta_instalacion"
+                },
+                {
+                    "data": null,
+                    "render": function(data, type, row) {
+                        let estado = 'Por ejecutar';
+                        if (row.estado == '2') {
+                            estado = 'En proceso'
+                        }
+                        return estado;
+                    }
+                },
+                {
+                    "data": null,
+                    "render": function(data, type, row) {
+                        let buttons = '';
+                        if (row.estado == '1') {
+                            buttons += `
+                                <button type="button" class="btn action-btn generarOt" data-id='${row.id}' data-idcoti='${row.cotizacion.id}' data-bs-toggle="tooltip" title="Generar OT">
+                                    <i class="bi bi-file-earmark-fill"></i>
+                                </button>`;
+                        } else if (row.estado == '2') {
+                            buttons += `
+                             <button type="button" class="btn action-btn edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
+                                <i class="bi bi-pencil-square" style="color: white;"></i>
+                            </button>
+                            <button type="button" class="btn action-btn delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                                <i class="bi bi-trash3-fill" style="color: white;"></i>
+                            </button>`;
+                        }
+                        return buttons;
+                    }
+                },
+            ]
+        });
+
+        // Aplicar filtro cuando cambia el rango de fechas
+        $('#daterange').change(function() {
+            tabla.ajax.reload(); // Recargar la tabla cuando cambia el rango de fechas
+        });
+
+        $(document).on('click', '.programar', function(e) {
+            let id = $(this).data('id');
+            $.get(`{{ env('APP_URL') }}/servicios/show/cotizacion/${id}`,
+                function(data, textStatus, jqXHR) {
+                    $('#id_cotizacion').val(id);
+                    $('#cotizacionNumero').val(data.cotizacion.cotizacion_numero);
+                    $('#servicio_realizar').val(data.cotizacion.servicio_cotizar);
+                    $('#empresa').val(data.cotizacion.empresa_compania);
+                    $('#planta').val(data.cotizacion.planta_instalacion);
+                    $('#contacto').val(data.cotizacion.contacto);
+                    $('#correo').val(data.cotizacion.correo);
+                    let opt = '';
+                    $.each(data.empleados, function(i, v) {
+                        opt += `<option value="${v.nombre_completo}">${v.nombre_completo}</option>`;
+                    });
+                    $('#responsable').html(opt);
+                    $('#cotizacionModal').modal('show');
+                },
+            );
+        });
+
+        flatpickr("#daterange", {
+            mode: "range",
+            dateFormat: "d/m/Y",
+            defaultDate: null, // No hay fecha por defecto
+        });
+
+        $(document).ready(function() {
+            // Crear o editar cotizacionForm
+            $('#OrdenForm').on('submit', function(e) {
+                e.preventDefault();
+
+                let id = $('#id_orden').val();
+                let url = id ? `{{ env('APP_URL') }}/orden-sup/${id}` :
+                    '{{ env('APP_URL') }}/orden-sup';
+                let method = id ? 'PUT' : 'POST';
+
+                let idsPersonal = [];
+                let idsPuntos = [];
+                let idsPeligros = [];
+                $('#tablaUsuarios tr[data-id]').each(function() {
+                    var id = $(this).data('id');
+                    idsPersonal.push(id);
+                });
+
+                $('#tablaPuntos tr[data-id]').each(function() {
+                    var id = $(this).data('id');
+                    idsPuntos.push(id);
+                });
+
+                $('#tablaRiesgo tr[data-id]').each(function() {
+                    var id = $(this).data('id');
+                    idsPeligros.push(id);
+                });
+
+                $.ajax({
+                    url: url,
+                    type: method,
+                    data: {
+                        _token: token,
+                        'orden_numero': $('#ordenNumero').val(),
+                        'fecha_ejecucion': $('#fecha_ejecucion').val(),
+                        'hora_inicio': $('#hora_inicio').val(),
+                        'supervisor_responsable': $('#supervisor_responsable').val(),
+                        'vehiculo_asignado': $('#vehiculo_asignado').val(),
+                        'lider_activdad': $('#lider_activdad').val(),
+                        'id_cotizacion': $('#id_cotizacion').val(),
+                        'id_servicio': $('#id_servicio').val(),
+                        'idsPersonal': idsPersonal,
+                        'idsPuntos': idsPuntos,
+                        'idsPeligros': idsPeligros
+                    },
+                    success: function(response) {
+                        $('#ordenModal').modal('hide');
+                        Swal.fire({
+                            title: "Exito",
+                            text: "Guardo correcto",
+                            icon: "success"
+                        });
+                        tabla.ajax.reload();
+                    },
+                    error: function(error) {
+                        console.log(error);
+                        alert('Error al guardar el residuo');
+                    }
+                });
+            });
+
+            $(document).on('click', '.edit-btn', function(e) {
+                let id = $(this).data('id');
+
+                $.ajax({
+                    url: `{{ env('APP_URL') }}/cotizaciones/${id}`,
+                    type: 'GET',
+                    success: function(cotizacion) {
+
+                        $('#cotizacionNumero').val(cotizacion.cotizacion_numero);
+                        $('#gestorComercial').val(cotizacion.gestor_comercial);
+                        $('#empresa').val(cotizacion.empresa_compania);
+                        $('#planta').val(cotizacion.planta_instalacion);
+                        $('#contacto').val(cotizacion.contacto);
+                        $('#correo').val(cotizacion.correo);
+                        $('#telefono').val(cotizacion.telefono);
+                        $('#servicio').val(cotizacion.servicio_cotizar);
+                        $('#detalle').val(cotizacion.detalle_servicio);
+                        $('#asignarTarea').val(cotizacion.asignar_tarea_a);
+
+                        $('#cotizacionModalLabel').text('Editar Residuo');
+                        $('#cotizacionModal').modal('show');
+                    },
+                    error: function(error) {
+                        console.log(error);
+                        alert('Error al cargar los datos del residuo');
+                    }
+                });
+            });
+
+            $(document).on('click', '.delete', function(e) {
+                let id = $(this).data('id');
+                Swal.fire({
+                    title: "Esta seguro",
+                    text: "¿Desea eliminar la Cotización?",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#3085d6",
+                    cancelButtonColor: "#d33",
+                    confirmButtonText: "Eliminar",
+                    cancelButtonText: "Cancelar"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: `{{ env('APP_URL') }}/cotizaciones/${id}`,
+                            type: 'DELETE',
+                            data: {
+                                _token: token
+                            },
+                            success: function(response) {
+                                Swal.fire({
+                                    title: "Eliminado!",
+                                    text: "Registro eliminado correctamente.",
+                                    icon: "success"
+                                });
+                                location.reload();
+                            },
+                            error: function(error) {
+                                tabla.ajax.reload();
+                                alert('Error al eliminar el residuo');
+                            }
+                        });
+                    }
+                });
+            });
+
+            $(document).on('click', '.generarOt', function(e) {
+                let id = $(this).data('id');
+                let idCoti = $(this).data('idcoti');
+                $.get("{{ route('orden-sup.getDetalleOrden') }}", {
+                        id: id
+                    },
+                    function(data, textStatus, jqXHR) {
+                        $('#id_servicio').val(id);
+                        $('#id_cotizacion').val(idCoti);
+                        $('#ordenNumero').val(data.codigo);
+                        $('#empresaO').val(data.cotizacion.empresa_compania);
+                        $('#plantaO').val(data.cotizacion.planta_instalacion);
+                        $('#servicioO').val(data.cotizacion.servicio_cotizar);
+                        $('#detalleO').val(data.cotizacion.detalle_servicio);
+                        $('#ordenModal').modal('show');
+                    },
+                );
+            });
+        });
+
+        $(document).ready(function() {
+            $('#botonAgregarUsuario').on('click', function() {
+                const nuevoUsuario = $('#nuevoUsuario').val().trim();
+                const id = $('#nuevoUsuario option:selected').data('id');
+                const rol = $('#nuevoUsuario option:selected').data('rol');
+
+                if (nuevoUsuario) {
+                    // Verificar si el usuario ya está en la tabla
+                    let existeUsuario = false;
+                    $('#tablaUsuarios tr').each(function() {
+                        const valorExistente = $(this).find('td:first')
+                            .text(); // Obtener el valor de la primera celda
+                        if (valorExistente === nuevoUsuario) {
+                            existeUsuario = true;
+                            return false; // Salir del bucle si encuentra coincidencia
+                        }
+                    });
+
+                    if (!existeUsuario) {
+                        // Crear una nueva fila para la tabla si no está repetido
+                        const fila = `
+                            <tr data-id='${id}'>
+                                <td>${nuevoUsuario}</td>
+                                <td>${rol}</td>
+                                <td>
+                                    <button class="btn btn-danger btn-sm btnEliminar">Eliminar</button>
+                                </td>
+                            </tr>
+                        `;
+
+                        // Agregar la fila a la tabla
+                        $('#tablaUsuarios').append(fila);
+                        $('#nuevoUsuario').val(''); // Limpiar el input
+
+                        // Agregar evento de eliminar
+                        $('.btnEliminar').last().on('click', function() {
+                            $(this).closest('tr').remove();
+                        });
+                    } else {
+                        alert('El usuario ya está asignado en la lista.');
+                    }
+                } else {
+                    alert('Por favor, ingresa un nombre de usuario.');
+                }
+            });
+
+
+            $('#botonAgregarPunto').on('click', function() {
+                const nuevoPunto = $('#nuevoPunto').val().trim();
+                const descripcion = $('#nuevoPunto option:selected').data('nombre');
+
+                if (nuevoPunto) {
+                    // Verificar si el punto ya está en la tabla
+                    let existePunto = false;
+                    $('#tablaPuntos tr').each(function() {
+                        const valorExistente = $(this).find('td:first')
+                            .text(); // Obtener el valor de la primera celda
+                        if (valorExistente === nuevoPunto) {
+                            existePunto = true;
+                            return false; // Salir del bucle si encuentra coincidencia
+                        }
+                    });
+
+                    if (!existePunto) {
+                        // Crear una nueva fila para la tabla si no está repetido
+                        const fila = `
+                            <tr data-id='${nuevoPunto}'>
+                                <td>${nuevoPunto}</td>
+                                <td>${descripcion}</td>
+                                <td>
+                                    <button class="btn btn-danger btn-sm btnEliminar">Eliminar</button>
+                                </td>
+                            </tr>
+                        `;
+
+                        // Agregar la fila a la tabla
+                        $('#tablaPuntos').append(fila);
+                        $('#nuevoPunto').val(''); // Limpiar el input
+
+                        // Agregar evento de eliminar
+                        $('.btnEliminar').last().on('click', function() {
+                            $(this).closest('tr').remove();
+                        });
+                    } else {
+                        alert('El punto ya está asignado en la lista.');
+                    }
+                } else {
+                    alert('Por favor, selecciona un punto.');
+                }
+            });
+
+            $('#botonAgregarRiesgo').on('click', function() {
+                const nuevoPunto = $('#nuevoRiesgo').val().trim();
+                const id = $('#nuevoRiesgo option:selected').data('id');
+                const descripcion = $('#nuevoRiesgo option:selected').data('nombre');
+                const tipo = $('#nuevoRiesgo option:selected').data('tipo');
+                const eliminar = $('#nuevoRiesgo option:selected').data('eliminar');
+                const sustituir = $('#nuevoRiesgo option:selected').data('sustituir');
+                const ingenieria = $('#nuevoRiesgo option:selected').data('ingenieria');
+                const administrativo = $('#nuevoRiesgo option:selected').data('administrativo');
+                const epp = $('#nuevoRiesgo option:selected').data('epp');
+
+                if (descripcion) {
+                    // Verificar si el punto ya está en la tabla
+                    let existePunto = false;
+                    $('#tablaRiesgo tr').each(function() {
+                        const valorExistente = $(this).find('td:first')
+                            .text(); // Obtener el valor de la primera celda
+                        if (valorExistente === descripcion) {
+                            existePunto = true;
+                            return false; // Salir del bucle si encuentra coincidencia
+                        }
+                    });
+
+                    if (!existePunto) {
+                        // Crear una nueva fila para la tabla si no está repetido
+                        const fila = `
+                            <tr data-id='${id}'>
+                                <td>${descripcion}</td>
+                                <td>${tipo}</td>
+                                <td>${eliminar}</td>
+                                <td>${sustituir}</td>
+                                <td>${ingenieria}</td>
+                                <td>${administrativo}</td>
+                                <td>${epp}</td>
+                                <td>
+                                    <button class="btn btn-danger btn-sm btnEliminar">Eliminar</button>
+                                </td>
+                            </tr>
+                        `;
+
+                        // Agregar la fila a la tabla
+                        $('#tablaRiesgo').append(fila);
+                        $('#nuevoRiesgo').val(''); // Limpiar el input
+
+                        // Agregar evento de eliminar
+                        $('.btnEliminar').last().on('click', function() {
+                            $(this).closest('tr').remove();
+                        });
+                    } else {
+                        alert('El Peligro ya está asignado en la lista.');
+                    }
+                } else {
+                    alert('Por favor, selecciona un Peligro.');
+                }
+            });
+
+        });
+    </script>
+@endsection

@@ -15,8 +15,11 @@
                     <div class="card card-round">
                         <div class="card-header">
                             <div class="card-head-row">
-                                <div class="card-title">Solicitudes de Cotización</div>
+                                <div class="card-title">Solicitud de Cotización</div>
                                 <div class="card-tools">
+                                    <a class="btn btn-primary" href="{{ route('empresa.index') }}">
+                                        Retornar
+                                    </a>
                                     <button type="button" class="btn btn-primary" id="cotizacionAdd">
                                         Generar Cotización
                                     </button>
@@ -30,7 +33,10 @@
                                         <label for="empresa">Empresa/Compañía</label>
                                         <select class="form-control" name="empresa" id="empresa">
                                             <option value="">Todos</option>
-                                            <option value="multilab">Multilab</option>
+                                            @foreach ($empresas as $empresa)
+                                                <option data-id="{{ $empresa->id }}" value="{{ $empresa->razon_social }}">
+                                                    {{ $empresa->razon_social }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </div>
@@ -84,7 +90,7 @@
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="cotizacionModalLabel">Formulario de Cotización</h5>
+                    <h5 class="modal-title" id="cotizacionModalLabel">Solicitud de Cotización</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -97,7 +103,12 @@
                             <div class="form-group col-md-6">
                                 <label for="gestorComercial" class="form-label">Gestor comercial <span
                                         class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="gestorComercial" required>
+                                <select class="form-control" id="gestorComercial" required>
+                                    @foreach ($empleados as $empleado)
+                                        <option value="{{ $empleado->nombre_completo }}">{{ $empleado->nombre_completo }}
+                                        </option>
+                                    @endforeach
+                                </select>
                             </div>
                         </div>
                         <div class="row">
@@ -139,7 +150,11 @@
                             <div class="form-group col-md-6">
                                 <label for="servicio" class="form-label">Servicio a cotizar <span
                                         class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="servicio" required>
+                                <select class="form-control" id="servicio" required>
+                                    @foreach ($servicios as $servicio)
+                                        <option value="{{ $servicio->nombre }}">{{ $servicio->nombre }}</option>
+                                    @endforeach
+                                </select>
                             </div>
                         </div>
                         <div class="row">
@@ -197,7 +212,7 @@
                 "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
             },
             "columns": [{
-                    "data": "id"
+                    "data": "cotizacion_numero"
                 },
                 {
                     "data": "empresa_compania"
@@ -432,7 +447,7 @@
                     function(data, textStatus, jqXHR) {
                         let opt = '';
                         $.each(data, function(i, v) {
-                            opt =
+                            opt +=
                                 `<option value="${v.denominacion_planta}">${v.denominacion_planta}</option>`;
                         });
                         $('#planta').html(opt);

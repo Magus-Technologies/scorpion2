@@ -403,19 +403,49 @@
                         "data": "peligro.nombre"
                     },
                     {
-                        "data": "control_eliminacion.nombre"
+                        "data": null,
+                        "render": function(data, type, row) {
+                            if (row.control_eliminacion) {
+                                return row.control_eliminacion.nombre;
+                            }
+                            return '-';
+                        },
                     },
                     {
-                        "data": "control_sustitucion.nombre"
+                        "data": null,
+                        "render": function(data, type, row) {
+                            if (row.control_sustitucion) {
+                                return row.control_sustitucion.nombre;
+                            }
+                            return '-';
+                        },
                     },
                     {
-                        "data": "control_ingenieria.nombre"
+                        "data": null,
+                        "render": function(data, type, row) {
+                            if (row.control_ingenieria) {
+                                return row.control_ingenieria.nombre;
+                            }
+                            return '-';
+                        },
                     },
                     {
-                        "data": "control_administrativo.nombre"
+                        "data": null,
+                        "render": function(data, type, row) {
+                            if (row.control_administrativo) {
+                                return row.control_administrativo.nombre;
+                            }
+                            return '-';
+                        },
                     },
                     {
-                        "data": "control_epp.nombre"
+                        "data": null,
+                        "render": function(data, type, row) {
+                            if (row.control_epp) {
+                                return row.control_epp.nombre;
+                            }
+                            return '-';
+                        },
                     },
                     {
                         "data": null,

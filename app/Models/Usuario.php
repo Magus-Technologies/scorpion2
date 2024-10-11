@@ -15,7 +15,7 @@ class Usuario extends Model
         'clave',
         'nombre',
         'estado',
-        'rol',
+        'id_rol',
         'correo',
         'celular',
         'planta'
@@ -24,7 +24,7 @@ class Usuario extends Model
     // Relación con Rol
     public function rol()
     {
-        return $this->belongsTo(Rol::class, 'rol');
+        return $this->belongsTo(Rol::class, 'id_rol'); 
     }
 
     // Relación con Sede

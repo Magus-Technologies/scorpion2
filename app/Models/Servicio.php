@@ -18,11 +18,17 @@ class Servicio extends Model
         'dias_servicio',
         'frecuencia',
         'responsable',
+        'estado',
     ];
 
     // Relación con Cotizacion
     public function cotizacion()
     {
         return $this->belongsTo(Cotizacion::class, 'id_cotizacion');
+    }
+
+    public function propuestasEconomicas()
+    {
+        return $this->hasManyThrough(PropuestaEconomica::class, Cotizacion::class, 'id', 'id_cotizacion', 'id_cotizacion', 'id');
     }
 }

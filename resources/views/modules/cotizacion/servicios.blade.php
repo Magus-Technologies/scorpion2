@@ -17,6 +17,9 @@
                             <div class="card-head-row">
                                 <div class="card-title">Lista de Servicios</div>
                                 <div class="card-tools">
+                                    <a class="btn btn-primary" href="{{ route('empresa.index') }}">
+                                        Retornar
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -63,7 +66,7 @@
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="cotizacionModalLabel">Formulario de Cotización</h5>
+                    <h5 class="modal-title" id="cotizacionModalLabel">Formulario de Servicio</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -149,173 +152,6 @@
         </div>
     </div>
 
-    <div class="modal fade" id="ordenModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h1 class="modal-title fs-5" id="exampleModalLabel">Crear Vehiculo</h1>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <form id="OrdenForm">
-                    @csrf
-                    <input type="text" id="id_orden" hidden>
-                    <div class="modal-body">
-                        <div class="card-body">
-                            <ul class="nav nav-tabs nav-line nav-color-secondary" id="line-tab" role="tablist">
-                                <li class="nav-item submenu" role="presentation">
-                                    <a class="nav-link active" id="line-home-tab" data-bs-toggle="pill"
-                                        href="#line-home" role="tab" aria-controls="pills-home"
-                                        aria-selected="true">Datos</a>
-                                </li>
-                                <li class="nav-item submenu" role="presentation">
-                                    <a class="nav-link" id="line-profile-tab" data-bs-toggle="pill" href="#line-profile"
-                                        role="tab" aria-controls="pills-profile" aria-selected="false"
-                                        tabindex="-1">Personal Asignado</a>
-                                </li>
-                                <li class="nav-item submenu" role="presentation">
-                                    <a class="nav-link" id="line-profile-tab" data-bs-toggle="pill" href="#line-seguros"
-                                        role="tab" aria-controls="pills-seguros" aria-selected="false"
-                                        tabindex="-1">Lugares</a>
-                                </li>
-                                <li class="nav-item submenu" role="presentation">
-                                    <a class="nav-link" id="line-profile-tab" data-bs-toggle="pill" href="#line-seguros"
-                                        role="tab" aria-controls="pills-seguros" aria-selected="false"
-                                        tabindex="-1">Análisis de riesgos</a>
-                                </li>
-                            </ul>
-                            <div class="tab-content mt-3 mb-3" id="line-tabContent">
-                                <div class="tab-pane fade active show" id="line-home" role="tabpanel"
-                                    aria-labelledby="line-home-tab">
-                                    <div class="row">
-                                        <div class="row">
-                                            <div class="form-group col-md-6">
-                                                <label for="cotizacionNumero" class="form-label">Orden de trabajo
-                                                    No.</label>
-                                                <input type="text" class="form-control" id="ordenNumero"
-                                                    value="" readonly>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="form-group col-md-6">
-                                                <label for="gestorComercial" class="form-label">Fecha de ejecución<span
-                                                        class="text-danger">*</span></label>
-                                                <input type="date" class="form-control" id="fecha_ejecucion"
-                                                    value="{{ now()->format('Y-m-d') }}" readonly>
-                                            </div>
-                                            <div class="form-group col-md-6">
-                                                <label for="planta" class="form-label">Hora de inicio<span
-                                                        class="text-danger">*</span></label>
-                                                <input type="time" class="form-control" id="hora_inicio" required>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="form-group col-md-6">
-                                                <label for="empresa" class="form-label">Empresa / Compañía</label>
-                                                <input type="text" class="form-control" id="empresaO" readonly>
-                                            </div>
-                                            <div class="form-group col-md-6">
-                                                <label for="planta" class="form-label">Planta / Instalación<span
-                                                        class="text-danger">*</span></label>
-                                                <input type="text" class="form-control" id="plantaO" readonly>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="form-group col-md-6">
-                                                <label for="servicioE" class="form-label">Servicio a ejecutar:</label>
-                                                <input type="text" class="form-control" id="servicioO" readonly>
-                                            </div>
-                                            <div class="form-group col-md-6">
-                                                <label for="Correo" class="form-label">Detalle del servicio</label>
-                                                <input type="text" class="form-control" id="detalleO" readonly>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="form-group col-md-6">
-                                                <label for="servicioE" class="form-label">Supervisor / responsable</label>
-                                                <select class="form-control" id="supervisor_responsable">
-                                                    @foreach ($supervisores as $supervisor)
-                                                        <option value="{{ $supervisor->nombre }}">{{ $supervisor->nombre }}
-                                                        </option>
-                                                    @endforeach
-                                                </select>
-                                            </div>
-                                            <div class="form-group col-md-6">
-                                                <label for="Correo" class="form-label">Vehículo asignado</label>
-                                                <select class="form-control" id="vehiculo_asignado">
-                                                    @foreach ($vehiculos as $vehiculo)
-                                                        <option value="{{ $vehiculo->placa }}">{{ $vehiculo->placa }}
-                                                        </option>
-                                                    @endforeach
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="form-group col-md-6">
-                                                <label for="servicioE" class="form-label">Líder de la actividad</label>
-                                                <select class="form-control" id="lider_activdad">
-                                                    @foreach ($supervisores as $supervisor)
-                                                        <option value="{{ $supervisor->nombre }}">{{ $supervisor->nombre }}
-                                                        </option>
-                                                    @endforeach
-                                                </select>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="tab-pane fade" id="line-profile" role="tabpanel"
-                                    aria-labelledby="line-profile-tab">
-                                    <div class="row">
-                                        <div class="row align-items-center mb-3">
-                                            <div class="col-md-8">
-                                                <label for="nuevoUsuario" class="form-label">Agregar Usuario</label>
-                                                <select class="form-control" id="nuevoUsuario">
-                                                    @foreach ($supervisores as $supervisor)
-                                                        <option data-rol="{{ $supervisor->rol }}"
-                                                            value="{{ $supervisor->nombre }}">
-                                                            {{ $supervisor->nombre }}</option>
-                                                    @endforeach
-                                                </select>
-                                            </div>
-                                            <div class="col-md-4">
-                                                <label for="botonAgregarUsuario" class="form-label">&nbsp;</label>
-                                                <button type="button" class="btn btn-primary w-100"
-                                                    id="botonAgregarUsuario">Agregar
-                                                    Usuario</button>
-                                            </div>
-                                        </div>
-
-                                        <!-- Tabla para listar usuarios -->
-                                        <table class="table mt-3">
-                                            <thead>
-                                                <tr>
-                                                    <th>Nombre del Usuario</th>
-                                                    <th>Acciones</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody id="tablaUsuarios">
-                                                <!-- Aquí se agregarán los usuarios -->
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                                <div class="tab-pane fade" id="line-seguros" role="tabpanel"
-                                    aria-labelledby="line-seguros-tab">
-                                    <div class="row">
-
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-                        <button type="submit" class="btn btn-primary">Guardar</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <!-- DataTables CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css">
@@ -390,19 +226,16 @@
                         let buttons = '';
                         if (!(row.servicio).length) {
                             buttons += `
-                                <button type="button" class="btn action-btn edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
-                                    <i class="bi bi-pencil-square" style="color: white;"></i>
-                                </button>
-                                <button type="button" class="btn action-btn delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
-                                    <i class="bi bi-trash3-fill" style="color: white;"></i>
-                                </button>
                                 <button type="button" class="btn action-btn programar" data-id='${row.id}' data-bs-toggle="tooltip" title="Programar">
                                     <i class="bi bi-pass-fill"></i>
                                 </button>`;
                         } else {
                             buttons += `
-                            <button type="button" class="btn action-btn generarOt" data-id='${row.id}' data-bs-toggle="tooltip" title="Genarar OT">
-                                <i class="bi bi-file-earmark-fill"></i>
+                             <button type="button" class="btn action-btn edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
+                                <i class="bi bi-pencil-square" style="color: white;"></i>
+                            </button>
+                            <button type="button" class="btn action-btn delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                                <i class="bi bi-trash3-fill" style="color: white;"></i>
                             </button>`;
                         }
 

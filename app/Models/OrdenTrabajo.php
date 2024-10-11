@@ -13,11 +13,13 @@ class OrdenTrabajo extends Model
     protected $primaryKey = 'id';
     protected $fillable = [
         'fecha_ejecucion',
-        'codigo',
+        'orden_numero',
         'hora_inicio',
         'supervisor_responsable',
         'vehiculo_asignado',
         'lider_activdad',
         'id_cotizacion',
+        'id_servicio',
+        'estado',
     ];
 }

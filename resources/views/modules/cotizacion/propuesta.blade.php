@@ -17,9 +17,9 @@
                             <div class="card-head-row">
                                 <div class="card-title">Elaboración de Propuestas</div>
                                 <div class="card-tools">
-                                    {{-- <button type="button" class="btn btn-primary" id="cotizacionAdd">
-                                        Generar Cotización
-                                    </button> --}}
+                                    <a class="btn btn-primary" href="{{ route('empresa.index') }}">
+                                        Retornar
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -30,7 +30,10 @@
                                         <label for="empresa">Empresa/Compañía</label>
                                         <select class="form-control" name="empresa" id="empresa">
                                             <option value="">Todos</option>
-                                            <option value="multilab">Multilab</option>
+                                            @foreach ($empresas as $empresa)
+                                                <option data-id="{{ $empresa->id }}" value="{{ $empresa->razon_social }}">
+                                                    {{ $empresa->razon_social }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </div>
@@ -97,18 +100,18 @@
                             <ul class="nav nav-tabs nav-line nav-color-secondary" id="line-tab" role="tablist">
                                 <li class="nav-item submenu" role="presentation">
                                     <a class="nav-link active" id="line-home-tab" data-bs-toggle="pill" href="#line-home"
-                                        role="tab" aria-controls="pills-home" aria-selected="true">INFORMACIÓN
+                                        role="tab" aria-controls="pills-home" aria-selected="true">INFORMACIÓN DEL
                                         CLIENTE</a>
                                 </li>
                                 <li class="nav-item submenu" role="presentation">
                                     <a class="nav-link" id="line-profile-tab" data-bs-toggle="pill" href="#line-profile"
                                         role="tab" aria-controls="pills-profile" aria-selected="false"
-                                        tabindex="-1">INFORMACION FACTURACIÓN</a>
+                                        tabindex="-1">INFORMACION PARA FACTURACIÓN</a>
                                 </li>
                                 <li class="nav-item submenu" role="presentation">
-                                    <a class="nav-link" id="line-servicio-tab" data-bs-toggle="pill" href="#line-servicio"
-                                        role="tab" aria-controls="pills-servicio" aria-selected="false"
-                                        tabindex="-1">INFORMACION SERVICIO</a>
+                                    <a class="nav-link" id="line-servicio-tab" data-bs-toggle="pill"
+                                        href="#line-servicio" role="tab" aria-controls="pills-servicio"
+                                        aria-selected="false" tabindex="-1">INFORMACION DEL SERVICIO</a>
                                 </li>
                             </ul>
                             <div class="tab-content mt-3 mb-3" id="line-tabContent">
@@ -119,6 +122,13 @@
                                             <label for="cotizacion_numero">Cotización Nro.</label>
                                             <input type="text" class="form-control" id="cotizacion_numero"
                                                 name="cotizacion_numero" required readonly>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="form-group col-md-6">
+                                            <label for="empresa_compania">Empresa / Compañía</label>
+                                            <input type="text" class="form-control" id="empresa_compania"
+                                                name="empresa_compania" required readonly>
                                         </div>
                                         <div class="form-group col-md-6">
                                             <label for="planta_instalacion">Planta / Instalación:</label>
@@ -331,7 +341,7 @@
                                     <i class="bi bi-file-earmark-fill"></i>
                                 </button>`
                         }
-                        
+
                         if (row.estado == 2) {
                             buttons = '';
                         }

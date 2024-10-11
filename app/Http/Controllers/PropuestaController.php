@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Mail\PropuestaMail;
 use App\Models\Cotizacion;
+use App\Models\EmpresaGlobal;
 use App\Models\PropuestaEconomica;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -13,7 +14,8 @@ class PropuestaController extends Controller
 {
     public function index()
     {
-        return view('modules.cotizacion.propuesta');
+        $empresas = EmpresaGlobal::all();
+        return view('modules.cotizacion.propuesta', compact('empresas'));
     }
 
     public function getAll(Request $request)

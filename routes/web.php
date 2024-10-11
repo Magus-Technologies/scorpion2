@@ -19,7 +19,7 @@ use App\Http\Controllers\EmpleadoController;
 use App\Http\Controllers\EmpresaController;
 use App\Http\Controllers\EstructuraController;
 use App\Http\Controllers\GenerateQr;
-use App\Http\Controllers\OrdenTrabajoController;
+use App\Http\Controllers\OrdenTrabajoSupController;
 use App\Http\Controllers\OrganizacionController;
 use App\Http\Controllers\PeligroController;
 use App\Http\Controllers\PlantaController;
@@ -30,6 +30,7 @@ use App\Http\Controllers\RecoleccionController;
 use App\Http\Controllers\ResiduoController;
 use App\Http\Controllers\RiesgoController;
 use App\Http\Controllers\ServiciosController;
+use App\Http\Controllers\ServiciosEmpresaController;
 use App\Http\Controllers\UbicacionGreograficaController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\VehiculoController;
@@ -74,6 +75,8 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::resource('servicios', ServiciosController::class);
     Route::resource('estructura-auxiliares', AuxiliaresEstructuraController::class);
     Route::resource('usuarios', UsuarioController::class);
+    Route::resource('orden-sup', OrdenTrabajoSupController::class);
+    Route::resource('servicios-empresa', ServiciosEmpresaController::class);
 
     Route::post('/puntos-acopio/{id}', [PuntoAcopioController::class, 'update']);
 
@@ -185,5 +188,10 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('usuarios/get/all', [UsuarioController::class, 'getAll'])->name('usuarios.getAll');
     Route::post('/usuarios/{id}', [UsuarioController::class, 'update']);
 
-    Route::get('/orden/get/detalle', [OrdenTrabajoController::class, 'getDetalleOrden'])->name('orden.getDetalleOrden');
+    Route::get('/orden/get/detalle', [OrdenTrabajoSupController::class, 'getDetalleOrden'])->name('orden-sup.getDetalleOrden');
+    Route::get('/orden/get/all', [OrdenTrabajoSupController::class, 'getAll'])->name('orden-sup.getAll');
+    Route::get('/orden/show/cotizacion/{id}', [OrdenTrabajoSupController::class, 'showCotizacion']);
+
+    Route::get('servicios-empresa/get/all', [ServiciosEmpresaController::class, 'getAll'])->name('servicios-empresa.getAll');
+    Route::post('/servicios-empresa/{id}', [ServiciosEmpresaController::class, 'update']);
 });
