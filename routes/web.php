@@ -50,6 +50,8 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::post('/empresas/delete', [EmpleadoController::class, 'delete'])->name('empleado.delete');
     Route::post('/empleados/update', [EmpleadoController::class, 'update'])->name('empleados.update');
     Route::get('/empleados/show', [EmpleadoController::class, 'show'])->name('empleados.show');
+    Route::get('/empleados/show', [EmpleadoController::class, 'show'])->name('empleados.show');
+    Route::get('/buscar-empleado', [EmpleadoController::class, 'buscarEmpleado']);
 
     Route::post('/get/provincia', [ProvinciaController::class, 'getProvincia'])->name('provincia.get');
     Route::post('/get/distrito', [DistritoController::class, 'getdistrito'])->name('distrito.get');

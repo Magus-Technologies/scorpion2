@@ -7,14 +7,14 @@
             overflow-y: auto;
             position: absolute;
             z-index: 1000;
-            width: 50%;
+            width: 100%;
         }
     </style>
     <div class="container">
         <div class="page-inner">
             <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
                 <div>
-                    <h3 class="fw-bold mb-3">Usuarios</h3>
+                    <h3 class="fw-bold mb-3">USURIOS</h3>
                 </div>
             </div>
             <div class="row">
@@ -60,7 +60,7 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="inventarioModalLabel">Agregar Almacen</h5>
+                    <h5 class="modal-title" id="inventarioModalLabel">Agregar Usuario</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -68,24 +68,9 @@
                         <input type="text" id="id_almacen" name="id_almacen" hidden>
                         <div class="row mb-3">
                             <div class="form-group">
-                                <label for="usuario">Usuario</label>
-                                <input type="text" class="form-control" id="usuario" name="usuario" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="clave">Clave</label>
-                                <input type="password" class="form-control" id="clave" name="clave">
-                            </div>
-                            <div class="form-group">
                                 <label for="nombre">Nombre</label>
                                 <input type="text" class="form-control" id="nombre" name="nombre" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="rol">Rol</label>
-                                <select class="form-control" id="rol" name="rol" required>
-                                    @foreach ($roles as $rol)
-                                        <option value="{{ $rol->id }}">{{ $rol->nombre }}</option>
-                                    @endforeach
-                                </select>
+                                <ul id="cod_sap_results" class="list-group"></ul>
                             </div>
                             <div class="form-group">
                                 <label for="email">Email</label>
@@ -96,8 +81,24 @@
                                 <input type="text" class="form-control" id="celular" name="celular" required>
                             </div>
                             <div class="form-group">
+                                <label for="usuario">Usuario</label>
+                                <input type="text" class="form-control" id="usuario" name="usuario" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="clave">Clave</label>
+                                <input type="password" class="form-control" id="clave" name="clave">
+                            </div>
+                            <div class="form-group">
+                                <label for="rol">Rol</label>
+                                <select class="form-control" id="rol" name="rol" required>
+                                    @foreach ($roles as $rol)
+                                        <option value="{{ $rol->id }}">{{ $rol->nombre }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="form-group">
                                 <label for="sede">Sede</label>
-                                <select class="form-control" id="planta" name="planta" required>
+                                <select class="form-control" id="planta" name="planta" readonly>
                                     @foreach ($sedes as $sede)
                                         <option value="{{ $sede->id }}">{{ $sede->denominacion_planta }}</option>
                                     @endforeach
@@ -267,6 +268,59 @@
                     }
                 });
             });
+        });
+
+        $('#nombre').on('input', function() {
+            var query = $(this).val();
+
+            if (query.length > 2) {
+                $.ajax({
+                    url: '{{ env('APP_URL') }}/buscar-empleado',
+                    method: 'GET',
+                    data: {
+                        query: query
+                    },
+                    success: function(response) {
+                        $('#cod_sap_results').empty();
+
+                        response.forEach(function(producto) {
+                            $('#cod_sap_results').append(
+                                '<li class="list-group-item list-group-item-action" data-nombre="' +
+                                producto.nombre_completo + '" data-sede="' +
+                                producto.sede + '" data-correo="' +
+                                producto.correo + '" data-celular="' + producto
+                                .celular + '">' + producto.nombre_completo + '</li>'
+                            );
+                        });
+
+                        $('#cod_sap_results').show();
+                    }
+                });
+            } else {
+                $('#cod_sap_results').empty().hide();
+            }
+        });
+
+        // Selección de un producto
+        $(document).on('click', '#cod_sap_results li', function() {
+            var sede = $(this).data('sede');
+            var correo = $(this).data('correo');
+            var celular = $(this).data('celular');
+            var nombre = $(this).data('nombre');
+
+            $('#correo').val(correo);
+            $('#celular').val(celular);
+            $('#nombre').val(nombre);
+            $('#planta').val(sede).trigger('change');
+
+            $('#cod_sap_results').empty().hide();
+        });
+
+        // Cerrar la lista si se hace clic fuera
+        $(document).click(function(e) {
+            if (!$(e.target).closest('#cod_sap, #cod_sap_results').length) {
+                $('#cod_sap_results').hide();
+            }
         });
     </script>
 @endsection

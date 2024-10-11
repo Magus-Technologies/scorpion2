@@ -126,4 +126,11 @@ class EmpleadoController extends Controller
 
         return response()->json(['error' => 'No se encontró la empresa'], 404);
     }
+
+    public function buscarEmpleado(Request $request)
+    {
+        $query = $request->input('query');
+        $productos = Empleado::where('nombre_completo', 'LIKE', '%' . $query . '%')->get();
+        return response()->json($productos);
+    }
 }
