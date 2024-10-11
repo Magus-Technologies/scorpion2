@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ActividadEconomica;
 use App\Models\Cargo;
 use App\Models\Departamento;
 use App\Models\Distrito;
@@ -19,8 +20,8 @@ class PlantaController extends Controller
         $departamentos = Departamento::all();
         $sectores = SectorSubsector::all();
         $cargos = Cargo::all();
-
-        return view('modules.estructura.planta', compact('id', 'tiposPlanta', 'departamentos', 'sectores', 'cargos'));
+        $actividades = ActividadEconomica::all();
+        return view('modules.estructura.planta', compact('id', 'tiposPlanta', 'departamentos', 'sectores', 'cargos', 'actividades'));
     }
 
     public function store(Request $request)

@@ -126,8 +126,8 @@
                             <div class="form-group col-md-4">
                                 <label for="anios_cargo">Coordenadas UTM WGS84</label>
                                 <div class="d-flex">
-                                    <input type="text" class="form-control mr-2" id="norte_planta"
-                                        name="norte_planta" placeholder="Norte">
+                                    <input type="text" class="form-control mr-2" id="norte_planta" name="norte_planta"
+                                        placeholder="Norte">
                                     <input type="text" class="form-control" id="sur_planta" name="sur_planta"
                                         placeholder="Sur">
                                 </div>
@@ -138,8 +138,12 @@
                             </div>
                             <div class="form-group col-md-2">
                                 <label for="anios_cargo">Actividad económica CIIU</label>
-                                <input type="text" class="form-control" id="actividad_planta"
-                                    name="actividad_planta">
+                                <select class="form-control" id="actividad_planta"
+                                name="actividad_planta">
+                                    @foreach ($actividades as $actividad)
+                                        <option value="{{ $actividad->nombre }}">{{ $actividad->nombre }}</option>
+                                    @endforeach
+                                </select>
                             </div>
                             <div class="form-group col-md-2">
                                 <label for="anios_cargo">Sector / Subsector</label>
@@ -171,7 +175,8 @@
                             </div>
                             <div class="mb-3 form-group col-md-4">
                                 <label for="dni" class="form-label">Cargo</label>
-                                <input type="text" class="form-control" id="cargo_planta" name="cargo_planta" required>
+                                <input type="text" class="form-control" id="cargo_planta" name="cargo_planta"
+                                    required>
                             </div>
                             <div class="mb-3 form-group col-md-4">
                                 <label for="dni" class="form-label">Correo electrónico</label>
