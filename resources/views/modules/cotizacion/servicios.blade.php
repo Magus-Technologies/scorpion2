@@ -400,55 +400,7 @@
                     }
                 });
             });
-
-            $(document).on('click', '.generarOt', function(e) {
-                let id = $(this).data('id');
-                $.get("{{ route('orden.getDetalleOrden') }}", {
-                        id: id
-                    },
-                    function(data, textStatus, jqXHR) {
-                        $('#ordenNumero').val(data.codigo);
-                        $('#empresaO').val(data.cotizacion.empresa_compania);
-                        $('#plantaO').val(data.cotizacion.planta_instalacion);
-                        $('#servicioO').val(data.cotizacion.servicio_cotizar);
-                        $('#detalleO').val(data.cotizacion.detalle_servicio);
-                        $('#ordenModal').modal('show');
-                    },
-                );
-            });
-        });
-
-        document.addEventListener('DOMContentLoaded', function() {
-            const botonAgregarUsuario = document.getElementById('botonAgregarUsuario');
-            const nuevoUsuarioInput = document.getElementById('nuevoUsuario');
-            const tablaUsuarios = document.getElementById('tablaUsuarios');
-
-            botonAgregarUsuario.addEventListener('click', function() {
-                const nuevoUsuario = nuevoUsuarioInput.value.trim();
-
-                if (nuevoUsuario) {
-                    // Crear una nueva fila para la tabla
-                    const fila = document.createElement('tr');
-                    fila.innerHTML = `
-                <td>${nuevoUsuario}</td>
-                <td>
-                    <button class="btn btn-danger btn-sm btnEliminar">Eliminar</button>
-                </td>
-            `;
-
-                    // Agregar la fila a la tabla
-                    tablaUsuarios.appendChild(fila);
-                    nuevoUsuarioInput.value = ''; // Limpiar el input
-
-                    // Agregar evento de eliminar
-                    const btnEliminar = fila.querySelector('.btnEliminar');
-                    btnEliminar.addEventListener('click', function() {
-                        fila.remove(); // Eliminar la fila
-                    });
-                } else {
-                    alert('Por favor, ingresa un nombre de usuario.');
-                }
-            });
+            
         });
     </script>
 @endsection
