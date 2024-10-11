@@ -113,7 +113,7 @@
                                                 <label for="gestorComercial" class="form-label">Fecha de ejecución<span
                                                         class="text-danger">*</span></label>
                                                 <input type="date" class="form-control" id="fecha_ejecucion"
-                                                    value="{{ now()->format('Y-m-d') }}" readonly>
+                                                    value="{{ now()->format('Y-m-d') }}">
                                             </div>
                                             <div class="form-group col-md-6">
                                                 <label for="planta" class="form-label">Hora de inicio<span

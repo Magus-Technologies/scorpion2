@@ -234,17 +234,11 @@
                              <button type="button" class="btn action-btn edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
                                 <i class="bi bi-pencil-square" style="color: white;"></i>
                             </button>
-                            <button type="button" class="btn action-btn delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                            <button type="button" class="btn action-btn delete" data-id='${row.servicio[0].id}' data-bs-toggle="tooltip" title="Eliminar">
                                 <i class="bi bi-trash3-fill" style="color: white;"></i>
                             </button>`;
                         }
-
-                        // if (row.estado == 2) {
-                        //     buttons += `
-                    //     <button type="button" class="btn action-btn aprobarCotizacion" data-id='${row.id}' data-bs-toggle="tooltip" title="Aprobar cotización">
-                    //         <i class="bi bi-file-earmark-fill"></i>
-                    //     </button>`;
-                        // }
+                       
                         return buttons;
                     }
                 },
@@ -307,7 +301,7 @@
                 e.preventDefault();
 
                 let id = $('#residuoId').val();
-                let url = id ? `{{ env('APP_URL') }}/cotizaciones/${id}` :
+                let url = id ? `{{ env('APP_URL') }}/servicios/${id}` :
                     '{{ env('APP_URL') }}/servicios';
                 let method = id ? 'PUT' : 'POST';
 
@@ -340,22 +334,31 @@
                 let id = $(this).data('id');
 
                 $.ajax({
-                    url: `{{ env('APP_URL') }}/cotizaciones/${id}`,
+                    url: `{{ env('APP_URL') }}/servicios/${id}`,
                     type: 'GET',
                     success: function(cotizacion) {
+                        let servicio = cotizacion.servicio;
+                        $('#cotizacionNumero').val(servicio.cotizacion_numero);
+                        $('#fecha_programada').val(servicio.servicio[0].fecha_programada);
+                        $('#fecha_finaliza').val(servicio.servicio[0].fecha_finaliza);
+                        $('#frecuencia').val(servicio.servicio[0].frecuencia);
+                        $('#dias_servicio').val(servicio.servicio[0].dias_servicio);
+                        $('#servicio_realizar').val(servicio.servicio_cotizar);
+                        $('#empresa').val(servicio.empresa_compania);
+                        $('#planta').val(servicio.planta_instalacion);
+                        $('#contacto').val(servicio.contacto);
+                        $('#correo').val(servicio.correo);
 
-                        $('#cotizacionNumero').val(cotizacion.cotizacion_numero);
-                        $('#gestorComercial').val(cotizacion.gestor_comercial);
-                        $('#empresa').val(cotizacion.empresa_compania);
-                        $('#planta').val(cotizacion.planta_instalacion);
-                        $('#contacto').val(cotizacion.contacto);
-                        $('#correo').val(cotizacion.correo);
-                        $('#telefono').val(cotizacion.telefono);
-                        $('#servicio').val(cotizacion.servicio_cotizar);
-                        $('#detalle').val(cotizacion.detalle_servicio);
-                        $('#asignarTarea').val(cotizacion.asignar_tarea_a);
+                        let opt = '';
+                        $.each(cotizacion.empleados, function(i, v) {
+                            opt +=
+                                `<option value="${v.nombre_completo}">${v.nombre_completo}</option>`;
+                        });
+                        $('#responsable').html(opt);
 
-                        $('#cotizacionModalLabel').text('Editar Residuo');
+                        $('#responsable').val(servicio.servicio[0].responsable).trigger(
+                            'change');
+                        $('#cotizacionModalLabel').text('Editar Programación');
                         $('#cotizacionModal').modal('show');
                     },
                     error: function(error) {
@@ -369,7 +372,7 @@
                 let id = $(this).data('id');
                 Swal.fire({
                     title: "Esta seguro",
-                    text: "¿Desea eliminar la Cotización?",
+                    text: "¿Desea eliminar la Programación?",
                     icon: "warning",
                     showCancelButton: true,
                     confirmButtonColor: "#3085d6",
@@ -379,7 +382,7 @@
                 }).then((result) => {
                     if (result.isConfirmed) {
                         $.ajax({
-                            url: `{{ env('APP_URL') }}/cotizaciones/${id}`,
+                            url: `{{ env('APP_URL') }}/servicios/${id}`,
                             type: 'DELETE',
                             data: {
                                 _token: token
@@ -400,7 +403,7 @@
                     }
                 });
             });
-            
+
         });
     </script>
 @endsection
