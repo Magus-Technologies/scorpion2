@@ -60,4 +60,18 @@ class PlantaController extends Controller
         $provincia = Provincia::find($request->prov)->pro_cod;
         return response()->json($provincia . $distrito);
     }
+
+    public function cambiarPlanta(Request $request)
+    {
+        // Valida el ID de la planta
+        $request->validate([
+            'planta_id' => 'required|exists:planta,id',
+        ]);
+
+        // Cambia la sesión
+        session(['id_planta' => $request->planta_id]);
+
+        // Retorna una respuesta
+        return response()->json(['success' => true]);
+    }
 }

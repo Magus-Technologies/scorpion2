@@ -96,6 +96,7 @@
                 <div class="modal-body">
                     <form id="cotizacionForm">
                         <div class="row">
+                            <input type="text" id="residuoId" hidden>
                             <div class="form-group col-md-6">
                                 <label for="cotizacionNumero" class="form-label">Cotización Nro.</label>
                                 <input type="text" class="form-control" id="cotizacionNumero" value="" readonly>
@@ -282,6 +283,7 @@
         $('#cotizacionAdd').on('click', function() {
             $.get("{{ route('cotizaciones.getCodigoCotizacion') }}",
                 function(data, textStatus, jqXHR) {
+                    $('#cotizacionForm')[0].reset();
                     $('#cotizacionNumero').val(data);
                     $('#cotizacionModal').modal('show');
                 },
@@ -341,10 +343,10 @@
                     url: `{{ env('APP_URL') }}/cotizaciones/${id}`,
                     type: 'GET',
                     success: function(cotizacion) {
-
+                        $('#residuoId').val(id);
                         $('#cotizacionNumero').val(cotizacion.cotizacion_numero);
                         $('#gestorComercial').val(cotizacion.gestor_comercial);
-                        $('#empresa').val(cotizacion.empresa_compania);
+                        $('#empresaC').val(cotizacion.empresa_compania);
                         $('#planta').val(cotizacion.planta_instalacion);
                         $('#contacto').val(cotizacion.contacto);
                         $('#correo').val(cotizacion.correo);
@@ -353,7 +355,7 @@
                         $('#detalle').val(cotizacion.detalle_servicio);
                         $('#asignarTarea').val(cotizacion.asignar_tarea_a);
 
-                        $('#cotizacionModalLabel').text('Editar Residuo');
+                        $('#cotizacionModalLabel').text('Editar Cotización');
                         $('#cotizacionModal').modal('show');
                     },
                     error: function(error) {

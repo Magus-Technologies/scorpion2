@@ -101,17 +101,12 @@
                                 <li class="nav-item submenu" role="presentation">
                                     <a class="nav-link active" id="line-home-tab" data-bs-toggle="pill" href="#line-home"
                                         role="tab" aria-controls="pills-home" aria-selected="true">INFORMACIÓN DEL
-                                        CLIENTE</a>
+                                        SERVICIO</a>
                                 </li>
                                 <li class="nav-item submenu" role="presentation">
                                     <a class="nav-link" id="line-profile-tab" data-bs-toggle="pill" href="#line-profile"
                                         role="tab" aria-controls="pills-profile" aria-selected="false"
                                         tabindex="-1">INFORMACION PARA FACTURACIÓN</a>
-                                </li>
-                                <li class="nav-item submenu" role="presentation">
-                                    <a class="nav-link" id="line-servicio-tab" data-bs-toggle="pill"
-                                        href="#line-servicio" role="tab" aria-controls="pills-servicio"
-                                        aria-selected="false" tabindex="-1">INFORMACION DEL SERVICIO</a>
                                 </li>
                             </ul>
                             <div class="tab-content mt-3 mb-3" id="line-tabContent">
@@ -148,6 +143,30 @@
                                                 required readonly>
                                         </div>
                                     </div>
+                                    <div class="row">
+                                        <div class="form-group col-md-4">
+                                            <label for="servicio_cotizar">Servicio a cotizar:</label>
+                                            <input type="text" class="form-control" id="servicio_cotizar"
+                                                name="servicio_cotizar" required readonly>
+                                        </div>
+                                        <div class="form-group col-md-4">
+                                            <label for="detalle_servicio">Detalle del servicio:</label>
+                                            <input type="text" class="form-control" id="detalle_servicio"
+                                                name="detalle_servicio" required readonly>
+                                        </div>
+                                        <div class="form-group col-md-4">
+                                            <label for="propuesta_pdf">Subir propuesta técnica y económica (PDF):</label>
+                                            <input type="file" name="propuesta_pdf" id="propuesta_pdf"
+                                                class="form-control" accept="application/pdf">
+                                        </div>
+                                    </div>
+                                    <div class="row" id="pdf_propuesta" style="display: none;">
+                                        <div class="form-group col-md-4">
+                                            <a href="" class="btn btn-primary" id="btn_propuesta"
+                                                Target="_blank">Ver Propuesta
+                                                Tecnica</a>
+                                        </div>
+                                    </div>
                                 </div>
                                 <div class="tab-pane fade" id="line-profile" role="tabpanel"
                                     aria-labelledby="line-profile-tab">
@@ -168,13 +187,11 @@
                                                 <option value="Crédito a 30 días">Crédito a 30 días</option>
                                             </select>
                                         </div>
-                                        <div class="form-group col-md-4">
+                                        <div class="form-group col-md-4" hidden>
                                             <label for="fecha_emision">Fecha de emisión:</label>
                                             <input type="date" name="fecha_emision" class="form-control"
-                                                id="fecha_emision" required>
+                                                id="fecha_emision">
                                         </div>
-                                    </div>
-                                    <div class="row">
                                         <div class="form-group col-md-4">
                                             <label for="moneda">Moneda:</label>
                                             <select class="form-control" name="moneda" id="moneda" required>
@@ -182,52 +199,25 @@
                                                 <option value=" Dólares (US$)"> Dólares (US$)</option>
                                             </select>
                                         </div>
-                                        <div class="form-group col-md-4">
+                                    </div>
+                                    <div class="row">
+                                        
+                                        <div class="form-group col-md-4" hidden>
                                             <label for="tipo_cambio">Tipo de cambio:</label>
                                             <input type="text" class="form-control" id="tipo_cambio"
                                                 name="tipo_cambio" required value="0">
                                         </div>
-                                        <div class="form-group col-md-4">
-                                            <label for="igv">IGV (%):</label>
-                                            <input type="text" name="igv" class="form-control" id="igv"
-                                                required>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="tab-pane fade" id="line-servicio" role="tabpanel"
-                                    aria-labelledby="line-servicio-tab">
-                                    <div class="row">
-                                        <div class="form-group col-md-4">
-                                            <label for="servicio_cotizar">Servicio a cotizar:</label>
-                                            <input type="text" class="form-control" id="servicio_cotizar"
-                                                name="servicio_cotizar" required>
-                                        </div>
-                                        <div class="form-group col-md-4">
-                                            <label for="detalle_servicio">Detalle del servicio:</label>
-                                            <input type="text" class="form-control" id="detalle_servicio"
-                                                name="detalle_servicio" required>
-                                        </div>
-                                        <div class="form-group col-md-4">
-                                            <label for="propuesta_pdf">Subir propuesta técnica y económica (PDF):</label>
-                                            <input type="file" name="propuesta_pdf" id="propuesta_pdf"
-                                                class="form-control" accept="application/pdf">
-                                        </div>
-                                    </div>
-                                    <div class="row" id="pdf_propuesta" style="display: none;">
-                                        <div class="form-group col-md-4">
-                                            <a href="" class="btn btn-primary" id="btn_propuesta"
-                                                Target="_blank">Ver Propuesta
-                                                Tecnica</a>
-                                        </div>
-                                    </div>
-                                    <hr>
-                                    <div class="row">
                                         <div class="form-group col-md-4">
                                             <label for="costo_unitario">Costo unitario:</label>
                                             <input type="text" class="form-control" id="costo_unitario"
                                                 name="costo_unitario" required>
                                         </div>
                                         <div class="form-group col-md-4">
+                                            <label for="igv">IGV (%):</label>
+                                            <input type="text" name="igv" class="form-control" id="igv"
+                                                required>
+                                        </div>
+                                        <div class="form-group col-md-4" hidden>
                                             <label for="tipo_cambio">IGV:</label>
                                             <input type="text" class="form-control" id="igvC" name="igvC"
                                                 required>

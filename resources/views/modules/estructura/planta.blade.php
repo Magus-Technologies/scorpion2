@@ -140,8 +140,9 @@
                                 <label for="anios_cargo">Actividad económica CIIU</label>
                                 <select class="form-control" id="actividad_planta"
                                 name="actividad_planta">
+                                
                                     @foreach ($actividades as $actividad)
-                                        <option value="{{ $actividad->nombre }}">{{ $actividad->nombre }}</option>
+                                        <option value="{{ $actividad->nombre }}">{{ $actividad->nombre }} / {{ $actividad->decripcion }}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -324,7 +325,7 @@
                     <button type="button" class="btn action-btn delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                         <i class="bi bi-trash3-fill" style="color: white;"></i>
                     </button>
-                    <a data-bs-toggle="tooltip" title="Áreas" href="{{ env('APP_URL') }}/area/empresa/${row.id}" 
+                    <a data-bs-toggle="tooltip" title="Áreas" href="{{ env('APP_URL') }}/area/empresa/${row.id}/{{$id}}" 
                             class="btn action-btn"><i class="bi bi-buildings"></i></a>
                 `;
                     },

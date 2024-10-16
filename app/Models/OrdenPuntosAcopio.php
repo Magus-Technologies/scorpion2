@@ -16,4 +16,16 @@ class OrdenPuntosAcopio extends Model
         'id_orden',
         'id_punto_acopio',
     ];
+
+    // Relación inversa con OrdenTrabajo (Un punto de acopio pertenece a una orden)
+    public function orden()
+    {
+        return $this->belongsTo(OrdenTrabajo::class, 'id_orden');
+    }
+
+    // Relación con PuntoAcopio (Obtiene los detalles completos del punto de acopio)
+    public function puntoAcopio()
+    {
+        return $this->belongsTo(PuntoAcopio::class, 'id_punto_acopio', 'codigo');
+    }
 }

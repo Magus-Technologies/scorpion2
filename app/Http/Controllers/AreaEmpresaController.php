@@ -8,10 +8,10 @@ use Illuminate\Http\Request;
 
 class AreaEmpresaController extends Controller
 {
-    public function index($id)
+    public function index($id, $idPlanta)
     {
         $cargos = Cargo::all();
-        return view('modules.estructura.areas-empresa', compact('id', 'cargos'));
+        return view('modules.estructura.areas-empresa', compact('id', 'idPlanta', 'cargos'));
     }
 
     public function store(Request $request)
@@ -25,9 +25,9 @@ class AreaEmpresaController extends Controller
         return response()->json(AreaEmpresa::where('id_planta', $request->id)->get());
     }
 
-    public function show($id)
+    public function show(Request $request)
     {
-        return response()->json(AreaEmpresa::find($id));
+        return response()->json(AreaEmpresa::find($request->id));
     }
 
     public function update(Request $request, $id)

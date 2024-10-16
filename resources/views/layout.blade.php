@@ -19,16 +19,18 @@
     <link rel="stylesheet" href="{{ asset('assets/css/demo.css') }}" />
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 </head>
 <style>
-    .card-stats{
+    .card-stats {
         cursor: pointer;
     }
-    tbody{
+
+    tbody {
         text-align: center;
     }
 </style>
+
 <body>
     <div class="wrapper">
         <!-- Sidebar -->
@@ -50,5 +52,34 @@
         </div>
     </div>
 </body>
+<script>
+    document.getElementById('plantaList').addEventListener('change', function() {
+        const plantaId = this.value;
+
+        // Enviar el valor seleccionado mediante AJAX
+        fetch('/cambiar-planta', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute(
+                        'content')
+                },
+                body: JSON.stringify({
+                    planta_id: plantaId
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    console.log('Planta cambiada con éxito');
+                } else {
+                    console.error('Error al cambiar la planta');
+                }
+            })
+            .catch(error => {
+                console.error('Error en la solicitud AJAX:', error);
+            });
+    });
+</script>
 
 </html>

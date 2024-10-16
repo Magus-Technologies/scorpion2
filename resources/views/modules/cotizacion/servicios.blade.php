@@ -215,7 +215,13 @@
                     "render": function(data, type, row) {
                         let estado = 'Por Programar';
                         if ((row.servicio).length) {
-                            estado = 'Programado'
+                            if (row.servicio[0].estado == 1) {
+                                estado = 'Programado'
+                            }
+
+                            if (row.servicio[0].estado == 2) {
+                                estado = 'En proceso'
+                            }
                         }
                         return estado;
                     }
@@ -230,15 +236,20 @@
                                     <i class="bi bi-pass-fill"></i>
                                 </button>`;
                         } else {
-                            buttons += `
-                             <button type="button" class="btn action-btn edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
-                                <i class="bi bi-pencil-square" style="color: white;"></i>
-                            </button>
-                            <button type="button" class="btn action-btn delete" data-id='${row.servicio[0].id}' data-bs-toggle="tooltip" title="Eliminar">
-                                <i class="bi bi-trash3-fill" style="color: white;"></i>
-                            </button>`;
+                            if (row.servicio[0].estado == 1) {
+                                buttons += `
+                                    <button type="button" class="btn action-btn edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
+                                        <i class="bi bi-pencil-square" style="color: white;"></i>
+                                    </button>
+                                    <button type="button" class="btn action-btn delete" data-id='${row.servicio[0].id}' data-bs-toggle="tooltip" title="Eliminar">
+                                        <i class="bi bi-trash3-fill" style="color: white;"></i>
+                                    </button>`;
+                            }
+                            if (row.servicio[0].estado == 2) {
+                                buttons = '';
+                            }
                         }
-                       
+
                         return buttons;
                     }
                 },

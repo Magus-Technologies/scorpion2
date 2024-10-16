@@ -145,75 +145,79 @@
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="form-group col-md-6">
-                                            <label for="frecuencia">Frecuencia de recolección</label>
-                                            <select name="frecuencia" id="frecuencia" class="form-control" required>
-                                                <option value="">--Seleccionar--</option>
-                                                <option value="Diario">Diario</option>
-                                                <option value="Interdiario">Interdiario</option>
-                                                <option value="Semanal">Semanal</option>
-                                                <option value="Quincenal">Quincenal</option>
-                                                <option value="Mensual">Mensual</option>
-                                                <option value="Trimestral">Trimestral</option>
-                                                <option value="Semestral">Semestral</option>
-                                                <option value="Anual">Anual</option>
-                                                <option value="Otros">Otros</option>
-                                            </select>
+                                        <div class="column col-md-6 py-2 px3">
+                                            <div class="form-group col-md-12 p-0 py-1">
+                                                <label for="frecuencia">Frecuencia de recolección</label>
+                                                <select name="frecuencia" id="frecuencia" class="form-control" required>
+                                                    <option value="">--Seleccionar--</option>
+                                                    <option value="Diario">Diario</option>
+                                                    <option value="Interdiario">Interdiario</option>
+                                                    <option value="Semanal">Semanal</option>
+                                                    <option value="Quincenal">Quincenal</option>
+                                                    <option value="Mensual">Mensual</option>
+                                                    <option value="Trimestral">Trimestral</option>
+                                                    <option value="Semestral">Semestral</option>
+                                                    <option value="Anual">Anual</option>
+                                                    <option value="Otros">Otros</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group col-md-12 d-flex p-0">
+                                                <div class="form-check col-md-1 me-3 p-1">
+                                                    <label class="form-check-label" for="Lun">
+                                                        L
+                                                    </label>
+                                                    <input class="form-check-input" type="checkbox" value="1"
+                                                        name="lun" id="lun">
+                                                </div>
+                                                <div class="form-check col-md-1 me-3 p-1">
+                                                    <label class="form-check-label" for="mar">
+                                                        M
+                                                    </label>
+                                                    <input class="form-check-input" type="checkbox" value=""
+                                                        name="mar" id="mar">
+                                                </div>
+                                                <div class="form-check col-md-1 me-3 p-1">
+                                                    <label class="form-check-label" for="mie">
+                                                        M
+                                                    </label>
+                                                    <input class="form-check-input" type="checkbox" value=""
+                                                        name="mie" id="mie">
+                                                </div>
+                                                <div class="form-check col-md-1 me-3 p-1">
+                                                    <label class="form-check-label" for="jue">
+                                                        J
+                                                    </label>
+                                                    <input class="form-check-input" type="checkbox" value=""
+                                                        name="jue" id="jue">
+                                                </div>
+                                                <div class="form-check col-md-1 me-3 p-1">
+                                                    <label class="form-check-label" for="vie">
+                                                        V
+                                                    </label>
+                                                    <input class="form-check-input" type="checkbox" value=""
+                                                        name="vie" id="vie">
+                                                </div>
+                                                <div class="form-check col-md-1 me-3 p-1">
+                                                    <label class="form-check-label" for="sab">
+                                                        S
+                                                    </label>
+                                                    <input class="form-check-input" type="checkbox" value=""
+                                                        name="sab" id="sab">
+                                                </div>
+                                                <div class="form-check col-md-1 me-3 p-1">
+                                                    <label class="form-check-label" for="dom">
+                                                        D
+                                                    </label>
+                                                    <input class="form-check-input" type="checkbox" value=""
+                                                        name="dom" id="dom">
+                                                </div>
+                                            </div>
                                         </div>
-                                        <div class="form-group col-md-6 d-flex justify-content-center">
-                                            <img id="image_preview" src="#" alt="Vista previa de imagen"
-                                                style="display:none; max-width:120px;">
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="form-check col-md-1">
-                                            <label class="form-check-label" for="Lun">
-                                                L
-                                            </label>
-                                            <input class="form-check-input" type="checkbox" value="1"
-                                                name="lun" id="lun">
-                                        </div>
-                                        <div class="form-check col-md-1">
-                                            <label class="form-check-label" for="mar">
-                                                M
-                                            </label>
-                                            <input class="form-check-input" type="checkbox" value=""
-                                                name="mar" id="mar">
-                                        </div>
-                                        <div class="form-check col-md-1">
-                                            <label class="form-check-label" for="mie">
-                                                M
-                                            </label>
-                                            <input class="form-check-input" type="checkbox" value=""
-                                                name="mie" id="mie">
-                                        </div>
-                                        <div class="form-check col-md-1">
-                                            <label class="form-check-label" for="jue">
-                                                J
-                                            </label>
-                                            <input class="form-check-input" type="checkbox" value=""
-                                                name="jue" id="jue">
-                                        </div>
-                                        <div class="form-check col-md-1">
-                                            <label class="form-check-label" for="vie">
-                                                V
-                                            </label>
-                                            <input class="form-check-input" type="checkbox" value=""
-                                                name="vie" id="vie">
-                                        </div>
-                                        <div class="form-check col-md-1">
-                                            <label class="form-check-label" for="sab">
-                                                S
-                                            </label>
-                                            <input class="form-check-input" type="checkbox" value=""
-                                                name="sab" id="sab">
-                                        </div>
-                                        <div class="form-check col-md-1">
-                                            <label class="form-check-label" for="dom">
-                                                D
-                                            </label>
-                                            <input class="form-check-input" type="checkbox" value=""
-                                                name="dom" id="dom">
+                                        <div class="column col-md-6 d-flex justify-content-center">
+                                            <div class="form-group col-md-12 d-flex justify-content-center">
+                                                <img id="image_preview" src="#" alt="Vista previa de imagen"
+                                                    style="display:none; max-width:220px;">
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

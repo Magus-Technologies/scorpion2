@@ -371,7 +371,7 @@
                     "data": null,
                     "render": function(data, type, row) {
                         let estado = 'Por ejecutar';
-                        if (row.estado == '2') {
+                        if (row.estado !== '1') {
                             estado = 'En proceso'
                         }
                         return estado;
@@ -394,6 +394,8 @@
                             <button type="button" class="btn action-btn delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                                 <i class="bi bi-trash3-fill" style="color: white;"></i>
                             </button>`;
+                        } else if (row.estado == '3') {
+                            buttons = '';
                         }
                         return buttons;
                     }
@@ -496,25 +498,59 @@
 
             $(document).on('click', '.edit-btn', function(e) {
                 let id = $(this).data('id');
-
                 $.ajax({
-                    url: `{{ env('APP_URL') }}/cotizaciones/${id}`,
+                    url: `{{ env('APP_URL') }}/orden-sup/${id}`,
                     type: 'GET',
-                    success: function(cotizacion) {
+                    success: function(response) {
+                        $('#id_orden').val(response.orden.id);
+                        $('#id_cotizacion').val(response.servicio.id_cotizacion);
+                        $('#id_servicio').val(response.servicio.id);
 
-                        $('#cotizacionNumero').val(cotizacion.cotizacion_numero);
-                        $('#gestorComercial').val(cotizacion.gestor_comercial);
-                        $('#empresa').val(cotizacion.empresa_compania);
-                        $('#planta').val(cotizacion.planta_instalacion);
-                        $('#contacto').val(cotizacion.contacto);
-                        $('#correo').val(cotizacion.correo);
-                        $('#telefono').val(cotizacion.telefono);
-                        $('#servicio').val(cotizacion.servicio_cotizar);
-                        $('#detalle').val(cotizacion.detalle_servicio);
-                        $('#asignarTarea').val(cotizacion.asignar_tarea_a);
+                        //cotizacion
+                        $('#ordenNumero').val(response.servicio.cotizacion.cotizacion_numero);
+                        $('#empresaO').val(response.servicio.cotizacion.empresa_compania);
+                        $('#plantaO').val(response.servicio.cotizacion.planta_instalacion);
+                        $('#servicioO').val(response.servicio.cotizacion.servicio_cotizar);
+                        $('#detalleO').val(response.servicio.cotizacion.detalle_servicio);
 
-                        $('#cotizacionModalLabel').text('Editar Residuo');
-                        $('#cotizacionModal').modal('show');
+                        //orden
+                        $('#fecha_ejecucion').val(response.orden.fecha_ejecucion);
+                        $('#hora_inicio').val(response.orden.hora_inicio);
+                        $('#supervisor_responsable').val(response.orden.supervisor_responsable);
+                        $('#vehiculo_asignado').val(response.orden.vehiculo_asignado);
+                        $('#lider_activdad').val(response.orden.lider_activdad);
+
+                        //personal
+                        $.each(response.orden.personal, function(i, v) {
+                            addPersonal(v.personal.id, v.personal.nombre, v.personal.rol
+                                .nombre);
+                        });
+
+                        //puntos acopio
+                        $.each(response.orden.puntos_acopio, function(i, v) {
+                            addPuntoAcopio(v.punto_acopio.codigo, v.punto_acopio.codigo,
+                                v.punto_acopio.descripcion);
+                        });
+
+                        $.each(response.orden.peligros, function(i, v) {
+                            let peligros = v.peligro.riesgos[0];
+
+                            let eliminacion = peligros?.control_eliminacion?.nombre ||
+                                '';
+                            let sustitucion = peligros?.control_sustitucion?.nombre ||
+                                '';
+                            let ingenieria = peligros?.control_ingenieria?.nombre || '';
+                            let administrativo = peligros?.control_administrativo
+                                ?.nombre || '';
+
+                            let epp = peligros?.control_epp?.nombre || '';
+                            addPeligros(v.peligro.id, v.peligro.descripcion, v.peligro
+                                .tipo, eliminacion, sustitucion, ingenieria,
+                                administrativo, epp)
+                        });
+
+                        $('#ordenModalLabel').text('Editar Orden Trabajo');
+                        $('#ordenModal').modal('show');
                     },
                     error: function(error) {
                         console.log(error);
@@ -527,7 +563,7 @@
                 let id = $(this).data('id');
                 Swal.fire({
                     title: "Esta seguro",
-                    text: "¿Desea eliminar la Cotización?",
+                    text: "¿Desea eliminar la orden?",
                     icon: "warning",
                     showCancelButton: true,
                     confirmButtonColor: "#3085d6",
@@ -537,7 +573,7 @@
                 }).then((result) => {
                     if (result.isConfirmed) {
                         $.ajax({
-                            url: `{{ env('APP_URL') }}/cotizaciones/${id}`,
+                            url: `{{ env('APP_URL') }}/orden-sup/${id}`,
                             type: 'DELETE',
                             data: {
                                 _token: token
@@ -579,7 +615,68 @@
             });
         });
 
+        function addPersonal(id, nuevoUsuario, rol) {
+            fila = `<tr data-id='${id}'>
+                        <td>${nuevoUsuario}</td>
+                        <td>${rol}</td>
+                        <td>
+                            <button class="btn btn-danger btn-sm btnEliminar">Eliminar</button>
+                        </td>
+                    </tr>`;
+            // Agregar la fila a la tabla
+            $('#tablaUsuarios').append(fila);
+            $('#nuevoUsuario').val(''); // Limpiar el input
+
+            // Agregar evento de eliminar
+            $('.btnEliminar').last().on('click', function() {
+                $(this).closest('tr').remove();
+            });
+        }
+
+        function addPuntoAcopio(nuevoPunto, nuevoPunto, descripcion) {
+            fila = `<tr data-id='${nuevoPunto}'>
+                        <td>${nuevoPunto}</td>
+                        <td>${descripcion}</td>
+                        <td>
+                            <button class="btn btn-danger btn-sm btnEliminar">Eliminar</button>
+                        </td>
+                    </tr>`;
+            // Agregar la fila a la tabla
+            $('#tablaPuntos').append(fila);
+            $('#nuevoPunto').val(''); // Limpiar el input
+
+            // Agregar evento de eliminar
+            $('.btnEliminar').last().on('click', function() {
+                $(this).closest('tr').remove();
+            });
+        }
+
+        function addPeligros(id, descripcion, tipo, eliminar, sustituir, ingenieria,
+            administrativo, epp) {
+            fila = `<tr data-id='${id}'>
+                        <td>${descripcion}</td>
+                        <td>${tipo}</td>
+                        <td>${eliminar}</td>
+                        <td>${sustituir}</td>
+                        <td>${ingenieria}</td>
+                        <td>${administrativo}</td>
+                        <td>${epp}</td>
+                        <td>
+                            <button class="btn btn-danger btn-sm btnEliminar">Eliminar</button>
+                        </td>
+                    </tr>`;
+            // Agregar la fila a la tabla
+            $('#tablaRiesgo').append(fila);
+            $('#nuevoRiesgo').val(''); // Limpiar el input
+
+            // Agregar evento de eliminar
+            $('.btnEliminar').last().on('click', function() {
+                $(this).closest('tr').remove();
+            });
+        }
+
         $(document).ready(function() {
+
             $('#botonAgregarUsuario').on('click', function() {
                 const nuevoUsuario = $('#nuevoUsuario').val().trim();
                 const id = $('#nuevoUsuario option:selected').data('id');
@@ -599,24 +696,7 @@
 
                     if (!existeUsuario) {
                         // Crear una nueva fila para la tabla si no está repetido
-                        const fila = `
-                            <tr data-id='${id}'>
-                                <td>${nuevoUsuario}</td>
-                                <td>${rol}</td>
-                                <td>
-                                    <button class="btn btn-danger btn-sm btnEliminar">Eliminar</button>
-                                </td>
-                            </tr>
-                        `;
-
-                        // Agregar la fila a la tabla
-                        $('#tablaUsuarios').append(fila);
-                        $('#nuevoUsuario').val(''); // Limpiar el input
-
-                        // Agregar evento de eliminar
-                        $('.btnEliminar').last().on('click', function() {
-                            $(this).closest('tr').remove();
-                        });
+                        const fila = addPersonal(id, nuevoUsuario, rol);
                     } else {
                         alert('El usuario ya está asignado en la lista.');
                     }
@@ -644,24 +724,7 @@
 
                     if (!existePunto) {
                         // Crear una nueva fila para la tabla si no está repetido
-                        const fila = `
-                            <tr data-id='${nuevoPunto}'>
-                                <td>${nuevoPunto}</td>
-                                <td>${descripcion}</td>
-                                <td>
-                                    <button class="btn btn-danger btn-sm btnEliminar">Eliminar</button>
-                                </td>
-                            </tr>
-                        `;
-
-                        // Agregar la fila a la tabla
-                        $('#tablaPuntos').append(fila);
-                        $('#nuevoPunto').val(''); // Limpiar el input
-
-                        // Agregar evento de eliminar
-                        $('.btnEliminar').last().on('click', function() {
-                            $(this).closest('tr').remove();
-                        });
+                        const fila = addPuntoAcopio(nuevoPunto, nuevoPunto, descripcion);
                     } else {
                         alert('El punto ya está asignado en la lista.');
                     }
@@ -695,29 +758,8 @@
 
                     if (!existePunto) {
                         // Crear una nueva fila para la tabla si no está repetido
-                        const fila = `
-                            <tr data-id='${id}'>
-                                <td>${descripcion}</td>
-                                <td>${tipo}</td>
-                                <td>${eliminar}</td>
-                                <td>${sustituir}</td>
-                                <td>${ingenieria}</td>
-                                <td>${administrativo}</td>
-                                <td>${epp}</td>
-                                <td>
-                                    <button class="btn btn-danger btn-sm btnEliminar">Eliminar</button>
-                                </td>
-                            </tr>
-                        `;
-
-                        // Agregar la fila a la tabla
-                        $('#tablaRiesgo').append(fila);
-                        $('#nuevoRiesgo').val(''); // Limpiar el input
-
-                        // Agregar evento de eliminar
-                        $('.btnEliminar').last().on('click', function() {
-                            $(this).closest('tr').remove();
-                        });
+                        const fila = addPeligros(id, descripcion, tipo, eliminar, sustituir, ingenieria,
+                            administrativo, epp);
                     } else {
                         alert('El Peligro ya está asignado en la lista.');
                     }

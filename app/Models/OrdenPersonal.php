@@ -16,4 +16,16 @@ class OrdenPersonal extends Model
         'id_orden',
         'id_personal',
     ];
+
+    // Relación inversa con OrdenTrabajo (Un personal pertenece a una orden)
+    public function orden()
+    {
+        return $this->belongsTo(OrdenTrabajo::class, 'id_orden');
+    }
+
+    // Relación con Usuario (Obtiene los detalles completos del usuario)
+    public function personal()
+    {
+        return $this->belongsTo(Usuario::class, 'id_personal');
+    }
 }

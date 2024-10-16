@@ -168,7 +168,7 @@
                                         <li class="nav-item">
                                             <a href="{{ route('estructura.index') }}">
                                                 <span class="sub-item"><i class="bi bi-person-lines-fill"></i>
-                                                    <p>Esstructura</p>
+                                                    <p>Estructura</p>
                                                 </span>
                                             </a>
                                         </li>
@@ -253,6 +253,12 @@
                     <a href="{{ route('orden-sup.index') }}">
                         <i class="bi bi-clipboard2-pulse-fill"></i>
                         <p>Ordenes Trabajo Sup</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ route('orden-op.index') }}">
+                        <i class="bi bi-clipboard2-pulse-fill"></i>
+                        <p>Ordenes Trabajo Op</p>
                     </a>
                 </li>
             </ul>

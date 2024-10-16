@@ -16,4 +16,21 @@ class OrdenPeligro extends Model
         'id_orden',
         'id_peligro',
     ];
+
+    // Relación inversa con OrdenTrabajo (Un peligro pertenece a una orden)
+    public function orden()
+    {
+        return $this->belongsTo(OrdenTrabajo::class, 'id_orden');
+    }
+
+    // Relación con Peligro (Obtiene los detalles completos del peligro)
+    public function peligro()
+    {
+        return $this->belongsTo(Peligro::class, 'id_peligro');
+    }
+    
+    public function riesgos()
+    {
+        return $this->hasManyThrough(PeligroRiesgo::class, Peligro::class, 'id', 'id_peligro', 'id_peligro', 'id');
+    }
 }

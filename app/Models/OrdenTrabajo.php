@@ -22,4 +22,34 @@ class OrdenTrabajo extends Model
         'id_servicio',
         'estado',
     ];
+
+    // Relación con OrdenPeligro (Una orden puede tener muchos peligros)
+    public function peligros()
+    {
+        return $this->hasMany(OrdenPeligro::class, 'id_orden');
+    }
+
+    // Relación con OrdenPersonal (Una orden puede tener muchos personales)
+    public function personal()
+    {
+        return $this->hasMany(OrdenPersonal::class, 'id_orden');
+    }
+
+    // Relación con OrdenPuntosAcopio (Una orden puede tener muchos puntos de acopio)
+    public function puntosAcopio()
+    {
+        return $this->hasMany(OrdenPuntosAcopio::class, 'id_orden');
+    }
+
+    // Relación con Usuario (supervisor_responsable)
+    public function supervisor()
+    {
+        return $this->belongsTo(Usuario::class, 'supervisor_responsable', 'id');
+    }
+
+    // Relación con Cotizacion (Una orden pertenece a una cotización)
+    public function cotizacion()
+    {
+        return $this->belongsTo(Cotizacion::class, 'id_cotizacion', 'id');
+    }
 }

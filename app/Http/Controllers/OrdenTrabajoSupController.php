@@ -115,4 +115,105 @@ class OrdenTrabajoSupController extends Controller
         $servicio->estado = 2;
         $servicio->save();
     }
+
+    public function update(Request $request, $id)
+    {
+        $datosOrden = $request->except(['idsPersonal', 'idsPuntos', 'idsPeligros']);
+        $orden = OrdenTrabajo::find($id);
+        $orden->update($datosOrden);
+
+        if ($request->idsPersonal) {
+            $ordenesPersonal = OrdenPersonal::where('id_orden', $id)->get();
+            if ($ordenesPersonal) {
+                foreach ($ordenesPersonal as $orden) {
+                    $orden->delete();
+                }
+            }
+            foreach ($request->idsPersonal as $personal) {
+                OrdenPersonal::create([
+                    'id_orden' => $id,
+                    'id_personal' => $personal,
+                ]);
+            }
+        }
+
+        if ($request->idsPuntos) {
+            $ordenesPuntos = OrdenPuntosAcopio::where('id_orden', $id)->get();
+            if ($ordenesPuntos) {
+                foreach ($ordenesPuntos as $orden) {
+                    $orden->delete();
+                }
+            }
+            foreach ($request->idsPuntos as $puntos) {
+                OrdenPuntosAcopio::create([
+                    'id_orden' => $id,
+                    'id_punto_acopio' => $puntos,
+                ]);
+            }
+        }
+
+        if ($request->idsPeligros) {
+            $ordenesPeligros = OrdenPeligro::where('id_orden', $id)->get();
+            if ($ordenesPeligros) {
+                foreach ($ordenesPeligros as $orden) {
+                    $orden->delete();
+                }
+            }
+            foreach ($request->idsPeligros as $peligro) {
+                OrdenPeligro::create([
+                    'id_orden' => $id,
+                    'id_peligro' => $peligro,
+                ]);
+            }
+        }
+    }
+
+    public function show($id)
+    {
+        $serivicio = Servicio::with(['cotizacion', 'propuestasEconomicas'])->where('id', $id)->first();
+        $orden = OrdenTrabajo::with([
+            'peligros.peligro',
+            'peligros.peligro.riesgos.controlEliminacion',
+            'peligros.peligro.riesgos.controlSustitucion',
+            'peligros.peligro.riesgos.controlIngenieria',
+            'peligros.peligro.riesgos.controlAdministrativo',
+            'peligros.peligro.riesgos.controlEpp',
+            'personal.personal.rol',
+            'puntosAcopio.puntoAcopio'
+        ])->where('id_servicio', $id)->first();
+
+        return response()->json(['servicio' => $serivicio, 'orden' => $orden]);
+    }
+
+    public function destroy($id)
+    {
+        $orden = OrdenTrabajo::where('id_servicio',$id)->first();
+        $idServicio = $orden->id_servicio;
+        $ordenesPersonal = OrdenPersonal::where('id_orden', $orden->id)->get();
+        if ($ordenesPersonal) {
+            foreach ($ordenesPersonal as $ordenP) {
+                $ordenP->delete();
+            }
+        }
+
+        $ordenesPuntos = OrdenPuntosAcopio::where('id_orden', $orden->id)->get();
+        if ($ordenesPuntos) {
+            foreach ($ordenesPuntos as $ordenPu) {
+                $ordenPu->delete();
+            }
+        }
+
+        $ordenesPeligros = OrdenPeligro::where('id_orden', $orden->id)->get();
+        if ($ordenesPeligros) {
+            foreach ($ordenesPeligros as $ordenPe) {
+                $ordenPe->delete();
+            }
+        }
+
+        $orden->delete();
+
+        $servicio = Servicio::find($idServicio);
+        $servicio->estado = 1;
+        $servicio->save();
+    }
 }

@@ -15,7 +15,7 @@
                             <div class="card-head-row">
                                 <div class="card-title">Listado de Área</div>
                                 <div class="card-tools">
-                                    <a class="btn btn-primary" href="{{ route('empresa.index') }}">
+                                    <a class="btn btn-primary" href="{{ env('APP_URL') }}/planta/{{$idPlanta}}">
                                         Retornar
                                     </a>
                                     <button class="btn btn-primary" data-bs-toggle="modal"
@@ -31,8 +31,6 @@
                                     <thead>
                                         <tr>
                                             <th class="emcabezado">Denominación del área</th>
-                                            <th class="emcabezado">Tipo de área</th>
-                                            <th class="emcabezado">DNI / CE</th>
                                             <th class="emcabezado">Datos del Responsable</th>
                                             <th class="emcabezado">Cargo</th>
                                             <th class="emcabezado">Correo electrónico</th>
@@ -71,11 +69,7 @@
                             </div>
                             <div class="form-group col-md-4">
                                 <label for="colegiatura_registro">Tipo de área</label>
-                                <select class="form-control" id="tipo_area" name="tipo_area">
-                                    <option value="Áreas operativas">Áreas operativas</option>
-                                    <option value="Áreas administrativas">Áreas administrativas</option>
-                                    <option value="Áreas externas">Áreas externas</option>
-                                </select>
+                                <input type="text" class="form-control" id="tipo_area" name="tipo_area">
                             </div>
                             <hr>
                             <div class="row">
@@ -95,16 +89,11 @@
                             </div>
                             <div class="form-group col-md-4">
                                 <label for="anios_cargo">Datos del Responsable</label>
-                                <input type="text" class="form-control" id="responsable_area"
-                                    name="responsable_area">
+                                <input type="text" class="form-control" id="responsable_area" name="responsable_area">
                             </div>
                             <div class="form-group col-md-4">
                                 <label for="anios_cargo">Cargo</label>
-                                <select class="form-control" id="cargo_area" name="cargo_area" required>
-                                    @foreach ($cargos as $cargo)
-                                        <option value="{{ $cargo->nombre }}">{{ $cargo->nombre }}</option>
-                                    @endforeach
-                                </select>
+                                <input type="text" class="form-control" id="cargo_area" name="cargo_area">
                             </div>
                             <div class="mb-3 form-group col-md-4">
                                 <label for="dni" class="form-label">Correo electrónico</label>
@@ -142,8 +131,10 @@
             responsive: false,
             "ajax": {
                 "url": '{{ route('areaEmpresa.getAll') }}',
+                'type': 'POST',
                 "data": {
-                    id: idEmpresa
+                    id: idEmpresa,
+                    _token: token
                 },
                 "dataSrc": ""
             },
@@ -155,12 +146,6 @@
             },
             "columns": [{
                     "data": "denominacion_area"
-                },
-                {
-                    "data": "tipo_area"
-                },
-                {
-                    "data": "dni_area"
                 },
                 {
                     "data": "responsable_area"
@@ -261,7 +246,7 @@
             e.preventDefault();
 
             let id = $('#id_area').val();
-            
+
             let formData = new FormData(this);
             formData.append('_token', token); // Agregar el token CSRF
 
@@ -305,8 +290,12 @@
             var id = $(this).data('id');
             // Realiza una petición AJAX para obtener los datos del empleado
             $.ajax({
-                url: '{{ env('APP_URL') }}/area/empresa/show/' + id,
-                method: 'GET',
+                url: '{{ route('areaEmpresa.show') }}',
+                method: 'POST',
+                data: {
+                    _token: token,
+                    id: id
+                },
                 success: function(data) {
                     $('#id_area').val(id);
                     $.each(data, function(i, v) {
@@ -316,6 +305,7 @@
                 }
             });
         });
+
 
         $(document).on('click', '.delete', function() {
             let id = $(this).data('id');

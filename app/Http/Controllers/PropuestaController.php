@@ -6,6 +6,7 @@ use App\Mail\PropuestaMail;
 use App\Models\Cotizacion;
 use App\Models\EmpresaGlobal;
 use App\Models\PropuestaEconomica;
+use App\Models\ServicioEmpresa;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -15,7 +16,8 @@ class PropuestaController extends Controller
     public function index()
     {
         $empresas = EmpresaGlobal::all();
-        return view('modules.cotizacion.propuesta', compact('empresas'));
+        $servicios = ServicioEmpresa::all();
+        return view('modules.cotizacion.propuesta', compact('empresas', 'servicios'));
     }
 
     public function getAll(Request $request)

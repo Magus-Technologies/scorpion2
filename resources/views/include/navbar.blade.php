@@ -29,7 +29,7 @@
                         <select class="form-control" name="planta" id="plantaList">
                             @if (session()->has('planta'))
                                 @foreach (session('planta') as $planta)
-                                    <option value="{{ $planta->id }}">{{ $planta->denominacion_planta }}</option>
+                                    <option @selected($planta->id == session('id_planta')) value="{{ $planta->id }}">{{ $planta->denominacion_planta }}</option>
                                 @endforeach
                             @endif
                         </select>

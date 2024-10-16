@@ -19,6 +19,7 @@ use App\Http\Controllers\EmpleadoController;
 use App\Http\Controllers\EmpresaController;
 use App\Http\Controllers\EstructuraController;
 use App\Http\Controllers\GenerateQr;
+use App\Http\Controllers\OrdenTrabajoOpController;
 use App\Http\Controllers\OrdenTrabajoSupController;
 use App\Http\Controllers\OrganizacionController;
 use App\Http\Controllers\PeligroController;
@@ -46,10 +47,9 @@ Route::post('savePass', [AuthController::class, 'savePass'])->name('savePass');
 Route::middleware(['auth.custom'])->group(function () {
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::resource('empleados', EmpleadoController::class);
-    Route::get('/empleados/{id}/edit', [EmpleadoController::class, 'edit'])->name('empleados.edit');
+    // Route::get('/empleados/{id}/edit', [EmpleadoController::class, 'edit'])->name('empleados.edit');
     Route::post('/empresas/delete', [EmpleadoController::class, 'delete'])->name('empleado.delete');
     Route::post('/empleados/update', [EmpleadoController::class, 'update'])->name('empleados.update');
-    Route::get('/empleados/show', [EmpleadoController::class, 'show'])->name('empleados.show');
     Route::get('/empleados/show', [EmpleadoController::class, 'show'])->name('empleados.show');
     Route::get('/buscar-empleado', [EmpleadoController::class, 'buscarEmpleado']);
 
@@ -79,6 +79,7 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::resource('usuarios', UsuarioController::class);
     Route::resource('orden-sup', OrdenTrabajoSupController::class);
     Route::resource('servicios-empresa', ServiciosEmpresaController::class);
+    Route::resource('orden-op', OrdenTrabajoOpController::class);
 
     Route::post('/puntos-acopio/{id}', [PuntoAcopioController::class, 'update']);
 
@@ -153,7 +154,7 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('/cotizaciones/get/codigo/cotizacion', [CotizacionesController::class, 'getCodigoCotizacion'])->name('cotizaciones.getCodigoCotizacion');
     Route::put('/cotizaciones/update/estado', [CotizacionesController::class, 'updateEstado'])->name('cotizaciones.updateEstado');
     Route::get('/cotizaciones/get/planta', [CotizacionesController::class, 'getPlanta'])->name('cotizacion.getPlanta');
-    
+
     Route::get('/servicios/get/all', [ServiciosController::class, 'getAll'])->name('servicios.getAll');
     Route::get('/servicios/show/cotizacion/{id}', [ServiciosController::class, 'showCotizacion']);
 
@@ -177,11 +178,12 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::post('/planta/{id}', [PlantaController::class, 'update']);
     Route::delete('/planta/{id}', [PlantaController::class, 'destroy']);
     Route::get('/planta/get/ubigeoCod', [PlantaController::class, 'ubigeoCod'])->name('planta.ubigeoCod');
+    Route::post('/cambiar-planta', [PlantaController::class, 'cambiarPlanta'])->name('cambiar.planta');
 
-    Route::get('area/empresa/{id}', [AreaEmpresaController::class, 'index'])->name('areaEmpresa.index');
+    Route::get('area/empresa/{id}/{idPlanta?}', [AreaEmpresaController::class, 'index'])->name('areaEmpresa.index');
     Route::post('/area/empresa', [AreaEmpresaController::class, 'store']);
-    Route::get('/area/empresa/show/{id}', [AreaEmpresaController::class, 'show']);
-    Route::get('/area/empresa/get/all', [AreaEmpresaController::class, 'getAll'])->name('areaEmpresa.getAll');
+    Route::post('/area/empresa/show', [AreaEmpresaController::class, 'show'])->name('areaEmpresa.show');
+    Route::post('/area/empresa/get/all', [AreaEmpresaController::class, 'getAll'])->name('areaEmpresa.getAll');
     Route::post('/area/empresa/{id}', [AreaEmpresaController::class, 'update']);
     Route::delete('/area/empresa/{id}', [AreaEmpresaController::class, 'destroy']);
 
@@ -192,8 +194,10 @@ Route::middleware(['auth.custom'])->group(function () {
 
     Route::get('/orden/get/detalle', [OrdenTrabajoSupController::class, 'getDetalleOrden'])->name('orden-sup.getDetalleOrden');
     Route::get('/orden/get/all', [OrdenTrabajoSupController::class, 'getAll'])->name('orden-sup.getAll');
-    Route::get('/orden/show/cotizacion/{id}', [OrdenTrabajoSupController::class, 'showCotizacion']);
 
     Route::get('servicios-empresa/get/all', [ServiciosEmpresaController::class, 'getAll'])->name('servicios-empresa.getAll');
     Route::post('/servicios-empresa/{id}', [ServiciosEmpresaController::class, 'update']);
+
+    Route::get('orden-op/get/all', [OrdenTrabajoOpController::class, 'getAll'])->name('orden-op.getAll');
+    Route::post('orden-op/change/estado', [OrdenTrabajoOpController::class, 'changeEstadoOrden'])->name('orden-op.changeEstadoOrden');
 });
