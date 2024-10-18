@@ -129,7 +129,7 @@
                                                 <select name="area" id="area" name="area"
                                                     class="form-control">
                                                     @foreach ($areas as $area)
-                                                        <option value="{{ $area->nombre }}">{{ $area->nombre }}</option>
+                                                        <option value="{{ $area->denominacion_area }}">{{ $area->denominacion_area }}</option>
                                                     @endforeach
                                                 </select>
                                                 <button type="button" class="btn btn-secondary addTipoRegistro"

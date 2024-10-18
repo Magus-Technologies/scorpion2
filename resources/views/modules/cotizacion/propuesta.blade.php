@@ -201,7 +201,7 @@
                                         </div>
                                     </div>
                                     <div class="row">
-                                        
+
                                         <div class="form-group col-md-4" hidden>
                                             <label for="tipo_cambio">Tipo de cambio:</label>
                                             <input type="text" class="form-control" id="tipo_cambio"
@@ -484,6 +484,17 @@
         $('.sendPropuesta').on('click', function() {
             const correo = $('#correo').val();
             const cotizacionId = $('#id_cotizacion').val();
+            const propuestaPdf = $('#propuesta_pdf').val(); // Asegúrate de tener un input con id 'propuesta_pdf'
+
+            // Verificar si se ha cargado un archivo PDF
+            if (!propuestaPdf) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'PDF requerido',
+                    text: 'Por favor, carga la propuesta en formato PDF antes de continuar.',
+                });
+                return; // Detener el flujo si no hay PDF
+            }
 
             // Mostrar SweetAlert con spinner de carga
             Swal.fire({
@@ -523,6 +534,7 @@
                 }
             });
         });
+
 
         // Función para calcular IGV y costo total
         function calcularValores() {

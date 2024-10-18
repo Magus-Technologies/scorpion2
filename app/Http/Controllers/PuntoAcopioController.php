@@ -3,17 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Models\Area;
+use App\Models\AreaEmpresa;
 use App\Models\CondicionContenedor;
 use Illuminate\Http\Request;
 use App\Models\PuntoAcopio;
 use App\Models\Residuo;
+use Illuminate\Support\Facades\Session;
 
 class PuntoAcopioController extends Controller
 {
     public function index()
     {
         $puntosAcopio = PuntoAcopio::withCount('detallesResiduos')->get();
-        $areas = Area::all();
+        $areas = AreaEmpresa::where('id_planta', Session('id_planta'))->get();
         $condicionesContenedor = CondicionContenedor::all();
         return view('modules.recoleccion-residuos.punto-acopio', compact('puntosAcopio', 'areas', 'condicionesContenedor'));
     }

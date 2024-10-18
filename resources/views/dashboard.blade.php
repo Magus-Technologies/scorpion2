@@ -3,342 +3,181 @@
 @section('content')
     <div class="container">
         <div class="page-inner">
-            <!-- Card -->
-            <h3 class="fw-bold mb-3">Módulos</h3>
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4 class="card-title">Empresa</h4>
-                        </div>
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col-sm-6 col-md-3">
-                                    <a class="card card-stats card-primary card-round" href="{{ route('empresa.index') }}">
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div class="col-5">
-                                                    <div class="icon-big text-center">
-                                                        <i class="bi bi-building"></i>
-                                                    </div>
-                                                </div>
-                                                <div class="col-7 col-stats">
-                                                    <div class="numbers">
-                                                        <p class="card-category">Crear Empresa</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </a>
+            <h3 class="fw-bold mb-4 text-start">Módulos</h3>
+            <div class="container-fluid">
+                <div class="card card-round">
+                    <div class="card-body">
+                        <h3 class="fw-bold fs-4 mb-3 text-start">Empresa</h3>
+                        <div class="modules">
+                            <div class="box" style="background-image: url('{{ asset('img/bg/bg1.png') }}');">
+                                <div class="circle"></div>
+                                <div class="contenido">
+                                    <img src="{{ asset('img/icons/icon1.svg') }}">
+                                    <h2>Crear Empresa</h2>
                                 </div>
-                                <div class="col-sm-6 col-md-3">
-                                    <a class="card card-stats card-primary card-round"
-                                        href="{{ route('empleados.index') }}">
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div class="col-5">
-                                                    <div class="icon-big text-center">
-                                                        <i class="bi bi-building"></i>
-                                                    </div>
-                                                </div>
-                                                <div class="col-7 col-stats">
-                                                    <div class="numbers">
-                                                        <p class="card-category">Crear Empleados</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </a>
+                                <a href="{{ route('empresa.index') }}" class="enlace"></a>
+                            </div>
+                            <div class="box" style="background-image: url('{{ asset('img/bg/bg1.png') }}');">
+                                <div class="circle"></div>
+                                <div class="contenido">
+                                    <img src="{{ asset('img/icons/icon1.svg') }}">
+                                    <h2>Crear Empleados</h2>
                                 </div>
-                                <div class="col-sm-6 col-md-3">
-                                    <a class="card card-stats card-primary card-round"
-                                        href="{{ route('vehiculos.index') }}">
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div class="col-5">
-                                                    <div class="icon-big text-center">
-                                                        <i class="bi bi-building"></i>
-                                                    </div>
-                                                </div>
-                                                <div class="col-7 col-stats">
-                                                    <div class="numbers">
-                                                        <p class="card-category">Listado Vehiculos</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </a>
+                                <a href="{{ route('empleados.index') }}" class="enlace"></a>
+                            </div>
+                            <div class="box" style="background-image: url('{{ asset('img/bg/bg1.png') }}');">
+                                <div class="circle"></div>
+                                <div class="contenido">
+                                    <img src="{{ asset('img/icons/icon1.svg') }}">
+                                    <h2>Listado Vehiculos</h2>
                                 </div>
+                                <a href="{{ route('vehiculos.index') }}" class="enlace"></a>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <div class="col-md-12">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4 class="card-title">Ventas</h4>
-                        </div>
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col-sm-6 col-md-3">
-                                    <a class="card card-stats card-primary card-round"
-                                        href="{{ route('cotizaciones.index') }}">
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div class="col-5">
-                                                    <div class="icon-big text-center">
-                                                        <i class="bi bi-building"></i>
-                                                    </div>
-                                                </div>
-                                                <div class="col-7 col-stats">
-                                                    <div class="numbers">
-                                                        <p class="card-category">Cotizaciones</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </a>
+                <div class="card card-round">
+                    <div class="card-body">
+                        <h3 class="fw-bold fs-4 mb-3 text-start">Ventas</h3>
+                        <div class="modules">
+                            <div class="box" style="background-image: url('{{ asset('img/bg/bg1.png') }}');">
+                                <div class="circle"></div>
+                                <div class="contenido">
+                                    <img src="{{ asset('img/icons/icon1.svg') }}">
+                                    <h2>Cotizaciones</h2>
                                 </div>
-                                <div class="col-sm-6 col-md-3">
-                                    <a class="card card-stats card-primary card-round"
-                                        href="{{ route('propuesta.index') }}">
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div class="col-5">
-                                                    <div class="icon-big text-center">
-                                                        <i class="bi bi-building"></i>
-                                                    </div>
-                                                </div>
-                                                <div class="col-7 col-stats">
-                                                    <div class="numbers">
-                                                        <p class="card-category">Propuesta Técnica y Económica</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </a>
+                                <a href="{{ route('cotizaciones.index') }}" class="enlace"></a>
+                            </div>
+                            <div class="box" style="background-image: url('{{ asset('img/bg/bg1.png') }}');">
+                                <div class="circle"></div>
+                                <div class="contenido">
+                                    <img src="{{ asset('img/icons/icon1.svg') }}">
+                                    <h2>Propuesta Técnica y Económica</h2>
                                 </div>
+                                <a href="{{ route('propuesta.index') }}" class="enlace"></a>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <div class="col-md-12">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4 class="card-title">Recolección de Residuos</h4>
-                        </div>
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col-sm-6 col-md-3">
-                                    <a class="card card-stats card-primary card-round"
-                                        href="{{ route('recoleccion.index') }}">
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div class="col-5">
-                                                    <div class="icon-big text-center">
-                                                        <i class="bi bi-building"></i>
-                                                    </div>
-                                                </div>
-                                                <div class="col-7 col-stats">
-                                                    <div class="numbers">
-                                                        <p class="card-category">Recolección</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </a>
+                <div class="card card-round">
+                    <div class="card-body">
+                        <h3 class="fw-bold fs-4 mb-3 text-start">Recolección de Residuos</h3>
+                        <div class="modules">
+                            <div class="box" style="background-image: url('{{ asset('img/bg/bg1.png') }}');">
+                                <div class="circle"></div>
+                                <div class="contenido">
+                                    <img src="{{ asset('img/icons/icon1.svg') }}">
+                                    <h2>Recolección</h2>
                                 </div>
-                                <div class="col-sm-6 col-md-3">
-                                    <a class="card card-stats card-primary card-round"
-                                        href="{{ route('puntos-acopio.index') }}">
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div class="col-5">
-                                                    <div class="icon-big text-center">
-                                                        <i class="bi bi-building"></i>
-                                                    </div>
-                                                </div>
-                                                <div class="col-7 col-stats">
-                                                    <div class="numbers">
-                                                        <p class="card-category">Puntos de Acopio</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </a>
+                                <a href="{{ route('recoleccion.index') }}" class="enlace"></a>
+                            </div>
+                            <div class="box" style="background-image: url('{{ asset('img/bg/bg1.png') }}');">
+                                <div class="circle"></div>
+                                <div class="contenido">
+                                    <img src="{{ asset('img/icons/icon1.svg') }}">
+                                    <h2>Puntos de Acopio</h2>
                                 </div>
-                                <div class="col-sm-6 col-md-3">
-                                    <a class="card card-stats card-primary card-round"
-                                        href="{{ route('residuos.index') }}">
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div class="col-5">
-                                                    <div class="icon-big text-center">
-                                                        <i class="bi bi-building"></i>
-                                                    </div>
-                                                </div>
-                                                <div class="col-7 col-stats">
-                                                    <div class="numbers">
-                                                        <p class="card-category">Residuos</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </a>
+                                <a href="{{ route('puntos-acopio.index') }}" class="enlace"></a>
+                            </div>
+                            <div class="box" style="background-image: url('{{ asset('img/bg/bg1.png') }}');">
+                                <div class="circle"></div>
+                                <div class="contenido">
+                                    <img src="{{ asset('img/icons/icon1.svg') }}">
+                                    <h2>Residuos</h2>
                                 </div>
-                                <div class="col-sm-6 col-md-3">
-                                    <a class="card card-stats card-primary card-round"
-                                        href="{{ route('codigos-basilea.index') }}">
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div class="col-5">
-                                                    <div class="icon-big text-center">
-                                                        <i class="bi bi-building"></i>
-                                                    </div>
-                                                </div>
-                                                <div class="col-7 col-stats">
-                                                    <div class="numbers">
-                                                        <p class="card-category">Código de Basilea</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </a>
+                                <a href="{{ route('residuos.index') }}" class="enlace"></a>
+                            </div>
+                            <div class="box" style="background-image: url('{{ asset('img/bg/bg1.png') }}');">
+                                <div class="circle"></div>
+                                <div class="contenido">
+                                    <img src="{{ asset('img/icons/icon1.svg') }}">
+                                    <h2>Código de Basilea</h2>
                                 </div>
-                                <div class="col-sm-6 col-md-3">
-                                    <a class="card card-stats card-primary card-round"
-                                        href="{{ route('auxiliares.index') }}">
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div class="col-5">
-                                                    <div class="icon-big text-center">
-                                                        <i class="bi bi-building"></i>
-                                                    </div>
-                                                </div>
-                                                <div class="col-7 col-stats">
-                                                    <div class="numbers">
-                                                        <p class="card-category">Auxiliares</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </a>
+                                <a href="{{ route('codigos-basilea.index') }}" class="enlace"></a>
+                            </div>
+                            <div class="box" style="background-image: url('{{ asset('img/bg/bg1.png') }}');">
+                                <div class="circle"></div>
+                                <div class="contenido">
+                                    <img src="{{ asset('img/icons/icon1.svg') }}">
+                                    <h2>Auxiliares</h2>
                                 </div>
+                                <a href="{{ route('auxiliares.index') }}" class="enlace"></a>
                             </div>
                         </div>
-
                     </div>
                 </div>
-
-                <div class="col-md-12">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4 class="card-title">Orden de Trabajo</h4>
-                        </div>
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col-sm-6 col-md-3">
-                                    <a class="card card-stats card-primary card-round" href="#">
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div class="col-5">
-                                                    <div class="icon-big text-center">
-                                                        <i class="bi bi-building"></i>
-                                                    </div>
-                                                </div>
-                                                <div class="col-7 col-stats">
-                                                    <div class="numbers">
-                                                        <p class="card-category">Mis Ordenes de Trabajo</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </a>
+                <div class="card card-round">
+                    <div class="card-body">
+                        <h3 class="fw-bold fs-4 mb-3 text-start">Orden de Trabajo</h3>
+                        <div class="modules">
+                            <div class="box" style="background-image: url('{{ asset('img/bg/bg1.png') }}');">
+                                <div class="circle"></div>
+                                <div class="contenido">
+                                    <img src="{{ asset('img/icons/icon1.svg') }}">
+                                    <h2>Mis Ordenes de Trabajo</h2>
                                 </div>
-                                <div class="col-sm-6 col-md-3">
-                                    <a class="card card-stats card-primary card-round" href="#">
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div class="col-5">
-                                                    <div class="icon-big text-center">
-                                                        <i class="bi bi-building"></i>
-                                                    </div>
-                                                </div>
-                                                <div class="col-7 col-stats">
-                                                    <div class="numbers">
-                                                        <p class="card-category">Adm. Ordenes de Trabajo</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </a>
+                                <a href="#" class="enlace"></a>
+                            </div>
+                            <div class="box" style="background-image: url('{{ asset('img/bg/bg1.png') }}');">
+                                <div class="circle"></div>
+                                <div class="contenido">
+                                    <img src="{{ asset('img/icons/icon1.svg') }}">
+                                    <h2>Adm. Ordenes de Trabajo</h2>
                                 </div>
-                                <div class="col-sm-6 col-md-3">
-                                    <a class="card card-stats card-primary card-round"
-                                        href="{{ route('peligros.index') }}">
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div class="col-5">
-                                                    <div class="icon-big text-center">
-                                                        <i class="bi bi-building"></i>
-                                                    </div>
-                                                </div>
-                                                <div class="col-7 col-stats">
-                                                    <div class="numbers">
-                                                        <p class="card-category">Peligros</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </a>
+                                <a href="#" class="enlace"></a>
+                            </div>
+                            <div class="box" style="background-image: url('{{ asset('img/bg/bg1.png') }}');">
+                                <div class="circle"></div>
+                                <div class="contenido">
+                                    <img src="{{ asset('img/icons/icon1.svg') }}">
+                                    <h2>Peligros</h2>
                                 </div>
-                                <div class="col-sm-6 col-md-3">
-                                    <a class="card card-stats card-primary card-round"
-                                        href="{{ route('riesgos.index') }}">
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div class="col-5">
-                                                    <div class="icon-big text-center">
-                                                        <i class="bi bi-building"></i>
-                                                    </div>
-                                                </div>
-                                                <div class="col-7 col-stats">
-                                                    <div class="numbers">
-                                                        <p class="card-category">Riesgos</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </a>
+                                <a href="{{ route('peligros.index') }}" class="enlace"></a>
+                            </div>
+                            <div class="box" style="background-image: url('{{ asset('img/bg/bg1.png') }}');">
+                                <div class="circle"></div>
+                                <div class="contenido">
+                                    <img src="{{ route('riesgos.index') }}">
+                                    <h2>Riesgos</h2>
                                 </div>
-                                <div class="col-sm-6 col-md-3">
-                                    <a class="card card-stats card-primary card-round"
-                                        href="{{ route('controles.index') }}">
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div class="col-5">
-                                                    <div class="icon-big text-center">
-                                                        <i class="bi bi-building"></i>
-                                                    </div>
-                                                </div>
-                                                <div class="col-7 col-stats">
-                                                    <div class="numbers">
-                                                        <p class="card-category">Controles</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </a>
+                                <a href="{{ route('codigos-basilea.index') }}" class="enlace"></a>
+                            </div>
+                            <div class="box" style="background-image: url('{{ asset('img/bg/bg1.png') }}');">
+                                <div class="circle"></div>
+                                <div class="contenido">
+                                    <img src="{{ asset('img/icons/icon1.svg') }}">
+                                    <h2>Controles</h2>
                                 </div>
+                                <a href="{{ route('controles.index') }}" class="enlace"></a>
                             </div>
                         </div>
-
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const boxes = document.querySelectorAll('.modules .box');
+
+            boxes.forEach(box => {
+                box.addEventListener('mouseenter', () => {
+                    boxes.forEach(b => {
+                        if (b !== box) {
+                            b.classList.add('dimmed');
+                        }
+                    });
+                    box.classList.add('hovered');
+                });
+
+                box.addEventListener('mouseleave', () => {
+                    boxes.forEach(b => {
+                        b.classList.remove('dimmed');
+                    });
+                    box.classList.remove('hovered');
+                });
+            });
+        });
+    </script>
 @endsection
