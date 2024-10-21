@@ -125,18 +125,12 @@
                                     <div class="row">
                                         <div class="form-group col-md-6">
                                             <label for="area">Área</label>
-                                            <div class="input-group">
-                                                <select name="area" id="area" name="area"
-                                                    class="form-control">
-                                                    @foreach ($areas as $area)
-                                                        <option value="{{ $area->denominacion_area }}">{{ $area->denominacion_area }}</option>
-                                                    @endforeach
-                                                </select>
-                                                <button type="button" class="btn btn-secondary addTipoRegistro"
-                                                    data-id="Area" data-tipo='area'>
-                                                    +
-                                                </button>
-                                            </div>
+                                            <select name="area" id="area" name="area" class="form-control">
+                                                @foreach ($areas as $area)
+                                                    <option value="{{ $area->denominacion_area }}">
+                                                        {{ $area->denominacion_area }}</option>
+                                                @endforeach
+                                            </select>
                                         </div>
                                         <div class="form-group col-md-6">
                                             <label for="foto">Fotografía:</label>

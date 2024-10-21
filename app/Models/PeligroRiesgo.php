@@ -15,6 +15,7 @@ class PeligroRiesgo extends Model
 
     protected $fillable = [
         'id_peligro',
+        'id_riesgo',
         'id_control_eliminacion',
         'id_control_sustitucion',
         'id_control_ingenieria',
@@ -26,6 +27,12 @@ class PeligroRiesgo extends Model
     public function peligro()
     {
         return $this->belongsTo(Peligro::class, 'id_peligro');
+    }
+
+    // Relación con el modelo Peligro
+    public function riesgo()
+    {
+        return $this->belongsTo(Riesgo::class, 'id_riesgo');
     }
 
     // Relación con los controles

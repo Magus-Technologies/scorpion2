@@ -58,7 +58,7 @@ class PeligroController extends Controller
 
     public function getOneRiesgo(Request $request)
     {
-        return response()->json(PeligroRiesgo::with(['peligro', 'controlEliminacion', 'controlSustitucion', 'controlIngenieria', 'controlAdministrativo', 'controlEpp'])->where('id_peligro', $request->id)->get());
+        return response()->json(PeligroRiesgo::with(['peligro', 'riesgo', 'controlEliminacion', 'controlSustitucion', 'controlIngenieria', 'controlAdministrativo', 'controlEpp'])->where('id_peligro', $request->id)->get());
     }
 
     public function updateControl(Request $request, $id)

@@ -171,7 +171,7 @@
                         <input type="text" name="idPeligroControl" id="idPeligroControl" hidden>
                         <div class="mb-3">
                             <label for="nombre" class="form-label">Riesgo</label>
-                            <select class="form-control" name="id_peligro" id="id_peligro">
+                            <select class="form-control" name="id_riesgo" id="id_riesgo">
                                 @foreach ($riesgos as $riesgo)
                                     <option value="{{ $riesgo->id }}">{{ $riesgo->nombre }}</option>
                                 @endforeach
@@ -400,7 +400,7 @@
                     "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
                 },
                 "columns": [{
-                        "data": "peligro.nombre"
+                        "data": "riesgo.nombre"
                     },
                     {
                         "data": null,
@@ -484,6 +484,7 @@
                 type: type,
                 data: {
                     id_peligro: $('#idPeligroForm').val(),
+                    id_riesgo: $('#id_riesgo').val(),
                     id_control_eliminacion: $('#id_control_eliminacion').val(),
                     id_control_sustitucion: $('#id_control_sustitucion').val(),
                     id_control_ingenieria: $('#id_control_ingenieria').val(),

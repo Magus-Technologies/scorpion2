@@ -69,7 +69,10 @@
                             </div>
                             <div class="form-group col-md-4">
                                 <label for="colegiatura_registro">Tipo de área</label>
-                                <input type="text" class="form-control" id="tipo_area" name="tipo_area">
+                                <select class="form-control" id="tipo_area" name="tipo_area">
+                                    <option value="OPERATIVA">OPERATIVA</option>
+                                    <option value="ADMINSTRATIVA">ADMINSTRATIVA</option>
+                                </select>
                             </div>
                             <hr>
                             <div class="row">
