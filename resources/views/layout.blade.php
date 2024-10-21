@@ -74,6 +74,7 @@
             .then(data => {
                 if (data.success) {
                     console.log('Planta cambiada con éxito');
+                    location.reload();
                 } else {
                     console.error('Error al cambiar la planta');
                 }
