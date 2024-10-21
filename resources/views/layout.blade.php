@@ -59,7 +59,7 @@
         const plantaId = this.value;
 
         // Enviar el valor seleccionado mediante AJAX
-        fetch('/cambiar-planta', {
+        fetch('{{env('APP_URL')}}/cambiar-planta', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
