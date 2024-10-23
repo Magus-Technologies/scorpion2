@@ -3,6 +3,7 @@
 use App\Http\Controllers\ApiDocumentosController;
 use App\Http\Controllers\AreaController;
 use App\Http\Controllers\AreaEmpresaController;
+use App\Http\Controllers\AsistenciaController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AuxiliaresController;
 use App\Http\Controllers\AuxiliaresEstructuraController;
@@ -206,4 +207,9 @@ Route::middleware(['auth.custom'])->group(function () {
 
     Route::get('/cotizacion/servicio/{id}', [cotizacionServicioController::class, 'get']);
     Route::post('cotizacion/servicio/estado', [cotizacionServicioController::class, 'actualizarEstado'])->name('cotizacion_servicio.actualizarEstado');
+
+    Route::get('/asistencia', [AsistenciaController::class, 'index'])->name('asistencia.index');
+    Route::get('/asistencia/get', [AsistenciaController::class, 'getAsistencias'])->name('asistencia.getAsistencias');
+    Route::post('/asistencia/save', [AsistenciaController::class, 'save'])->name('asistencia.save');
+    Route::post('/asistencia/asignar/masivamente', [AsistenciaController::class, 'asignarMasivamente'])->name('asistencia.asignarMasivamente');
 });

@@ -405,8 +405,15 @@
                 "language": {
                     "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
                 },
-                "columns": [{
-                        "data": "riesgo.nombre"
+                "columns": [
+                    {
+                        "data": null,
+                        "render": function(data, type, row) {
+                            if (row.riesgo) {
+                                return row.riesgo.nombre;
+                            }
+                            return '-';
+                        },
                     },
                     {
                         "data": null,

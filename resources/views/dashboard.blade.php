@@ -33,6 +33,14 @@
                                 </div>
                                 <a href="{{ route('vehiculos.index') }}" class="enlace"></a>
                             </div>
+                            <div class="box" style="background-image: url('{{ asset('img/bg/bg1.png') }}');">
+                                <div class="circle"></div>
+                                <div class="contenido">
+                                    <img src="{{ asset('img/icons/icon1.svg') }}">
+                                    <h2>Asistencia</h2>
+                                </div>
+                                <a href="{{ route('asistencia.index') }}" class="enlace"></a>
+                            </div>
                         </div>
                     </div>
                 </div>
