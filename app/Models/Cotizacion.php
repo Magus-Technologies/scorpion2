@@ -23,8 +23,6 @@ class Cotizacion extends Model
         'contacto',
         'correo',
         'telefono',
-        'servicio_cotizar',
-        'detalle_servicio',
         'asignar_tarea_a',
         'estado',
     ];
@@ -39,5 +37,10 @@ class Cotizacion extends Model
     public function servicio()
     {
         return $this->hasMany(Servicio::class, 'id_cotizacion');
+    }
+
+    public function servicios()
+    {
+        return $this->hasMany(CotizacionServicio::class, 'id_cotizacion');
     }
 }

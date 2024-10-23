@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cotizacion;
+use App\Models\CotizacionServicio;
 use App\Models\Empleado;
 use App\Models\EmpresaGlobal;
 use App\Models\Planta;
@@ -100,20 +101,47 @@ class CotizacionesController extends Controller
 
     public function store(Request $request)
     {
-        $cotizacion = Cotizacion::create($request->all());
+        $cotizacion = Cotizacion::create($request->except(['servicios']));
+        if ($request->servicios) {
+            foreach ($request->servicios as $servicio) {
+                CotizacionServicio::create([
+                    'id_cotizacion' => $cotizacion->id,
+                    'id_servicio' => $servicio["id"],
+                    'nombre' => $servicio["nombre"],
+                    'descripcion' => $servicio["detalle"],
+                ]);
+            }
+        }
         return response()->json($cotizacion);
     }
 
     public function show($id)
     {
-        $cotizacion = Cotizacion::findOrFail($id);
+        $cotizacion = Cotizacion::with(['servicios'])->findOrFail($id);
         return response()->json($cotizacion);
     }
 
     public function update(Request $request, $id)
     {
         $cotizacion = Cotizacion::findOrFail($id);
-        $cotizacion->update($request->all());
+        $cotizacion->update($request->except(['servicios']));
+
+        if ($request->servicios) {
+            $cotizacionServicio = CotizacionServicio::where('id_cotizacion', $cotizacion->id)->get();
+            if ($cotizacionServicio) {
+                foreach ($cotizacionServicio as $ser) {
+                    $ser->delete();
+                }
+            }
+            foreach ($request->servicios as $servicio) {
+                CotizacionServicio::create([
+                    'id_cotizacion' => $cotizacion->id,
+                    'id_servicio' => $servicio["id"],
+                    'nombre' => $servicio["nombre"],
+                    'descripcion' => $servicio["detalle"],
+                ]);
+            }
+        }
         return response()->json($cotizacion);
     }
 

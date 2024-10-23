@@ -93,97 +93,172 @@
                     <h5 class="modal-title" id="cotizacionModalLabel">Solicitud de Cotización</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body">
-                    <form id="cotizacionForm">
-                        <div class="row">
-                            <input type="text" id="residuoId" hidden>
-                            <div class="form-group col-md-6">
-                                <label for="cotizacionNumero" class="form-label">Cotización Nro.</label>
-                                <input type="text" class="form-control" id="cotizacionNumero" value="" readonly>
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label for="gestorComercial" class="form-label">Gestor comercial <span
-                                        class="text-danger">*</span></label>
-                                <select class="form-control" id="gestorComercial" required>
-                                    @foreach ($empleados as $empleado)
-                                        <option value="{{ $empleado->nombre_completo }}">{{ $empleado->nombre_completo }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="form-group col-md-6">
-                                <label for="empresa" class="form-label">Empresa / Compañía <span
-                                        class="text-danger">*</span></label>
-                                {{-- <input type="text" class="form-control" id="empresaC" required> --}}
-                                <select class="form-control" name="empresaC" id="empresaC" required>
-                                    <option value="">--Elegir--</option>
-                                    @foreach ($empresas as $empresa)
-                                        <option data-id="{{ $empresa->id }}" value="{{ $empresa->razon_social }}">
-                                            {{ $empresa->razon_social }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label for="planta" class="form-label">Planta / Instalación <span
-                                        class="text-danger">*</span></label>
-                                <select class="form-control" name="planta" id="planta" required>
+                <form id="cotizacionForm">
+                    <div class="modal-body">
+                        <input type="text" id="residuoId" hidden>
+                        <div class="card-body">
+                            <ul class="nav nav-tabs nav-line nav-color-secondary" id="line-tab" role="tablist">
+                                <li class="nav-item submenu" role="presentation">
+                                    <a class="nav-link active" id="line-home-tab" data-bs-toggle="pill" href="#line-home"
+                                        role="tab" aria-controls="pills-home" aria-selected="true">INFORMACIÓN
+                                        GENERAL</a>
+                                </li>
+                                <li class="nav-item submenu" role="presentation">
+                                    <a class="nav-link" id="line-profile-tab" data-bs-toggle="pill" href="#line-profile"
+                                        role="tab" aria-controls="pills-profile" aria-selected="false"
+                                        tabindex="-1">SERVICIO(S) A COTIZAR</a>
+                                </li>
+                            </ul>
+                            <div class="tab-content mt-3 mb-3" id="line-tabContent">
+                                <div class="tab-pane fade active show" id="line-home" role="tabpanel"
+                                    aria-labelledby="line-home-tab">
+                                    <div class="row">
+                                        <div class="form-group col-md-6">
+                                            <label for="cotizacionNumero" class="form-label">Cotización Nro.</label>
+                                            <input type="text" class="form-control" id="cotizacionNumero"
+                                                value="" readonly>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label for="gestorComercial" class="form-label">Gestor comercial <span
+                                                    class="text-danger">*</span></label>
+                                            <select class="form-control" id="gestorComercial" required>
+                                                @foreach ($empleados as $empleado)
+                                                    <option value="{{ $empleado->nombre_completo }}">
+                                                        {{ $empleado->nombre_completo }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="form-group col-md-6">
+                                            <label for="empresa" class="form-label">Empresa / Compañía <span
+                                                    class="text-danger">*</span></label>
+                                            {{-- <input type="text" class="form-control" id="empresaC" required> --}}
+                                            <select class="form-control" name="empresaC" id="empresaC" required>
+                                                <option value="">--Elegir--</option>
+                                                @foreach ($empresas as $empresa)
+                                                    <option data-id="{{ $empresa->id }}"
+                                                        value="{{ $empresa->razon_social }}">
+                                                        {{ $empresa->razon_social }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label for="planta" class="form-label">Planta / Instalación <span
+                                                    class="text-danger">*</span></label>
+                                            <select class="form-control" name="planta" id="planta" required>
 
-                                </select>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="form-group col-md-6">
+                                            <label for="contacto" class="form-label">Contacto</label>
+                                            <input type="text" class="form-control" id="contacto">
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label for="correo" class="form-label">Correo</label>
+                                            <input type="email" class="form-control" id="correo">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="form-group col-md-6">
+                                            <label for="telefono" class="form-label">Teléfono</label>
+                                            <input type="tel" class="form-control" id="telefono">
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label for="asignarTarea" class="form-label">Asignar tarea a <span
+                                                    class="text-danger">*</span></label>
+                                            <select class="form-control" id="asignarTarea">
+                                                @foreach ($empleados as $empleado)
+                                                    <option value="{{ $empleado->nombre_completo }}">
+                                                        {{ $empleado->nombre_completo }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="line-profile" role="tabpanel"
+                                    aria-labelledby="line-profile-tab">
+                                    <div class="row">
+                                        <div class="row align-items-center mb-3">
+                                            <div class="col-md-8">
+                                                <label for="nuevoUsuario" class="form-label">Agregar Servicio</label>
+                                                <select class="form-control" id="servicio">
+                                                    @foreach ($servicios as $servicio)
+                                                        <option value="{{ $servicio->nombre }}"
+                                                            data-id='{{ $servicio->id }}'>{{ $servicio->nombre }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label for="botonAgregarUsuario" class="form-label">&nbsp;</label>
+                                                <button type="button" class="btn btn-primary w-100"
+                                                    id="botonAgregarUsuario">Agregar</button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Tabla para listar usuarios -->
+                                        <div class="table-responsive">
+                                            <table class="table mt-3">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="text-align: center;">Servicio</th>
+                                                        <th style="text-align: center;">Detalle</th>
+                                                        <th style="text-align: center;">Acciones</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="tablaUsuarios">
+                                                    <!-- Aquí se agregarán los usuarios -->
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="form-group col-md-6">
-                                <label for="contacto" class="form-label">Contacto</label>
-                                <input type="text" class="form-control" id="contacto">
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label for="correo" class="form-label">Correo</label>
-                                <input type="email" class="form-control" id="correo">
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="form-group col-md-6">
-                                <label for="telefono" class="form-label">Teléfono</label>
-                                <input type="tel" class="form-control" id="telefono">
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label for="servicio" class="form-label">Servicio a cotizar <span
-                                        class="text-danger">*</span></label>
-                                <select class="form-control" id="servicio" required>
-                                    @foreach ($servicios as $servicio)
-                                        <option value="{{ $servicio->nombre }}">{{ $servicio->nombre }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="form-group col-md-6">
-                                <label for="detalle" class="form-label">Detalle del servicio</label>
-                                <textarea class="form-control" id="detalle" rows="3"></textarea>
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label for="asignarTarea" class="form-label">Asignar tarea a <span
-                                        class="text-danger">*</span></label>
-                                <select class="form-control" id="asignarTarea">
-                                    @foreach ($empleados as $empleado)
-                                        <option value="{{ $empleado->nombre_completo }}">{{ $empleado->nombre_completo }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                            <button type="submit" class="btn btn-primary">Guardar Cotización</button>
-                        </div>
-                    </form>
-                </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Guardar Cotización</button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
 
+    <div class="modal fade" id="servicioModal" tabindex="-1" aria-labelledby="servicioModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="servicioModalLabel">Servicios</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Servicio</th>
+                                    <th scope="col">Detalle</th>
+                                    <th scope="col">Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="body_servicio">
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <!-- DataTables CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css">
@@ -219,8 +294,14 @@
                     "data": "empresa_compania"
                 },
                 {
-                    "data": "servicio_cotizar"
+                    "data": null,
+                    "render": function(data, type, row) {
+                        return `<button type="button" class="btn action-btn servicios-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Servicios">
+                                    <i class="bi bi-eye-fill"></i>
+                                </button>`;
+                    }
                 },
+
                 {
                     "data": "fecha_creada"
                 },
@@ -307,6 +388,19 @@
                     '{{ env('APP_URL') }}/cotizaciones';
                 let method = id ? 'PUT' : 'POST';
 
+                let servicios = [];
+
+                $('#tablaUsuarios tr[data-id]').each(function() {
+                    let id = $(this).data('id');
+                    let nombre = $(this).find('td:first').text();
+                    let detalle = $(this).find('td').eq(1).find('input').val();
+                    servicios.push({
+                        id: id,
+                        nombre: nombre,
+                        detalle: detalle
+                    });
+                });
+
                 $.ajax({
                     url: url,
                     type: method,
@@ -319,9 +413,8 @@
                         contacto: $('#contacto').val(),
                         correo: $('#correo').val(),
                         telefono: $('#telefono').val(),
-                        servicio_cotizar: $('#servicio').val(),
-                        detalle_servicio: $('#detalle').val(),
                         asignar_tarea_a: $('#asignarTarea').val(),
+                        servicios: servicios
                     },
                     success: function(response) {
                         $('#cotizacionModal').modal('hide');
@@ -347,13 +440,18 @@
                         $('#cotizacionNumero').val(cotizacion.cotizacion_numero);
                         $('#gestorComercial').val(cotizacion.gestor_comercial);
                         $('#empresaC').val(cotizacion.empresa_compania);
+
+                        $('#empresaC').trigger('change');
+
                         $('#planta').val(cotizacion.planta_instalacion);
                         $('#contacto').val(cotizacion.contacto);
                         $('#correo').val(cotizacion.correo);
                         $('#telefono').val(cotizacion.telefono);
-                        $('#servicio').val(cotizacion.servicio_cotizar);
-                        $('#detalle').val(cotizacion.detalle_servicio);
                         $('#asignarTarea').val(cotizacion.asignar_tarea_a);
+
+                        $.each(cotizacion.servicios, function(i, v) {
+                            addPersonal(v.id, v.nombre, v.descripcion, true);
+                        });
 
                         $('#cotizacionModalLabel').text('Editar Cotización');
                         $('#cotizacionModal').modal('show');
@@ -456,6 +554,69 @@
                     },
                 );
             });
+
+            $('#botonAgregarUsuario').on('click', function() {
+                const nuevoServicio = $('#servicio').val().trim();
+                const id = $('#servicio option:selected').data('id');
+
+                if (nuevoServicio) {
+                    // Verificar si el usuario ya está en la tabla
+                    let existeUsuario = false;
+                    $('#tablaUsuarios tr').each(function() {
+                        const valorExistente = $(this).find('td:first')
+                            .text(); // Obtener el valor de la primera celda
+                        if (valorExistente === nuevoServicio) {
+                            existeUsuario = true;
+                            return false; // Salir del bucle si encuentra coincidencia
+                        }
+                    });
+
+                    if (!existeUsuario) {
+                        // Crear una nueva fila para la tabla si no está repetido
+                        const fila = addPersonal(id, nuevoServicio);
+                    } else {
+                        alert('El usuario ya está asignado en la lista.');
+                    }
+                } else {
+                    alert('Por favor, ingresa un nombre de usuario.');
+                }
+            });
+
+            $(document).on('click', '.servicios-btn', function(e) {
+                let id = $(this).data('id');
+                $.get("{{ env('APP_URL') }}/cotizacion/servicio/" + id,
+                    function(data, textStatus, jqXHR) {
+                        let tbody = '';
+                        $.each(data, function(i, v) {
+                            tbody += `<tr>`;
+                            tbody += `<td>${v.nombre}</td>`;
+                            tbody += `<td>${v.descripcion}</td>`;
+                            tbody += `<td>${v.estado == 1 ? 'Activo' : 'Anulado' }</td>`;
+                            tbody += `</tr>`;
+                        });
+                        $('#body_servicio').html(tbody);
+                        $('#servicioModal').modal('show');
+                    },
+                );
+            });
         });
+
+        function addPersonal(id, nuevoServicio, detalle = '') {
+            fila = `<tr data-id='${id}'>
+                        <td>${nuevoServicio}</td>
+                        <td><input class="form-control" type="text" value="${detalle}"></td>
+                        <td>
+                            <button class="btn btn-danger btn-sm btnEliminar">Eliminar</button>
+                        </td>
+                    </tr>`;
+            // Agregar la fila a la tabla
+            $('#tablaUsuarios').append(fila);
+            $('#servicio').val(''); // Limpiar el input
+
+            // Agregar evento de eliminar
+            $('.btnEliminar').last().on('click', function() {
+                $(this).closest('tr').remove();
+            });
+        }
     </script>
 @endsection

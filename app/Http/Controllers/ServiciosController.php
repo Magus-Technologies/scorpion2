@@ -3,12 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cotizacion;
+use App\Models\CotizacionServicio;
 use App\Models\Empleado;
 use App\Models\Planta;
 use App\Models\Servicio;
 use App\Models\Usuario;
 use App\Models\Vehiculo;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
 use Svg\Tag\Rect;
 
@@ -24,7 +26,30 @@ class ServiciosController extends Controller
 
     public function getAll()
     {
-        return response()->json(Cotizacion::with(['propuestasEconomicas', 'servicio'])->where('estado', 3)->get());
+
+        $resultados = DB::table('cotizacion_servicio')
+            ->join('cotizaciones', 'cotizaciones.id', '=', 'cotizacion_servicio.id_cotizacion')
+            ->join('propuesta_economica', 'propuesta_economica.id_cotizacion', '=', 'cotizacion_servicio.id_cotizacion')
+            ->leftJoin('servicios', 'servicios.id_servicio_coti', '=', 'cotizacion_servicio.id')
+            ->select(
+                'cotizaciones.id as id_cotizacion',
+                'servicios.id as id_servicio',
+                'cotizacion_servicio.id as id_coti_servicio',
+                'cotizacion_servicio.nombre',
+                'cotizaciones.fecha_aprobacion',
+                'servicios.frecuencia',
+                'cotizaciones.empresa_compania',
+                'cotizaciones.planta_instalacion',
+                'propuesta_economica.costo_total',
+                'propuesta_economica.propuesta_pdf',
+                'servicios.estado'
+            )
+            ->where('cotizaciones.estado', 3)
+            ->where('cotizacion_servicio.estado', 1)
+            ->get();
+
+
+        return response()->json($resultados);
     }
 
     public function store(Request $request)
@@ -32,19 +57,21 @@ class ServiciosController extends Controller
         Servicio::create($request->all());
     }
 
-    public function show($id)
+    public function show($id, $idServicio)
     {
         $servicio = Cotizacion::with(['propuestasEconomicas', 'servicio'])->where('estado', 3)->where('id', $id)->first();
-        $empleados = Empleado::where('sede', $servicio->planta_instalacion)->get();
-        return response()->json(["servicio" => $servicio, 'empleados' => $empleados]);
+        $servicios = CotizacionServicio::find($idServicio);
+        $empleados = Empleado::where('sede', 'OPERACIONES RAURA')->get();
+        return response()->json(["servicio" => $servicio, 'empleados' => $empleados, 'servicios' => $servicios]);
     }
 
-    public function showCotizacion($id)
+    public function showCotizacion($id, $idServicio)
     {
         $cotizacion = Cotizacion::findOrFail($id);
-        $empleados = Empleado::where('sede', $cotizacion->planta_instalacion)->get();
+        $servicio = CotizacionServicio::find($idServicio);
+        $empleados = Empleado::where('sede', 'OPERACIONES RAURA')->get();
 
-        return response()->json(["cotizacion" => $cotizacion, 'empleados' => $empleados]);
+        return response()->json(["cotizacion" => $cotizacion, 'empleados' => $empleados, 'servicio' => $servicio]);
     }
 
     public function destroy($id)

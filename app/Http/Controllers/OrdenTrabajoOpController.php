@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CotizacionServicio;
 use App\Models\OrdenPersonal;
 use App\Models\OrdenTrabajo;
 use App\Models\Servicio;
@@ -21,9 +22,12 @@ class OrdenTrabajoOpController extends Controller
         $ordenesPersonal = OrdenPersonal::where('id_personal', $id_usuario)->get();
         $ordenes = [];
         foreach ($ordenesPersonal as $ordenePersonal) {
-            $ordenes[] = OrdenTrabajo::with(['supervisor', 'cotizacion'])
+            $orden = OrdenTrabajo::with(['supervisor', 'cotizacion'])
                 ->where('id', $ordenePersonal->id_orden)
                 ->first();
+            $servicio = Servicio::find($orden->id_servicio);
+            $coti_servicio = CotizacionServicio::find($servicio->id_servicio_coti);
+            $ordenes[] = ["orden" => $orden, "cotiServicio" => $coti_servicio];
         }
         return response()->json($ordenes);
     }

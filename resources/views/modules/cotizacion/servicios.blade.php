@@ -72,6 +72,7 @@
                 <div class="modal-body">
                     <form id="cotizacionForm">
                         <input type="text" id="id_cotizacion" hidden>
+                        <input type="text" id="id_servicio_coti" hidden>
                         <div class="row">
                             <div class="form-group col-md-6">
                                 <label for="cotizacionNumero" class="form-label">Cotización Nro.</label>
@@ -179,7 +180,7 @@
                 "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
             },
             "columns": [{
-                    "data": "servicio_cotizar"
+                    "data": "nombre"
                 },
                 {
                     "data": "fecha_aprobacion"
@@ -187,8 +188,8 @@
                 {
                     "data": null,
                     "render": function(data, type, row) {
-                        if (row && row.servicio && row.servicio.length > 0) {
-                            return row.servicio[0].frecuencia;
+                        if (row.frecuencia) {
+                            return row.frecuencia;
                         } else {
                             return '-';
                         }
@@ -201,12 +202,12 @@
                     "data": "planta_instalacion"
                 },
                 {
-                    "data": "propuestas_economicas[0].costo_total"
+                    "data": "costo_total"
                 },
                 {
                     "data": null,
                     "render": function(data, type, row) {
-                        return `<a class="btn btn-primary" href="{{ env('APP_URL') }}/storage/${row.propuestas_economicas[0].propuesta_pdf}">
+                        return `<a class="btn btn-primary" href="{{ env('APP_URL') }}/storage/${row.propuesta_pdf}">
                             <i class="bi bi-file-earmark-pdf"></i></a>`;
                     }
                 },
@@ -214,14 +215,12 @@
                     "data": null,
                     "render": function(data, type, row) {
                         let estado = 'Por Programar';
-                        if ((row.servicio).length) {
-                            if (row.servicio[0].estado == 1) {
-                                estado = 'Programado'
-                            }
+                        if (row.estado && row.estado == 1) {
+                            estado = 'Programado'
+                        }
 
-                            if (row.servicio[0].estado == 2) {
-                                estado = 'En proceso'
-                            }
+                        if (row.estado && row.estado == 2) {
+                            estado = 'En proceso'
                         }
                         return estado;
                     }
@@ -230,22 +229,22 @@
                     "data": null,
                     "render": function(data, type, row) {
                         let buttons = '';
-                        if (!(row.servicio).length) {
+                        if (!row.estado) {
                             buttons += `
-                                <button type="button" class="btn action-btn programar" data-id='${row.id}' data-bs-toggle="tooltip" title="Programar">
+                                <button type="button" class="btn action-btn programar" data-id='${row.id_cotizacion}' data-idservicio="${row.id_coti_servicio}" data-bs-toggle="tooltip" title="Programar">
                                     <i class="bi bi-pass-fill"></i>
                                 </button>`;
                         } else {
-                            if (row.servicio[0].estado == 1) {
+                            if (row.estado == 1) {
                                 buttons += `
-                                    <button type="button" class="btn action-btn edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
+                                    <button type="button" class="btn action-btn edit-btn" data-id='${row.id_cotizacion}' data-idservicio="${row.id_coti_servicio}" data-bs-toggle="tooltip" title="Editar">
                                         <i class="bi bi-pencil-square" style="color: white;"></i>
                                     </button>
-                                    <button type="button" class="btn action-btn delete" data-id='${row.servicio[0].id}' data-bs-toggle="tooltip" title="Eliminar">
+                                    <button type="button" class="btn action-btn delete" data-id='${row.id_servicio}' data-bs-toggle="tooltip" title="Eliminar">
                                         <i class="bi bi-trash3-fill" style="color: white;"></i>
                                     </button>`;
                             }
-                            if (row.servicio[0].estado == 2) {
+                            if (row.estado == 2) {
                                 buttons = '';
                             }
                         }
@@ -263,11 +262,13 @@
 
         $(document).on('click', '.programar', function(e) {
             let id = $(this).data('id');
-            $.get(`{{ env('APP_URL') }}/servicios/show/cotizacion/${id}`,
+            let idservicio = $(this).data('idservicio');
+            $.get(`{{ env('APP_URL') }}/servicios/show/cotizacion/${id}/${idservicio}`,
                 function(data, textStatus, jqXHR) {
                     $('#id_cotizacion').val(id);
+                    $('#id_servicio_coti').val(idservicio);
                     $('#cotizacionNumero').val(data.cotizacion.cotizacion_numero);
-                    $('#servicio_realizar').val(data.cotizacion.servicio_cotizar);
+                    $('#servicio_realizar').val(data.servicio.nombre);
                     $('#empresa').val(data.cotizacion.empresa_compania);
                     $('#planta').val(data.cotizacion.planta_instalacion);
                     $('#contacto').val(data.cotizacion.contacto);
@@ -322,6 +323,7 @@
                     data: {
                         _token: token,
                         id_cotizacion: $('#id_cotizacion').val(),
+                        id_servicio_coti: $('#id_servicio_coti').val(),
                         fecha_programada: $('#fecha_programada').val(),
                         fecha_finaliza: $('#fecha_finaliza').val(),
                         dias_servicio: $('#dias_servicio').val(),
@@ -343,9 +345,9 @@
 
             $(document).on('click', '.edit-btn', function(e) {
                 let id = $(this).data('id');
-
+                let idservicio = $(this).data('idservicio');
                 $.ajax({
-                    url: `{{ env('APP_URL') }}/servicios/${id}`,
+                    url: `{{ env('APP_URL') }}/servicios/${id}/${idservicio}`,
                     type: 'GET',
                     success: function(cotizacion) {
                         let servicio = cotizacion.servicio;
@@ -354,7 +356,7 @@
                         $('#fecha_finaliza').val(servicio.servicio[0].fecha_finaliza);
                         $('#frecuencia').val(servicio.servicio[0].frecuencia);
                         $('#dias_servicio').val(servicio.servicio[0].dias_servicio);
-                        $('#servicio_realizar').val(servicio.servicio_cotizar);
+                        $('#servicio_realizar').val(cotizacion.servicios.nombre);
                         $('#empresa').val(servicio.empresa_compania);
                         $('#planta').val(servicio.planta_instalacion);
                         $('#contacto').val(servicio.contacto);

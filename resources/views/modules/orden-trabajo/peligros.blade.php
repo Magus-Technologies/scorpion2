@@ -122,7 +122,7 @@
         <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Peligros</h5>
+                    <h5 class="modal-title">Peligros: <span id="nombrePeligro"></span></h5>
                     <div class="ms-auto">
                         <button data-bs-toggle="tooltip" title="Nuevo Residuo" class="btn btn-info addResiduoBtn"><i
                                 class="bi bi-plus-circle"></i>Nuevo Riesgo/Control</button>
@@ -172,6 +172,7 @@
                         <div class="mb-3">
                             <label for="nombre" class="form-label">Riesgo</label>
                             <select class="form-control" name="id_riesgo" id="id_riesgo">
+                                <option value=""></option>
                                 @foreach ($riesgos as $riesgo)
                                     <option value="{{ $riesgo->id }}">{{ $riesgo->nombre }}</option>
                                 @endforeach
@@ -180,6 +181,7 @@
                         <div class="mb-3">
                             <label for="nombre" class="form-label">Control de Eliminación</label>
                             <select class="form-control" name="id_control_eliminacion" id="id_control_eliminacion">
+                                <option value=""></option>
                                 @foreach ($eliminaciones as $eli)
                                     <option value="{{ $eli->id }}">{{ $eli->nombre }}</option>
                                 @endforeach
@@ -188,6 +190,7 @@
                         <div class="mb-3">
                             <label for="nombre" class="form-label">Control de Sustitución</label>
                             <select class="form-control" name="id_control_sustitucion" id="id_control_sustitucion">
+                                <option value=""></option>
                                 @foreach ($sustituciones as $susti)
                                     <option value="{{ $susti->id }}">{{ $susti->nombre }}</option>
                                 @endforeach
@@ -196,6 +199,7 @@
                         <div class="mb-3">
                             <label for="nombre" class="form-label">Control de ingeniería</label>
                             <select class="form-control" name="id_control_ingenieria" id="id_control_ingenieria">
+                                <option value=""></option>
                                 @foreach ($ingenierias as $inge)
                                     <option value="{{ $inge->id }}">{{ $inge->nombre }}</option>
                                 @endforeach
@@ -204,6 +208,7 @@
                         <div class="mb-3">
                             <label for="nombre" class="form-label">Control Administrativo</label>
                             <select class="form-control" name="id_control_administrativo" id="id_control_administrativo">
+                                <option value=""></option>
                                 @foreach ($administrativos as $admin)
                                     <option value="{{ $admin->id }}">{{ $admin->nombre }}</option>
                                 @endforeach
@@ -212,6 +217,7 @@
                         <div class="mb-3">
                             <label for="nombre" class="form-label">Control de EPP</label>
                             <select class="form-control" name="id_control_epp" id="id_control_epp">
+                                <option value=""></option>
                                 @foreach ($epps as $epp)
                                     <option value="{{ $epp->id }}">{{ $epp->nombre }}</option>
                                 @endforeach
@@ -266,7 +272,7 @@
                             <i class="bi bi-trash3-fill" style="color: white;"></i>
                     </button>
                     <button type="button" class="btn action-btn agregarRiesgo"
-                            data-id='${row.id}' data-bs-toggle="tooltip" title="Agregar Riesgo">
+                            data-id='${row.id}' data-nombre='${row.nombre}' data-bs-toggle="tooltip" title="Agregar Riesgo">
                             <i class="bi bi-list-task"></i>
                     </button>
                     `;
@@ -378,7 +384,7 @@
         $(document).on('click', '.agregarRiesgo', function(e) {
             let id = $(this).data('id');
             $('#idPeligro').val(id);
-
+            $('#nombrePeligro').text($(this).data('nombre'));
             // Inicializar el DataTable si no está ya inicializado
             if ($.fn.DataTable.isDataTable('#tableResiduo')) {
                 $('#tableResiduo').DataTable().destroy();
@@ -506,11 +512,6 @@
             });
         });
 
-        $('#riesgoModal').on('hidden.bs.modal', function() {
-            // Opcionalmente, puedes cerrar el segundo modal y abrir el primero nuevamente
-            $('#listadoResiduoModal').modal('show');
-        });
-
         // Edit Residuo
         $(document).on('click', '.editResiduoBtn', function(e) {
             let id = $(this).data('id');
@@ -563,6 +564,12 @@
                 }
             });
 
+        });
+
+        $(document).ready(function() {
+            $('#riesgoModal').on('hidden.bs.modal', function() {
+                $('#listadoResiduoModal').modal('show');
+            });
         });
     </script>
 @endsection

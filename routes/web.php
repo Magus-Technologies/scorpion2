@@ -11,6 +11,7 @@ use App\Http\Controllers\CargosController;
 use App\Http\Controllers\CodigoBasileaController;
 use App\Http\Controllers\ControlesController;
 use App\Http\Controllers\CotizacionesController;
+use App\Http\Controllers\cotizacionServicioController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DetalleResiduoController;
 use App\Http\Controllers\DetalleSubController;
@@ -156,10 +157,12 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('/cotizaciones/get/planta', [CotizacionesController::class, 'getPlanta'])->name('cotizacion.getPlanta');
 
     Route::get('/servicios/get/all', [ServiciosController::class, 'getAll'])->name('servicios.getAll');
-    Route::get('/servicios/show/cotizacion/{id}', [ServiciosController::class, 'showCotizacion']);
+    Route::get('/servicios/show/cotizacion/{id}/{idServicio}', [ServiciosController::class, 'showCotizacion']);
+    Route::get('/servicios/{id}/{idServicio}', [ServiciosController::class, 'show']);
 
     Route::get('/propuesta/get/cotizacion/{id}', [PropuestaController::class, 'getCotizacion'])->name('propuesta.getCotizacion');
     Route::get('/propuesta/get/all', [PropuestaController::class, 'getAll'])->name('propuesta.getAll');
+    Route::post('/propuesta/{id}', [PropuestaController::class, 'update'])->name('propuesta.show');
     Route::post('/send-propuesta', [PropuestaController::class, 'sendPropuesta'])->name('sendPropuesta');
 
     Route::get('/ubicacion/geografica', [UbicacionGreograficaController::class, 'index'])->name('ubicacion-geografica.index');
@@ -200,4 +203,7 @@ Route::middleware(['auth.custom'])->group(function () {
 
     Route::get('orden-op/get/all', [OrdenTrabajoOpController::class, 'getAll'])->name('orden-op.getAll');
     Route::post('orden-op/change/estado', [OrdenTrabajoOpController::class, 'changeEstadoOrden'])->name('orden-op.changeEstadoOrden');
+
+    Route::get('/cotizacion/servicio/{id}', [cotizacionServicioController::class, 'get']);
+    Route::post('cotizacion/servicio/estado', [cotizacionServicioController::class, 'actualizarEstado'])->name('cotizacion_servicio.actualizarEstado');
 });

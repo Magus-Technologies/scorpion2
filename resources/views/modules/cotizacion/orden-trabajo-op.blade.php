@@ -88,31 +88,31 @@
                 "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
             },
             "columns": [{
-                    "data": "orden_numero"
+                    "data": "orden.orden_numero"
                 },
                 {
-                    "data": "cotizacion.servicio_cotizar"
+                    "data": "cotiServicio.nombre"
                 },
                 {
-                    "data": "fecha_ejecucion",
+                    "data": "orden.fecha_ejecucion",
                 },
                 {
-                    "data": "supervisor.nombre"
+                    "data": "orden.supervisor.nombre"
                 },
                 {
-                    "data": "cotizacion.empresa_compania"
+                    "data": "orden.cotizacion.empresa_compania"
                 },
                 {
-                    "data": "cotizacion.planta_instalacion"
+                    "data": "orden.cotizacion.planta_instalacion"
                 },
                 {
                     "data": null,
                     "render": function(data, type, row) {
                         let estado = 'Por ejecutar';
-                        if (row.estado == '2') {
+                        if (row.orden.estado == '2') {
                             estado = 'En proceso'
                         }
-                        if (row.estado == '3') {
+                        if (row.orden.estado == '3') {
                             estado = 'OT denegada'
                         }
                         return estado;
@@ -122,16 +122,16 @@
                     "data": null,
                     "render": function(data, type, row) {
                         let buttons = '';
-                        if (row.estado == '1') {
+                        if (row.orden.estado == '1') {
                             buttons += `
-                                <button type="button" class="btn action-btn denegarOt" data-id='${row.id}' data-idcoti='${row.cotizacion.id}' data-bs-toggle="tooltip" title="Denegar OT">
+                                <button type="button" class="btn action-btn denegarOt" data-id='${row.orden.id}' data-idcoti='${row.orden.cotizacion.id}' data-bs-toggle="tooltip" title="Denegar OT">
                                     <i class="bi bi-x-circle"></i>
                                 </button>
-                                <button type="button" class="btn action-btn firmarOt" data-id='${row.id}' data-idcoti='${row.cotizacion.id}' data-bs-toggle="tooltip" title="Firmar OT">
+                                <button type="button" class="btn action-btn firmarOt" data-id='${row.orden.id}' data-idcoti='${row.orden.cotizacion.id}' data-bs-toggle="tooltip" title="Firmar OT">
                                     <i class="bi bi-file-earmark-richtext"></i>
                                 </button>
                                 `;
-                        } else if (row.estado == '2') {
+                        } else if (row.orden.estado == '2') {
                             // buttons += `
                             //  <button type="button" class="btn action-btn edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
                             //     <i class="bi bi-pencil-square" style="color: white;"></i>

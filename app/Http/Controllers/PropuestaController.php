@@ -27,14 +27,15 @@ class PropuestaController extends Controller
             'cotizaciones.id',
             'cotizaciones.cotizacion_numero',
             'cotizaciones.empresa_compania',
-            'cotizaciones.servicio_cotizar',
             'cotizaciones.created_at as fecha_solicitud',
             'propuesta_economica.created_at as fecha_atencion',
             'cotizaciones.estado',
             'propuesta_economica.costo_total',
-            'propuesta_economica.id as propuestaId'
+            'propuesta_economica.id as propuestaId',
+            'cotizacion_servicio.nombre as servicio_cotizar' // Agrega los campos de cotizacion_servicio
         )
-            ->leftJoin('propuesta_economica', 'propuesta_economica.id_cotizacion', '=', 'cotizaciones.id'); // Cambiado a leftJoin
+            ->leftJoin('propuesta_economica', 'propuesta_economica.id_cotizacion', '=', 'cotizaciones.id')
+            ->leftJoin('cotizacion_servicio', 'cotizacion_servicio.id_cotizacion', '=', 'cotizaciones.id');
 
         // Filtros según los parámetros del request
         if ($request->empresa) {
@@ -66,6 +67,7 @@ class PropuestaController extends Controller
                 }
             }
         }
+        $query->groupBy('cotizaciones.id');
 
         // Obtener las cotizaciones
         $cotizaciones = $query->get();
@@ -91,7 +93,7 @@ class PropuestaController extends Controller
     public function getCotizacion($id)
     {
         // Obtener la última cotización
-        $cotizacion = Cotizacion::find($id);
+        $cotizacion = Cotizacion::with(['servicios'])->find($id);
 
         return response()->json($cotizacion);
     }
@@ -99,7 +101,7 @@ class PropuestaController extends Controller
 
     public function store(Request $request)
     {
-        $propuesta = PropuestaEconomica::create($request->except(['cotizacion_numero', 'planta_instalacion', 'contacto', 'correo', 'propuesta_pdf']));
+        $propuesta = PropuestaEconomica::create($request->except(['cotizacion_numero', 'empresa_compania', 'planta_instalacion', 'contacto', 'correo', 'propuesta_pdf']));
 
         if ($request->hasFile('propuesta_pdf')) {
             // Guardar la imagen en la carpeta 'puntos_acopio' dentro del disco 'custom_public'
@@ -113,15 +115,24 @@ class PropuestaController extends Controller
 
     public function show($id)
     {
-        $residuo = Cotizacion::with('propuestasEconomicas')->findOrFail($id);
+        $residuo = Cotizacion::with('propuestasEconomicas', 'servicios')->findOrFail($id);
         return response()->json($residuo);
     }
 
     public function update(Request $request, $id)
     {
-        $residuo = Cotizacion::findOrFail($id);
-        $residuo->update($request->all());
-        return response()->json($residuo);
+        $propuesta = PropuestaEconomica::where('id_cotizacion', $id)->first();
+
+        $propuesta->update($request->except(['cotizacion_numero', 'empresa_compania', 'planta_instalacion', 'contacto', 'correo', 'propuesta_pdf']));
+
+        if ($request->hasFile('propuesta_pdf')) {
+            // Guardar la imagen en la carpeta 'puntos_acopio' dentro del disco 'custom_public'
+            $imagePath = $request->file('propuesta_pdf')->store('propuesta', 'custom_public');
+
+            // Actualizar el registro con la ruta de la imagen
+            $propuesta->update(['propuesta_pdf' => $imagePath]);
+        }
+        return response()->json($propuesta);
     }
 
     public function destroy($id)
@@ -139,7 +150,7 @@ class PropuestaController extends Controller
             'cotizacion_id' => 'required|exists:cotizaciones,id',
         ]);
 
-        $cotizacion = Cotizacion::with('propuestasEconomicas')->findOrFail($request->cotizacion_id);
+        $cotizacion = Cotizacion::with('propuestasEconomicas', 'servicios')->findOrFail($request->cotizacion_id);
         $propuesta = $cotizacion->propuestasEconomicas->first();
 
         $data = [
@@ -153,14 +164,12 @@ class PropuestaController extends Controller
             'tipo_cambio' => $propuesta->tipo_cambio,
             'fecha_emision' => $propuesta->fecha_emision,
             'igv' => $propuesta->igv,
-            'servicio_cotizar' => $cotizacion->servicio_cotizar,
-            'detalle_servicio' => $cotizacion->detalle_servicio,
+            'servicios' => $cotizacion->servicios,
             'costo_unitario' => $propuesta->costo_unitario,
             'igv_total' => $propuesta->costo_total - $propuesta->costo_unitario,
             'costo_total' => $propuesta->costo_total,
             'pdf_link' => env('APP_URL') . '/storage/' . $propuesta->propuesta_pdf,
         ];
-
         // Enviar el correo
         Mail::to($request->correo)->send(new PropuestaMail($data));
 

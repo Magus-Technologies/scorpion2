@@ -350,7 +350,7 @@
                 "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
             },
             "columns": [{
-                    "data": "cotizacion.servicio_cotizar"
+                    "data": "servicio.nombre"
                 },
                 {
                     "data": "fecha_programada"
@@ -383,7 +383,7 @@
                         let buttons = '';
                         if (row.estado == '1') {
                             buttons += `
-                                <button type="button" class="btn action-btn generarOt" data-id='${row.id}' data-idcoti='${row.cotizacion.id}' data-bs-toggle="tooltip" title="Generar OT">
+                                <button type="button" class="btn action-btn generarOt" data-id='${row.id}' data-idServicio='${row.servicio.id}' data-idcoti='${row.cotizacion.id}' data-bs-toggle="tooltip" title="Generar OT">
                                     <i class="bi bi-file-earmark-fill"></i>
                                 </button>`;
                         } else if (row.estado == '2') {
@@ -598,8 +598,10 @@
             $(document).on('click', '.generarOt', function(e) {
                 let id = $(this).data('id');
                 let idCoti = $(this).data('idcoti');
+                let idServicio = $(this).data('idservicio');
                 $.get("{{ route('orden-sup.getDetalleOrden') }}", {
-                        id: id
+                        id: idCoti,
+                        idServicio: idServicio
                     },
                     function(data, textStatus, jqXHR) {
                         $('#id_servicio').val(id);
@@ -607,8 +609,8 @@
                         $('#ordenNumero').val(data.codigo);
                         $('#empresaO').val(data.cotizacion.empresa_compania);
                         $('#plantaO').val(data.cotizacion.planta_instalacion);
-                        $('#servicioO').val(data.cotizacion.servicio_cotizar);
-                        $('#detalleO').val(data.cotizacion.detalle_servicio);
+                        $('#servicioO').val(data.servicio.nombre);
+                        $('#detalleO').val(data.servicio.descripcion);
                         $('#ordenModal').modal('show');
                     },
                 );

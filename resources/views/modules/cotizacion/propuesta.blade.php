@@ -100,8 +100,13 @@
                             <ul class="nav nav-tabs nav-line nav-color-secondary" id="line-tab" role="tablist">
                                 <li class="nav-item submenu" role="presentation">
                                     <a class="nav-link active" id="line-home-tab" data-bs-toggle="pill" href="#line-home"
-                                        role="tab" aria-controls="pills-home" aria-selected="true">INFORMACIÓN DEL
-                                        SERVICIO</a>
+                                        role="tab" aria-controls="pills-home" aria-selected="true">INFORMACIÓN
+                                        GENERAL</a>
+                                </li>
+                                <li class="nav-item submenu" role="presentation">
+                                    <a class="nav-link" id="line-servicio-tab" data-bs-toggle="pill" href="#line-servicio"
+                                        role="tab" aria-controls="pills-servicio" aria-selected="false"
+                                        tabindex="-1">SERVICIO(S) A COTIZAR</a>
                                 </li>
                                 <li class="nav-item submenu" role="presentation">
                                     <a class="nav-link" id="line-profile-tab" data-bs-toggle="pill" href="#line-profile"
@@ -143,17 +148,27 @@
                                                 required readonly>
                                         </div>
                                     </div>
+                                </div>
+                                <div class="tab-pane fade" id="line-servicio" role="tabpanel"
+                                    aria-labelledby="line-servicio-tab">
                                     <div class="row">
-                                        <div class="form-group col-md-4">
-                                            <label for="servicio_cotizar">Servicio a cotizar:</label>
-                                            <input type="text" class="form-control" id="servicio_cotizar"
-                                                name="servicio_cotizar" required readonly>
+                                        <!-- Tabla para listar usuarios -->
+                                        <div class="table-responsive">
+                                            <table class="table mt-3">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="text-align: center;">Servicio</th>
+                                                        <th style="text-align: center;">Detalle</th>
+                                                        <th style="text-align: center;">Acciones</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="tablaUsuarios">
+                                                    <!-- Aquí se agregarán los usuarios -->
+                                                </tbody>
+                                            </table>
                                         </div>
-                                        <div class="form-group col-md-4">
-                                            <label for="detalle_servicio">Detalle del servicio:</label>
-                                            <input type="text" class="form-control" id="detalle_servicio"
-                                                name="detalle_servicio" required readonly>
-                                        </div>
+                                    </div>
+                                    <div class="row">
                                         <div class="form-group col-md-4">
                                             <label for="propuesta_pdf">Subir propuesta técnica y económica (PDF):</label>
                                             <input type="file" name="propuesta_pdf" id="propuesta_pdf"
@@ -242,6 +257,36 @@
         </div>
     </div>
 
+    <div class="modal fade" id="servicioModal" tabindex="-1" aria-labelledby="servicioModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="servicioModalLabel">Servicios</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Servicio</th>
+                                    <th scope="col">Detalle</th>
+                                    <th scope="col">Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="body_servicio">
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <!-- DataTables CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css">
@@ -277,7 +322,12 @@
                     "data": "empresa_compania"
                 },
                 {
-                    "data": "servicio_cotizar"
+                    "data": null,
+                    "render": function(data, type, row) {
+                        return `<button type="button" class="btn action-btn servicios-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Servicios">
+                                    <i class="bi bi-eye-fill"></i>
+                                </button>`;
+                    }
                 },
                 {
                     "data": "fecha_solicitud"
@@ -332,7 +382,7 @@
                                 </button>`
                         }
 
-                        if (row.estado == 2) {
+                        if (row.estado == 2 || row.estado == 3) {
                             buttons = '';
                         }
 
@@ -360,6 +410,11 @@
                     $.each(data, function(i, v) {
                         $('#' + i).val(v);
                     });
+
+                    $.each(data.servicios, function(i, v) {
+                        addPersonal(v.id, v.nombre, v.descripcion, v.estado);
+                    });
+
                     $('#cotizacionNumero').val(data);
                     $('#cotizacionModal').modal('show');
                 },
@@ -381,7 +436,7 @@
                 let id = $('#propuestaId').val();
                 let url = id ? `{{ env('APP_URL') }}/propuesta/${id}` :
                     '{{ env('APP_URL') }}/propuesta';
-                let method = id ? 'PUT' : 'POST';
+                let method = id ? 'POST' : 'POST';
 
                 $.ajax({
                     url: url,
@@ -425,6 +480,10 @@
                         $('#costo_unitario').val(propuesta.costo_unitario);
                         $('#costo_total').val(propuesta.costo_total);
                         $('#igvC').val(propuesta.costo_total - propuesta.costo_unitario);
+
+                        $.each(cotizacion.servicios, function(i, v) {
+                            addPersonal(v.id, v.nombre, v.descripcion, v.estado);
+                        });
 
                         if (propuesta.propuesta_pdf) {
                             $('#pdf_propuesta').show();
@@ -487,14 +546,16 @@
             const propuestaPdf = $('#propuesta_pdf').val(); // Asegúrate de tener un input con id 'propuesta_pdf'
 
             // Verificar si se ha cargado un archivo PDF
-            if (!propuestaPdf) {
+            if ($('#pdf_propuesta').css('display') === 'none') {
                 Swal.fire({
                     icon: 'warning',
                     title: 'PDF requerido',
                     text: 'Por favor, carga la propuesta en formato PDF antes de continuar.',
                 });
-                return; // Detener el flujo si no hay PDF
+                return;
             }
+
+
 
             // Mostrar SweetAlert con spinner de carga
             Swal.fire({
@@ -534,6 +595,67 @@
                 }
             });
         });
+
+        $(document).on('click', '.servicios-btn', function(e) {
+            let id = $(this).data('id');
+            $.get("{{ env('APP_URL') }}/cotizacion/servicio/" + id,
+                function(data, textStatus, jqXHR) {
+                    let tbody = '';
+                    $.each(data, function(i, v) {
+                        tbody += `<tr>`;
+                        tbody += `<td>${v.nombre}</td>`;
+                        tbody += `<td>${v.descripcion}</td>`;
+                        tbody += `<td>${v.estado == 1 ? 'Activo' : 'Anulado' }</td>`;
+                        tbody += `</tr>`;
+                    });
+                    $('#body_servicio').html(tbody);
+                    $('#servicioModal').modal('show');
+                },
+            );
+        });
+
+        function addPersonal(id, nuevoServicio, detalle = '', estado = 0) {
+            // Crear el checkbox, marcado si estado es 1, desmarcado si es 0
+            const checked = estado == 1 ? 'checked' : '';
+
+            // Crear la fila con el checkbox
+            const fila = `
+                <tr data-id='${id}'>
+                    <td>${nuevoServicio}</td>
+                    <td><input class="form-control" type="text" value="${detalle}"></td>
+                    <td>
+                        <input type="checkbox" class="estadoCheckbox" ${checked}>
+                    </td>
+                </tr>`;
+
+            // Agregar la fila a la tabla
+            $('#tablaUsuarios').append(fila);
+            $('#servicio').val(''); // Limpiar el input
+
+            // Agregar evento al checkbox para disparar AJAX cuando se marque/desmarque
+            $('.estadoCheckbox').last().on('change', function() {
+                const isChecked = $(this).is(':checked') ? 1 : 0;
+                const rowId = $(this).closest('tr').data('id');
+
+                // Disparar AJAX
+                $.ajax({
+                    url: '{{ route('cotizacion_servicio.actualizarEstado') }}', // Cambia esto por la URL de tu endpoint
+                    method: 'POST',
+                    data: {
+                        id: rowId,
+                        estado: isChecked,
+                        _token: '{{ csrf_token() }}'
+                    },
+                    success: function(response) {
+                        console.log('Estado actualizado:', response);
+                        // Puedes agregar alguna lógica adicional si es necesario
+                    },
+                    error: function(error) {
+                        console.error('Error al actualizar el estado:', error);
+                    }
+                });
+            });
+        }
 
 
         // Función para calcular IGV y costo total

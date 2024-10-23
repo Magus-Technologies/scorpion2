@@ -66,14 +66,6 @@
             <td>{{ $igv }}</td>
         </tr>
         <tr>
-            <th class="header">Servicio a cotizar</th>
-            <td colspan="3">{{ $servicio_cotizar }}</td>
-        </tr>
-        <tr>
-            <th class="header">Detalle del servicio</th>
-            <td colspan="3">{{ $detalle_servicio }}</td>
-        </tr>
-        <tr>
             <th class="header">Costo unitario</th>
             <td>{{ $costo_unitario }}</td>
             <th class="header">IGV</th>
@@ -85,6 +77,22 @@
         </tr>
     </table>
 
+    <h2>Servicios Cotizados</h2>
+    <table>
+        <tr>
+            <th class="header">Servicio</th>
+            <th class="header">Detalle</th>
+        </tr>
+        <!-- Loop para los servicios con estado 1 -->
+        @foreach ($servicios as $servicio)
+            @if ($servicio['estado'] == 1)
+                <tr>
+                    <td>{{ $servicio['nombre'] }}</td>
+                    <td>{{ $servicio['descripcion'] }}</td>
+                </tr>
+            @endif
+        @endforeach
+    </table>
     <p><a href="{{ $pdf_link }}">Descargar propuesta técnica y económica (PDF)</a></p>
 </body>
 

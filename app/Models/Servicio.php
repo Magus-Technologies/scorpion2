@@ -13,6 +13,7 @@ class Servicio extends Model
 
     protected $fillable = [
         'id_cotizacion',
+        'id_servicio_coti',
         'fecha_programada',
         'fecha_finaliza',
         'dias_servicio',
@@ -31,4 +32,9 @@ class Servicio extends Model
     {
         return $this->hasManyThrough(PropuestaEconomica::class, Cotizacion::class, 'id', 'id_cotizacion', 'id_cotizacion', 'id');
     }
+
+    public function servicio()
+    {
+        return $this->belongsTo(CotizacionServicio::class, 'id_servicio_coti');
+    } 
 }

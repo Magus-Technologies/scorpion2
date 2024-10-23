@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cotizacion;
+use App\Models\CotizacionServicio;
 use App\Models\OrdenPeligro;
 use App\Models\OrdenPersonal;
 use App\Models\OrdenPuntosAcopio;
@@ -46,14 +47,15 @@ class OrdenTrabajoSupController extends Controller
 
     public function getAll()
     {
-        return response()->json(Servicio::with(['cotizacion', 'propuestasEconomicas'])->get());
+        return response()->json(Servicio::with(['cotizacion', 'propuestasEconomicas', 'servicio'])->get());
     }
 
     public function getDetalleOrden(Request $request)
     {
         $codigo = $this->getCodigoOrden();
         $cotizacion = Cotizacion::find($request->id);
-        return response()->json(["codigo" => $codigo, "cotizacion" => $cotizacion]);
+        $servicio = CotizacionServicio::find($request->idServicio);
+        return response()->json(["codigo" => $codigo, "cotizacion" => $cotizacion, "servicio" => $servicio]);
     }
 
     public function getCodigoOrden()
@@ -187,7 +189,7 @@ class OrdenTrabajoSupController extends Controller
 
     public function destroy($id)
     {
-        $orden = OrdenTrabajo::where('id_servicio',$id)->first();
+        $orden = OrdenTrabajo::where('id_servicio', $id)->first();
         $idServicio = $orden->id_servicio;
         $ordenesPersonal = OrdenPersonal::where('id_orden', $orden->id)->get();
         if ($ordenesPersonal) {
