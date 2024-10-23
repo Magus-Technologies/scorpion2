@@ -21,7 +21,7 @@ class UserController extends Controller
                 'usuario_id' => $user->id,
                 'usuario' => $user->usuario,
                 'nombre' => $user->nombre,
-                'rol' => $user->rol
+                'rol' => 1
             ], 200);
         } else {
             return response()->json(500);
