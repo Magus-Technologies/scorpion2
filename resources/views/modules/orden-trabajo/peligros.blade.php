@@ -480,6 +480,7 @@
         });
 
         $('.addResiduoBtn').on('click', function() {
+            $('#riesgoForm')[0].reset();
             $('#idPeligroForm').val($('#idPeligro').val());
             $('#listadoResiduoModal').modal('hide');
             $('#riesgoModal').modal('show');
