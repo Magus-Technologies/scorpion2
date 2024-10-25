@@ -49,16 +49,19 @@ class AsistenciaController extends Controller
             ->first();
 
         // Si se encuentra, actualizar; si no, crear una nueva
-        if ($asistencia && $request->tieneIngreso !== "1") {
-            $asistencia->tipo_asistencia = $validated['asistencia'];
-            $asistencia->save();
-        } else {
+        // if ($asistencia &&($request->tieneIngreso !== "1" || ($asistencia->tipo_asistencia !== 'A' || $asistencia->tipo_asistencia !== 'S'))) {
+        //     $asistencia->tipo_asistencia = $validated['asistencia'];
+        //     $asistencia->save();
+        // } else {
             $asistencia = new Asistencia();
             $asistencia->fecha = $validated['selectedDate'];
             $asistencia->empleado_id = $validated['empleadoId'];
             $asistencia->tipo_asistencia = $validated['asistencia'];
+            if($request->tipoDia){
+                $asistencia->tipo_dia = $request->tipoDia;
+            }
             $asistencia->save();
-        }
+        // }
         $tipo = TipoAsistencia::where('abreviatura', $asistencia->tipo_asistencia)->first();
 
         return response()->json(['success' => $asistencia, 'tipo' => $tipo]);
