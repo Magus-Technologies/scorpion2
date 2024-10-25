@@ -145,4 +145,10 @@ class AsistenciaController extends Controller
 
         return response()->json(['success' => true]);
     }
+
+    public function getAsistenciaEntrada($empleadoId)
+    {
+        $asistencia = Asistencia::where('empleado_id', $empleadoId)->whereDate('fecha', Carbon::now())->first();
+        return response()->json($asistencia);
+    }
 }

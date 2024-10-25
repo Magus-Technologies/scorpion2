@@ -20,3 +20,4 @@ use Illuminate\Support\Facades\Route;
 Route::post('user/auth', [UserController::class, 'auth']);
 Route::get('/preguntas', [PreguntaController::class, 'index']);
 Route::post('/asistencia/save', [AsistenciaController::class, 'save']);
+Route::get('/asistencia/get/{empleadoId}', [AsistenciaController::class, 'getAsistenciaEntrada']);
