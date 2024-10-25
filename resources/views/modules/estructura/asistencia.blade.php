@@ -106,7 +106,7 @@
 
     <!-- Modal -->
     <div class="modal fade" id="calendarioModal" tabindex="-1" aria-labelledby="calendarioModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
+        <div class="modal-dialog modal-xl">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="calendarioModalLabel">Calendario de Asistencia</h5>

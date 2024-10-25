@@ -53,14 +53,14 @@ class AsistenciaController extends Controller
         //     $asistencia->tipo_asistencia = $validated['asistencia'];
         //     $asistencia->save();
         // } else {
-            $asistencia = new Asistencia();
-            $asistencia->fecha = $validated['selectedDate'];
-            $asistencia->empleado_id = $validated['empleadoId'];
-            $asistencia->tipo_asistencia = $validated['asistencia'];
-            if($request->tipoDia){
-                $asistencia->tipo_dia = $request->tipoDia;
-            }
-            $asistencia->save();
+        $asistencia = new Asistencia();
+        $asistencia->fecha = $validated['selectedDate'];
+        $asistencia->empleado_id = $validated['empleadoId'];
+        $asistencia->tipo_asistencia = $validated['asistencia'];
+        if ($request->tipoDia) {
+            $asistencia->tipo_dia = $request->tipoDia;
+        }
+        $asistencia->save();
         // }
         $tipo = TipoAsistencia::where('abreviatura', $asistencia->tipo_asistencia)->first();
 
@@ -86,8 +86,12 @@ class AsistenciaController extends Controller
 
         // Prepara los eventos para FullCalendar
         $events = $asistencias->map(function ($asistencia) {
+            $title = $asistencia->tipo_asistencia;
+            if ($asistencia->tipo_asistencia == 'E' || $asistencia->tipo_asistencia == 'S') {
+                $title = $asistencia->tipo_asistencia . ': ' . $asistencia->created_at->format('H:i');
+            }
             return [
-                'title' => $asistencia->tipo_asistencia, // Aquí puedes personalizar el título
+                'title' => $title, // Aquí puedes personalizar el título
                 'start' => $asistencia->fecha,
                 'color' => $asistencia->tipoDeAsistencia->color,   // A través de la relación
                 'id' => $asistencia->id
@@ -151,7 +155,7 @@ class AsistenciaController extends Controller
 
     public function getAsistenciaEntrada($empleadoId)
     {
-        $asistencia = Asistencia::where('empleado_id', $empleadoId)->whereDate('fecha', Carbon::now())->first();
-        return response()->json($asistencia);
+        $asistencia = Asistencia::where('empleado_id', $empleadoId)->whereDate('fecha', Carbon::now())->get();
+        return response()->json(count($asistencia));
     }
 }
