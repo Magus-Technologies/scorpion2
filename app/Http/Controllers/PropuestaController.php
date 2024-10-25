@@ -67,7 +67,7 @@ class PropuestaController extends Controller
                 }
             }
         }
-        $query->where('cotizaciones.asignar_tarea_a', 'KELY ROSMERY BONILLA ESPINOZA');
+        // $query->where('cotizaciones.asignar_tarea_a', 'KELY ROSMERY BONILLA ESPINOZA');
         $query->groupBy('cotizaciones.id');
 
         // Obtener las cotizaciones
