@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PreguntaController;
 use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -16,3 +17,4 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::post('user/auth', [UserController::class, 'auth']);
+Route::get('/preguntas', [PreguntaController::class, 'index']);
