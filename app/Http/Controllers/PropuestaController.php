@@ -67,7 +67,7 @@ class PropuestaController extends Controller
                 }
             }
         }
-        if(session('id_rol') !== 1){
+        if(session('id_rol') == 1){
 
         }else{
             $query->where('cotizaciones.asignar_tarea_a', 'KELY ROSMERY BONILLA ESPINOZA');
