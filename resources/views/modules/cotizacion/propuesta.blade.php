@@ -467,7 +467,8 @@
                         $('#id_cotizacion').val(id);
                         let propuesta = cotizacion.propuestas_economicas[0];
                         $('#cotizacion_numero').val(cotizacion.cotizacion_numero);
-                        $('#planta_instalacion').val(cotizacion.planta_instalacion);
+                        $('#empresa_compania').val(cotizacion.);
+                        $('#planta_instalacion').val(cotizacion.empresa_compania);
                         $('#contacto').val(cotizacion.contacto);
                         $('#correo').val(cotizacion.correo);
                         $('#tipo_doc').val(propuesta.tipo_doc);
