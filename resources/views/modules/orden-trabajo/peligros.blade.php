@@ -405,8 +405,7 @@
                 "language": {
                     "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
                 },
-                "columns": [
-                    {
+                "columns": [{
                         "data": null,
                         "render": function(data, type, row) {
                             if (row.riesgo) {
@@ -527,12 +526,13 @@
             $.get(`{{ env('APP_URL') }}/detalle-control-peligro/${id}`, function(response) {
                 $('#idPeligroForm').val(idPeligro);
                 $('#idPeligroControl').val(id);
-                $('#id_control_eliminacion').val(response.id_control_eliminacion),
-                    $('#id_control_sustitucion').val(response.id_control_sustitucion),
-                    $('#id_control_ingenieria').val(response.id_control_ingenieria),
-                    $('#id_control_administrativo').val(response.id_control_administrativo),
-                    $('#id_control_epp').val(response.id_control_epp),
-                    $('#riesgoModal').modal('show');
+                $('#id_riesgo').val(response.id_riesgo);
+                $('#id_control_eliminacion').val(response.id_control_eliminacion);
+                $('#id_control_sustitucion').val(response.id_control_sustitucion);
+                $('#id_control_ingenieria').val(response.id_control_ingenieria);
+                $('#id_control_administrativo').val(response.id_control_administrativo);
+                $('#id_control_epp').val(response.id_control_epp);
+                $('#riesgoModal').modal('show');
                 $('#listadoResiduoModal').modal('hide');
             });
         });
