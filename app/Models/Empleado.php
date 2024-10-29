@@ -70,7 +70,8 @@ class Empleado extends Model
         'celular',
         'anios_experencia',
         'anios_cargo',
-        'categoria'
+        'categoria',
+        'cuspp'
     ];
 
     // Atributo calculado para 'anios_servicio'

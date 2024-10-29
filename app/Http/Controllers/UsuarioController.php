@@ -71,7 +71,7 @@ class UsuarioController extends Controller
         $usuario = Usuario::findOrFail($request->id_almacen);
 
         $usuario->usuario = $request->usuario;
-        if (!$request->clave) {
+        if ($request->clave) {
             $usuario->clave = sha1($request->clave);
         }
         $usuario->nombre = $request->nombre;
@@ -81,7 +81,22 @@ class UsuarioController extends Controller
         $usuario->planta = $request->planta;
 
         $usuario->save();
+        
+        if ($request->has('modulos')) {
+            $modulos = json_decode($request->input('modulosData'), true); // Decodificar el JSON
 
+            foreach ($modulos as $modulo) {
+                ModulosUsuario::updateOrCreate(
+                    [
+                        'id_modulo' => $modulo['id'],
+                        'id_usuario' => $usuario->id,
+                    ],
+                    [
+                        'estado' => $modulo['estado'],
+                    ]
+                );
+            }
+        }
         return response()->json($usuario);
     }
 

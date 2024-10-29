@@ -293,6 +293,10 @@
                                                 <option value="OTROS">OTROS</option>
                                             </select>
                                         </div>
+                                        <div class="form-group col-md-4">
+                                            <label for="pensiones">N° CUSPP</label>
+                                            <input type="text" class="form-control" name="cuspp" id="edt-cuspp">
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="tab-pane fade" id="line-contact-edt" role="tabpanel"

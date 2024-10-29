@@ -87,7 +87,7 @@
     </div>
 
     <div class="modal fade" id="cotizacionModal" tabindex="-1" aria-labelledby="cotizacionModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
+        <div class="modal-dialog modal-xl">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="cotizacionModalLabel">Solicitud de Cotización</h5>
@@ -365,6 +365,7 @@
             $.get("{{ route('cotizaciones.getCodigoCotizacion') }}",
                 function(data, textStatus, jqXHR) {
                     $('#cotizacionForm')[0].reset();
+                    $('#tablaUsuarios').empty();
                     $('#cotizacionNumero').val(data);
                     $('#cotizacionModal').modal('show');
                 },
@@ -400,6 +401,15 @@
                         detalle: detalle
                     });
                 });
+                console.log(servicios.length);
+                if (!servicios.lenght) {
+                    Swal.fire({
+                        title: "Requerido",
+                        text: "Necesita asignar al menos un servicio.",
+                        icon: "info"
+                    });
+                    return false;
+                }
 
                 $.ajax({
                     url: url,
@@ -448,6 +458,8 @@
                         $('#correo').val(cotizacion.correo);
                         $('#telefono').val(cotizacion.telefono);
                         $('#asignarTarea').val(cotizacion.asignar_tarea_a);
+
+                        $('#tablaUsuarios').empty();
 
                         $.each(cotizacion.servicios, function(i, v) {
                             addPersonal(v.id, v.nombre, v.descripcion, true);
@@ -602,21 +614,34 @@
         });
 
         function addPersonal(id, nuevoServicio, detalle = '') {
-            fila = `<tr data-id='${id}'>
+
+            let existeUsuario = false;
+            $('#tablaUsuarios tr').each(function() {
+                const valorExistente = $(this).find('td:first')
+                    .text(); // Obtener el valor de la primera celda
+                if (valorExistente === nuevoServicio) {
+                    existeUsuario = true;
+                    return false; // Salir del bucle si encuentra coincidencia
+                }
+            });
+            if (!existeUsuario) {
+                fila = `<tr data-id='${id}'>
                         <td>${nuevoServicio}</td>
                         <td><input class="form-control" type="text" value="${detalle}"></td>
                         <td>
-                            <button class="btn btn-danger btn-sm btnEliminar">Eliminar</button>
+                            <button class="btn action-btn btnEliminar"><i class="bi bi-trash3-fill" style="color: white;"></i></button>
                         </td>
                     </tr>`;
-            // Agregar la fila a la tabla
-            $('#tablaUsuarios').append(fila);
-            $('#servicio').val(''); // Limpiar el input
+                // Agregar la fila a la tabla
+                $('#tablaUsuarios').append(fila);
+                $('#servicio').val(''); // Limpiar el input
 
-            // Agregar evento de eliminar
-            $('.btnEliminar').last().on('click', function() {
-                $(this).closest('tr').remove();
-            });
+                // Agregar evento de eliminar
+                $('.btnEliminar').last().on('click', function() {
+                    $(this).closest('tr').remove();
+                });
+            }
+
         }
     </script>
 @endsection

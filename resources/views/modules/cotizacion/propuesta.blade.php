@@ -619,8 +619,18 @@
             // Crear el checkbox, marcado si estado es 1, desmarcado si es 0
             const checked = estado == 1 ? 'checked' : '';
 
-            // Crear la fila con el checkbox
-            const fila = `
+            let existeUsuario = false;
+            $('#tablaUsuarios tr').each(function() {
+                const valorExistente = $(this).find('td:first')
+                    .text(); // Obtener el valor de la primera celda
+                if (valorExistente === nuevoServicio) {
+                    existeUsuario = true;
+                    return false; // Salir del bucle si encuentra coincidencia
+                }
+            });
+            if (!existeUsuario) {
+                // Crear la fila con el checkbox
+                const fila = `
                 <tr data-id='${id}'>
                     <td>${nuevoServicio}</td>
                     <td><input class="form-control" type="text" value="${detalle}"></td>
@@ -629,33 +639,34 @@
                     </td>
                 </tr>`;
 
-            // Agregar la fila a la tabla
-            $('#tablaUsuarios').append(fila);
-            $('#servicio').val(''); // Limpiar el input
+                // Agregar la fila a la tabla
+                $('#tablaUsuarios').append(fila);
+                $('#servicio').val(''); // Limpiar el input
 
-            // Agregar evento al checkbox para disparar AJAX cuando se marque/desmarque
-            $('.estadoCheckbox').last().on('change', function() {
-                const isChecked = $(this).is(':checked') ? 1 : 0;
-                const rowId = $(this).closest('tr').data('id');
+                // Agregar evento al checkbox para disparar AJAX cuando se marque/desmarque
+                $('.estadoCheckbox').last().on('change', function() {
+                    const isChecked = $(this).is(':checked') ? 1 : 0;
+                    const rowId = $(this).closest('tr').data('id');
 
-                // Disparar AJAX
-                $.ajax({
-                    url: '{{ route('cotizacion_servicio.actualizarEstado') }}', // Cambia esto por la URL de tu endpoint
-                    method: 'POST',
-                    data: {
-                        id: rowId,
-                        estado: isChecked,
-                        _token: '{{ csrf_token() }}'
-                    },
-                    success: function(response) {
-                        console.log('Estado actualizado:', response);
-                        // Puedes agregar alguna lógica adicional si es necesario
-                    },
-                    error: function(error) {
-                        console.error('Error al actualizar el estado:', error);
-                    }
+                    // Disparar AJAX
+                    $.ajax({
+                        url: '{{ route('cotizacion_servicio.actualizarEstado') }}', // Cambia esto por la URL de tu endpoint
+                        method: 'POST',
+                        data: {
+                            id: rowId,
+                            estado: isChecked,
+                            _token: '{{ csrf_token() }}'
+                        },
+                        success: function(response) {
+                            console.log('Estado actualizado:', response);
+                            // Puedes agregar alguna lógica adicional si es necesario
+                        },
+                        error: function(error) {
+                            console.error('Error al actualizar el estado:', error);
+                        }
+                    });
                 });
-            });
+            }
         }
 
 
