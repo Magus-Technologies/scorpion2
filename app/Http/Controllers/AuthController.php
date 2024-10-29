@@ -35,7 +35,7 @@ class AuthController extends Controller
         // Buscar el usuario por el nombre de usuario
         $user = Usuario::where('usuario', $credentials['usuario'])->first();
         // Verificar si se encontró el usuario y si la contraseña coincide
-        if ($user && $credentials['password'] == $user->clave && $user->estado == 1) {
+        if ($user && sha1($credentials['password']) === $user->clave && $user->estado == 1) {
             // Autenticación exitosa
             $request->session()->regenerate();
             $request->session()->put('usuario_id', $user->id);

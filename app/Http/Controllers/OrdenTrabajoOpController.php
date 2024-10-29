@@ -18,8 +18,25 @@ class OrdenTrabajoOpController extends Controller
 
     public function getAll()
     {
-        $id_usuario = session('usuario_id');
-        $ordenesPersonal = OrdenPersonal::where('id_personal', $id_usuario)->get();
+        $ordenes = $this->getOrdenes();
+        return response()->json($ordenes);
+    }
+
+    public function changeEstadoOrden(Request $request)
+    {
+        $orden = OrdenTrabajo::find($request->id);
+        $orden->estado = $request->estado;
+        $orden->save();
+    }
+
+    private function getOrdenes()
+    {
+        if (session('id_rol') !== 1) {
+            $id_usuario = session('usuario_id');
+            $ordenesPersonal = OrdenPersonal::where('id_personal', $id_usuario)->get();
+        } else {
+            $ordenesPersonal = OrdenPersonal::all();
+        }
         $ordenes = [];
         foreach ($ordenesPersonal as $ordenePersonal) {
             $orden = OrdenTrabajo::with(['supervisor', 'cotizacion'])
@@ -29,13 +46,18 @@ class OrdenTrabajoOpController extends Controller
             $coti_servicio = CotizacionServicio::find($servicio->id_servicio_coti);
             $ordenes[] = ["orden" => $orden, "cotiServicio" => $coti_servicio];
         }
-        return response()->json($ordenes);
+        return $ordenes;
     }
 
-    public function changeEstadoOrden(Request $request)
+    public function obtenerEventos()
     {
-        $orden = OrdenTrabajo::find($request->id);
-        $orden->estado = $request->estado;
-        $orden->save();
+        $datos = collect($this->getOrdenes());
+        $eventos = $datos->map(function($item) {
+            return [
+                'title' => $item['cotiServicio']->nombre ?? 'Sin nombre', // Evita posibles errores de datos nulos
+                'start' => $item['orden']->fecha_ejecucion ?? 'Sin fecha'
+            ];
+        });
+        return response()->json($eventos);
     }
 }

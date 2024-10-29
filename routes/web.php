@@ -48,7 +48,7 @@ Route::post('change-pass', [AuthController::class, 'validarUsuario'])->name('val
 Route::post('savePass', [AuthController::class, 'savePass'])->name('savePass');
 Route::middleware(['auth.custom'])->group(function () {
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::resource('empleados', EmpleadoController::class);
+    Route::resource('empleados', EmpleadoController::class)->middleware('check.module.access:12');
     // Route::get('/empleados/{id}/edit', [EmpleadoController::class, 'edit'])->name('empleados.edit');
     Route::post('/empresas/delete', [EmpleadoController::class, 'delete'])->name('empleado.delete');
     Route::post('/empleados/update', [EmpleadoController::class, 'update'])->name('empleados.update');
@@ -64,28 +64,28 @@ Route::middleware(['auth.custom'])->group(function () {
 
     Route::get('/recoleccion', [RecoleccionController::class, 'index'])->name('recoleccion.index');
 
-    Route::resource('residuos', ResiduoController::class);
-    Route::resource('puntos-acopio', PuntoAcopioController::class);
+    Route::resource('residuos', ResiduoController::class)->middleware('check.module.access:3');
+    Route::resource('puntos-acopio', PuntoAcopioController::class)->middleware('check.module.access:2');
     Route::resource('detalle-residuo', DetalleResiduoController::class);
     Route::resource('detalle-sub', DetalleSubController::class);
-    Route::resource('codigos-basilea', CodigoBasileaController::class);
-    Route::resource('empresa', EmpresaController::class);
-    Route::resource('cargos', CargosController::class);
-    Route::resource('areas', AreaController::class);
-    Route::resource('vehiculos', VehiculoController::class);
-    Route::resource('cotizaciones', CotizacionesController::class);
-    Route::resource('propuesta', PropuestaController::class);
+    Route::resource('codigos-basilea', CodigoBasileaController::class)->middleware('check.module.access:3');
+    Route::resource('empresa', EmpresaController::class)->middleware('check.module.access:4');
+    Route::resource('cargos', CargosController::class)->middleware('check.module.access:16');
+    Route::resource('areas', AreaController::class)->middleware('check.module.access:15');
+    Route::resource('vehiculos', VehiculoController::class)->middleware('check.module.access:18');
+    Route::resource('cotizaciones', CotizacionesController::class)->middleware('check.module.access:21');
+    Route::resource('propuesta', PropuestaController::class)->middleware('check.module.access:22');
     Route::resource('organizacion', OrganizacionController::class);
-    Route::resource('servicios', ServiciosController::class);
-    Route::resource('estructura-auxiliares', AuxiliaresEstructuraController::class);
-    Route::resource('usuarios', UsuarioController::class);
-    Route::resource('orden-sup', OrdenTrabajoSupController::class);
-    Route::resource('servicios-empresa', ServiciosEmpresaController::class);
-    Route::resource('orden-op', OrdenTrabajoOpController::class);
+    Route::resource('servicios', ServiciosController::class)->middleware('check.module.access:23');
+    Route::resource('estructura-auxiliares', AuxiliaresEstructuraController::class)->middleware('check.module.access:19');
+    Route::resource('usuarios', UsuarioController::class)->middleware('check.module.access:11');
+    Route::resource('orden-sup', OrdenTrabajoSupController::class)->middleware('check.module.access:24');
+    Route::resource('servicios-empresa', ServiciosEmpresaController::class)->middleware('check.module.access:20');
+    Route::resource('orden-op', OrdenTrabajoOpController::class)->middleware('check.module.access:25');
 
     Route::post('/puntos-acopio/{id}', [PuntoAcopioController::class, 'update']);
 
-    Route::get('/controles', [ControlesController::class, 'index'])->name('controles.index');
+    Route::get('/controles', [ControlesController::class, 'index'])->name('controles.index')->middleware('check.module.access:10');
     Route::get('/controles/getAll', [ControlesController::class, 'getAll'])->name('controles.getAll');
     Route::post('/controles/store', [ControlesController::class, 'store'])->name('controles.store');
     Route::post('/controles/getOne', [ControlesController::class, 'getOne'])->name('controles.getOne');
@@ -204,6 +204,7 @@ Route::middleware(['auth.custom'])->group(function () {
 
     Route::get('orden-op/get/all', [OrdenTrabajoOpController::class, 'getAll'])->name('orden-op.getAll');
     Route::post('orden-op/change/estado', [OrdenTrabajoOpController::class, 'changeEstadoOrden'])->name('orden-op.changeEstadoOrden');
+    Route::get('orden-op/obtener/eventos', [OrdenTrabajoOpController::class, 'obtenerEventos'])->name('orden-op.obtenerEventos');
 
     Route::get('/cotizacion/servicio/{id}', [cotizacionServicioController::class, 'get']);
     Route::post('cotizacion/servicio/estado', [cotizacionServicioController::class, 'actualizarEstado'])->name('cotizacion_servicio.actualizarEstado');
@@ -212,4 +213,8 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('/asistencia/get', [AsistenciaController::class, 'getAsistencias'])->name('asistencia.getAsistencias');
     Route::post('/asistencia/save', [AsistenciaController::class, 'save'])->name('asistencia.save');
     Route::post('/asistencia/asignar/masivamente', [AsistenciaController::class, 'asignarMasivamente'])->name('asistencia.asignarMasivamente');
+
+    Route::get('/unauthorized', function () {
+        return view('errors.unauthorized');
+    })->name('unauthorized');
 });

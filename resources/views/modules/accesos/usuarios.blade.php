@@ -57,7 +57,7 @@
     </div>
 
     <div class="modal fade" id="inventarioModal" tabindex="-1" aria-labelledby="inventarioModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
+        <div class="modal-dialog modal-xl">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="inventarioModalLabel">Agregar Usuario</h5>
@@ -66,29 +66,29 @@
                 <div class="modal-body">
                     <form id="inventarioForm">
                         <input type="text" id="id_almacen" name="id_almacen" hidden>
-                        <div class="row mb-3">
-                            <div class="form-group">
+                        <div class="row">
+                            <div class="form-group col-md-3">
                                 <label for="nombre">Nombre</label>
                                 <input type="text" class="form-control" id="nombre" name="nombre" required>
                                 <ul id="cod_sap_results" class="list-group"></ul>
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-3">
                                 <label for="email">Email</label>
                                 <input type="email" class="form-control" id="correo" name="correo" required>
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-3">
                                 <label for="telefono_1">Teléfono</label>
                                 <input type="text" class="form-control" id="celular" name="celular" required>
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-3">
                                 <label for="usuario">Usuario</label>
                                 <input type="text" class="form-control" id="usuario" name="usuario" required>
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-3">
                                 <label for="clave">Clave</label>
                                 <input type="password" class="form-control" id="clave" name="clave">
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-3">
                                 <label for="rol">Rol</label>
                                 <select class="form-control" id="rol" name="rol" required>
                                     @foreach ($roles as $rol)
@@ -96,7 +96,7 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-3">
                                 <label for="sede">Sede</label>
                                 <select class="form-control" id="planta" name="planta" readonly>
                                     @foreach ($sedes as $sede)
@@ -104,6 +104,24 @@
                                     @endforeach
                                 </select>
                             </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="py-2 col-12 mb-3" style="padding-left: 12px;">
+                                <h5 class="text-primary">Seleccionar Módulos</h5>
+                                <p class="text-muted">Elige los módulos que deseas activar para esta usuario.</p>
+                            </div>
+                            @foreach ($modulosUser as $modulo)
+                                <div class="col-md-4 mb-3">
+                                    <div class="form-check p-3">
+                                        <input class="form-check-input module-checkbox" type="checkbox" name="modulos[]"
+                                            value="{{ $modulo->id }}" id="modulo{{ $modulo->id }}">
+                                        <label class="form-check-label" for="modulo{{ $modulo->id }}">
+                                            {{ $modulo->nombre }}
+                                        </label>
+                                    </div>
+                                </div>
+                            @endforeach
                         </div>
                         <button type="submit" class="btn btn-primary">Guardar</button>
                     </form>
@@ -177,9 +195,21 @@
             // Save Punto Acopio
             $('#inventarioForm').on('submit', function(e) {
                 e.preventDefault();
+                var modulosData = [];
+
+                $('.module-checkbox').each(function() {
+                    var moduloId = $(this).val();
+                    var estado = $(this).is(':checked') ? 1 : 0;
+                    modulosData.push({
+                        id: moduloId,
+                        estado: estado
+                    });
+                });
+
                 // Crear el FormData del formulario
                 let formData = new FormData(this);
                 formData.append('_token', csrfToken);
+                formData.append('modulosData', JSON.stringify(modulosData));
 
                 // Obtener el ID para determinar si es crear o actualizar
                 let id = $('#id_almacen').val();
@@ -221,15 +251,24 @@
                 $.get(`{{ env('APP_URL') }}/usuarios/${id}`, function(data) {
                     $('#id_almacen').val(id);
                     // Asignar valores a los campos, excluyendo el campo de imagen y manejando los checkbox
-                    $.each(data, function(i, v) {
+                    $.each(data.usuario, function(i, v) {
                         let $element = $('#' + i);
                         if (i == 'clave') {
                             $element.val('');
                         } else {
                             $element.val(v);
                         }
+                    });
+                    console.log(data.modulos);
 
-
+                    $.each(data.modulos, function(i, v) {
+                        if (v.estado === 1) {
+                            $(`#modulo${v.id_modulo}`).prop('checked',
+                                true); // Marca el checkbox
+                        } else {
+                            $('#modulo' + v.id_modulo).prop('checked',
+                                false); // Desmarca el checkbox
+                        }
                     });
 
                     $('#inventarioModal').modal('show');

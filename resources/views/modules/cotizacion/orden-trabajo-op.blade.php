@@ -1,6 +1,12 @@
 @extends('layout')
 
 @section('content')
+    <style>
+        #calendar {
+            width: 100% !important;
+            height: 50vh !important;
+        }
+    </style>
     <!-- Flatpickr CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <div class="container">
@@ -35,24 +41,44 @@
                             </div>
                         </div>
                         <div class="card-body">
-                            <div class="table-responsive">
-                                <table id="table" class="display">
-                                    <thead>
-                                        <tr>
-                                            <th class="emcabezado">OT Número</th>
-                                            <th class="emcabezado">Servicio</th>
-                                            <th class="emcabezado">Fecha programada</th>
-                                            <th class="emcabezado">Supervisor</th>
-                                            <th class="emcabezado">Cliente</th>
-                                            <th class="emcabezado">Ubicación (planta / instalación)</th>
-                                            <th class="emcabezado">Estado</th>
-                                            <th class="emcabezado">Acciones</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
+                            <ul class="nav nav-tabs nav-line nav-color-secondary" id="line-tab" role="tablist">
+                                <li class="nav-item submenu" role="presentation">
+                                    <a class="nav-link active" id="line-home-tab" data-bs-toggle="pill" href="#line-home"
+                                        role="tab" aria-controls="pills-home" aria-selected="true">Calendario</a>
+                                </li>
+                                <li class="nav-item submenu" role="presentation">
+                                    <a class="nav-link" id="line-profile-tab" data-bs-toggle="pill" href="#line-profile"
+                                        role="tab" aria-controls="pills-profile" aria-selected="false"
+                                        tabindex="-1">Listado</a>
+                                </li>
+                            </ul>
+                            <div class="tab-content mt-3 mb-3" id="line-tabContent">
+                                <div class="tab-pane fade active show" id="line-home" role="tabpanel"
+                                    aria-labelledby="line-home-tab">
+                                    <div id="calendar" style=""></div>
+                                </div>
+                                <div class="tab-pane fade" id="line-profile" role="tabpanel"
+                                    aria-labelledby="line-profile-tab">
+                                    <div class="table-responsive">
+                                        <table id="table" class="display" style="width: 100%;">
+                                            <thead>
+                                                <tr>
+                                                    <th class="emcabezado">OT Número</th>
+                                                    <th class="emcabezado">Servicio</th>
+                                                    <th class="emcabezado">Fecha programada</th>
+                                                    <th class="emcabezado">Supervisor</th>
+                                                    <th class="emcabezado">Cliente</th>
+                                                    <th class="emcabezado">Ubicación (planta / instalación)</th>
+                                                    <th class="emcabezado">Estado</th>
+                                                    <th class="emcabezado">Acciones</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
 
-                                    </tbody>
-                                </table>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -69,6 +95,13 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <!-- Flatpickr JS -->
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <link href='https://unpkg.com/fullcalendar@5.11.0/main.min.css' rel='stylesheet' />
+    <!-- FullCalendar JS -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.0/main.min.js"></script>
+
+    <!-- FullCalendar en español -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.0/locales/es.js"></script>
     <script>
         let token = "{{ csrf_token() }}";
 
@@ -133,12 +166,12 @@
                                 `;
                         } else if (row.orden.estado == '2') {
                             // buttons += `
-                            //  <button type="button" class="btn action-btn edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
-                            //     <i class="bi bi-pencil-square" style="color: white;"></i>
-                            // </button>
-                            // <button type="button" class="btn action-btn delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
-                            //     <i class="bi bi-trash3-fill" style="color: white;"></i>
-                            // </button>`;
+                        //  <button type="button" class="btn action-btn edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
+                        //     <i class="bi bi-pencil-square" style="color: white;"></i>
+                        // </button>
+                        // <button type="button" class="btn action-btn delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                        //     <i class="bi bi-trash3-fill" style="color: white;"></i>
+                        // </button>`;
                         }
                         return buttons;
                     }
@@ -219,6 +252,34 @@
             defaultDate: null, // No hay fecha por defecto
         });
 
-        $(document).ready(function() {});
+        document.addEventListener('DOMContentLoaded', function() {
+            var calendarEl = document.getElementById('calendar');
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth', // Vista inicial
+                headerToolbar: {
+                    left: 'prev,next today', // Botones de navegación
+                    center: 'title', // Título del calendario
+                    right: 'dayGridMonth,timeGridWeek,timeGridDay' // Otras vistas
+                },
+                events: function(fetchInfo, successCallback, failureCallback) {
+                    fetch('{{ route('orden-op.obtenerEventos') }}') // Ruta de tu API
+                        .then(response => response.json())
+                        .then(data => {
+                            let events = data.map(item => {
+                                return {
+                                    title: item.title, // Usar el nombre del servicio
+                                    start: item.start, // Usar la fecha de ejecución
+                                    color: '#4CAF50' // Color personalizado para los eventos
+                                };
+                            });
+                            successCallback(events);
+                        })
+                        .catch(error => failureCallback(error));
+                },
+                locale: 'es', // Configuración de idioma en español
+            });
+
+            calendar.render();
+        });
     </script>
 @endsection

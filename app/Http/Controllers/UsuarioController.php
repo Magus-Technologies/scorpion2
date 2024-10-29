@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Modulos;
+use App\Models\ModulosUsuario;
 use App\Models\Planta;
 use App\Models\Rol;
 use App\Models\Sede;
@@ -14,7 +16,8 @@ class UsuarioController extends Controller
     {
         $roles = Rol::all();
         $sedes = Planta::all();
-        return view('modules.accesos.usuarios', compact('roles', 'sedes'));
+        $modulosUser = Modulos::all();
+        return view('modules.accesos.usuarios', compact('roles', 'sedes', 'modulosUser'));
     }
 
     public function getAll()
@@ -33,16 +36,34 @@ class UsuarioController extends Controller
         $usuario->correo = $request->correo;
         $usuario->celular = $request->celular;
         $usuario->planta = $request->planta;
-
         // Guardar el registro en la base de datos
         $usuario->save();
+
+        if ($request->has('modulos')) {
+            $modulos = json_decode($request->input('modulosData'), true); // Decodificar el JSON
+
+            foreach ($modulos as $modulo) {
+                ModulosUsuario::updateOrCreate(
+                    [
+                        'id_modulo' => $modulo['id'],
+                        'id_usuario' => $usuario->id,
+                    ],
+                    [
+                        'estado' => $modulo['estado'],
+                    ]
+                );
+            }
+        }
+
+
         return response()->json($usuario);
     }
 
     public function show($id)
     {
-        $sucursal = Usuario::find($id);
-        return response()->json($sucursal);
+        $usuario = Usuario::find($id);
+        $modulos = ModulosUsuario::where('id_usuario', $id)->get();
+        return response()->json(['success' => true, 'usuario' => $usuario, 'modulos' => $modulos]);
     }
 
     public function update(Request $request)

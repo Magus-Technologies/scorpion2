@@ -45,9 +45,42 @@ class OrdenTrabajoSupController extends Controller
         return view('modules.cotizacion.orden-trabajo-sup', compact('supervisores', 'vehiculos', 'puntosAcopio', 'peligros'));
     }
 
-    public function getAll()
+    public function getAll(Request $request)
     {
-        return response()->json(Servicio::with(['cotizacion', 'propuestasEconomicas', 'servicio'])->get());
+        // Inicializar la consulta base
+        $query = Servicio::with(['cotizacion', 'propuestasEconomicas', 'servicio']);
+
+        // Aplicar filtro de rango de fechas si existe
+        if ($request->fecha_range) {
+            $fechas = explode(' to ', $request->fecha_range);
+
+            if (count($fechas) === 2) {
+                try {
+                    $startDate = \Carbon\Carbon::createFromFormat('d/m/Y', trim($fechas[0]))->startOfDay();
+                    $endDate = \Carbon\Carbon::createFromFormat('d/m/Y', trim($fechas[1]))->endOfDay();
+                    $query->whereBetween('servicios.created_at', [$startDate, $endDate]);
+                } catch (\Exception $e) {
+                    return response()->json(['error' => 'Formato de fecha inválido'], 400);
+                }
+            } else {
+                try {
+                    $singleDate = \Carbon\Carbon::createFromFormat('d/m/Y', trim($fechas[0]))->startOfDay();
+                    $query->whereDate('servicios.created_at', $singleDate);
+                } catch (\Exception $e) {
+                    return response()->json(['error' => 'Formato de fecha inválido'], 400);
+                }
+            }
+        }
+
+        if (session('id_rol') !== 1) {
+            $query->where('servicios.responsable', session('nombre'));
+        }
+
+
+        // Ejecutar la consulta y obtener los resultados
+        $servicios = $query->get();
+
+        return response()->json($servicios);
     }
 
     public function getDetalleOrden(Request $request)

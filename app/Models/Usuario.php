@@ -24,12 +24,18 @@ class Usuario extends Model
     // Relación con Rol
     public function rol()
     {
-        return $this->belongsTo(Rol::class, 'id_rol'); 
+        return $this->belongsTo(Rol::class, 'id_rol');
     }
 
     // Relación con Sede
     public function planta()
     {
         return $this->belongsTo(Planta::class, 'planta');
+    }
+
+    // Relación muchos a muchos con Modulos
+    public function modulos()
+    {
+        return $this->belongsToMany(Modulos::class, 'modulos_usuario', 'id_usuario', 'id_modulo');
     }
 }
