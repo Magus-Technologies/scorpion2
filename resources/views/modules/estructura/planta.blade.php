@@ -154,6 +154,14 @@
                                     @endforeach
                                 </select>
                             </div>
+                            <div class="form-group col-md-2">
+                                <label for="anios_cargo">Longitud</label>
+                                <input class="form-control" type="text" id="lon" name="lon">
+                            </div>
+                            <div class="form-group col-md-2">
+                                <label for="anios_cargo">Latitud</label>
+                                <input class="form-control" type="text" id="lat" name="lat">
+                            </div>
                             <hr>
                             <div class="row">
                                 <h5>Rersponsable de la Gestión de los RS</h5>

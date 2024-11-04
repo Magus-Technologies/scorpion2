@@ -32,6 +32,13 @@
 </head>
 
 <body>
+    <p>Señor(es) <strong>{{ strtoupper($empresa_compania) }}</strong>
+        <br>
+        Atención: <strong>{{ strtoupper($contacto) }}</strong>
+    </p>
+    <p>Por la presente le hacemos llegar nuestro saludos cordiales y agradecemos muchisimo su preferencia por nuestros servicios; enseguida, ponemos a su disposición
+        nuestra propuesta técnica y ecónomica para su consideración.
+    </p>
     <h1>Propuesta Económica</h1>
 
     <table>
@@ -60,18 +67,14 @@
             <td>{{ $tipo_cambio }}</td>
         </tr>
         <tr>
-            <th class="header">Fecha de emisión</th>
-            <td>{{ $fecha_emision }}</td>
+            <th class="header">Costo unitario</th>
+            <td>{{ $costo_unitario }}</td>
             <th class="header">IGV (%)</th>
             <td>{{ $igv }}</td>
         </tr>
         <tr>
-            <th class="header">Costo unitario</th>
-            <td>{{ $costo_unitario }}</td>
             <th class="header">IGV</th>
             <td>{{ $igv_total }}</td>
-        </tr>
-        <tr>
             <th class="header">Costo total</th>
             <td colspan="3" class="total">{{ $costo_total }}</td>
         </tr>
@@ -93,6 +96,9 @@
             @endif
         @endforeach
     </table>
+
+    <p>Cordialmente,</p>
+
     <p><a href="{{ $pdf_link }}">Descargar propuesta técnica y económica (PDF)</a></p>
 </body>
 

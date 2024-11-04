@@ -34,6 +34,8 @@ class Planta extends Model
         'institucion_planta',
         'fecha_aprobacion_planta',
         'resolucion_planta',
+        'lon',
+        'lat',
     ];
 
     public function areas()
