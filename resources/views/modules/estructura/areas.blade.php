@@ -14,9 +14,9 @@
                         <div class="card-header">
                             <div class="card-head-row">
                                 <div class="card-title">Listado de Áreas</div>
-                                
+
                                 <div class="card-tools" style="display: flex;">
-                                    <a class="btn btn-primary" href="{{route('dashboard')}}">
+                                    <a class="btn btn-primary" href="{{ route('dashboard') }}">
                                         Retornar
                                     </a>
                                     <button id="addBtn" class="btn btn-primary">Agregar</button>
@@ -45,7 +45,8 @@
         </div>
     </div>
 
-    <div class="modal fade" id="createModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal fade" id="createModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
@@ -64,7 +65,7 @@
                             <label for="tipo" class="form-label">Tipo</label>
                             <select class="form-control" id="tipo_cargo" name="tipo_cargo" required>
                                 @foreach ($tiposArea as $tipoArea)
-                                    <option value="{{$tipoArea->nombre}}">{{$tipoArea->nombre}}</option>
+                                    <option value="{{ $tipoArea->nombre }}">{{ $tipoArea->nombre }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -82,7 +83,8 @@
         </div>
     </div>
 
-    <div class="modal fade" id="updateModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal fade" id="updateModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
@@ -102,7 +104,7 @@
                             <label for="tipo" class="form-label">Tipo</label>
                             <select class="form-control" id="tipo_cargoU" name="tipo_cargo" required>
                                 @foreach ($tiposArea as $tipoArea)
-                                    <option value="{{$tipoArea->nombre}}">{{$tipoArea->nombre}}</option>
+                                    <option value="{{ $tipoArea->nombre }}">{{ $tipoArea->nombre }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -142,8 +144,7 @@
             "language": {
                 "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
             },
-            "columns": [
-                {
+            "columns": [{
                     "data": "nombre"
                 },
                 {

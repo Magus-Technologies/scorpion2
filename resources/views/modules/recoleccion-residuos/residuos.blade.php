@@ -69,7 +69,8 @@
     </div>
 
     <!-- Modal -->
-    <div class="modal fade" id="residuoModal" tabindex="-1" aria-labelledby="residuoModalLabel" aria-hidden="true">
+    <div class="modal fade" id="residuoModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog modal-xl">
             <div class="modal-content">
                 <div class="modal-header">
@@ -164,7 +165,8 @@
     </div>
 
     <!-- Modal -->
-    <div class="modal fade" id="addTipoModal" tabindex="-1" aria-labelledby="addTipoModalLabel" aria-hidden="true">
+    <div class="modal fade" id="addTipoModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">

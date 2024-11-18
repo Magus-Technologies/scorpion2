@@ -48,8 +48,8 @@
         </div>
     </div>
 
-    <div class="modal fade" id="createOrganizacionModal" tabindex="-1" aria-labelledby="createEmpleadoModalLabel"
-        aria-hidden="true">
+    <div class="modal fade" id="createOrganizacionModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog modal-xl">
             <div class="modal-content">
                 <div class="modal-header">
@@ -92,7 +92,8 @@
         </div>
     </div>
 
-    <div class="modal fade" id="listadoEmpresaModal" tabindex="-1" role="dialog">
+    <div class="modal fade" id="listadoEmpresaModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -128,8 +129,8 @@
         </div>
     </div>
 
-    <div class="modal fade" id="createEmpresaModal" tabindex="-1" aria-labelledby="createEmpleadoModalLabel"
-        aria-hidden="true">
+    <div class="modal fade" id="createEmpresaModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog modal-xl">
             <div class="modal-content">
                 <div class="modal-header">

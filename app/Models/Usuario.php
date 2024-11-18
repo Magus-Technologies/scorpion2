@@ -38,4 +38,10 @@ class Usuario extends Model
     {
         return $this->belongsToMany(Modulos::class, 'modulos_usuario', 'id_usuario', 'id_modulo');
     }
+
+    // En tu modelo User
+    public function plantaRelacion()
+    {
+        return $this->belongsTo(Planta::class, 'planta');
+    }
 }

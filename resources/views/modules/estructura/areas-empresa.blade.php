@@ -15,7 +15,7 @@
                             <div class="card-head-row">
                                 <div class="card-title">Listado de Área</div>
                                 <div class="card-tools">
-                                    <a class="btn btn-primary" href="{{ env('APP_URL') }}/planta/{{$idPlanta}}">
+                                    <a class="btn btn-primary" href="{{ env('APP_URL') }}/planta/{{ $idPlanta }}">
                                         Retornar
                                     </a>
                                     <button class="btn btn-primary" data-bs-toggle="modal"
@@ -50,7 +50,8 @@
         </div>
     </div>
 
-    <div class="modal fade" id="createAreaModal" tabindex="-1" aria-labelledby="createAreaModalLabel" aria-hidden="true">
+    <div class="modal fade" id="createAreaModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog modal-xl">
             <div class="modal-content">
                 <div class="modal-header">

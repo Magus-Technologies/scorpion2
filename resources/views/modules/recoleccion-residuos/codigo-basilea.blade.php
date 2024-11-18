@@ -44,7 +44,8 @@
     </div>
 
     <!-- Modal for Punto Acopio -->
-    <div class="modal fade" id="puntoAcopioModal" tabindex="-1" role="dialog">
+    <div class="modal fade" id="puntoAcopioModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content modal-lg">
                 <div class="modal-header">
@@ -73,7 +74,8 @@
     </div>
 
     <!-- Modal for Residuo -->
-    <div class="modal fade" id="residuoModal" tabindex="-1" role="dialog">
+    <div class="modal fade" id="residuoModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -103,7 +105,8 @@
     </div>
 
     <!-- Modal for Residuo -->
-    <div class="modal fade" id="listadoResiduoModal" tabindex="-1" role="dialog">
+    <div class="modal fade" id="listadoResiduoModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -139,7 +142,8 @@
         </div>
     </div>
 
-    <div class="modal fade" id="condicionModal" tabindex="-1" role="dialog">
+    <div class="modal fade" id="condicionModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">

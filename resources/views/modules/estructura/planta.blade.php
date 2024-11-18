@@ -36,21 +36,6 @@
                                             <th class="emcabezado">Distrito</th>
                                             <th class="emcabezado">Provincia</th>
                                             <th class="emcabezado">Departamento</th>
-                                            {{-- <th class="emcabezado">Ubigeo</th>
-                                            <th class="emcabezado">Norte</th>
-                                            <th class="emcabezado">Sur</th>
-                                            <th class="emcabezado">Zona</th>
-                                            <th class="emcabezado">Actividad económica CIIU</th>
-                                            <th class="emcabezado">Sector / Subsector</th>
-                                            <th class="emcabezado">DNI / C.E.</th>
-                                            <th class="emcabezado">Responsable de la planta</th>
-                                            <th class="emcabezado">Cargo del responsable</th>
-                                            <th class="emcabezado">Correo electrónico</th>
-                                            <th class="emcabezado">Teléfono</th>
-                                            <th class="emcabezado">IGA aprobado</th>
-                                            <th class="emcabezado">Institución que aprueba</th>
-                                            <th class="emcabezado">Fecha de aprobación</th>
-                                            <th class="emcabezado">Número de resolución</th> --}}
                                             <th class="emcabezado">Acciones</th>
                                         </tr>
                                     </thead>
@@ -66,8 +51,8 @@
         </div>
     </div>
 
-    <div class="modal fade" id="createPlantaModal" tabindex="-1" aria-labelledby="createPlantaModalLabel"
-        aria-hidden="true">
+    <div class="modal fade" id="createPlantaModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog modal-xl">
             <div class="modal-content">
                 <div class="modal-header">
@@ -138,11 +123,11 @@
                             </div>
                             <div class="form-group col-md-2">
                                 <label for="anios_cargo">Actividad económica CIIU</label>
-                                <select class="form-control" id="actividad_planta"
-                                name="actividad_planta">
-                                
+                                <select class="form-control" id="actividad_planta" name="actividad_planta">
+
                                     @foreach ($actividades as $actividad)
-                                        <option value="{{ $actividad->nombre }}">{{ $actividad->nombre }} / {{ $actividad->decripcion }}</option>
+                                        <option value="{{ $actividad->nombre }}">{{ $actividad->nombre }} /
+                                            {{ $actividad->decripcion }}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -278,51 +263,6 @@
                 {
                     "data": "departamento.dep_nombre"
                 },
-                // {
-                //     "data": "ubigeo_planta"
-                // },
-                // {
-                //     "data": "norte_planta"
-                // },
-                // {
-                //     "data": "sur_planta"
-                // },
-                // {
-                //     "data": "zona_planta"
-                // },
-                // {
-                //     "data": "actividad_planta"
-                // },
-                // {
-                //     "data": "sector_planta"
-                // },
-                // {
-                //     "data": "dni_planta"
-                // },
-                // {
-                //     "data": "nombres_planta"
-                // },
-                // {
-                //     "data": "cargo_planta"
-                // },
-                // {
-                //     "data": "correo_planta"
-                // },
-                // {
-                //     "data": "telefono_planta"
-                // },
-                // {
-                //     "data": "iga_planta"
-                // },
-                // {
-                //     "data": "institucion_planta"
-                // },
-                // {
-                //     "data": "fecha_aprobacion_planta"
-                // },
-                // {
-                //     "data": "resolucion_planta"
-                // },
                 {
                     "data": null,
                     "render": function(data, type, row) {
@@ -333,7 +273,7 @@
                     <button type="button" class="btn action-btn delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                         <i class="bi bi-trash3-fill" style="color: white;"></i>
                     </button>
-                    <a data-bs-toggle="tooltip" title="Áreas" href="{{ env('APP_URL') }}/area/empresa/${row.id}/{{$id}}" 
+                    <a data-bs-toggle="tooltip" title="Áreas" href="{{ env('APP_URL') }}/area/empresa/${row.id}/{{ $id }}" 
                             class="btn action-btn"><i class="bi bi-buildings"></i></a>
                 `;
                     },
@@ -462,6 +402,40 @@
                     $.each(data, function(i, v) {
                         $('#' + i).val(v);
                     });
+
+                    // Manejar la selección de departamento, provincia y distrito
+                    $('#departamento').val(data.departamento_planta).trigger('change');
+
+                    // Cargar las opciones de provincia y seleccionar
+                    $.post("{{ route('provincia.get') }}", {
+                            _token: token,
+                            dep: data.departamento_planta
+                        },
+                        function(provincias) {
+                            let options = '';
+                            $.each(provincias, function(i, v) {
+                                options +=
+                                    `<option value="${v.pro_id}">${v.pro_nombre}</option>`;
+                            });
+                            $('#provincia').html(options).val(data.provincia_planta);
+                        }
+                    );
+
+                    // Cargar las opciones de distrito y seleccionar
+                    $.post("{{ route('distrito.get') }}", {
+                            _token: token,
+                            prov: data.provincia_planta
+                        },
+                        function(distritos) {
+                            let options = '';
+                            $.each(distritos, function(i, v) {
+                                options +=
+                                    `<option value="${v.dis_id}">${v.dis_nombre}</option>`;
+                            });
+                            $('#distrito').html(options).val(data.distrito_planta);
+                        }
+                    );
+                    
                     $('#createPlantaModal').modal('show');
                 }
             });
