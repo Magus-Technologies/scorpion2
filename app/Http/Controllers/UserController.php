@@ -22,8 +22,8 @@ class UserController extends Controller
                 'usuario' => $user->usuario,
                 'nombre' => $user->nombre,
                 'rol' => 1,
-                'lat' => $user->plantaRelacion->lat,
-                'lon' => $user->plantaRelacion->lon,
+                'lat' => (float) $user->plantaRelacion->lat,
+                'lon' => (float) $user->plantaRelacion->lon,
             ], 200);
         } else {
             return response()->json(500);
