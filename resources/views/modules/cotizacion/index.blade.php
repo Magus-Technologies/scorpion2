@@ -403,8 +403,8 @@
                         detalle: detalle
                     });
                 });
-                console.log(servicios.length);
-                if (!servicios.lenght) {
+                
+                if (!servicios.length > 0) {
                     Swal.fire({
                         title: "Requerido",
                         text: "Necesita asignar al menos un servicio.",
