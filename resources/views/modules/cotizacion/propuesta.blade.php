@@ -367,8 +367,7 @@
                     "data": null,
                     "render": function(data, type, row) {
                         let buttons = '';
-                        if (row.fecha_atencion) {
-                            buttons += `
+                        buttons += `
                                  <button type="button" class="btn action-btn edit-btn" data-id='${row.id}' data-propuestaId='${row.propuestaId}' data-bs-toggle="tooltip" title="Editar">
                                     <i class="bi bi-pencil-square" style="color: white;"></i>
                                 </button>
@@ -376,7 +375,6 @@
                                     <i class="bi bi-trash3-fill" style="color: white;"></i>
                                 </button>
                                 `;
-                        }
 
                         if (!row.fecha_atencion) {
                             buttons += `<button type="button" class="btn action-btn btnPropuesta" data-id='${row.id}' data-bs-toggle="tooltip" title="Generar Propuesta">
