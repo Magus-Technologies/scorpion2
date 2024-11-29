@@ -54,7 +54,17 @@ class ServiciosController extends Controller
 
     public function store(Request $request)
     {
-        Servicio::create($request->all());
+
+        Servicio::updateOrCreate([
+            'id_cotizacion' => $request->id_cotizacion,
+            'id_servicio_coti' => $request->id_servicio_coti
+        ], [
+            'fecha_programada' => $request->fecha_programada,
+            'fecha_finaliza' => $request->fecha_finaliza,
+            'dias_servicio' => $request->dias_servicio,
+            'frecuencia' => $request->frecuencia,
+            'responsable' => $request->responsable
+        ]);
     }
 
     public function update(Request $request)

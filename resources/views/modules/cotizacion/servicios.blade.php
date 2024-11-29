@@ -312,15 +312,10 @@
             // Crear o editar cotizacionForm
             $('#cotizacionForm').on('submit', function(e) {
                 e.preventDefault();
-
-                let id = $('#id_cotizacion').val();
-                let url = id ? `{{ env('APP_URL') }}/servicios/${id}` :
-                    '{{ env('APP_URL') }}/servicios';
-                let method = id ? 'POST' : 'POST';
-
+                let url = `{{ env('APP_URL') }}/servicios`;
                 $.ajax({
                     url: url,
-                    type: method,
+                    type: 'POST',
                     data: {
                         _token: token,
                         id_cotizacion: $('#id_cotizacion').val(),

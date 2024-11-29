@@ -160,7 +160,6 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('/servicios/get/all', [ServiciosController::class, 'getAll'])->name('servicios.getAll');
     Route::get('/servicios/show/cotizacion/{id}/{idServicio}', [ServiciosController::class, 'showCotizacion']);
     Route::get('/servicios/{id}/{idServicio}', [ServiciosController::class, 'show']);
-    Route::post('/servicios/{id}', [ServiciosController::class, 'update']);
 
     Route::get('/propuesta/get/cotizacion/{id}', [PropuestaController::class, 'getCotizacion'])->name('propuesta.getCotizacion');
     Route::get('/propuesta/get/all', [PropuestaController::class, 'getAll'])->name('propuesta.getAll');
