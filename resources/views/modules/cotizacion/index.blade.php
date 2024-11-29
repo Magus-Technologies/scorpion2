@@ -68,6 +68,7 @@
                                             <th class="emcabezado">No. Cotización</th>
                                             <th class="emcabezado">Empresa / Compañía </th>
                                             <th class="emcabezado">Servicio solicitado</th>
+                                            <th class="emcabezado">Propuesta</th>
                                             <th class="emcabezado">Fecha de solicitud</th>
                                             <th class="emcabezado">Asignado a</th>
                                             <th class="emcabezado">Estado</th>
@@ -298,12 +299,22 @@
                 {
                     "data": null,
                     "render": function(data, type, row) {
-                        return `<button type="button" class="btn action-btn servicios-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Servicios">
+                        return `<a type="button" class="btn action-btn servicios-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Servicios">
                                     <i class="bi bi-eye-fill"></i>
                                 </button>`;
                     }
                 },
-
+                {
+                    "data": null,
+                    "render": function(data, type, row) {
+                        if (row.propuestas_pdf && row.propuestas_pdf.length && row.propuestas_pdf[0] !== null) {
+                            return `<a href="{{ env('APP_URL') }}/storage/${row.propuestas_pdf[0]}" class="btn action-btn"  data-bs-toggle="tooltip" title="Propuesta PDF">
+                                    <i class="bi bi-file-pdf-fill"></i>
+                                </a>`;
+                        }
+                        return '-'
+                    }
+                },
                 {
                     "data": "fecha_creada"
                 },
@@ -335,7 +346,7 @@
                             buttons += `
                                 <button type="button" class="btn action-btn edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
                                     <i class="bi bi-pencil-square" style="color: white;"></i>
-                                </button>
+                                </a>
                                 <button type="button" class="btn action-btn delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                                     <i class="bi bi-trash3-fill" style="color: white;"></i>
                                 </button>`;
@@ -403,7 +414,7 @@
                         detalle: detalle
                     });
                 });
-                
+
                 if (!servicios.length > 0) {
                     Swal.fire({
                         title: "Requerido",

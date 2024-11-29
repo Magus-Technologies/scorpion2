@@ -26,6 +26,9 @@ class CotizacionesController extends Controller
     {
         $query = Cotizacion::query();
 
+        // Incluir la relación propuestasEconomicas
+        $query->with('propuestasEconomicas:id,id_cotizacion,propuesta_pdf');
+
         // Filtros según los parámetros del request
         if ($request->empresa) {
             $query->where('empresa_compania', $request->empresa);
@@ -66,6 +69,10 @@ class CotizacionesController extends Controller
             // Convertir a array y agregar fecha_creada
             $cotizacionArray = $cotizacion->toArray();
             $cotizacionArray['fecha_creada'] = $cotizacion->created_at->format('d/m/Y');
+
+            // Extraer los PDFs de las propuestas
+            $cotizacionArray['propuestas_pdf'] = $cotizacion->propuestasEconomicas->pluck('propuesta_pdf');
+
             return $cotizacionArray;
         });
 
