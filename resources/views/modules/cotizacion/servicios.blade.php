@@ -313,10 +313,10 @@
             $('#cotizacionForm').on('submit', function(e) {
                 e.preventDefault();
 
-                let id = $('#residuoId').val();
+                let id = $('#id_cotizacion').val();
                 let url = id ? `{{ env('APP_URL') }}/servicios/${id}` :
                     '{{ env('APP_URL') }}/servicios';
-                let method = id ? 'PUT' : 'POST';
+                let method = id ? 'POST' : 'POST';
 
                 $.ajax({
                     url: url,
@@ -342,8 +342,6 @@
                 });
             });
 
-
-
             $(document).on('click', '.edit-btn', function(e) {
                 let id = $(this).data('id');
                 let idservicio = $(this).data('idservicio');
@@ -351,12 +349,21 @@
                     url: `{{ env('APP_URL') }}/servicios/${id}/${idservicio}`,
                     type: 'GET',
                     success: function(cotizacion) {
+                        $('#id_cotizacion').val(id);
+                        $('#id_servicio_coti').val(idservicio);
                         let servicio = cotizacion.servicio;
+                        let responsable = '';
+                        $.each(servicio.servicio, function(i, v) {
+                            if (v.id_servicio_coti == idservicio) {
+                                $('#fecha_programada').val(v.fecha_programada);
+                                $('#fecha_finaliza').val(v.fecha_finaliza);
+                                $('#frecuencia').val(v.frecuencia);
+                                $('#dias_servicio').val(v.dias_servicio);
+                                responsable = v.responsable;
+                            }
+                        });
                         $('#cotizacionNumero').val(servicio.cotizacion_numero);
-                        $('#fecha_programada').val(servicio.servicio[0].fecha_programada);
-                        $('#fecha_finaliza').val(servicio.servicio[0].fecha_finaliza);
-                        $('#frecuencia').val(servicio.servicio[0].frecuencia);
-                        $('#dias_servicio').val(servicio.servicio[0].dias_servicio);
+
                         $('#servicio_realizar').val(cotizacion.servicios.nombre);
                         $('#empresa').val(servicio.empresa_compania);
                         $('#planta').val(servicio.planta_instalacion);
@@ -370,7 +377,7 @@
                         });
                         $('#responsable').html(opt);
 
-                        $('#responsable').val(servicio.servicio[0].responsable).trigger(
+                        $('#responsable').val(responsable).trigger(
                             'change');
                         $('#cotizacionModalLabel').text('Editar Programación');
                         $('#cotizacionModal').modal('show');

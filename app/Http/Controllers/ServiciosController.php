@@ -57,6 +57,14 @@ class ServiciosController extends Controller
         Servicio::create($request->all());
     }
 
+    public function update(Request $request)
+    {
+        $servicio = Servicio::where('id_cotizacion', $request->id_cotizacion)->where('id_servicio_coti', $request->id_servicio_coti)->first();
+        $servicio->update($request->all());
+
+        return response()->json($servicio);
+    }
+
     public function show($id, $idServicio)
     {
         $servicio = Cotizacion::with(['propuestasEconomicas', 'servicio'])->where('estado', 3)->where('id', $id)->first();
