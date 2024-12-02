@@ -543,72 +543,88 @@
         });
 
         $('.sendPropuesta').on('click', function() {
-            const correo = $('#correo').val();
-            const cotizacionId = $('#id_cotizacion').val();
-            const propuestaPdf = $('#propuesta_pdf').val(); // Asegúrate de tener un input con id 'propuesta_pdf'
-
-            // Verificar si se ha cargado un archivo PDF
-            if (!$('#propuesta_pdf')[0].files.length > 0) {
-                Swal.fire({
-                    icon: 'warning',
-                    title: 'PDF requerido',
-                    text: 'Por favor, carga la propuesta en formato PDF antes de continuar.',
-                });
-                return;
-            }
-
-            // Mostrar SweetAlert con spinner de carga
             Swal.fire({
-                title: 'Enviando...',
-                text: 'Por favor, espera mientras enviamos la propuesta.',
-                allowOutsideClick: false, // Evita que se cierre si se hace clic afuera
-                didOpen: () => {
-                    Swal.showLoading(); // Muestra el spinner de carga
-                }
-            });
+                title: "Está seguro?",
+                text: "Desea enviar la propuesta",
+                icon: "info",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "Si, enviar",
+                cancelButtonColor: 'Cancelar',
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const correo = $('#correo').val();
+                    const cotizacionId = $('#id_cotizacion').val();
+                    const propuestaPdf = $('#propuesta_pdf').val();
+                    let flag = false;
+                    // Verificar si se ha cargado un archivo PDF
+                    flag = !$('#propuesta_pdf')[0].files.length > 0 ? true : false;
+                    flag = $('#pdf_propuesta').css('display') === 'none' ? true : false;
 
-            let formData = new FormData();
-            formData.append('_token', token);
-            formData.append('correo', correo);
-            formData.append('cotizacion_id', cotizacionId);
-            formData.append('tipo_doc', $('#tipo_doc').val());
-            formData.append('condicion_pago', $('#condicion_pago').val());
-            formData.append('fecha_emision', $('#fecha_emision').val());
-            formData.append('moneda', $('#moneda').val());
-            formData.append('tipo_cambio', $('#tipo_cambio').val());
-            formData.append('igv', $('#igv').val());
-            formData.append('igvC', $('#igvC').val());
-            formData.append('costo_unitario', $('#costo_unitario').val());
-            formData.append('costo_total', $('#costo_total').val());
+                    if (flag) {
+                        Swal.fire({
+                            icon: 'warning',
+                            title: 'PDF requerido',
+                            text: 'Por favor, carga la propuesta en formato PDF antes de continuar.',
+                        });
+                    }
 
-            // Agregar el archivo PDF
-            let pdfPropuesta = $('#propuesta_pdf')[0].files[0];
-            if (pdfPropuesta) {
-                formData.append('propuesta_pdf', pdfPropuesta);
-            }
-
-            $.ajax({
-                url: '{{ route('sendPropuesta') }}',
-                method: 'POST',
-                processData: false,
-                contentType: false,
-                data: formData,
-                success: function(response) {
-                    // Al finalizar el envío, cerrar el spinner y mostrar un mensaje de éxito
+                    // Mostrar SweetAlert con spinner de carga
                     Swal.fire({
-                        icon: 'success',
-                        title: '¡Enviado!',
-                        text: response.message,
+                        title: 'Enviando...',
+                        text: 'Por favor, espera mientras enviamos la propuesta.',
+                        allowOutsideClick: false, // Evita que se cierre si se hace clic afuera
+                        didOpen: () => {
+                            Swal.showLoading(); // Muestra el spinner de carga
+                        }
                     });
-                    $('#cotizacionModal').modal('hide');
-                    tabla.ajax.reload();
-                },
-                error: function(xhr) {
-                    // En caso de error, cerrar el spinner y mostrar un mensaje de error
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error',
-                        text: 'Error al enviar el correo: ' + xhr.responseJSON.message,
+
+                    let formData = new FormData();
+                    formData.append('_token', token);
+                    formData.append('correo', correo);
+                    formData.append('cotizacion_id', cotizacionId);
+                    formData.append('tipo_doc', $('#tipo_doc').val());
+                    formData.append('condicion_pago', $('#condicion_pago').val());
+                    formData.append('fecha_emision', $('#fecha_emision').val());
+                    formData.append('moneda', $('#moneda').val());
+                    formData.append('tipo_cambio', $('#tipo_cambio').val());
+                    formData.append('igv', $('#igv').val());
+                    formData.append('igvC', $('#igvC').val());
+                    formData.append('costo_unitario', $('#costo_unitario').val());
+                    formData.append('costo_total', $('#costo_total').val());
+
+                    // Agregar el archivo PDF
+                    let pdfPropuesta = $('#propuesta_pdf')[0].files[0];
+                    if (pdfPropuesta) {
+                        formData.append('propuesta_pdf', pdfPropuesta);
+                    }
+
+                    $.ajax({
+                        url: '{{ route('sendPropuesta') }}',
+                        method: 'POST',
+                        processData: false,
+                        contentType: false,
+                        data: formData,
+                        success: function(response) {
+                            // Al finalizar el envío, cerrar el spinner y mostrar un mensaje de éxito
+                            Swal.fire({
+                                icon: 'success',
+                                title: '¡Enviado!',
+                                text: response.message,
+                            });
+                            $('#cotizacionModal').modal('hide');
+                            tabla.ajax.reload();
+                        },
+                        error: function(xhr) {
+                            // En caso de error, cerrar el spinner y mostrar un mensaje de error
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error',
+                                text: 'Error al enviar el correo: ' + xhr.responseJSON
+                                    .message,
+                            });
+                        }
                     });
                 }
             });

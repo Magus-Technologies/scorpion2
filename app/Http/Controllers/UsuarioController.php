@@ -20,9 +20,21 @@ class UsuarioController extends Controller
         return view('modules.accesos.usuarios', compact('roles', 'sedes', 'modulosUser'));
     }
 
-    public function getAll()
+    public function getAll(Request $request)
     {
-        return response()->json(Usuario::with(['rol', 'planta'])->get());
+        $query = Usuario::with(['rol', 'planta']);
+
+        // Filtro por planta
+        if ($request->has('planta') && $request->planta) {
+            $query->where('planta', $request->planta);
+        }
+
+        // Filtro por rol
+        if ($request->has('id_rol') && $request->id_rol) {
+            $query->where('id_rol', $request->id_rol);
+        }
+
+        return response()->json($query->get());
     }
 
     public function store(Request $request)
@@ -36,6 +48,7 @@ class UsuarioController extends Controller
         $usuario->correo = $request->correo;
         $usuario->celular = $request->celular;
         $usuario->planta = $request->planta;
+        $usuario->id_empleado = $request->id_empleado;
         // Guardar el registro en la base de datos
         $usuario->save();
 
@@ -79,9 +92,10 @@ class UsuarioController extends Controller
         $usuario->correo = $request->correo;
         $usuario->celular = $request->celular;
         $usuario->planta = $request->planta;
+        $usuario->id_empleado = $request->id_empleado;
 
         $usuario->save();
-        
+
         if ($request->has('modulos')) {
             $modulos = json_decode($request->input('modulosData'), true); // Decodificar el JSON
 

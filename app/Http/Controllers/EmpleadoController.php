@@ -15,11 +15,13 @@ use App\Models\Jornada;
 use App\Models\MotivosCese;
 use App\Models\Parentesco;
 use App\Models\Pension;
+use App\Models\Planta;
 use App\Models\Sede;
 use App\Models\ServiciosBasico;
 use App\Models\TallaRopa;
 use App\Models\TallaZapato;
 use App\Models\TipoSangre;
+use App\Models\Usuario;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -130,7 +132,17 @@ class EmpleadoController extends Controller
     public function buscarEmpleado(Request $request)
     {
         $query = $request->input('query');
-        $productos = Empleado::where('nombre_completo', 'LIKE', '%' . $query . '%')->get();
-        return response()->json($productos);
+        $empleados = Empleado::where('nombre_completo', 'LIKE', '%' . $query . '%')->get();
+        foreach ($empleados as $empleado) {
+            $planta = Planta::where('denominacion_planta', $empleado->sede)->first();
+            $usuario = Usuario::where('nombre', $empleado->nombre_completo)->first();
+            $empleado->existeusuario = false;
+            if ($usuario) {
+                $empleado->existeusuario = true;
+            }
+            $empleado->idPlanta = $planta->id;
+        }
+
+        return response()->json($empleados);
     }
 }

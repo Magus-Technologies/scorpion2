@@ -14,7 +14,7 @@
         <div class="page-inner">
             <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
                 <div>
-                    <h3 class="fw-bold mb-3">USURIOS</h3>
+                    <h3 class="fw-bold mb-3">USUARIOS</h3>
                 </div>
             </div>
             <div class="row">
@@ -26,6 +26,33 @@
                                 <div class="card-tools">
                                     <button id="agregar" class="btn btn-primary"><i class="bi bi-plus-circle-fill"></i>
                                         Agregar</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-tools">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="empresa">Planta/Instalación</label>
+                                        <select class="form-control" name="sede" id="sede">
+                                            <option value="">Todos</option>
+                                            @foreach ($sedes as $sede)
+                                                <option value="{{ $sede->id }}">{{ $sede->denominacion_planta }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="estado">Perfil</label>
+                                        <select class="form-control" name="rol" id="rol">
+                                            <option value="">Todos</option>
+                                            @foreach ($roles as $rol)
+                                                <option value="{{ $rol->id }}">{{ $rol->nombre }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -57,7 +84,7 @@
     </div>
 
     <div class="modal fade" id="inventarioModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-    aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog modal-xl">
             <div class="modal-content">
                 <div class="modal-header">
@@ -68,6 +95,7 @@
                     <form id="inventarioForm">
                         <input type="text" id="id_almacen" name="id_almacen" hidden>
                         <div class="row">
+                            <input type="hidden" id="id_empleado" name="id_empleado">
                             <div class="form-group col-md-3">
                                 <label for="nombre">Nombre</label>
                                 <input type="text" class="form-control" id="nombre" name="nombre" required>
@@ -75,11 +103,11 @@
                             </div>
                             <div class="form-group col-md-3">
                                 <label for="email">Email</label>
-                                <input type="email" class="form-control" id="correo" name="correo" required>
+                                <input type="email" class="form-control" id="correo" name="correo" required readonly>
                             </div>
                             <div class="form-group col-md-3">
                                 <label for="telefono_1">Teléfono</label>
-                                <input type="text" class="form-control" id="celular" name="celular" required>
+                                <input type="text" class="form-control" id="celular" name="celular" required readonly>
                             </div>
                             <div class="form-group col-md-3">
                                 <label for="usuario">Usuario</label>
@@ -99,11 +127,12 @@
                             </div>
                             <div class="form-group col-md-3">
                                 <label for="sede">Sede</label>
-                                <select class="form-control" id="planta" name="planta" readonly>
+                                <select class="form-control" id="planta" name="planta_disabled" disabled>
                                     @foreach ($sedes as $sede)
                                         <option value="{{ $sede->id }}">{{ $sede->denominacion_planta }}</option>
                                     @endforeach
                                 </select>
+                                <input type="hidden" name="planta" value="{{ $sedes->first()->id }}">
                             </div>
                         </div>
                         <hr>
@@ -147,6 +176,10 @@
             responsive: false,
             "ajax": {
                 "url": '{{ route('usuarios.getAll') }}',
+                "data": function(d) {
+                    d.planta = $('#sede').val();
+                    d.id_rol = $('#rol').val();
+                },
                 "dataSrc": ""
             },
             "columns": [{
@@ -173,11 +206,11 @@
                 {
                     "data": null,
                     "render": function(data, type, row) {
-                        return `<button type="button" class="btn btn-icon btn-round btn-success editIngresoBtn" data-id="${row.id}"
+                        return `<button type="button" class="btn action-btn editIngresoBtn" data-id="${row.id}"
                                  data-bs-toggle="tooltip" title="Editar">
                                     <i class="bi bi-pencil-square"></i>
                                 </button>
-                                <button type="button" class="btn btn-icon btn-round btn-danger deleteIngresoBtn"
+                                <button type="button" class="btn action-btn deleteIngresoBtn"
                                 data-id="${row.id}"  data-bs-toggle="tooltip" title="Eliminar">
                                     <i class="bi bi-trash-fill"></i></button>
                                 </button>
@@ -185,6 +218,10 @@
                     },
                 },
             ],
+        });
+
+        $('#sede, #rol').change(function() {
+            tabla.ajax.reload(); // Recargar la tabla cuando cambian los selectores
         });
 
         $(document).ready(function() {
@@ -196,16 +233,29 @@
             // Save Punto Acopio
             $('#inventarioForm').on('submit', function(e) {
                 e.preventDefault();
-                var modulosData = [];
+                let modulosData = [];
 
                 $('.module-checkbox').each(function() {
-                    var moduloId = $(this).val();
-                    var estado = $(this).is(':checked') ? 1 : 0;
+                    let moduloId = $(this).val();
+                    let estado = $(this).is(':checked') ? 1 : 0;
                     modulosData.push({
                         id: moduloId,
                         estado: estado
                     });
                 });
+
+                let tieneAlMenosUnoActivo = modulosData.some(function(modulo) {
+                    return modulo.estado === 1;
+                });
+
+                if (!tieneAlMenosUnoActivo) {
+                    Swal.fire({
+                        title: "Info",
+                        text: "Necesita asignar al menos un módulo.",
+                        icon: "info"
+                    });
+                    return; // Detén el flujo si no se cumple la condición
+                }
 
                 // Crear el FormData del formulario
                 let formData = new FormData(this);
@@ -325,11 +375,8 @@
 
                         response.forEach(function(producto) {
                             $('#cod_sap_results').append(
-                                '<li class="list-group-item list-group-item-action" data-nombre="' +
-                                producto.nombre_completo + '" data-sede="' +
-                                producto.sede + '" data-correo="' +
-                                producto.correo + '" data-celular="' + producto
-                                .celular + '">' + producto.nombre_completo + '</li>'
+                                `<li class="list-group-item list-group-item-action" data-nombre="${producto.nombre_completo}" data-sede="${producto.idPlanta}" data-correo="${producto.correo}" data-celular="${producto
+                                .celular}" data-idempleado="${producto.id}" data-existeusuario="${producto.existeusuario}">${producto.nombre_completo}</li>`
                             );
                         });
 
@@ -343,14 +390,26 @@
 
         // Selección de un producto
         $(document).on('click', '#cod_sap_results li', function() {
+            var existeusuario = $(this).data('existeusuario');
+            if (existeusuario) {
+                Swal.fire({
+                    title: "Info",
+                    text: "El Empleado ya tiene usuario registrado",
+                    icon: "info"
+                });
+                return;
+            }
+
             var sede = $(this).data('sede');
             var correo = $(this).data('correo');
             var celular = $(this).data('celular');
             var nombre = $(this).data('nombre');
+            var idEmpleado = $(this).data('idempleado');
 
             $('#correo').val(correo);
             $('#celular').val(celular);
             $('#nombre').val(nombre);
+            $('#id_empleado').val(idEmpleado);
             $('#planta').val(sede).trigger('change');
 
             $('#cod_sap_results').empty().hide();
