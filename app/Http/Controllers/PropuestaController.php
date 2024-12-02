@@ -158,6 +158,27 @@ class PropuestaController extends Controller
         $cotizacion = Cotizacion::with('propuestasEconomicas', 'servicios')->findOrFail($request->cotizacion_id);
         $propuesta = $cotizacion->propuestasEconomicas->first();
 
+        if (!$propuesta) {
+            $propuesta = PropuestaEconomica::create([
+                'id_cotizacion' => $request->cotizacion_id,
+                'tipo_doc' => $request->tipo_doc,
+                'condicion_pago' => $request->condicion_pago,
+                'moneda' => $request->moneda,
+                'tipo_cambio' => $request->tipo_cambio,
+                'igv' => $request->igv,
+                'costo_unitario' => $request->costo_unitario,
+                'costo_total' => $request->costo_total,
+            ]);
+
+            if ($request->hasFile('propuesta_pdf')) {
+                // Guardar la imagen en la carpeta 'puntos_acopio' dentro del disco 'custom_public'
+                $imagePath = $request->file('propuesta_pdf')->store('propuesta', 'custom_public');
+
+                // Actualizar el registro con la ruta de la imagen
+                $propuesta->update(['propuesta_pdf' => $imagePath]);
+            }
+        }
+
         $data = [
             'cotizacion_numero' => $cotizacion->cotizacion_numero,
             'empresa_compania' => $cotizacion->empresa_compania,

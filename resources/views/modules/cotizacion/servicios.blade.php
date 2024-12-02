@@ -421,5 +421,32 @@
             });
 
         });
+
+        // Obtener referencias a los campos de fecha
+        const fechaProgramada = document.getElementById('fecha_programada');
+        const fechaFinaliza = document.getElementById('fecha_finaliza');
+
+        // Función para actualizar el mínimo y validar la fecha de fin
+        function actualizarMinFechaFinaliza() {
+            if (fechaProgramada.value) {
+                // Establecer el mínimo permitido en fecha final
+                fechaFinaliza.min = fechaProgramada.value;
+
+                // Validar si la fecha de fin cumple con el mínimo
+                if (fechaFinaliza.value && fechaFinaliza.value < fechaProgramada.value) {
+                    alert('La fecha de fin no puede ser menor a la fecha programada.');
+                    fechaFinaliza.value = ''; // Vaciar el campo de fecha final
+                }
+            }
+        }
+
+        // Escuchar cambios en la fecha programada
+        fechaProgramada.addEventListener('change', actualizarMinFechaFinaliza);
+
+        // Escuchar cambios en la fecha final
+        fechaFinaliza.addEventListener('change', actualizarMinFechaFinaliza);
+
+        // Validar cuando la página se carga si la fecha programada ya está configurada
+        window.addEventListener('load', actualizarMinFechaFinaliza);
     </script>
 @endsection

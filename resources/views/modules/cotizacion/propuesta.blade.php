@@ -176,7 +176,7 @@
                                                 class="form-control" accept="application/pdf">
                                         </div>
                                     </div>
-                                    <div class="row" id="pdf_propuesta" style="display: none;">
+                                    <div class="row" id="pdf_propuesta_div" style="display: none;">
                                         <div class="form-group col-md-4">
                                             <a href="" class="btn btn-primary" id="btn_propuesta"
                                                 Target="_blank">Ver Propuesta
@@ -488,7 +488,7 @@
                         });
 
                         if (propuesta.propuesta_pdf) {
-                            $('#pdf_propuesta').show();
+                            $('#pdf_propuesta_div').show();
                             $('#btn_propuesta').attr('href', '{{ env('APP_URL') }}/storage/' +
                                 propuesta
                                 .propuesta_pdf);
@@ -548,7 +548,7 @@
             const propuestaPdf = $('#propuesta_pdf').val(); // Asegúrate de tener un input con id 'propuesta_pdf'
 
             // Verificar si se ha cargado un archivo PDF
-            if ($('#pdf_propuesta').css('display') === 'none') {
+            if (!$('#propuesta_pdf')[0].files.length > 0) {
                 Swal.fire({
                     icon: 'warning',
                     title: 'PDF requerido',
@@ -556,8 +556,6 @@
                 });
                 return;
             }
-
-
 
             // Mostrar SweetAlert con spinner de carga
             Swal.fire({
@@ -569,14 +567,32 @@
                 }
             });
 
+            let formData = new FormData();
+            formData.append('_token', token);
+            formData.append('correo', correo);
+            formData.append('cotizacion_id', cotizacionId);
+            formData.append('tipo_doc', $('#tipo_doc').val());
+            formData.append('condicion_pago', $('#condicion_pago').val());
+            formData.append('fecha_emision', $('#fecha_emision').val());
+            formData.append('moneda', $('#moneda').val());
+            formData.append('tipo_cambio', $('#tipo_cambio').val());
+            formData.append('igv', $('#igv').val());
+            formData.append('igvC', $('#igvC').val());
+            formData.append('costo_unitario', $('#costo_unitario').val());
+            formData.append('costo_total', $('#costo_total').val());
+
+            // Agregar el archivo PDF
+            let pdfPropuesta = $('#propuesta_pdf')[0].files[0];
+            if (pdfPropuesta) {
+                formData.append('propuesta_pdf', pdfPropuesta);
+            }
+
             $.ajax({
                 url: '{{ route('sendPropuesta') }}',
                 method: 'POST',
-                data: {
-                    _token: '{{ csrf_token() }}', // Incluir el token CSRF
-                    correo: correo,
-                    cotizacion_id: cotizacionId,
-                },
+                processData: false,
+                contentType: false,
+                data: formData,
                 success: function(response) {
                     // Al finalizar el envío, cerrar el spinner y mostrar un mensaje de éxito
                     Swal.fire({
