@@ -48,7 +48,6 @@ class UsuarioController extends Controller
         $usuario->correo = $request->correo;
         $usuario->celular = $request->celular;
         $usuario->planta = $request->planta;
-        $usuario->id_empleado = $request->id_empleado;
         // Guardar el registro en la base de datos
         $usuario->save();
 
@@ -92,7 +91,6 @@ class UsuarioController extends Controller
         $usuario->correo = $request->correo;
         $usuario->celular = $request->celular;
         $usuario->planta = $request->planta;
-        $usuario->id_empleado = $request->id_empleado;
 
         $usuario->save();
 
