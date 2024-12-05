@@ -119,8 +119,8 @@ class AsistenciaController extends Controller
             $resultado[$abreviatura] = $conteos->has($abreviatura) ? $conteos->get($abreviatura)->total : 0;
         }
         $fecha = explode('/', $request->fechaFin);
-        // $tareo = Tareo::where('id_empleado', $request->idEmpleado)->where('mes', $fecha[1])->where('year', $fecha[2])->get()[0] ?? [];
-        // return response()->json(["asistencia" => $resultado, "tareo" => $tareo]);
+        $tareo = Tareo::where('id_empleado', $request->idEmpleado)->where('mes', $fecha[1])->where('year', $fecha[2])->get()[0] ?? [];
+        return response()->json(["asistencia" => $resultado, "tareo" => $tareo]);
     }
 
     public function asignarMasivamente(Request $request)
@@ -158,4 +158,5 @@ class AsistenciaController extends Controller
         $asistencia = Asistencia::where('empleado_id', $empleadoId)->whereDate('fecha', Carbon::now())->get();
         return response()->json(count($asistencia));
     }
+
 }

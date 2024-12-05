@@ -34,6 +34,7 @@ use App\Http\Controllers\ResiduoController;
 use App\Http\Controllers\RiesgoController;
 use App\Http\Controllers\ServiciosController;
 use App\Http\Controllers\ServiciosEmpresaController;
+use App\Http\Controllers\TareoController;
 use App\Http\Controllers\UbicacionGreograficaController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\VehiculoController;
@@ -217,4 +218,10 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('/unauthorized', function () {
         return view('errors.unauthorized');
     })->name('unauthorized');
+
+    Route::get('/tareo/get', [TareoController::class, 'getAll'])->name('tareo.getAll');
+    Route::get('/asistencia/getOne', [AsistenciaController::class, 'getOneAsistencia'])->name('asistencia.getOneAsistencia');
+    Route::post('/tareo/save', [TareoController::class, 'save'])->name('tareo.save');
+    Route::get('/tareo/generate/excel', [TareoController::class, 'expotarTareo'])->name('tareo.expotarTareo');
+
 });

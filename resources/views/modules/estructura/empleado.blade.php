@@ -30,9 +30,7 @@
                                 <table class="table" id="table">
                                     <thead>
                                         <tr>
-                                            <th class="emcabezado">{{ strtoupper('DNI') }}</th>
-                                            <th class="emcabezado">{{ strtoupper('Nombre') }}
-                                                Completo</th>
+                                            <th class="emcabezado">COLABORADOR</th>
                                             <th class="emcabezado">{{ strtoupper('Empresa') }}</th>
                                             <th class="emcabezado">{{ strtoupper('Sede') }}/Planta
                                             </th>
