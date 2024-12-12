@@ -4,6 +4,7 @@ use App\Http\Controllers\ApiDocumentosController;
 use App\Http\Controllers\AreaController;
 use App\Http\Controllers\AreaEmpresaController;
 use App\Http\Controllers\AsistenciaController;
+use App\Http\Controllers\AsistenciaDetalleController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AuxiliaresController;
 use App\Http\Controllers\AuxiliaresEstructuraController;
@@ -223,5 +224,7 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('/asistencia/getOne', [AsistenciaController::class, 'getOneAsistencia'])->name('asistencia.getOneAsistencia');
     Route::post('/tareo/save', [TareoController::class, 'save'])->name('tareo.save');
     Route::get('/tareo/generate/excel', [TareoController::class, 'expotarTareo'])->name('tareo.expotarTareo');
+    
+    Route::get('/asistencia/detalle/{id}', [AsistenciaDetalleController::class, 'index']);
 
 });

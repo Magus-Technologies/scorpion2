@@ -317,8 +317,7 @@
             "language": {
                 "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
             },
-            "columns": [
-                {
+            "columns": [{
                     "data": "nombre_completo"
                 },
                 {
@@ -340,8 +339,7 @@
                         <a type="button" class="btn btn-sm action-btn" onclick="takeAttendance(${row.id})"  data-toggle="tooltip" data-placement="top" title="Asignar asistencia">
                                 <i class="bi bi-calendar-check-fill"></i>
                             </a>
-                            <a type="button" class="btn btn-sm action-btn detalleAsistencia" data-idempleado="${row.id}" 
-                            data-inicio="${row.del}" data-fin="${row.al}"
+                            <a href="{{ env('APP_URL') }}/asistencia/detalle/${row.id}" class="btn btn-sm action-btn" 
                             data-toggle="tooltip" data-placement="top" title="Ver Detalles Asistencia">
                                 <i class="bi bi-calendar-week-fill"></i>
                             </a>
