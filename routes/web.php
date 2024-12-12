@@ -5,6 +5,7 @@ use App\Http\Controllers\AreaController;
 use App\Http\Controllers\AreaEmpresaController;
 use App\Http\Controllers\AsistenciaController;
 use App\Http\Controllers\AsistenciaDetalleController;
+use App\Http\Controllers\AusentismoController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AuxiliaresController;
 use App\Http\Controllers\AuxiliaresEstructuraController;
@@ -224,7 +225,15 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('/asistencia/getOne', [AsistenciaController::class, 'getOneAsistencia'])->name('asistencia.getOneAsistencia');
     Route::post('/tareo/save', [TareoController::class, 'save'])->name('tareo.save');
     Route::get('/tareo/generate/excel', [TareoController::class, 'expotarTareo'])->name('tareo.expotarTareo');
-    
-    Route::get('/asistencia/detalle/{id}', [AsistenciaDetalleController::class, 'index']);
 
+    Route::get('/asistencia/detalle/{id}', [AsistenciaDetalleController::class, 'index']);
+    Route::get('/detalle/asistencia', [AsistenciaDetalleController::class, 'getOneAsistencia'])->name('asistenciaDetalle.getOneAsistencia');
+
+
+    Route::get('/ausentismo', [AusentismoController::class, 'index'])->name('ausentismo.index');
+    Route::post('/ausentismos', [AusentismoController::class, 'store']);
+    Route::put('/ausentismos/{id}', [AusentismoController::class, 'update']);
+    Route::get('/ausentismos/getAll', [AusentismoController::class, 'getAll'])->name('ausentismo.getAll');
+    Route::get('/ausentismo/{id}', [AusentismoController::class, 'get'])->name('ausentismo.get');
+    Route::delete('/ausentismo/{id}', [AusentismoController::class, 'delete'])->name('ausentismo.delete');
 });

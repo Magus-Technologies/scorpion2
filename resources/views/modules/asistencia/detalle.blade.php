@@ -35,13 +35,107 @@
                             </div>
                         </div>
                         <div class="card-body">
-                            <div style="width: 100%; background-color: red; height: 58vh;">
-                                <div style="display: flex;">
-                                    <div style="">
+                            <div style="width: 100%; height: auto; padding: 20px;">
+                                <div class="row">
+                                    <!-- Sidebar -->
+                                    <div class="col-md-3 p-3">
+                                        <div class="card text-center border-0 shadow-sm">
+                                            @if ($empleado->image)
+                                                <img src="{{ env('APP_URL') }}/storage/{{ $empleado->image }}"
+                                                    alt="Avatar" class="rounded-circle mx-auto mt-3"
+                                                    style="width: 100px; height: 100px; object-fit: cover;">
+                                            @else
+                                                <img src="https://i.pinimg.com/736x/c0/27/be/c027bec07c2dc08b9df60921dfd539bd.jpg"
+                                                    alt="Avatar" class="rounded-circle mx-auto mt-3"
+                                                    style="width: 100px; height: 100px; object-fit: cover;">
+                                            @endif
+                                            <div class="card-body">
+                                                <h5 class="card-title">{{ $empleado->nombre_completo }}</h5>
+                                                <p class="card-text">SCORPION EIRL</p>
+                                                <p class="card-text">{{ $empleado->sede }}</p>
+                                                <p class="card-text">{{ $empleado->jornada }}</p>
+                                            </div>
+                                        </div>
 
+                                        <!-- Attendance Stats -->
+                                        <div class="mt-4 p-3 bg-light rounded shadow-sm">
+                                            <h6>Asistencias</h6>
+                                            <div class="d-flex justify-content-between py-2 border-bottom">
+                                                <span>Días laborados:</span>
+                                                <span>0</span>
+                                            </div>
+                                            <div class="d-flex justify-content-between py-2 border-bottom">
+                                                <span>Días de tardanza:</span>
+                                                <span>0</span>
+                                            </div>
+                                            <div class="d-flex justify-content-between py-2 border-bottom">
+                                                <span>En feriados:</span>
+                                                <span>0</span>
+                                            </div>
+                                            <div class="d-flex justify-content-between py-2 border-bottom">
+                                                <span>HE al 25%:</span>
+                                                <span>0</span>
+                                            </div>
+                                            <div class="d-flex justify-content-between py-2 border-bottom">
+                                                <span>HE al 35%:</span>
+                                                <span>0</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Absences -->
+                                        <div class="mt-4 p-3 bg-light rounded shadow-sm">
+                                            <h6>Ausencias</h6>
+                                            <div class="d-flex justify-content-between py-2 border-bottom">
+                                                <span>Faltas:</span>
+                                                <span>0</span>
+                                            </div>
+                                            <div class="d-flex justify-content-between py-2 border-bottom">
+                                                <span>Días libres:</span>
+                                                <span>0</span>
+                                            </div>
+                                            <div class="d-flex justify-content-between py-2 border-bottom">
+                                                <span>Vacaciones:</span>
+                                                <span>0</span>
+                                            </div>
+                                            <div class="d-flex justify-content-between py-2 border-bottom">
+                                                <span>Des. Méd:</span>
+                                                <span>0</span>
+                                            </div>
+                                            <div class="d-flex justify-content-between py-2 border-bottom">
+                                                <span>Licencias:</span>
+                                                <span>0</span>
+                                            </div>
+                                            <div class="d-flex justify-content-between py-2 border-bottom">
+                                                <span>Otros:</span>
+                                                <span>0</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Main Content -->
+                                    <div class="col-md-9">
+                                        <div class="table-responsive shadow-sm">
+                                            <table class="table table-striped" id="table">
+                                                <thead class="table-dark">
+                                                    <tr>
+                                                        <th>FECHA</th>
+                                                        <th>INCIDENCIA</th>
+                                                        <th>INGRESO</th>
+                                                        <th>SALIDA</th>
+                                                        <th>HHT</th>
+                                                        <th>HE 25%</th>
+                                                        <th>HE 35%</th>
+                                                        <th>TOTAL DÍA</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                </tbody>
+                                            </table>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
+
                         </div>
                     </div>
                 </div>
@@ -61,6 +155,88 @@
     <script>
         let token = "{{ csrf_token() }}";
 
+        var tabla = $('#table').DataTable({
+            responsive: false,
+            "ajax": {
+                "url": '{{ route('asistenciaDetalle.getOneAsistencia') }}',
+                "data": function(d) {
+                    d.id = "{{ $id }}";
+                    d.fecha_range = $('#daterange').val();
+                },
+                "dataSrc": ""
+            },
+            "order": [
+                [0, "desc"]
+            ],
+            "language": {
+                "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
+            },
+            "columns": [{
+                    "data": "fecha"
+                },
+                {
+                    "data": "incidencia",
+                },
+                {
+                    "data": null,
+                    "render": function(data, type, row) {
+                        if (row.ingreso) {
+                            return row.ingreso
+                        }
+                        return '-';
+                    },
+                },
+                {
+                    "data": null,
+                    "render": function(data, type, row) {
+                        if (row.salida) {
+                            return row.salida
+                        }
+                        return '-';
+                    },
+                },
+                {
+                    "data": null,
+                    "render": function(data, type, row) {
+                        if (row.he_25) {
+                            return row.he_25
+                        }
+                        return '0';
+                    },
+                },
+                {
+                    "data": null,
+                    "render": function(data, type, row) {
+                        if (row.he_25) {
+                            return row.he_25
+                        }
+                        return '0';
+                    },
+                },
+                {
+                    "data": null,
+                    "render": function(data, type, row) {
+                        if (row.he_35) {
+                            return row.he_35
+                        }
+                        return '0';
+                    },
+                },
+                {
+                    "data": null,
+                    "render": function(data, type, row) {
+                        if (row.total_dia) {
+                            return row.total_dia
+                        }
+                        return '0';
+                    },
+                },
+            ],
+
+        });
+        $('#daterange').change(function() {
+            tabla.ajax.reload(); // Recargar la tabla cuando cambia el rango de fechas
+        });
         flatpickr("#daterange", {
             mode: "range",
             dateFormat: "d/m/Y",
