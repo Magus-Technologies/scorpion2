@@ -311,7 +311,7 @@
                 e.preventDefault();
 
                 let id = $('#residuoId').val();
-                let url = id ? `/ausentismos/${id}` : '/ausentismos';
+                let url = id ? `{{ env('APP_URL') }}/ausentismos/${id}` : '{{ env('APP_URL') }}/ausentismos';
                 let method = id ? 'PUT' : 'POST';
 
                 $.ajax({
