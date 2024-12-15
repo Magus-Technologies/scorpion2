@@ -7,9 +7,9 @@ use App\Models\Cargo;
 use App\Models\Empleado;
 use App\Models\EmpresaGlobal;
 use App\Models\Planta;
-use App\Models\Sede;
 use App\Models\TipoAusentismo;
 use Illuminate\Http\Request;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class AusentismoController extends Controller
 {
@@ -75,5 +75,22 @@ class AusentismoController extends Controller
     {
         $residuo = Ausentismo::findOrFail($id);
         $residuo->delete();
+    }
+
+    public function getDatosEmpleado(Request $request)
+    {
+        $empleado = Empleado::where('nombre_completo', $request->nombre)->first();
+        return response()->json($empleado);
+    }
+
+    public function generarPDF($id)
+    {
+        $logoPath = public_path('images/scorpion.png');
+        $logoPath = base64_encode(file_get_contents($logoPath));
+        // Datos opcionales que puedes pasar a la vista
+        $data['datos'] = Ausentismo::find($id);
+        $data['logo'] = 'data:image/png;base64,' . $logoPath;
+        $pdf = Pdf::loadView('template.hojamovimiento', $data);
+        return $pdf->stream('movimiento_personal.pdf');
     }
 }

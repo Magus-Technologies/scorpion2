@@ -90,6 +90,7 @@
                                 <div class="form-group col-md-6">
                                     <label for="contacto" class="form-label">Colaborador</label>
                                     <select class="form-control" name="colaborador" id="colaborador">
+                                        <option value="">--Elegir--</option>
                                         @foreach ($empleados as $empleado)
                                             <option value="{{ $empleado->nombre_completo }}">
                                                 {{ $empleado->nombre_completo }}
@@ -99,7 +100,7 @@
                                 </div>
                                 <div class="form-group col-md-6">
                                     <label for="correo" class="form-label">Cargo:</label>
-                                    <select class="form-control" name="cargo" id="cargo">
+                                    <select class="form-control" name="cargo" id="cargo" disabled>
                                         @foreach ($cargos as $cargos)
                                             <option value="{{ $cargos->nombre }}">
                                                 {{ $cargos->nombre }}
@@ -109,7 +110,7 @@
                                 </div>
                                 <div class="form-group col-md-6">
                                     <label for="correo" class="form-label">Sede / Planta:</label>
-                                    <select class="form-control" name="sede" id="sede">
+                                    <select class="form-control" name="sede" id="sede" disabled>
                                         @foreach ($sedes as $sede)
                                             <option value="{{ $sede->denominacion_planta }}">
                                                 {{ $sede->denominacion_planta }}
@@ -128,20 +129,20 @@
                                     </select>
                                 </div>
                                 <div class="form-group col-md-6">
-                                    <label for="correo" class="form-label">Fecha de inicio:</label>
+                                    <label for="fecha_inicio" class="form-label">Fecha de inicio:</label>
                                     <input type="date" class="form-control" id="fecha_inicio">
                                 </div>
                                 <div class="form-group col-md-6">
-                                    <label for="correo" class="form-label">Número de días:</label>
+                                    <label for="numero_dias" class="form-label">Número de días:</label>
                                     <input type="text" class="form-control" id="numero_dias">
                                 </div>
                                 <div class="form-group col-md-6">
-                                    <label for="correo" class="form-label">Fecha de término:</label>
-                                    <input type="date" class="form-control" id="fecha_termino">
+                                    <label for="fecha_termino" class="form-label">Fecha de término:</label>
+                                    <input type="date" class="form-control" id="fecha_termino" readonly>
                                 </div>
                                 <div class="form-group col-md-6">
                                     <label for="correo" class="form-label">Detalle del ausentismo:</label>
-                                    <textarea type="text" class="form-control" id="fecha_termino"></textarea>
+                                    <textarea type="text" class="form-control" id="detalle"></textarea>
                                 </div>
                             </div>
                         </div>
@@ -149,6 +150,65 @@
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
                         <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="HojaModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="HojaModalLabel">Hoja de Movimiento de personal</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="cotizacionForm">
+                    <div class="modal-body">
+                        <input type="text" id="residuoId" hidden>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="form-group col-md-12">
+                                    <label for="contacto" class="form-label">Nombres y apellidos:</label>
+                                    <input type="text" class="form-control colaborador" readonly>
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <label for="correo" class="form-label">Cargo:</label>
+                                    <input type="text" class="form-control cargo" readonly>
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <label for="correo" class="form-label">Sede / Planta:</label>
+                                    <input type="text" class="form-control sede" readonly>
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <label for="correo" class="form-label">Tipo de ausentismo:</label>
+                                    <input type="text" class="form-control tipo" readonly>
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <label for="correo" class="form-label">Detalle del ausentismo:</label>
+                                    <textarea type="text" class="form-control detalle" readonly></textarea>
+                                </div>
+                                <div class="form-group col-md-4">
+                                    <label for="fecha_inicio" class="form-label">Fecha de inicio:</label>
+                                    <input type="date" class="form-control fecha_inicio" id="" readonly>
+                                </div>
+                                <div class="form-group col-md-4">
+                                    <label for="numero_dias" class="form-label">Número de días:</label>
+                                    <input type="text" class="form-control numero_dias" id="" readonly>
+                                </div>
+                                <div class="form-group col-md-4">
+                                    <label for="fecha_termino" class="form-label">Fecha de término:</label>
+                                    <input type="date" class="form-control fecha_termino" id="" readonly>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" id="aprobar" class="btn btn-primary">Aprobar</button>
+                        <button type="button" id="anular" class="btn btn-primary">Anular</button>
+                        <a href="#" id="imprimir" class="btn btn-primary" target="_blank">Imprimir</a>
                     </div>
                 </form>
             </div>
@@ -207,12 +267,16 @@
                     "render": function(data, type, row) {
                         let buttons = '';
                         buttons += `
-                                <button type="button" class="btn action-btn edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
+                                <button type="button" class="btn btn-sm action-btn edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
                                     <i class="bi bi-pencil-square" style="color: white;"></i>
                                 </a>
-                                <button type="button" class="btn action-btn delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                                <button type="button" class="btn btn-sm action-btn delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                                     <i class="bi bi-trash3-fill" style="color: white;"></i>
-                                </button>`;
+                                </button>
+                                <button type="button" class="btn btn-sm action-btn hoja-movimiento" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                                    <i class="bi bi-file"></i>
+                                </button>
+                                `;
                         return buttons;
                     }
                 },
@@ -265,7 +329,11 @@
                         detalle: $('#detalle').val(),
                     },
                     success: function(response) {
-                        alert(response.message);
+                        Swal.fire({
+                            title: "Exito",
+                            text: response.message,
+                            icon: "success"
+                        });
                         $('#cotizacionModal').modal('hide');
                         // Recargar tabla u otras acciones
                         tabla.ajax.reload();
@@ -285,6 +353,7 @@
                     url: `{{ env('APP_URL') }}/ausentismo/${id}`,
                     type: 'GET',
                     success: function(cotizacion) {
+                        $('#residuoId').val(id);
                         $.each(cotizacion, function(i, v) {
                             $('#' + i).val(v);
                             $('#cotizacionModal').modal('show');
@@ -301,7 +370,7 @@
                 let id = $(this).data('id');
                 Swal.fire({
                     title: "Esta seguro",
-                    text: "¿Desea eliminar la Cotización?",
+                    text: "¿Desea eliminar ausentismo?",
                     icon: "warning",
                     showCancelButton: true,
                     confirmButtonColor: "#3085d6",
@@ -331,8 +400,68 @@
                         });
                     }
                 });
-
             });
+
+            $(document).on('click', '.hoja-movimiento', function(e) {
+                let id = $(this).data('id'); // Obtener el ID
+
+                $.ajax({
+                    url: `{{ env('APP_URL') }}/ausentismo/${id}`,
+                    type: 'GET',
+                    success: function(cotizacion) {
+                        $('#residuoId').val(id);
+
+                        // Llenar campos del formulario con los datos obtenidos
+                        $.each(cotizacion, function(i, v) {
+                            $('.' + i).val(v);
+                        });
+
+                        // Actualizar el enlace de descarga de PDF dinámicamente
+                        let pdfUrl = `{{ env('APP_URL') }}/ausentismo/generar/pdf/${id}`;
+                        $('#imprimir').attr('href', pdfUrl); // Asignar URL al enlace
+
+                        // Mostrar modal
+                        $('#HojaModal').modal('show');
+                    },
+                    error: function(error) {
+                        console.log(error);
+                        alert('Error al cargar los datos del residuo');
+                    }
+                });
+            });
+
         });
+
+        $('#colaborador').change(function() {
+            let nombre = $(this).val();
+            if (nombre) {
+                $.get("{{ route('ausentismo.getDatosEmpleado') }}", {
+                        nombre: nombre
+                    },
+                    function(data, textStatus, jqXHR) {
+                        $('#cargo').val(data.cargo).trigger('change');
+                        $('#sede').val(data.sede).trigger('change');
+                    },
+                );
+            }
+        });
+
+        document.getElementById('numero_dias').addEventListener('input', calcularFechaFin);
+        document.getElementById('fecha_inicio').addEventListener('change', calcularFechaFin);
+
+        function calcularFechaFin() {
+            const fechaInicio = document.getElementById('fecha_inicio').value;
+            const numeroDias = parseInt(document.getElementById('numero_dias').value, 10);
+
+            if (fechaInicio && !isNaN(numeroDias)) {
+                const fechaInicioDate = new Date(fechaInicio);
+                fechaInicioDate.setDate(fechaInicioDate.getDate() + numeroDias);
+
+                const fechaFin = fechaInicioDate.toISOString().split('T')[0];
+                document.getElementById('fecha_termino').value = fechaFin;
+            } else {
+                document.getElementById('fecha_termino').value = '';
+            }
+        }
     </script>
 @endsection

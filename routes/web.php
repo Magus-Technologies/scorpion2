@@ -236,4 +236,8 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('/ausentismos/getAll', [AusentismoController::class, 'getAll'])->name('ausentismo.getAll');
     Route::get('/ausentismo/{id}', [AusentismoController::class, 'get'])->name('ausentismo.get');
     Route::delete('/ausentismo/{id}', [AusentismoController::class, 'delete'])->name('ausentismo.delete');
+    Route::get('/ausentismo/get/empleado', [AusentismoController::class, 'getDatosEmpleado'])->name('ausentismo.getDatosEmpleado');
+
+    Route::get('/ausentismo/generar/pdf/{id}', [AusentismoController::class, 'generarPDF'])->name('ausentismo.imprimir');
+
 });
