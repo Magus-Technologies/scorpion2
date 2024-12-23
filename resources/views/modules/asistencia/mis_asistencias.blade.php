@@ -91,13 +91,37 @@
                 return {
                     html: `<div class="fc-event-title">${asistencia}</div>`
                 };
+            },
+            datesSet: function(info) {
+                // Obtener el nuevo mes y año visibles
+                var newDate = new Date(info.start); // Info.start es el inicio del rango visible
+                var newMesId = newDate.getMonth() + 1; // Meses en JS son 0-11
+                var newAno = newDate.getFullYear();
+
+                // Actualizar las variables globales
+                mesId = newMesId;
+                ano = newAno;
+
+                // Enviar los datos al servidor
+                $.ajax({
+                    url: '{{ route('asistencia.getAsistencias') }}', // Ajusta la ruta según sea necesario
+                    method: 'GET',
+                    data: {
+                        mes: mesId,
+                        ano: ano,
+                        empleadoId: usuarioId,
+                        _token: '{{ csrf_token() }}'
+                    },
+                    success: function(response) {
+                        console.log('Mes y año enviados correctamente:', response);
+                    },
+                    error: function(error) {
+                        console.error('Error al enviar mes y año:', error);
+                    }
+                });
             }
         });
 
         calendarInstance.render();
-
-        // $('#calendarioModal').on('shown.bs.modal', function() {
-        //     calendarInstance.updateSize();
-        // });
     </script>
 @endsection
