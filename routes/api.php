@@ -21,5 +21,4 @@ Route::post('user/auth', [UserController::class, 'auth']);
 Route::get('/preguntas', [PreguntaController::class, 'index']);
 Route::post('/asistencia/save', [AsistenciaController::class, 'save']);
 Route::get('/asistencia/get/{empleadoId}', [AsistenciaController::class, 'getAsistenciaEntrada']);
-Route::get('/asistencia/get/{empleadoId}', [AsistenciaController::class, 'getAsistenciaEntrada']);
-Route::get('/asistencia/get', [AsistenciaController::class, 'getAsistencias']);
+Route::get('/getAsistencias', [AsistenciaController::class, 'getAsistencias'])->name('asistencia.getAsistencias');
