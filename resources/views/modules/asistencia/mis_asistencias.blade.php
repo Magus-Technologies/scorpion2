@@ -19,6 +19,9 @@
                                     <a class="btn btn-primary" href="{{ route('dashboard') }}">
                                         Retornar
                                     </a>
+                                    <a class="btn btn-primary" href="{{ env('APP_URL') }}/asistencia/detalle/{{session('usuario_id')}}">
+                                        Detalle
+                                    </a>
                                 </div>
                             </div>
                         </div>

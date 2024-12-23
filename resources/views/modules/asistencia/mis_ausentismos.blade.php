@@ -352,5 +352,37 @@
 
             });
         });
+
+        $('#colaborador').change(function() {
+            let nombre = $(this).val();
+            if (nombre) {
+                $.get("{{ route('ausentismo.getDatosEmpleado') }}", {
+                        nombre: nombre
+                    },
+                    function(data, textStatus, jqXHR) {
+                        $('#cargo').val(data.cargo).trigger('change');
+                        $('#sede').val(data.sede).trigger('change');
+                    },
+                );
+            }
+        });
+
+        document.getElementById('numero_dias').addEventListener('input', calcularFechaFin);
+        document.getElementById('fecha_inicio').addEventListener('change', calcularFechaFin);
+
+        function calcularFechaFin() {
+            const fechaInicio = document.getElementById('fecha_inicio').value;
+            const numeroDias = parseInt(document.getElementById('numero_dias').value, 10);
+
+            if (fechaInicio && !isNaN(numeroDias)) {
+                const fechaInicioDate = new Date(fechaInicio);
+                fechaInicioDate.setDate(fechaInicioDate.getDate() + numeroDias);
+
+                const fechaFin = fechaInicioDate.toISOString().split('T')[0];
+                document.getElementById('fecha_termino').value = fechaFin;
+            } else {
+                document.getElementById('fecha_termino').value = '';
+            }
+        }
     </script>
 @endsection
