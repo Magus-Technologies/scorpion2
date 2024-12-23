@@ -20,9 +20,9 @@
                                     <a class="btn btn-primary" href="{{ route('dashboard') }}">
                                         Retornar
                                     </a>
-                                    <button type="button" class="btn btn-primary" id="cotizacionAdd">
+                                    {{-- <button type="button" class="btn btn-primary" id="cotizacionAdd">
                                         Generar Ausentismo
-                                    </button>
+                                    </button> --}}
                                 </div>
                             </div>
                         </div>
@@ -206,8 +206,6 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" id="aprobar" class="btn btn-primary">Aprobar</button>
-                        <button type="button" id="anular" class="btn btn-primary">Anular</button>
                         <a href="#" id="imprimir" class="btn btn-primary" target="_blank">Imprimir</a>
                     </div>
                 </form>
@@ -266,17 +264,28 @@
                     "data": null,
                     "render": function(data, type, row) {
                         let buttons = '';
-                        buttons += `
+                        if (row.estado == 1) {
+                            buttons += `
                                 <button type="button" class="btn btn-sm action-btn edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
                                     <i class="bi bi-pencil-square" style="color: white;"></i>
-                                </a>
-                                <button type="button" class="btn btn-sm action-btn delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                                </button>
+                                <button type="button" class="btn btn-sm action-btn delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Anular">
                                     <i class="bi bi-trash3-fill" style="color: white;"></i>
                                 </button>
-                                <button type="button" class="btn btn-sm action-btn hoja-movimiento" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                                <button type="button" class="btn btn-sm action-btn aprobar" data-id='${row.id}' data-bs-toggle="tooltip" title="Aprobar">
+                                   <i class="bi bi-check-circle-fill"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm action-btn hoja-movimiento" data-id='${row.id}' data-bs-toggle="tooltip" title="Hoja de movimiento">
                                     <i class="bi bi-file"></i>
                                 </button>
                                 `;
+                        } else {
+                            buttons += `
+                                <button type="button" class="btn btn-sm action-btn hoja-movimiento" data-id='${row.id}' data-bs-toggle="tooltip" title="Hoja de movimiento">
+                                   <i class="bi bi-file"></i>
+                                </button> 
+                                `;
+                        }
                         return buttons;
                     }
                 },
@@ -311,7 +320,8 @@
                 e.preventDefault();
 
                 let id = $('#residuoId').val();
-                let url = id ? `{{ env('APP_URL') }}/ausentismos/${id}` : '{{ env('APP_URL') }}/ausentismos';
+                let url = id ? `{{ env('APP_URL') }}/ausentismos/${id}` :
+                    '{{ env('APP_URL') }}/ausentismos';
                 let method = id ? 'PUT' : 'POST';
 
                 $.ajax({
@@ -370,12 +380,12 @@
                 let id = $(this).data('id');
                 Swal.fire({
                     title: "Esta seguro",
-                    text: "¿Desea eliminar ausentismo?",
+                    text: "¿Desea anular ausentismo?",
                     icon: "warning",
                     showCancelButton: true,
                     confirmButtonColor: "#3085d6",
                     cancelButtonColor: "#d33",
-                    confirmButtonText: "Eliminar",
+                    confirmButtonText: "Anular",
                     cancelButtonText: "Cancelar"
                 }).then((result) => {
                     if (result.isConfirmed) {
@@ -387,11 +397,11 @@
                             },
                             success: function(response) {
                                 Swal.fire({
-                                    title: "Eliminado!",
-                                    text: "Registro eliminado correctamente.",
+                                    title: "Anulado!",
+                                    text: "Registro Anulado correctamente.",
                                     icon: "success"
                                 });
-                                location.reload();
+                                tabla.ajax.reload();
                             },
                             error: function(error) {
                                 tabla.ajax.reload();
@@ -401,6 +411,43 @@
                     }
                 });
             });
+
+            $(document).on('click', '.aprobar', function(e) {
+                let id = $(this).data('id');
+                Swal.fire({
+                    title: "Esta seguro",
+                    text: "¿Desea aprobar ausentismo?",
+                    icon: "info",
+                    showCancelButton: true,
+                    confirmButtonColor: "#3085d6",
+                    cancelButtonColor: "#d33",
+                    confirmButtonText: "Aprobar",
+                    cancelButtonText: "Cancelar"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: `{{ env('APP_URL') }}/ausentismo/aprobar/${id}`,
+                            type: 'POST',
+                            data: {
+                                _token: token
+                            },
+                            success: function(response) {
+                                Swal.fire({
+                                    title: "Aprobado!",
+                                    text: "Registro aprobado correctamente.",
+                                    icon: "success"
+                                });
+                                tabla.ajax.reload();
+                            },
+                            error: function(error) {
+                                tabla.ajax.reload();
+                                alert('Error al eliminar el residuo');
+                            }
+                        });
+                    }
+                });
+            });
+
 
             $(document).on('click', '.hoja-movimiento', function(e) {
                 let id = $(this).data('id'); // Obtener el ID

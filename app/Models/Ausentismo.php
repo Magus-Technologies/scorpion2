@@ -20,5 +20,6 @@ class Ausentismo extends Model
         'numero_dias',
         'fecha_termino',
         'detalle',
+        'estado',
     ];
 }

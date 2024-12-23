@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Asistencia;
 use App\Models\Ausentismo;
 use App\Models\Cargo;
 use App\Models\Empleado;
 use App\Models\EmpresaGlobal;
 use App\Models\Planta;
+use App\Models\TipoAsistencia;
 use App\Models\TipoAusentismo;
 use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -19,7 +21,7 @@ class AusentismoController extends Controller
         $empleados = Empleado::all();
         $cargos = Cargo::all();
         $sedes = Planta::all();
-        $tipos = TipoAusentismo::all();
+        $tipos = TipoAsistencia::where('es_ausentismo', 1)->get();
         return view('modules.asistencia.ausencia', compact('empresas', 'empleados', 'cargos', 'sedes', 'tipos'));
     }
 
@@ -74,7 +76,19 @@ class AusentismoController extends Controller
     public function delete($id)
     {
         $residuo = Ausentismo::findOrFail($id);
-        $residuo->delete();
+        $residuo->estado = 0;
+        $residuo->save();
+    }
+
+    public function aprobar($id)
+    {
+        $ausentismo = Ausentismo::findOrFail($id);
+        $ausentismo->estado = 2;
+        $ausentismo->save();
+
+        Asistencia::create([
+
+        ]);
     }
 
     public function getDatosEmpleado(Request $request)

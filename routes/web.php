@@ -12,6 +12,7 @@ use App\Http\Controllers\AuxiliaresEstructuraController;
 use App\Http\Controllers\BoletaController;
 use App\Http\Controllers\CargosController;
 use App\Http\Controllers\CodigoBasileaController;
+use App\Http\Controllers\ConfiguracionController;
 use App\Http\Controllers\ControlesController;
 use App\Http\Controllers\CotizacionesController;
 use App\Http\Controllers\cotizacionServicioController;
@@ -23,6 +24,8 @@ use App\Http\Controllers\EmpleadoController;
 use App\Http\Controllers\EmpresaController;
 use App\Http\Controllers\EstructuraController;
 use App\Http\Controllers\GenerateQr;
+use App\Http\Controllers\MisAsistenciasController;
+use App\Http\Controllers\MisAusentismosController;
 use App\Http\Controllers\OrdenTrabajoOpController;
 use App\Http\Controllers\OrdenTrabajoSupController;
 use App\Http\Controllers\OrganizacionController;
@@ -229,7 +232,6 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('/asistencia/detalle/{id}', [AsistenciaDetalleController::class, 'index']);
     Route::get('/detalle/asistencia', [AsistenciaDetalleController::class, 'getOneAsistencia'])->name('asistenciaDetalle.getOneAsistencia');
 
-
     Route::get('/ausentismo', [AusentismoController::class, 'index'])->name('ausentismo.index');
     Route::post('/ausentismos', [AusentismoController::class, 'store']);
     Route::put('/ausentismos/{id}', [AusentismoController::class, 'update']);
@@ -237,7 +239,18 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('/ausentismo/{id}', [AusentismoController::class, 'get'])->name('ausentismo.get');
     Route::delete('/ausentismo/{id}', [AusentismoController::class, 'delete'])->name('ausentismo.delete');
     Route::get('/ausentismo/get/empleado', [AusentismoController::class, 'getDatosEmpleado'])->name('ausentismo.getDatosEmpleado');
-
     Route::get('/ausentismo/generar/pdf/{id}', [AusentismoController::class, 'generarPDF'])->name('ausentismo.imprimir');
+    Route::post('/ausentismo/aprobar/{id}', [AusentismoController::class, 'aprobar'])->name('ausentismo.aprobar');
 
+    Route::get('/mis/asistencias', [MisAsistenciasController::class, 'index'])->name('misasistencias.index');
+
+    Route::get('/mis/ausentismos', [MisAusentismosController::class, 'index'])->name('misausentismos.index');
+
+    Route::get('/configuracion', [ConfiguracionController::class, 'index'])->name('configuracion.index');
+    Route::get('configuracion/get/asistencia', [ConfiguracionController::class, 'getTipoAsistencia'])->name('configuracion.getTipoAsistencia');
+    Route::get('configuracion/get/general/ingresos', [ConfiguracionController::class, 'getGeneralIngreso'])->name('configuracion.getGeneralIngreso');
+    Route::post('configuracion/store', [ConfiguracionController::class, 'storeAsistencia'])->name('configuracion.storeAsistencia');
+    Route::get('configuracion/delete/{id}', [ConfiguracionController::class, 'deleteAsistencia'])->name('configuracion.deleteAsistencia');
+    Route::get('configuracion/edit/{id}', [ConfiguracionController::class, 'editAsistencia'])->name('configuracion.editAsistencia');
+    Route::post('configuracion/update/{id}', [ConfiguracionController::class, 'updateAsistencia'])->name('configuracion.updateAsistencia');
 });
