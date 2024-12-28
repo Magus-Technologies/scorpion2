@@ -24,6 +24,7 @@ use App\Http\Controllers\EmpleadoController;
 use App\Http\Controllers\EmpresaController;
 use App\Http\Controllers\EstructuraController;
 use App\Http\Controllers\GenerateQr;
+use App\Http\Controllers\LugaresController;
 use App\Http\Controllers\MisAsistenciasController;
 use App\Http\Controllers\MisAusentismosController;
 use App\Http\Controllers\OrdenTrabajoOpController;
@@ -109,7 +110,6 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::post('/detalle/getAll', [DetalleResiduoController::class, 'getAll'])->name('detalleResiduo.getAll');
     Route::post('/detalle/getCondicion', [DetalleResiduoController::class, 'getCondicion'])->name('detalleResiduo.getCondicion');
     Route::post('/detalle/updateCondicion', [DetalleResiduoController::class, 'updateCondicion'])->name('detalleResiduo.updateCondicion');
-
 
     Route::post('/detalleSub/getAll', [DetalleSubController::class, 'getAll'])->name('detalleSub.getAll');
     Route::post('/detalleSub/getCondicion', [DetalleSubController::class, 'getCondicion'])->name('detalleSub.getCondicion');
@@ -253,4 +253,12 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('configuracion/delete/{id}', [ConfiguracionController::class, 'deleteAsistencia'])->name('configuracion.deleteAsistencia');
     Route::get('configuracion/edit/{id}', [ConfiguracionController::class, 'editAsistencia'])->name('configuracion.editAsistencia');
     Route::post('configuracion/update/{id}', [ConfiguracionController::class, 'updateAsistencia'])->name('configuracion.updateAsistencia');
+
+    Route::get('/lugares', [LugaresController::class, 'index'])->name('lugares.index')->middleware('check.module.access:31');
+    Route::get('/lugares/getAll', [LugaresController::class, 'getAll'])->name('lugares.getAll');
+    Route::post('/lugares/store', [LugaresController::class, 'store'])->name('lugares.store');
+    Route::post('/lugares/getOne', [LugaresController::class, 'getOne'])->name('lugares.getOne');
+    Route::post('/lugares/update', [LugaresController::class, 'update'])->name('lugares.update');
+    Route::post('/lugares/delete', [LugaresController::class, 'destroy'])->name('lugares.delete');
+    Route::post('/lugares/getAreas', [LugaresController::class, 'getAreas'])->name('lugares.getAreas');
 });
