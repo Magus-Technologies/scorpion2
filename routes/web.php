@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ActividadServicioController;
 use App\Http\Controllers\ApiDocumentosController;
 use App\Http\Controllers\AreaController;
 use App\Http\Controllers\AreaEmpresaController;
@@ -32,6 +33,7 @@ use App\Http\Controllers\OrdenTrabajoSupController;
 use App\Http\Controllers\OrganizacionController;
 use App\Http\Controllers\PeligroController;
 use App\Http\Controllers\PlantaController;
+use App\Http\Controllers\ProcesoController;
 use App\Http\Controllers\PropuestaController;
 use App\Http\Controllers\ProvinciaController;
 use App\Http\Controllers\PuntoAcopioController;
@@ -40,6 +42,7 @@ use App\Http\Controllers\ResiduoController;
 use App\Http\Controllers\RiesgoController;
 use App\Http\Controllers\ServiciosController;
 use App\Http\Controllers\ServiciosEmpresaController;
+use App\Http\Controllers\SubProcesoController;
 use App\Http\Controllers\TareoController;
 use App\Http\Controllers\UbicacionGreograficaController;
 use App\Http\Controllers\UsuarioController;
@@ -261,4 +264,29 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::post('/lugares/update', [LugaresController::class, 'update'])->name('lugares.update');
     Route::post('/lugares/delete', [LugaresController::class, 'destroy'])->name('lugares.delete');
     Route::post('/lugares/getAreas', [LugaresController::class, 'getAreas'])->name('lugares.getAreas');
+
+    Route::get('/procesos', [ProcesoController::class, 'index'])->name('procesos.index')->middleware('check.module.access:32');
+    Route::get('/procesos/getAll', [ProcesoController::class, 'showAll'])->name('procesos.getAll');
+    Route::post('/procesos/store', [ProcesoController::class, 'store'])->name('procesos.store');
+    Route::post('/procesos/getOne', [ProcesoController::class, 'getOne'])->name('procesos.getOne');
+    Route::post('/procesos/update', [ProcesoController::class, 'update'])->name('procesos.update');
+    Route::post('/procesos/delete', [ProcesoController::class, 'destroy'])->name('procesos.delete');
+    Route::post('/procesos/getAreas', [ProcesoController::class, 'getAreas'])->name('procesos.getAreas');
+
+    Route::get('/subprocesos/{id}', [SubProcesoController::class, 'index'])->name('subprocesos.index')->middleware('check.module.access:33');
+    Route::post('/subprocesos/showAll', [SubProcesoController::class, 'getAll'])->name('subprocesos.getAll');
+    Route::post('/subprocesos/store', [SubProcesoController::class, 'store'])->name('subprocesos.store');
+    Route::post('/subprocesos/getOne', [SubProcesoController::class, 'getOne'])->name('subprocesos.getOne');
+    Route::post('/subprocesos/update', [SubProcesoController::class, 'update'])->name('subprocesos.update');
+    Route::post('/subprocesos/delete', [SubProcesoController::class, 'destroy'])->name('subprocesos.delete');
+    Route::post('/subprocesos/getAreas', [SubProcesoController::class, 'getAreas'])->name('subprocesos.getAreas');
+
+    Route::get('/servicio/actividad', [ActividadServicioController::class, 'index'])->name('servicioactividad.index')->middleware('check.module.access:34');
+    Route::get('/servicio/actividad/showAll', [ActividadServicioController::class, 'getAll'])->name('servicioactividad.getAll');
+    Route::post('/servicio/actividad/store', [ActividadServicioController::class, 'store'])->name('servicioactividad.store');
+    Route::post('/servicio/actividad/getOne', [ActividadServicioController::class, 'getOne'])->name('servicioactividad.getOne');
+    Route::post('/servicio/actividad/update', [ActividadServicioController::class, 'update'])->name('servicioactividad.update');
+    Route::post('/servicio/actividad/delete', [ActividadServicioController::class, 'destroy'])->name('servicioactividad.delete');
+    Route::post('/servicio/actividad/getAreas', [ActividadServicioController::class, 'getAreas'])->name('servicioactividad.getAreas');
+    Route::post('/servicio/actividad/getSubprocesos', [ActividadServicioController::class, 'getSubprocesos'])->name('servicioactividad.getSubprocesos');
 });
