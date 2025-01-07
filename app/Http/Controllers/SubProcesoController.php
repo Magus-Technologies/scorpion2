@@ -31,7 +31,7 @@ class SubProcesoController extends Controller
 
     public function updateOne(Request $request)
     {
-        $puntoAcopio = SubProcesos::findOrFail($request->id);
+        $puntoAcopio = SubProcesos::find($request->id);
         $puntoAcopio->update($request->all());
         return response()->json($puntoAcopio);
     }

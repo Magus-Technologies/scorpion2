@@ -269,15 +269,15 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('/procesos/getAll', [ProcesoController::class, 'showAll'])->name('procesos.getAll');
     Route::post('/procesos/store', [ProcesoController::class, 'store'])->name('procesos.store');
     Route::post('/procesos/getOne', [ProcesoController::class, 'getOne'])->name('procesos.getOne');
-    Route::post('/procesos/update', [ProcesoController::class, 'update'])->name('procesos.update');
-    Route::post('/procesos/delete', [ProcesoController::class, 'destroy'])->name('procesos.delete');
+    Route::post('/procesos/update', [ProcesoController::class, 'updateOne'])->name('procesos.update');
+    Route::post('/procesos/delete', [ProcesoController::class, 'delete'])->name('procesos.delete');
     Route::post('/procesos/getAreas', [ProcesoController::class, 'getAreas'])->name('procesos.getAreas');
 
     Route::get('/subprocesos/{id}', [SubProcesoController::class, 'index'])->name('subprocesos.index')->middleware('check.module.access:33');
     Route::post('/subprocesos/showAll', [SubProcesoController::class, 'getAll'])->name('subprocesos.getAll');
     Route::post('/subprocesos/store', [SubProcesoController::class, 'store'])->name('subprocesos.store');
     Route::post('/subprocesos/getOne', [SubProcesoController::class, 'getOne'])->name('subprocesos.getOne');
-    Route::post('/subprocesos/update', [SubProcesoController::class, 'update'])->name('subprocesos.update');
+    Route::post('/subprocesos/update', [SubProcesoController::class, 'updateOne'])->name('subprocesos.update');
     Route::post('/subprocesos/delete', [SubProcesoController::class, 'destroy'])->name('subprocesos.delete');
     Route::post('/subprocesos/getAreas', [SubProcesoController::class, 'getAreas'])->name('subprocesos.getAreas');
 

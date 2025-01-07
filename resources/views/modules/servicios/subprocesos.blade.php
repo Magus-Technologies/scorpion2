@@ -132,9 +132,12 @@
             // Agregar el token CSRF al FormData si no lo está
             formData.append('_token', token);
             formData.append('id_proceso', id);
+            if ($('#idModel').val()) {
+                formData.append('id', $('#idModel').val());
+            }
 
             let url = $('#idModel').val() ? '{{ route('subprocesos.update') }}' :
-            '{{ route('subprocesos.store') }}';
+                '{{ route('subprocesos.store') }}';
 
             $.ajax({
                 url: url,
