@@ -186,7 +186,7 @@
                 success: function(response) {
                     $('#createModal').modal('hide');
                     tabla.ajax.reload();
-                    $('#nombre').val('');
+                    $('#createForm')[0].reset();
                 },
                 error: function(error) {
                     console.log(error);
@@ -207,6 +207,30 @@
                 $('#proceso').val(data.proceso);
                 $('#tipo').val(data.tipo);
                 $('#frecuencia').val(data.frecuencia);
+
+                $.post("{{ route('servicioactividad.getSubprocesos') }}", {
+                        _token: token,
+                        proceso: data.proceso
+                    },
+                    function(subprocesos, textStatus, jqXHR) {
+                        $('#subproceso').html('');
+                        $('#subproceso').append('<option value="">--Elegir--</option>');
+                        subprocesos.forEach(element => {
+                            $('#subproceso').append(
+                                `<option value="${element.nombre}">${element.nombre}</option>`
+                            );
+                        });
+
+                        // Selecciona el subproceso después de que las opciones se hayan cargado
+                        if (data.subproceso) {
+                            $('#subproceso').val(data.subproceso);
+                        } else {
+                            console.warn('El valor de subproceso no coincide con las opciones.');
+                        }
+                    }
+                );
+
+
                 $('#createModal .modal-title').text('Editar Lugar'); // Cambiar el título
                 $('#createModal').modal('show');
             });
