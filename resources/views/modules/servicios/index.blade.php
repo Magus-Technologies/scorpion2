@@ -187,6 +187,7 @@
                     $('#createModal').modal('hide');
                     tabla.ajax.reload();
                     $('#createForm')[0].reset();
+                    $('#idModel').val('');
                 },
                 error: function(error) {
                     console.log(error);
