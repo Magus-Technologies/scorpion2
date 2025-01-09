@@ -285,7 +285,7 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('/servicio/actividad/showAll', [ActividadServicioController::class, 'getAll'])->name('servicioactividad.getAll');
     Route::post('/servicio/actividad/store', [ActividadServicioController::class, 'store'])->name('servicioactividad.store');
     Route::post('/servicio/actividad/getOne', [ActividadServicioController::class, 'getOne'])->name('servicioactividad.getOne');
-    Route::post('/servicio/actividad/update', [ActividadServicioController::class, 'update'])->name('servicioactividad.update');
+    Route::post('/servicio/actividad/update', [ActividadServicioController::class, 'updateOne'])->name('servicioactividad.update');
     Route::post('/servicio/actividad/delete', [ActividadServicioController::class, 'destroy'])->name('servicioactividad.delete');
     Route::post('/servicio/actividad/getAreas', [ActividadServicioController::class, 'getAreas'])->name('servicioactividad.getAreas');
     Route::post('/servicio/actividad/getSubprocesos', [ActividadServicioController::class, 'getSubprocesos'])->name('servicioactividad.getSubprocesos');

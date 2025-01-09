@@ -170,6 +170,9 @@
 
             // Agregar el token CSRF al FormData si no lo está
             formData.append('_token', token);
+            if ($('#idModel').val()) {
+                formData.append('id', $('#idModel').val());
+            }
 
             let url = $('#idModel').val() ? '{{ route('servicioactividad.update') }}' :
                 '{{ route('servicioactividad.store') }}';
@@ -200,7 +203,10 @@
                 id: id
             }, function(data, textStatus, jqXHR) {
                 $('#idModel').val(id); // Establecer el ID en el formulario
-                $('#nombre').val(data.nombre);
+                $('#actividad').val(data.actividad);
+                $('#proceso').val(data.proceso);
+                $('#tipo').val(data.tipo);
+                $('#frecuencia').val(data.frecuencia);
                 $('#createModal .modal-title').text('Editar Lugar'); // Cambiar el título
                 $('#createModal').modal('show');
             });
