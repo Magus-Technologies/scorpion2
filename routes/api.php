@@ -24,3 +24,4 @@ Route::post('/asistencia/save', [AsistenciaController::class, 'save']);
 Route::get('/asistencia/get/{empleadoId}', [AsistenciaController::class, 'getAsistenciaEntrada']);
 Route::get('/getAsistencias', [AsistenciaController::class, 'getAsistencias'])->name('asistencia.getAsistencias');
 Route::post('/ausentismos/store', [AusentismoController::class, 'store']);
+Route::get('/ausentismos/getAll', [AusentismoController::class, 'getAll'])->name('ausentismo.getAll');
