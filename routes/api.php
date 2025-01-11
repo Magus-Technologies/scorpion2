@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AsistenciaController;
+use App\Http\Controllers\AusentismoController;
 use App\Http\Controllers\PreguntaController;
 use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
@@ -22,3 +23,4 @@ Route::get('/preguntas', [PreguntaController::class, 'index']);
 Route::post('/asistencia/save', [AsistenciaController::class, 'save']);
 Route::get('/asistencia/get/{empleadoId}', [AsistenciaController::class, 'getAsistenciaEntrada']);
 Route::get('/getAsistencias', [AsistenciaController::class, 'getAsistencias'])->name('asistencia.getAsistencias');
+Route::post('/ausentismos/store', [AusentismoController::class, 'store']);
