@@ -298,6 +298,10 @@ aria-labelledby="staticBackdropLabel" aria-hidden="true">
                                             <label for="pensiones">N° CUSPP</label>
                                             <input type="text" class="form-control" name="cuspp" id="edt-cuspp">
                                         </div>
+                                        <div class="form-group col-md-4">
+                                            <label for="pensiones">Horario</label>
+                                            <input type="time" class="form-control" name="horario" id="edt-horario">
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="tab-pane fade" id="line-contact-edt" role="tabpanel"
