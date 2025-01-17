@@ -283,7 +283,7 @@
         $('#addPlanta').click(function() {
             $('#formPlanta')[0].reset();
             $('#id_planta').val('');
-            $('#createOrganizacionModal').modal('show');
+            $('#createPlantaModal').modal('show');
         });
 
         $('.search-btn').on('click', function() {
