@@ -374,6 +374,8 @@
                     }).then(() => {
                         $('#createPlantaModal').modal('hide');
                         tabla.ajax.reload();
+                        $('#formPlanta')[0].reset();
+                        $('#id_planta').val('');
                     });
                 },
                 error: function(xhr) {
