@@ -18,8 +18,7 @@
                                     <a class="btn btn-primary" href="{{ route('empresa.index') }}">
                                         Retornar
                                     </a>
-                                    <button class="btn btn-primary" data-bs-toggle="modal"
-                                        data-bs-target="#createPlantaModal">
+                                    <button class="btn btn-primary" id="addPlanta">
                                         Agregar Planta/Instalación
                                     </button>
                                 </div>
@@ -279,6 +278,12 @@
                     },
                 },
             ],
+        });
+
+        $('#addPlanta').click(function() {
+            $('#formPlanta')[0].reset();
+            $('#id_planta').val('');
+            $('#createOrganizacionModal').modal('show');
         });
 
         $('.search-btn').on('click', function() {
