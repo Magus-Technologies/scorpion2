@@ -36,7 +36,7 @@
         <br>
         Atención: <strong>{{ strtoupper($contacto) }}</strong>
     </p>
-    <p>Por la presente le hacemos llegar nuestro saludos cordiales y agradecemos muchisimo su preferencia por nuestros
+    <p>Por la presente le hacemos llegar nuestro saludos cordiales y agradecemos su preferencia por nuestros
         servicios; enseguida, ponemos a su disposición
         nuestra propuesta técnica y ecónomica para su consideración.
     </p>
@@ -57,27 +57,15 @@
         </tr>
         <tr>
             <th class="header">Tipo de documento</th>
-            <td><span class="highlight">{{ $tipo_documento }}</span></td>
+            <td><span class="header">{{ $tipo_documento }}</span></td>
             <th class="header">Condiciones de pago</th>
-            <td><span class="highlight">{{ $condiciones_pago }}</span></td>
+            <td><span class="header">{{ $condiciones_pago }}</span></td>
         </tr>
         <tr>
             <th class="header">Moneda</th>
             <td>{{ $moneda }}</td>
             <th class="header">Tipo de cambio</th>
             <td>{{ $tipo_cambio }}</td>
-        </tr>
-        <tr>
-            <th class="header">Costo unitario</th>
-            <td>{{ $costo_unitario }}</td>
-            <th class="header">IGV (%)</th>
-            <td>{{ $igv }}</td>
-        </tr>
-        <tr>
-            <th class="header">IGV</th>
-            <td>{{ $igv_total }}</td>
-            <th class="header">Costo total</th>
-            <td colspan="3" class="total">{{ $costo_total }}</td>
         </tr>
     </table>
 
@@ -99,7 +87,21 @@
             @endif
         @endforeach
     </table>
-
+    <br>
+    <table>
+        <tr>
+            <th class="header">Sub total</th>
+            <td>{{ $costo_unitario }}</td>
+            <th class="header">IGV%</th>
+            <td>{{ $igv }}</td>
+        </tr>
+        <tr>
+            <th class="header">IGV</th>
+            <td>{{ $costo_total - $costo_unitario }}</td>
+            <th class="header">Costo total</th>
+            <td>{{ $costo_total }}</td>
+        </tr>
+    </table>
     <p>Cordialmente,</p>
 
     <p><a href="{{ $pdf_link }}">Descargar propuesta técnica y económica (PDF)</a></p>

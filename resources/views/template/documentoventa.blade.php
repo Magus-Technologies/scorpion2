@@ -233,6 +233,111 @@
             </table>
         </div>
 
+        <!-- Resumen -->
+        <div class="section">
+            <table class="summary-table">
+                <thead>
+                    <tr>
+                        <th style="border: none; border-top: 1px solid black;">Sub Total:</th>
+                        <th style="border: none; border-top: 1px solid black;">Dto. Total:</th>
+                        <th style="border: none; border-top: 1px solid black;">Op. Exonerada:</th>
+                        <th style="border: none; border-top: 1px solid black;">Op. Inafecta:</th>
+                        <th style="border: none; border-top: 1px solid black;">Op. Gravada:</th>
+                        <th style="border: none; border-top: 1px solid black;">Op. Gratuita:</th>
+                        <th style="border: none; border-top: 1px solid black;">ISC:</th>
+                        <th style="border: none; border-top: 1px solid black;">IGV (18%):</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="border: none; border-bottom: 1px solid black;">3,456.44</td>
+                        <td style="border: none; border-bottom: 1px solid black;">0.00</td>
+                        <td style="border: none; border-bottom: 1px solid black;">0.00</td>
+                        <td style="border: none; border-bottom: 1px solid black;">0.00</td>
+                        <td style="border: none; border-bottom: 1px solid black;">3,456.44</td>
+                        <td style="border: none; border-bottom: 1px solid black;">0.00</td>
+                        <td style="border: none; border-bottom: 1px solid black;">0.00</td>
+                        <td style="border: none; border-bottom: 1px solid black;">622.16</td>
+                    </tr>
+                    <tr>
+                        <td style="border: none; border-bottom: 1px solid black;"></td>
+                        <td style="border: none; border-bottom: 1px solid black;"></td>
+                        <td style="border: none; border-bottom: 1px solid black;"></td>
+                        <td style="border: none; border-bottom: 1px solid black;"></td>
+                        <td style="border: none; border-bottom: 1px solid black;"></td>
+                        <td style="border: none; border-bottom: 1px solid black;"></td>
+                        <td style="border: none; border-bottom: 1px solid black;"></td>
+                        <td style="border: none; border-bottom: 1px solid black;"><span style="font-weight: bold; font-size: 12px;">TOTAL:S/4,078.60</span></td>
+                    </tr>
+                    <tr>
+                        <td style="border: none; border-bottom: 1px solid black;"> SON : CUATRO MIL SETENTA Y OCHO CON 60/100 Soles.</td>
+                        <td style="border: none; border-bottom: 1px solid black;"></td>
+                        <td style="border: none; border-bottom: 1px solid black;"></td>
+                        <td style="border: none; border-bottom: 1px solid black;"></td>
+                        <td style="border: none; border-bottom: 1px solid black;"></td>
+                        <td style="border: none; border-bottom: 1px solid black;"></td>
+                        <td style="border: none; border-bottom: 1px solid black;"></td>
+                        <td style="border: none; border-bottom: 1px solid black;">NRO. DE ITEMS : 3</td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="summary-table" style="margin-top: -1px;">
+                <tbody>
+                    <tr>
+                        <td style="border: none;">INFORMACIÓN DEL CREDITO</td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: none;">MONTO NETO PENDIENTE DE PAGO: S/ 3589.17</td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: none;">TOTAL DE CUOTAS: 1.0</td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: none; background-color: #EBEEF1;">NRO. CUOTA FECHA DE VENCIMIENTO MONTO</td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: none;">CUOTA 1 07/02/2025 3589.17</td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        
 
         <!-- Footer -->
         <div class="footer">
