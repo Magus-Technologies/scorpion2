@@ -47,6 +47,7 @@ use App\Http\Controllers\TareoController;
 use App\Http\Controllers\UbicacionGreograficaController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\VehiculoController;
+use App\Http\Controllers\VentasController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -217,6 +218,7 @@ Route::middleware(['auth.custom'])->group(function () {
 
     Route::get('/cotizacion/servicio/{id}', [cotizacionServicioController::class, 'get']);
     Route::post('cotizacion/servicio/estado', [cotizacionServicioController::class, 'actualizarEstado'])->name('cotizacion_servicio.actualizarEstado');
+    Route::post('cotizacion/servicio/costo', [cotizacionServicioController::class, 'actualizarCosto'])->name('cotizacion_servicio.actualizarCosto');
 
     Route::get('/asistencia', [AsistenciaController::class, 'index'])->name('asistencia.index');
     Route::get('/asistencia/get', [AsistenciaController::class, 'getAsistencias'])->name('asistencia.getAsistencias');
@@ -289,4 +291,8 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::post('/servicio/actividad/delete', [ActividadServicioController::class, 'destroy'])->name('servicioactividad.delete');
     Route::post('/servicio/actividad/getAreas', [ActividadServicioController::class, 'getAreas'])->name('servicioactividad.getAreas');
     Route::post('/servicio/actividad/getSubprocesos', [ActividadServicioController::class, 'getSubprocesos'])->name('servicioactividad.getSubprocesos');
+
+    Route::get('/ventas/listado', [VentasController::class, 'index'])->name('ventas.index');
+    Route::get('/ventas/generar/{id}', [VentasController::class, 'cargarVenta'])->name('ventas.cargarVenta');
+    Route::get('/ventas/pdf', [VentasController::class, 'pdfVenta'])->name('ventas.pdfVenta');
 });

@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ActividadServicio;
 use App\Models\Cotizacion;
 use App\Models\CotizacionServicio;
 use App\Models\Empleado;
 use App\Models\EmpresaGlobal;
 use App\Models\Planta;
-use App\Models\ServicioEmpresa;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -18,7 +18,7 @@ class CotizacionesController extends Controller
         $empresas = EmpresaGlobal::all();
         $obreros = Empleado::where('categoria', 'OBRERO')->get();
         $empleados = Empleado::where('categoria', 'EMPLEADO')->get();
-        $servicios = ServicioEmpresa::all();
+        $servicios = ActividadServicio::all();
         return view('modules.cotizacion.index', compact('empresas', 'obreros', 'empleados', 'servicios'));
     }
 

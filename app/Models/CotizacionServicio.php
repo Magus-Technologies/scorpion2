@@ -15,6 +15,7 @@ class CotizacionServicio extends Model
         'id_servicio',
         'nombre',
         'descripcion',
+        'costo',
     ];
 
     // Relación con PropuestaEconomica

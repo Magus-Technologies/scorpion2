@@ -14,4 +14,9 @@ class Proceso extends Model
     protected $fillable = [
         'nombre'
     ];
+
+    public function actividades()
+    {
+        return $this->hasMany(ActividadServicio::class, 'proceso', 'nombre');
+    }
 }

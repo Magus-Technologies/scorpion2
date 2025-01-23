@@ -160,6 +160,7 @@
                                                     <tr>
                                                         <th style="text-align: center;">Servicio</th>
                                                         <th style="text-align: center;">Detalle</th>
+                                                        <th style="text-align: center;">Costo</th>
                                                         <th style="text-align: center;">Acciones</th>
                                                     </tr>
                                                 </thead>
@@ -413,7 +414,7 @@
                     });
 
                     $.each(data.servicios, function(i, v) {
-                        addPersonal(v.id, v.nombre, v.descripcion, v.estado);
+                        addPersonal(v.id, v.nombre, v.descripcion, v.costo, v.estado);
                     });
 
                     $('#cotizacionNumero').val(data);
@@ -484,7 +485,8 @@
                         $('#igvC').val(propuesta.costo_total - propuesta.costo_unitario);
 
                         $.each(cotizacion.servicios, function(i, v) {
-                            addPersonal(v.id, v.nombre, v.descripcion, v.estado);
+                            addPersonal(v.id, v.nombre, v.descripcion, v.costo, v
+                                .estado);
                         });
 
                         if (propuesta.propuesta_pdf) {
@@ -648,42 +650,66 @@
             );
         });
 
-        function addPersonal(id, nuevoServicio, detalle = '', estado = 0) {
-            // Crear el checkbox, marcado si estado es 1, desmarcado si es 0
+        function addPersonal(id, nuevoServicio, detalle = '', costo, estado = 0) {
             const checked = estado == 1 ? 'checked' : '';
 
             let existeUsuario = false;
             $('#tablaUsuarios tr').each(function() {
-                const valorExistente = $(this).find('td:first')
-                    .text(); // Obtener el valor de la primera celda
+                const valorExistente = $(this).find('td:first').text();
                 if (valorExistente === nuevoServicio) {
                     existeUsuario = true;
-                    return false; // Salir del bucle si encuentra coincidencia
+                    return false;
                 }
             });
+
             if (!existeUsuario) {
-                // Crear la fila con el checkbox
                 const fila = `
-                <tr data-id='${id}'>
-                    <td>${nuevoServicio}</td>
-                    <td><input class="form-control" type="text" value="${detalle}"></td>
-                    <td>
-                        <input type="checkbox" class="estadoCheckbox" ${checked}>
-                    </td>
-                </tr>`;
+        <tr data-id='${id}'>
+            <td>${nuevoServicio}</td>
+            <td><input class="form-control detalleInput" type="text" value="${detalle}"></td>
+            <td>
+                <input class="form-control costoInput" type="text" value="${costo ? costo : 0}">
+            </td>
+            <td>
+                <input type="checkbox" class="estadoCheckbox" ${checked}>
+            </td>
+        </tr>`;
 
-                // Agregar la fila a la tabla
                 $('#tablaUsuarios').append(fila);
-                $('#servicio').val(''); // Limpiar el input
+                $('#servicio').val('');
 
-                // Agregar evento al checkbox para disparar AJAX cuando se marque/desmarque
+                // Evento para guardar automáticamente si el costo tiene más de 2 dígitos
+                $('.costoInput').last().on('change', function() {
+                    const valorCosto = $(this).val();
+                    if (valorCosto.length > 2) {
+                        const rowId = $(this).closest('tr').data('id');
+
+                        // Disparar AJAX para guardar el costo
+                        $.ajax({
+                            url: '{{ route('cotizacion_servicio.actualizarCosto') }}', // Cambia esto por tu endpoint
+                            method: 'POST',
+                            data: {
+                                id: rowId,
+                                costo: valorCosto,
+                                _token: '{{ csrf_token() }}'
+                            },
+                            success: function(response) {
+                                console.log('Costo actualizado:', response);
+                            },
+                            error: function(error) {
+                                console.error('Error al actualizar el costo:', error);
+                            }
+                        });
+                    }
+                });
+
+                // Evento para actualizar el estado
                 $('.estadoCheckbox').last().on('change', function() {
                     const isChecked = $(this).is(':checked') ? 1 : 0;
                     const rowId = $(this).closest('tr').data('id');
 
-                    // Disparar AJAX
                     $.ajax({
-                        url: '{{ route('cotizacion_servicio.actualizarEstado') }}', // Cambia esto por la URL de tu endpoint
+                        url: '{{ route('cotizacion_servicio.actualizarEstado') }}',
                         method: 'POST',
                         data: {
                             id: rowId,
@@ -692,7 +718,6 @@
                         },
                         success: function(response) {
                             console.log('Estado actualizado:', response);
-                            // Puedes agregar alguna lógica adicional si es necesario
                         },
                         error: function(error) {
                             console.error('Error al actualizar el estado:', error);
@@ -701,6 +726,7 @@
                 });
             }
         }
+
 
 
         // Función para calcular IGV y costo total

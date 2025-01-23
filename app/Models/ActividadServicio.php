@@ -18,4 +18,9 @@ class ActividadServicio extends Model
         'tipo',
         'frecuencia',
     ];
+
+    public function proceso()
+    {
+        return $this->belongsTo(Proceso::class, 'proceso', 'nombre');
+    }
 }

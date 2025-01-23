@@ -36,7 +36,8 @@
         <br>
         Atención: <strong>{{ strtoupper($contacto) }}</strong>
     </p>
-    <p>Por la presente le hacemos llegar nuestro saludos cordiales y agradecemos muchisimo su preferencia por nuestros servicios; enseguida, ponemos a su disposición
+    <p>Por la presente le hacemos llegar nuestro saludos cordiales y agradecemos muchisimo su preferencia por nuestros
+        servicios; enseguida, ponemos a su disposición
         nuestra propuesta técnica y ecónomica para su consideración.
     </p>
     <h1>Propuesta Económica</h1>
@@ -85,6 +86,7 @@
         <tr>
             <th class="header">Servicio</th>
             <th class="header">Detalle</th>
+            <th class="header">Costo</th>
         </tr>
         <!-- Loop para los servicios con estado 1 -->
         @foreach ($servicios as $servicio)
@@ -92,6 +94,7 @@
                 <tr>
                     <td>{{ $servicio['nombre'] }}</td>
                     <td>{{ $servicio['descripcion'] }}</td>
+                    <td>{{ $servicio['costo'] ?? 0.0 }}</td>
                 </tr>
             @endif
         @endforeach

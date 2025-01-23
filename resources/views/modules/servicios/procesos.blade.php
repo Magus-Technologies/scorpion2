@@ -32,6 +32,7 @@
                                     <thead>
                                         <tr>
                                             <th class="emcabezado">NOMBRE</th>
+                                            <th class="emcabezado">SC</th>
                                             <th class="emcabezado">ACCIONES</th>
                                         </tr>
                                     </thead>
@@ -96,6 +97,9 @@
             },
             "columns": [{
                     "data": "nombre"
+                },
+                {
+                    "data": "actividades_count"
                 },
                 {
                     "data": null,

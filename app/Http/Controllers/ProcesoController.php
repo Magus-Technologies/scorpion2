@@ -14,7 +14,8 @@ class ProcesoController extends Controller
 
     public function showAll()
     {
-        return response()->json(Proceso::all());
+        $procesos = Proceso::withCount('actividades')->get();
+        return response()->json($procesos);
     }
 
     public function store(Request $request)

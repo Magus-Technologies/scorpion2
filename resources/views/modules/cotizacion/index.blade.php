@@ -190,8 +190,8 @@
                                                 <label for="nuevoUsuario" class="form-label">Agregar Servicio</label>
                                                 <select class="form-control" id="servicio">
                                                     @foreach ($servicios as $servicio)
-                                                        <option value="{{ $servicio->nombre }}"
-                                                            data-id='{{ $servicio->id }}'>{{ $servicio->nombre }}
+                                                        <option value="{{ $servicio->actividad }}"
+                                                            data-id='{{ $servicio->id }}'>{{ $servicio->actividad }}
                                                         </option>
                                                     @endforeach
                                                 </select>

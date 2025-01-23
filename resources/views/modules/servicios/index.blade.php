@@ -7,7 +7,7 @@
         <div class="page-inner">
             <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
                 <div>
-                    <h3 class="fw-bold mb-3">SUBPROCESOS</h3>
+                    <h3 class="fw-bold mb-3">ACTIVIDADES/SERVICIOS</h3>
                 </div>
             </div>
             <div class="row">
@@ -15,9 +15,9 @@
                     <div class="card card-round">
                         <div class="card-header">
                             <div class="card-head-row">
-                                <div class="card-title">Listado de Subprocesos</div>
+                                <div class="card-title">Listado de actividades/servicios</div>
                                 <div class="card-tools">
-                                    <a class="btn btn-primary" href="{{ route('procesos.index') }}">
+                                    <a class="btn btn-primary" href="{{ route('dashboard') }}">
                                         Retornar
                                     </a>
                                     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createModal">
