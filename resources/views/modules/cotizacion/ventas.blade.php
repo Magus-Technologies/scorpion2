@@ -124,7 +124,8 @@
                 {
                     "data": null,
                     "render": function(data, type, row) {
-                        if (row.propuestas_pdf && row.propuestas_pdf.length && row.propuestas_pdf[0] !== null) {
+                        if (row.propuestas_pdf && row.propuestas_pdf.length && row.propuestas_pdf[0] !==
+                            null) {
                             return `<a href="{{ env('APP_URL') }}/storage/${row.propuestas_pdf[0]}" class="btn action-btn"  data-bs-toggle="tooltip" title="Propuesta PDF">
                                     <i class="bi bi-file-pdf-fill"></i>
                                 </a>`;
@@ -142,22 +143,10 @@
                     "data": null,
                     "render": function(data, type, row) {
                         let buttons = '';
-                        if (row.estado == 1) {
-                            buttons += `
-                                <button type="button" class="btn action-btn edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
-                                    <i class="bi bi-pencil-square" style="color: white;"></i>
-                                </a>
-                                <button type="button" class="btn action-btn delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
-                                    <i class="bi bi-trash3-fill" style="color: white;"></i>
-                                </button>`;
-                        }
-
-                        if (row.estado == 2) {
-                            buttons += `
+                        buttons += `
                                 <button type="button" class="btn action-btn aprobarCotizacion" data-id='${row.id}' data-bs-toggle="tooltip" title="Aprobar cotización">
                                     <i class="bi bi-file-earmark-fill"></i>
                                 </button>`;
-                        }
                         return buttons;
                     }
                 },
@@ -180,7 +169,7 @@
                     cancelButtonText: "Cancelar"
                 }).then((result) => {
                     if (result.isConfirmed) {
-                        window.location.href = `{{env('APP_URL')}}/ventas/generar/${id}`;
+                        window.location.href = `{{ env('APP_URL') }}/ventas/generar/${id}`;
                     }
                 });
 
