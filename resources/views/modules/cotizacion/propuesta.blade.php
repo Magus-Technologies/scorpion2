@@ -236,7 +236,7 @@
                                         <div class="form-group col-md-4" hidden>
                                             <label for="tipo_cambio">IGV:</label>
                                             <input type="text" class="form-control" id="igvC" name="igvC"
-                                                required>
+                                                required value="18">
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label for="costo_total">Costo total:</label>
