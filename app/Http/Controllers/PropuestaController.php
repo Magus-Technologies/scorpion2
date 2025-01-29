@@ -171,10 +171,29 @@ class PropuestaController extends Controller
             ]);
 
             if ($request->hasFile('propuesta_pdf')) {
-                // Guardar la imagen en la carpeta 'puntos_acopio' dentro del disco 'custom_public'
+                // Guardar la imagen en la carpeta 'propuesta' dentro del disco 'custom_public'
                 $imagePath = $request->file('propuesta_pdf')->store('propuesta', 'custom_public');
 
                 // Actualizar el registro con la ruta de la imagen
+                $propuesta->update(['propuesta_pdf' => $imagePath]);
+            }
+        } else {
+            // Actualizar la propuesta existente
+            $propuesta->update([
+                'tipo_doc' => $request->tipo_doc,
+                'condicion_pago' => $request->condicion_pago,
+                'moneda' => $request->moneda,
+                'tipo_cambio' => $request->tipo_cambio,
+                'igv' => $request->igv,
+                'costo_unitario' => $request->costo_unitario,
+                'costo_total' => $request->costo_total,
+            ]);
+
+            if ($request->hasFile('propuesta_pdf')) {
+                // Guardar la nueva imagen en la carpeta 'propuesta' dentro del disco 'custom_public'
+                $imagePath = $request->file('propuesta_pdf')->store('propuesta', 'custom_public');
+
+                // Actualizar el registro con la nueva ruta de la imagen
                 $propuesta->update(['propuesta_pdf' => $imagePath]);
             }
         }
