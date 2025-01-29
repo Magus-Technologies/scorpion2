@@ -294,5 +294,5 @@ Route::middleware(['auth.custom'])->group(function () {
 
     Route::get('/ventas/listado', [VentasController::class, 'index'])->name('ventas.index');
     Route::get('/ventas/generar/{id}', [VentasController::class, 'cargarVenta'])->name('ventas.cargarVenta');
-    Route::get('/ventas/pdf', [VentasController::class, 'pdfVenta'])->name('ventas.pdfVenta');
+    Route::get('/ventas/pdf/{id}', [VentasController::class, 'pdfVenta'])->name('ventas.pdfVenta');
 });

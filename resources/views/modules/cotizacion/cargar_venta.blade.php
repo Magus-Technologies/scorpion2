@@ -139,7 +139,7 @@
                                             <div class="mb-3">
                                                 <input type="text" class="form-control" placeholder="Dirección 2">
                                             </div>
-                                            <a href="{{ route('ventas.pdfVenta') }}" target="_blank"
+                                            <a href="{{ route('ventas.pdfVenta', ['id' => $id]) }}" target="_blank"
                                                 class="btn btn-primary w-100">Guardar</a>
                                         </div>
                                     </div>

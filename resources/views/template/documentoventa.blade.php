@@ -154,8 +154,8 @@
             <div
                 style="position: absolute;top: 0;right: 0;padding: 5px; text-align: center; width: 200px; border: 2px solid black; border-radius: 10px;">
                 <p>RUC: 20489629551</p>
-                <h1>FACTURA ELECTRÓNICA</h1>
-                <p>NRO: F001-00001394</p>
+                <h1>{{ $propuesta->tipo_doc }} ELECTRÓNICA</h1>
+                <p>NRO: {{ $documento->serie }}-{{ agregarCerosIzquierda($documento->numero) }}</p>
             </div>
         </div>
 
@@ -167,19 +167,19 @@
             <table class="info-table">
                 <tr>
                     <td>Señor(es):</td>
-                    <td>EMPRESA DE MULTISERVICIOS HERMANOS LIVIA SALVADOR SOCIEDAD ANÓNIMA CERRADA</td>
+                    <td>{{ $empresa->razon_social }}</td>
                     <td>Moneda:</td>
-                    <td>SOLES</td>
+                    <td>{{ $propuesta->moneda }}</td>
                 </tr>
                 <tr>
                     <td>RUC:</td>
-                    <td>20608857450</td>
+                    <td>{{ $empresa->ruc }}</td>
                     <td>Condición de Pago:</td>
-                    <td>CRÉDITO A 21 DÍAS</td>
+                    <td>{{ $propuesta->condicion_pago }}</td>
                 </tr>
                 <tr>
                     <td>Dirección:</td>
-                    <td>OTR. CARRETERA CENTRAL NRO. 0 CAS. ANTACALLANCA HUANUCO-LAURICOCHA-SAN MIGUEL DE CAURI</td>
+                    <td>{{ $empresa->direccion }}</td>
 
                 </tr>
                 <tr>
@@ -205,30 +205,16 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>003</td>
-                        <td>1.3548</td>
-                        <td>001</td>
-                        <td>ALQUILER DE BAÑOS QUÍMICOS DEL 26/01/2024 AL 25/11/2024</td>
-                        <td class="text-right">300.00</td>
-                        <td class="text-right">406.44</td>
-                    </tr>
-                    <tr class="bg-gray">
-                        <td>003</td>
-                        <td>6</td>
-                        <td>001</td>
-                        <td>MANTENIMIENTO DE BAÑOS QUÍMICOS DEL 26/01/2024 AL 25/11/2024</td>
-                        <td class="text-right">175.00</td>
-                        <td class="text-right">1,050.00</td>
-                    </tr>
-                    <tr>
-                        <td>003</td>
-                        <td>2</td>
-                        <td>001</td>
-                        <td>SERVICIO DE MOVILIZACIÓN Y DESMOVILIZACIÓN</td>
-                        <td class="text-right">1000.00</td>
-                        <td class="text-right">2,000.00</td>
-                    </tr>
+                    @foreach ($servicios as $i => $servicio)
+                        <tr class="{{ $i % 2 !== 0 ? 'bg-gray' : '' }}">
+                            <td>{{ $servicio->id_servicio }}</td>
+                            <td>1</td>
+                            <td>001</td>
+                            <td>{{ $servicio->nombre }}</td>
+                            <td class="text-right">{{ $servicio->costo }}</td>
+                            <td class="text-right">{{ $servicio->costo }}</td>
+                        </tr>
+                    @endforeach
                 </tbody>
             </table>
         </div>
@@ -250,14 +236,15 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td style="border: none; border-bottom: 1px solid black;">3,456.44</td>
+                        <td style="border: none; border-bottom: 1px solid black;">{{ $propuesta->costo_unitario }}</td>
                         <td style="border: none; border-bottom: 1px solid black;">0.00</td>
                         <td style="border: none; border-bottom: 1px solid black;">0.00</td>
                         <td style="border: none; border-bottom: 1px solid black;">0.00</td>
-                        <td style="border: none; border-bottom: 1px solid black;">3,456.44</td>
+                        <td style="border: none; border-bottom: 1px solid black;">{{ $propuesta->costo_unitario }}</td>
                         <td style="border: none; border-bottom: 1px solid black;">0.00</td>
                         <td style="border: none; border-bottom: 1px solid black;">0.00</td>
-                        <td style="border: none; border-bottom: 1px solid black;">622.16</td>
+                        <td style="border: none; border-bottom: 1px solid black;">
+                            {{ $propuesta->costo_unitario * 0.18 }}</td>
                     </tr>
                     <tr>
                         <td style="border: none; border-bottom: 1px solid black;"></td>
@@ -267,17 +254,21 @@
                         <td style="border: none; border-bottom: 1px solid black;"></td>
                         <td style="border: none; border-bottom: 1px solid black;"></td>
                         <td style="border: none; border-bottom: 1px solid black;"></td>
-                        <td style="border: none; border-bottom: 1px solid black;"><span style="font-weight: bold; font-size: 12px;">TOTAL:S/4,078.60</span></td>
+                        <td style="border: none; border-bottom: 1px solid black;"><span
+                                style="font-weight: bold; font-size: 12px;">TOTAL:S/{{ $propuesta->costo_total }}</span>
+                        </td>
                     </tr>
                     <tr>
-                        <td style="border: none; border-bottom: 1px solid black;"> SON : CUATRO MIL SETENTA Y OCHO CON 60/100 Soles.</td>
+                        <td style="border: none; border-bottom: 1px solid black;"> SON :
+                            {{ numeroALetras($propuesta->costo_total) }} Soles.</td>
                         <td style="border: none; border-bottom: 1px solid black;"></td>
                         <td style="border: none; border-bottom: 1px solid black;"></td>
                         <td style="border: none; border-bottom: 1px solid black;"></td>
                         <td style="border: none; border-bottom: 1px solid black;"></td>
                         <td style="border: none; border-bottom: 1px solid black;"></td>
                         <td style="border: none; border-bottom: 1px solid black;"></td>
-                        <td style="border: none; border-bottom: 1px solid black;">NRO. DE ITEMS : 3</td>
+                        <td style="border: none; border-bottom: 1px solid black;">NRO. DE ITEMS :
+                            {{ count($servicios) }}</td>
                     </tr>
                 </tbody>
             </table>
@@ -324,7 +315,125 @@
                         <td style="border: none;"></td>
                     </tr>
                     <tr>
-                        <td style="border: none;">CUOTA 1 07/02/2025 3589.17</td>
+                        <td style="border: none; border-bottom: 1px solid black;">CUOTA 1 07/02/2025 3589.17</td>
+                        <td style="border: none; border-bottom: 1px solid black;"></td>
+                        <td style="border: none; border-bottom: 1px solid black;"></td>
+                        <td style="border: none; border-bottom: 1px solid black;"></td>
+                        <td style="border: none; border-bottom: 1px solid black;"></td>
+                        <td style="border: none; border-bottom: 1px solid black;"></td>
+                        <td style="border: none; border-bottom: 1px solid black;"></td>
+                        <td style="border: none; border-bottom: 1px solid black;"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+
+            <table class="summary-table" style="margin-top: -1px;">
+                <tbody>
+                    <tr>
+                        <td style="border: none;">CUENTAS BANCARIAS</td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;">CUENTAS DE DETRACCION</td>
+                        <td style="border: none;"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: none;"><b>BCP DOLARES</b></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"><b>CUENTA DE DETRACCION - SCORPION EIRL</b></td>
+                        <td style="border: none;"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: none;">CTA. CTE.: 280-9901742-1-86</td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;">CTA. CTE.: 00-501-030201 - Banco-Nacion</td>
+                        <td style="border: none;"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: none;"><b>BCP SOLES</b></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"><b>BIEN O SERVICIO: 037 Demás servicios gravados con el IGV</b></td>
+                        <td style="border: none;"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: none;">CTA. CTE.: 280-1900279-0-18</td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"><b>COMPROBANTE SUJETA A DETRACCIÓN 12.0%</b></td>
+                        <td style="border: none;"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: none;"><b>CCI BCP DOLARES</b></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"><b>Importe Referencial: S/. 251.09</b></td>
+                        <td style="border: none;"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: none;">CTA. CTE.: 00228000990174218660</td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: none;"><b>CCI BCP SOLES</b></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: none;">CTA. CTE.: 00228000190027901866</td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: none;"><b>CTA BCP SOLES</b></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                        <td style="border: none;"></td>
+                    </tr>
+                    <tr>
+                        <td style="border: none;">CTA. CTE.:</td>
                         <td style="border: none;"></td>
                         <td style="border: none;"></td>
                         <td style="border: none;"></td>
@@ -337,17 +446,6 @@
             </table>
         </div>
 
-        
-
-        <!-- Footer -->
-        <div class="footer">
-            <div class="section">
-                <h3>Información del Crédito</h3>
-                <p>MONTO NETO PENDIENTE DE PAGO: S/ 3,589.17</p>
-                <p>TOTAL DE CUOTAS: 1.0</p>
-                <p>CUOTA 1: S/ 3,589.17 - Vencimiento: 07/02/2025</p>
-            </div>
-        </div>
     </div>
 </body>
 

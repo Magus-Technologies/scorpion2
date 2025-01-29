@@ -416,7 +416,7 @@
                     $.each(data.servicios, function(i, v) {
                         addPersonal(v.id, v.nombre, v.descripcion, v.costo, v.estado);
                     });
-
+                    actualizarCostoUnitario();
                     $('#cotizacionNumero').val(data);
                     $('#cotizacionModal').modal('show');
                 },
@@ -457,54 +457,7 @@
                 });
             });
 
-            $(document).on('click', '.edit-btn', function(e) {
-                let id = $(this).data('id');
-                let propuestaId = $(this).data('id');
 
-                $.ajax({
-                    url: `{{ env('APP_URL') }}/propuesta/${id}`,
-                    type: 'GET',
-                    success: function(cotizacion) {
-                        $('#propuestaId').val(propuestaId);
-                        $('#id_cotizacion').val(id);
-                        let propuesta = cotizacion.propuestas_economicas[0];
-                        $('#cotizacion_numero').val(cotizacion.cotizacion_numero);
-                        $('#empresa_compania').val(cotizacion.empresa_compania);
-                        $('#planta_instalacion').val(cotizacion.planta_instalacion);
-                        $('#contacto').val(cotizacion.contacto);
-                        $('#correo').val(cotizacion.correo);
-                        $('#tipo_doc').val(propuesta.tipo_doc);
-                        $('#fecha_emision').val(propuesta.fecha_emision);
-                        $('#moneda').val(propuesta.moneda);
-                        $('#tipo_cambio').val(propuesta.tipo_cambio);
-                        $('#igv').val(propuesta.igv);
-                        $('#servicio_cotizar').val(cotizacion.servicio_cotizar);
-                        $('#detalle_servicio').val(cotizacion.detalle_servicio);
-                        $('#costo_unitario').val(propuesta.costo_unitario);
-                        $('#costo_total').val(propuesta.costo_total);
-                        $('#igvC').val(propuesta.costo_total - propuesta.costo_unitario);
-
-                        $.each(cotizacion.servicios, function(i, v) {
-                            addPersonal(v.id, v.nombre, v.descripcion, v.costo, v
-                                .estado);
-                        });
-
-                        if (propuesta.propuesta_pdf) {
-                            $('#pdf_propuesta_div').show();
-                            $('#btn_propuesta').attr('href', '{{ env('APP_URL') }}/storage/' +
-                                propuesta
-                                .propuesta_pdf);
-                        }
-
-                        $('#cotizacionModalLabel').text('Editar Residuo');
-                        $('#cotizacionModal').modal('show');
-                    },
-                    error: function(error) {
-                        console.log(error);
-                        alert('Error al cargar los datos del residuo');
-                    }
-                });
-            });
 
             $(document).on('click', '.delete', function(e) {
                 let id = $(this).data('id');
@@ -543,6 +496,75 @@
 
             });
         });
+
+        $(document).on('click', '.edit-btn', function(e) {
+            let id = $(this).data('id');
+            let propuestaId = $(this).data('id');
+
+            $.ajax({
+                url: `{{ env('APP_URL') }}/propuesta/${id}`,
+                type: 'GET',
+                success: function(cotizacion) {
+                    $('#propuestaId').val(propuestaId);
+                    $('#id_cotizacion').val(id);
+                    let propuesta = cotizacion.propuestas_economicas[0];
+                    $('#cotizacion_numero').val(cotizacion.cotizacion_numero);
+                    $('#empresa_compania').val(cotizacion.empresa_compania);
+                    $('#planta_instalacion').val(cotizacion.planta_instalacion);
+                    $('#contacto').val(cotizacion.contacto);
+                    $('#correo').val(cotizacion.correo);
+                    $('#tipo_doc').val(propuesta.tipo_doc);
+                    $('#fecha_emision').val(propuesta.fecha_emision);
+                    $('#moneda').val(propuesta.moneda);
+                    $('#tipo_cambio').val(propuesta.tipo_cambio);
+                    $('#igv').val(propuesta.igv);
+                    $('#servicio_cotizar').val(cotizacion.servicio_cotizar);
+                    $('#detalle_servicio').val(cotizacion.detalle_servicio);
+                    $('#costo_unitario').val(propuesta.costo_unitario);
+                    $('#costo_total').val(propuesta.costo_total);
+                    $('#igvC').val(propuesta.costo_total - propuesta.costo_unitario);
+
+                    actualizarCostoUnitario();
+
+                    $.each(cotizacion.servicios, function(i, v) {
+                        addPersonal(v.id, v.nombre, v.descripcion, v.costo, v
+                            .estado);
+                    });
+
+                    if (propuesta.propuesta_pdf) {
+                        $('#pdf_propuesta_div').show();
+                        $('#btn_propuesta').attr('href', '{{ env('APP_URL') }}/storage/' +
+                            propuesta
+                            .propuesta_pdf);
+                    }
+
+                    $('#cotizacionModalLabel').text('Editar Residuo');
+                    $('#cotizacionModal').modal('show');
+                },
+                error: function(error) {
+                    console.log(error);
+                    alert('Error al cargar los datos del residuo');
+                }
+            });
+        });
+
+        function actualizarCostoUnitario() {
+            let suma = 0;
+
+            // Itera sobre las filas de la tabla y suma los costos de los servicios activos
+            $('#tablaUsuarios tr').each(function() {
+                const estado = $(this).find('.estadoCheckbox').is(':checked'); // Checkbox para el estado
+                    const costo = parseFloat($(this).find('.costo-servicio').val()) || 0;
+
+                if (estado) {
+                    suma += costo;
+                }
+            });
+
+            // Actualiza el valor del campo costo_unitario
+            $('#costo_unitario').val(suma.toFixed(2));
+        }
+
 
         $('.sendPropuesta').on('click', function() {
             Swal.fire({
@@ -634,20 +656,32 @@
 
         $(document).on('click', '.servicios-btn', function(e) {
             let id = $(this).data('id');
-            $.get("{{ env('APP_URL') }}/cotizacion/servicio/" + id,
-                function(data, textStatus, jqXHR) {
-                    let tbody = '';
-                    $.each(data, function(i, v) {
-                        tbody += `<tr>`;
-                        tbody += `<td>${v.nombre}</td>`;
-                        tbody += `<td>${v.descripcion}</td>`;
-                        tbody += `<td>${v.estado == 1 ? 'Activo' : 'Anulado' }</td>`;
-                        tbody += `</tr>`;
-                    });
-                    $('#body_servicio').html(tbody);
-                    $('#servicioModal').modal('show');
-                },
-            );
+            $.get(`{{ env('APP_URL') }}/cotizacion/servicio/${id}`, function(data) {
+                let tbody = '';
+                $.each(data, function(i, v) {
+                    tbody += `<tr>`;
+                    tbody += `<td>${v.nombre}</td>`;
+                    tbody += `<td>${v.descripcion}</td>`;
+                    tbody += `<td>
+                        <input type="checkbox" class="estadoCheckbox ${v.estado == 1 ? 'checked' : ''}>
+                      </td>`;
+                    tbody += `<td class="costo-servicio" data-costo="${v.costo || 0}">
+                        ${v.costo || 0}
+                      </td>`;
+                    tbody += `</tr>`;
+                });
+
+                // Inserta los servicios en la tabla
+                $('#body_servicio').html(tbody);
+                $('#servicioModal').modal('show');
+
+                // Actualiza el costo unitario inicial
+                actualizarCostoUnitario();
+            });
+        });
+
+        $(document).on('change', '.estado-servicio', function() {
+            actualizarCostoUnitario();
         });
 
         function addPersonal(id, nuevoServicio, detalle = '', costo, estado = 0) {
@@ -668,7 +702,7 @@
             <td>${nuevoServicio}</td>
             <td><input class="form-control detalleInput" type="text" value="${detalle}"></td>
             <td>
-                <input class="form-control costoInput" type="text" value="${costo ? costo : 0}">
+                <input class="form-control costoInput costo-servicio" type="text" value="${costo ? costo : 0}">
             </td>
             <td>
                 <input type="checkbox" class="estadoCheckbox" ${checked}>
