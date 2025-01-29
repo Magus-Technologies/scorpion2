@@ -218,7 +218,6 @@
                                         </div>
                                     </div>
                                     <div class="row">
-
                                         <div class="form-group col-md-4" hidden>
                                             <label for="tipo_cambio">Tipo de cambio:</label>
                                             <input type="text" class="form-control" id="tipo_cambio"
@@ -232,7 +231,7 @@
                                         <div class="form-group col-md-4">
                                             <label for="igv">IGV (%):</label>
                                             <input type="text" name="igv" class="form-control" id="igv"
-                                                required>
+                                                required value="18">
                                         </div>
                                         <div class="form-group col-md-4" hidden>
                                             <label for="tipo_cambio">IGV:</label>
@@ -431,13 +430,18 @@
 
         $(document).ready(function() {
 
-            // Crear o editar cotizacionForm
+            // Evitar que el formulario se envíe con Enter
+            $('#cotizacionForm').on('keypress', function(e) {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                }
+            });
+
             $('#cotizacionForm').on('submit', function(e) {
                 e.preventDefault();
                 var formData = new FormData(this);
                 let id = $('#propuestaId').val();
-                let url = id ? `{{ env('APP_URL') }}/propuesta/${id}` :
-                    '{{ env('APP_URL') }}/propuesta';
+                let url = id ? `{{ env('APP_URL') }}/propuesta/${id}` : '{{ env('APP_URL') }}/propuesta';
                 let method = id ? 'POST' : 'POST';
 
                 $.ajax({
@@ -456,8 +460,6 @@
                     }
                 });
             });
-
-
 
             $(document).on('click', '.delete', function(e) {
                 let id = $(this).data('id');
@@ -550,12 +552,12 @@
 
         function actualizarCostoUnitario() {
             let suma = 0;
+            const igv = parseFloat($('#igv').val()) || 0; // Obtiene el valor del IGV (18%)
 
             // Itera sobre las filas de la tabla y suma los costos de los servicios activos
             $('#tablaUsuarios tr').each(function() {
                 const estado = $(this).find('.estadoCheckbox').is(':checked'); // Checkbox para el estado
-                    const costo = parseFloat($(this).find('.costo-servicio').val()) || 0;
-
+                const costo = parseFloat($(this).find('.costo-servicio').val()) || 0;
                 if (estado) {
                     suma += costo;
                 }
@@ -563,7 +565,12 @@
 
             // Actualiza el valor del campo costo_unitario
             $('#costo_unitario').val(suma.toFixed(2));
+
+            // Calcula y actualiza el costo total
+            const costoTotal = suma + (suma * igv / 100);
+            $('#costo_total').val(costoTotal.toFixed(2));
         }
+
 
 
         $('.sendPropuesta').on('click', function() {
@@ -680,7 +687,7 @@
             });
         });
 
-        $(document).on('change', '.estado-servicio', function() {
+        $(document).on('change', '.estadoCheckbox', function() {
             actualizarCostoUnitario();
         });
 
