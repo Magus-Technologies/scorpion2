@@ -527,7 +527,7 @@
                     $('#igvC').val(propuesta.costo_total - propuesta.costo_unitario);
 
                     actualizarCostoUnitario();
-                    $('#body_servicio').empty();
+                    $('#tablaUsuarios').empty();
                     $.each(cotizacion.servicios, function(i, v) {
                         addPersonal(v.id, v.nombre, v.descripcion, v.costo, v
                             .estado);
