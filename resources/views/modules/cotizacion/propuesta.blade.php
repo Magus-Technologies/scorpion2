@@ -736,6 +736,7 @@
                             },
                             success: function(response) {
                                 console.log('Costo actualizado:', response);
+                                actualizarCostoUnitario();
                             },
                             error: function(error) {
                                 console.error('Error al actualizar el costo:', error);
