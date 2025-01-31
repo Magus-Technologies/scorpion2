@@ -66,7 +66,7 @@ class LugaresController extends Controller
             }
 
             // Obtener la nueva imagen y guardarla
-            $imagePath = $request->file('vista')->store('vistas');
+            $imagePath = $request->file('vista')->store('vista', 'custom_public');
         }
 
         // Actualizar el lugar con los datos del formulario

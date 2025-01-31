@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Mail\PropuestaMail;
 use App\Models\Cotizacion;
+use App\Models\CotizacionServicio;
 use App\Models\EmpresaGlobal;
 use App\Models\PropuestaEconomica;
 use App\Models\ServicioEmpresa;
@@ -106,7 +107,7 @@ class PropuestaController extends Controller
 
     public function store(Request $request)
     {
-        $propuesta = PropuestaEconomica::create($request->except(['cotizacion_numero', 'empresa_compania', 'planta_instalacion', 'contacto', 'correo', 'propuesta_pdf']));
+        $propuesta = PropuestaEconomica::create($request->except(['cotizacion_numero', 'empresa_compania', 'planta_instalacion', 'contacto', 'correo', 'propuesta_pdf', 'servicios']));
 
         if ($request->hasFile('propuesta_pdf')) {
             // Guardar la imagen en la carpeta 'puntos_acopio' dentro del disco 'custom_public'
@@ -115,6 +116,24 @@ class PropuestaController extends Controller
             // Actualizar el registro con la ruta de la imagen
             $propuesta->update(['propuesta_pdf' => $imagePath]);
         }
+
+        $servicios = json_decode($request->servicios);
+        if ($servicios) {
+            foreach ($servicios as $servicio) {
+                // Buscar el servicio por su ID
+                $serv = CotizacionServicio::where('id', $servicio->id)->first();
+        
+                if ($serv) {
+                    // Actualizar la descripción y el costo
+                    $serv->descripcion = $servicio->detalle;
+                    $serv->costo = $servicio->costo;
+        
+                    // Guardar los cambios
+                    $serv->save();
+                }
+            }
+        }
+
         return response()->json($propuesta);
     }
 
@@ -128,7 +147,24 @@ class PropuestaController extends Controller
     {
         $propuesta = PropuestaEconomica::where('id_cotizacion', $id)->first();
 
-        $propuesta->update($request->except(['cotizacion_numero', 'empresa_compania', 'planta_instalacion', 'contacto', 'correo', 'propuesta_pdf']));
+        $propuesta->update($request->except(['cotizacion_numero', 'empresa_compania', 'planta_instalacion', 'contacto', 'correo', 'propuesta_pdf', 'servicios']));
+
+        $servicios = json_decode($request->servicios);
+        if ($servicios) {
+            foreach ($servicios as $servicio) {
+                // Buscar el servicio por su ID
+                $serv = CotizacionServicio::where('id', $servicio->id)->first();
+        
+                if ($serv) {
+                    // Actualizar la descripción y el costo
+                    $serv->descripcion = $servicio->detalle;
+                    $serv->costo = $servicio->costo;
+        
+                    // Guardar los cambios
+                    $serv->save();
+                }
+            }
+        }
 
         if ($request->hasFile('propuesta_pdf')) {
             // Guardar la imagen en la carpeta 'puntos_acopio' dentro del disco 'custom_public'
@@ -195,6 +231,23 @@ class PropuestaController extends Controller
 
                 // Actualizar el registro con la nueva ruta de la imagen
                 $propuesta->update(['propuesta_pdf' => $imagePath]);
+            }
+        }
+
+        $servicios = json_decode($request->servicios);
+        if ($servicios) {
+            foreach ($servicios as $servicio) {
+                // Buscar el servicio por su ID
+                $serv = CotizacionServicio::where('id', $servicio->id)->first();
+        
+                if ($serv) {
+                    // Actualizar la descripción y el costo
+                    $serv->descripcion = $servicio->detalle;
+                    $serv->costo = $servicio->costo;
+        
+                    // Guardar los cambios
+                    $serv->save();
+                }
             }
         }
 

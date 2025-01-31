@@ -33,7 +33,7 @@
                                         <tr>
                                             <th class="emcabezado">PLANTA / INSTALACIÓN</th>
                                             <th class="emcabezado">AREA</th>
-                                            <th class="emcabezado">CÓDIGO</th>
+                                            <th class="emcabezado">DESCRIPCIÓN</th>
                                             <th class="emcabezado">LUGAR</th>
                                             <th class="emcabezado">VISTA FOTOGRÁFICA</th>
                                             <th class="emcabezado">ACCIONES</th>
@@ -78,25 +78,31 @@
                                 <!-- Áreas dinámicas -->
                             </select>
                         </div>
-                        <div class="mb-3">
-                            <label for="codigo" class="form-label">Código</label>
-                            <input type="text" class="form-control" id="codigo" name="codigo" required>
+                        <div class="row" style="padding: 0 6px">
+                            <div class="mb-3 form-group col-md-4">
+                                <label for="codigo" class="form-label">Código</label>
+                                <input type="text" class="form-control" id="codigo" name="codigo" required>
+                            </div>
+                            <div class="mb-3 form-group col-md-8">
+                                <label for="lugar" class="form-label">Descripción</label>
+                                <input type="text" class="form-control" id="lugar" name="lugar" required>
+                            </div>
                         </div>
-                        <div class="mb-3">
-                            <label for="lugar" class="form-label">Lugar</label>
-                            <input type="text" class="form-control" id="lugar" name="lugar" required>
+                        <div class="row" style="padding: 0 6px">
+                            <div class="mb-3 form-group col-md-4">
+                                <label for="lat" class="form-label">Latitud</label>
+                                <input type="text" class="form-control" id="lat" name="lat" required>
+                            </div>
+                            <div class="mb-3 form-group col-md-8">
+                                <label for="lon" class="form-label">Longitud</label>
+                                <input type="text" class="form-control" id="lon" name="lon" required>
+                            </div>
                         </div>
-                        <div class="mb-3">
-                            <label for="lat" class="form-label">Latitud</label>
-                            <input type="text" class="form-control" id="lat" name="lat" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="lon" class="form-label">Longitud</label>
-                            <input type="text" class="form-control" id="lon" name="lon" required>
-                        </div>
-                        <div class="mb-3">
+                        <div class="mb-3" style="display: flex; flex-direction: column;">
                             <label for="vista" class="form-label">Subir fotografía</label>
                             <input type="file" class="form-control" id="vista" name="vista" accept="image/*">
+                            <img id="preview" src="" alt="Vista previa"
+                                style="margin-top: 10px; max-width: 100%; height: 300px; display: none; border: 1px solid #ccc; padding: 5px; border-radius: 8px; text-align: center;">
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -179,6 +185,7 @@
 
             // Agregar el token CSRF al FormData si no lo está
             formData.append('_token', token);
+            formData.append('idModel', $('#idModel').val());
 
             let url = $('#idModel').val() ? '{{ route('lugares.update') }}' : '{{ route('lugares.store') }}';
 
@@ -211,17 +218,44 @@
                 $('#jerarquia').val(data.jerarquia);
                 $('#descripcion').val(data.descripcion);
                 $('#planta').val(data.planta); // Asignar planta
-                $('#area').val(data.area); // Asignar área
                 $('#codigo').val(data.codigo);
                 $('#lugar').val(data.lugar);
                 $('#lat').val(data.lat);
                 $('#lon').val(data.lon);
-                // No se puede cargar el archivo de imagen de forma automática en el input file, pero si es necesario, podrías mostrar una previsualización.
+
+                // Mostrar la previsualización de la imagen
+                const preview = $('#preview');
+                if (data.vista) {
+                    preview.attr('src',
+                    `{{ env('APP_URL') }}/storage/${data.vista}`); // Asignar la URL de la imagen
+                    preview.show(); // Mostrar la imagen
+                } else {
+                    preview.hide(); // Ocultar la imagen si no hay URL
+                    preview.attr('src', ''); // Limpiar el src
+                }
+
+                // Obtener las áreas basadas en la planta
+                $.post("{{ route('lugares.getAreas') }}", {
+                        _token: token,
+                        planta: data.planta
+                    },
+                    function(areas, textStatus, jqXHR) {
+                        $('#area').html(''); // Limpiar las opciones
+                        $('#area').append('<option value="">--Elegir--</option>');
+                        areas.forEach(element => {
+                            $('#area').append(
+                                `<option value="${element.denominacion_area}">${element.denominacion_area}</option>`
+                            );
+                        });
+                        // Seleccionar el área correcta después de agregar las opciones
+                        $('#area').val(data.area);
+                    }
+                );
+
                 $('#createModal .modal-title').text('Editar Lugar'); // Cambiar el título
                 $('#createModal').modal('show');
             });
         });
-
 
         $(document).on('click', '.delete', function(e) {
             let id = $(this).data('id');
@@ -272,6 +306,28 @@
                     });
                 },
             );
+        });
+
+        document.getElementById('vista').addEventListener('change', function(event) {
+            const input = event.target;
+            const preview = document.getElementById('preview');
+
+            // Verificar si se seleccionó un archivo
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+
+                // Cargar la imagen seleccionada
+                reader.onload = function(e) {
+                    preview.src = e.target.result; // Asignar la imagen al src del <img>
+                    preview.style.display = 'block'; // Mostrar el <img>
+                };
+
+                reader.readAsDataURL(input.files[0]);
+            } else {
+                // Si no hay archivo, esconder la vista previa
+                preview.style.display = 'none';
+                preview.src = '';
+            }
         });
     </script>
 @endsection

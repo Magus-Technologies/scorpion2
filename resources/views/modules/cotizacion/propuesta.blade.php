@@ -224,9 +224,9 @@
                                                 name="tipo_cambio" required value="0">
                                         </div>
                                         <div class="form-group col-md-4">
-                                            <label for="costo_unitario">Costo unitario:</label>
+                                            <label for="costo_unitario">Subtotal:</label>
                                             <input type="text" class="form-control" id="costo_unitario"
-                                                name="costo_unitario" required>
+                                                name="costo_unitario" required readonly>
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label for="igv">IGV (%):</label>
@@ -241,7 +241,7 @@
                                         <div class="form-group col-md-4">
                                             <label for="costo_total">Costo total:</label>
                                             <input type="text" name="costo_total" class="form-control"
-                                                id="costo_total" required>
+                                                id="costo_total" required readonly>
                                         </div>
                                     </div>
                                 </div>
@@ -439,10 +439,45 @@
 
             $('#cotizacionForm').on('submit', function(e) {
                 e.preventDefault();
+
                 var formData = new FormData(this);
+                var servicios = []; // Definir el array para almacenar los datos
+
+                flag = !$('#propuesta_pdf')[0].files.length > 0 ? true : false;
+                flag = $('#pdf_propuesta').css('display') === 'none' ? true : false;
+
+                if (flag) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'PDF requerido',
+                        text: 'Por favor, carga la propuesta en formato PDF antes de continuar.',
+                    });
+                    return;
+                }
+
+                $('#tablaUsuarios tr').each(function() {
+                    var id = $(this).data('id'); // Obtener el valor del atributo data-id
+                    var servicio = $(this).find('td').eq(0).text(); // Obtener el servicio
+                    var detalle = $(this).find('.detalleInput').val(); // Obtener el detalle
+                    var costo = $(this).find('.costoInput').val(); // Obtener el costo
+                    var estado = $(this).find('.estadoCheckbox').is(':checked') ? 1 :
+                        0; // Obtener el estado
+
+                    // Agregar cada fila al array servicios
+                    servicios.push({
+                        id: id, // Agregar el id al array
+                        servicio: servicio,
+                        detalle: detalle,
+                        costo: costo,
+                        estado: estado
+                    });
+                });
+                // Convertir el array servicios en una cadena JSON y agregarlo a formData
+                formData.append('servicios', JSON.stringify(servicios));
+
                 let id = $('#propuestaId').val();
                 let url = id ? `{{ env('APP_URL') }}/propuesta/${id}` : '{{ env('APP_URL') }}/propuesta';
-                let method = id ? 'POST' : 'POST';
+                let method = id ? 'POST' : 'POST'; // Cambia a 'PUT' si estás editando
 
                 $.ajax({
                     url: url,
@@ -452,11 +487,11 @@
                     contentType: false,
                     success: function(response) {
                         $('#cotizacionModal').modal('hide');
-                        tabla.ajax.reload();
+                        tabla.ajax.reload(); // Recarga la tabla después de la acción exitosa
                     },
                     error: function(error) {
                         console.log(error);
-                        alert('Error al guardar el residuo');
+                        alert('Error al guardar los datos');
                     }
                 });
             });
@@ -526,13 +561,12 @@
                     $('#costo_total').val(propuesta.costo_total);
                     $('#igvC').val(propuesta.costo_total - propuesta.costo_unitario);
 
-                    actualizarCostoUnitario();
                     $('#tablaUsuarios').empty();
                     $.each(cotizacion.servicios, function(i, v) {
                         addPersonal(v.id, v.nombre, v.descripcion, v.costo, v
                             .estado);
                     });
-
+                    actualizarCostoUnitario();
                     if (propuesta.propuesta_pdf) {
                         $('#pdf_propuesta_div').show();
                         $('#btn_propuesta').attr('href', '{{ env('APP_URL') }}/storage/' +
@@ -571,8 +605,6 @@
             $('#costo_total').val(costoTotal.toFixed(2));
         }
 
-
-
         $('.sendPropuesta').on('click', function() {
             Swal.fire({
                 title: "Está seguro?",
@@ -589,6 +621,7 @@
                     const cotizacionId = $('#id_cotizacion').val();
                     const propuestaPdf = $('#propuesta_pdf').val();
                     let flag = false;
+                    var servicios = []; 
                     // Verificar si se ha cargado un archivo PDF
                     flag = !$('#propuesta_pdf')[0].files.length > 0 ? true : false;
                     flag = $('#pdf_propuesta').css('display') === 'none' ? true : false;
@@ -630,6 +663,27 @@
                     if (pdfPropuesta) {
                         formData.append('propuesta_pdf', pdfPropuesta);
                     }
+
+                    $('#tablaUsuarios tr').each(function() {
+                        var id = $(this).data('id'); // Obtener el valor del atributo data-id
+                        var servicio = $(this).find('td').eq(0).text(); // Obtener el servicio
+                        var detalle = $(this).find('.detalleInput').val(); // Obtener el detalle
+                        var costo = $(this).find('.costoInput').val(); // Obtener el costo
+                        var estado = $(this).find('.estadoCheckbox').is(':checked') ? 1 :
+                            0; // Obtener el estado
+
+                        // Agregar cada fila al array servicios
+                        servicios.push({
+                            id: id, // Agregar el id al array
+                            servicio: servicio,
+                            detalle: detalle,
+                            costo: costo,
+                            estado: estado
+                        });
+                    });
+                    // Convertir el array servicios en una cadena JSON y agregarlo a formData
+                    formData.append('servicios', JSON.stringify(servicios));
+
 
                     $.ajax({
                         url: '{{ route('sendPropuesta') }}',
@@ -725,23 +779,7 @@
                     if (valorCosto.length > 2) {
                         const rowId = $(this).closest('tr').data('id');
 
-                        // Disparar AJAX para guardar el costo
-                        $.ajax({
-                            url: '{{ route('cotizacion_servicio.actualizarCosto') }}', // Cambia esto por tu endpoint
-                            method: 'POST',
-                            data: {
-                                id: rowId,
-                                costo: valorCosto,
-                                _token: '{{ csrf_token() }}'
-                            },
-                            success: function(response) {
-                                console.log('Costo actualizado:', response);
-                                actualizarCostoUnitario();
-                            },
-                            error: function(error) {
-                                console.error('Error al actualizar el costo:', error);
-                            }
-                        });
+                        actualizarCostoUnitario();
                     }
                 });
 
