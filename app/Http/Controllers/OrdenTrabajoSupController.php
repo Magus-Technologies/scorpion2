@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Cotizacion;
 use App\Models\CotizacionServicio;
+use App\Models\Empleado;
 use App\Models\OrdenPeligro;
 use App\Models\OrdenPersonal;
 use App\Models\OrdenPuntosAcopio;
@@ -216,8 +217,10 @@ class OrdenTrabajoSupController extends Controller
             'personal.personal.rol',
             'puntosAcopio.puntoAcopio'
         ])->where('id_servicio', $id)->first();
-
-        return response()->json(['servicio' => $serivicio, 'orden' => $orden]);
+        $planta = $serivicio->cotizacion->planta_instalacion;
+        $supervisores = Empleado::where('sede', 'like', '%' . $planta . '%')->get();
+        $vehiculos = Vehiculo::where('ubicacion', 'like', '%' . $planta . '%')->get();
+        return response()->json(['servicio' => $serivicio, 'orden' => $orden, 'supervisores' => $supervisores, 'vehiculos' => $vehiculos]);
     }
 
     public function destroy($id)

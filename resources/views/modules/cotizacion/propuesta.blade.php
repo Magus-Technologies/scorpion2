@@ -224,7 +224,7 @@
                                                 name="tipo_cambio" required value="0">
                                         </div>
                                         <div class="form-group col-md-4">
-                                            <label for="costo_unitario">Subtotal:</label>
+                                            <label for="costo_unitario">Sub total:</label>
                                             <input type="text" class="form-control" id="costo_unitario"
                                                 name="costo_unitario" required readonly>
                                         </div>
@@ -446,6 +446,15 @@
                 flag = !$('#propuesta_pdf')[0].files.length > 0 ? true : false;
                 flag = $('#pdf_propuesta').css('display') === 'none' ? true : false;
 
+                if ($('#costo_total').val() == 0.00 || $('#costo_total').val() == '0.00') {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Error',
+                        text: 'El costo total no puede ser 0.',
+                    });
+                    return;
+                }
+
                 if (flag) {
                     Swal.fire({
                         icon: 'warning',
@@ -621,7 +630,7 @@
                     const cotizacionId = $('#id_cotizacion').val();
                     const propuestaPdf = $('#propuesta_pdf').val();
                     let flag = false;
-                    var servicios = []; 
+                    var servicios = [];
                     // Verificar si se ha cargado un archivo PDF
                     flag = !$('#propuesta_pdf')[0].files.length > 0 ? true : false;
                     flag = $('#pdf_propuesta').css('display') === 'none' ? true : false;

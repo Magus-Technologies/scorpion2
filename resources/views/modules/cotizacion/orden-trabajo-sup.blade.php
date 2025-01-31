@@ -517,6 +517,28 @@
                         //orden
                         $('#fecha_ejecucion').val(response.orden.fecha_ejecucion);
                         $('#hora_inicio').val(response.orden.hora_inicio);
+
+                        let opt = '';
+                        $.each(response.supervisores, function(i, v) {
+                            opt +=
+                                `<option value="${v.id}">${v.nombre_completo}</option>`;
+                        });
+                        $('#supervisor_responsable').html(opt);
+
+                        let optlider_activdad = '';
+                        $.each(response.supervisores, function(i, v) {
+                            optlider_activdad +=
+                                `<option value="${v.id}">${v.nombre_completo}</option>`;
+                        });
+                        $('#lider_activdad').html(optlider_activdad);
+
+                        let vehiculo_asignado = '';
+                        $.each(response.vehiculos, function(i, v) {
+                            vehiculo_asignado +=
+                                `<option value="${v.id}">${v.placa}</option>`;
+                        });
+                        $('#vehiculo_asignado').html(vehiculo_asignado);
+
                         $('#supervisor_responsable').val(response.orden.supervisor_responsable);
                         $('#vehiculo_asignado').val(response.orden.vehiculo_asignado);
                         $('#lider_activdad').val(response.orden.lider_activdad);
