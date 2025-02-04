@@ -88,7 +88,7 @@
                                             </div>
                                             <div class="mb-3">
                                                 <label class="form-label">Método de Pago</label>
-                                                <select class="form-select" name="" id="">
+                                                <select class="form-select" name="metodo_pago" id="metodoPago">
                                                     <option value="1">TRANSFERENCIA BANCO BCP</option>
                                                     <option value="2">TRANSFERENCIA BANCO NACION</option>
                                                     <option value="3">TRANSFERENCIA BANCO INTERBANK</option>
@@ -119,9 +119,17 @@
                                                     <option value="dolares">DÓLARES</option>
                                                 </select>
                                             </div>
-                                            <div class="mb-3">
-                                                <label class="form-label">Fecha</label>
-                                                <input type="date" class="form-control">
+                                            <div class="row mb-3 mt-3">
+                                                <div class="col-md-6">
+                                                    <label class="form-label">Fecha emisión</label>
+                                                    <input type="date" name="fecha_emision" class="form-control"
+                                                        value="{{ date('Y-m-d') }}">
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label">Fecha vencimiento</label>
+                                                    <input type="date" name="fecha_vencimiento" class="form-control"
+                                                        value="{{ date('Y-m-d') }}">
+                                                </div>
                                             </div>
                                             <h5>Cliente</h5>
                                             <div class="mb-3">
@@ -139,8 +147,8 @@
                                             <div class="mb-3">
                                                 <input type="text" class="form-control" placeholder="Dirección 2">
                                             </div>
-                                            <a href="{{ route('ventas.pdfVenta', ['id' => $id]) }}" target="_blank"
-                                                class="btn btn-primary w-100">Guardar</a>
+                                            <a href="{{ route('ventas.pdfVenta', ['id' => $id]) }}" id="guardar-venta"
+                                                target="_blank" class="btn btn-primary w-100">Guardar</a>
                                         </div>
                                     </div>
                                 </div>
@@ -161,6 +169,47 @@
     <!-- Flatpickr JS -->
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script>
+        window.addEventListener("pageshow", function(event) {
+            if (event.persisted) {
+                location.reload(); // Recarga la página si el usuario regresa
+            }
+        });
+
         let token = "{{ csrf_token() }}";
+
+        $('#guardar-venta').click(function(e) {
+            e.preventDefault();
+
+            $.ajax({
+                type: "POST",
+                url: "{{ route('ventas.saveVenta') }}",
+                data: {
+                    _token: token,
+                    fecha_emision: $('input[name="fecha_emision"]').val(),
+                    fecha_vencimiento: $('input[name="fecha_vencimiento"]').val(),
+                    metodoPago: $('select[name="metodo_pago"]').val(),
+                    id: '{{ $id }}',
+                },
+                success: function(response) {
+                    Swal.fire({
+                        title: "Venta Guardada",
+                        text: "La venta se ha guardado correctamente.",
+                        icon: "success",
+                        showConfirmButton: false,
+                        timer: 2000
+                    }).then(() => {
+                        // Redirigir a la nueva ruta en la misma pestaña
+                        window.location.href = "{{ route('ventas.pdfVenta', ['id' => $id]) }}";
+                    });
+                },
+                error: function(xhr, status, error) {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Hubo un problema al guardar la venta.",
+                        icon: "error"
+                    });
+                }
+            });
+        });
     </script>
 @endsection

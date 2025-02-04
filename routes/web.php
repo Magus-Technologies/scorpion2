@@ -293,6 +293,10 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::post('/servicio/actividad/getSubprocesos', [ActividadServicioController::class, 'getSubprocesos'])->name('servicioactividad.getSubprocesos');
 
     Route::get('/ventas/listado', [VentasController::class, 'index'])->name('ventas.index');
-    Route::get('/ventas/generar/{id}', [VentasController::class, 'cargarVenta'])->name('ventas.cargarVenta');
+    Route::get('/ventas/generar/{id}/{edit?}', [VentasController::class, 'cargarVenta'])->name('ventas.cargarVenta');
     Route::get('/ventas/pdf/{id}', [VentasController::class, 'pdfVenta'])->name('ventas.pdfVenta');
+    Route::get('/ventas', [VentasController::class, 'list'])->name('ventas.list');
+    Route::post('/ventas/save', [VentasController::class, 'saveVenta'])->name('ventas.saveVenta');
+    Route::get('/ventas/get/all', [VentasController::class, 'getAll'])->name('ventas.getAll');
+    Route::get('/ventas/get/detalle/{id}', [VentasController::class, 'getDetalle'])->name('ventas.detalle');
 });

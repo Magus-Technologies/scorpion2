@@ -143,10 +143,12 @@
                     "data": null,
                     "render": function(data, type, row) {
                         let buttons = '';
-                        buttons += `
-                                <button type="button" class="btn action-btn aprobarCotizacion" data-id='${row.id}' data-bs-toggle="tooltip" title="Aprobar cotización">
+                        if (!row.id_venta ) {
+                            buttons += `
+                                <button type="button" class="btn action-btn aprobarCotizacion" data-id='${row.id}' data-bs-toggle="tooltip" title="Generar Venta">
                                     <i class="bi bi-file-earmark-fill"></i>
                                 </button>`;
+                        }
                         return buttons;
                     }
                 },

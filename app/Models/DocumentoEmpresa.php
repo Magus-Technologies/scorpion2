@@ -10,7 +10,7 @@ class DocumentoEmpresa extends Model
     use HasFactory;
 
     protected $table = 'documentos_empresas';
-    protected $primaryKey = 'id';
+    protected $primaryKey = 'id_tido';
     public $timestamps = false;
     protected $fillable = [
         'id_tido',

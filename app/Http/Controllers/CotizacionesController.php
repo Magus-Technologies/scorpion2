@@ -24,60 +24,54 @@ class CotizacionesController extends Controller
 
     public function getAll(Request $request)
     {
-        $query = Cotizacion::query();
+        $query = Cotizacion::query()
+            ->leftJoin('ventas', 'cotizaciones.id', '=', 'ventas.id_coti')
+            ->select('cotizaciones.*', 'ventas.id_venta as id_venta')
+            ->with('propuestasEconomicas:id,id_cotizacion,propuesta_pdf');
 
-        // Incluir la relación propuestasEconomicas
-        $query->with('propuestasEconomicas:id,id_cotizacion,propuesta_pdf');
-
-        // Filtros según los parámetros del request
+        // Aplicar filtros
         if ($request->empresa) {
-            $query->where('empresa_compania', $request->empresa);
+            $query->where('cotizaciones.empresa_compania', $request->empresa);
         }
 
         if ($request->estado) {
-            $query->where('estado', $request->estado);
+            $query->where('cotizaciones.estado', $request->estado);
         }
 
-        // Verificar si el rango de fechas está presente y tiene el formato esperado
         if ($request->fecha_range) {
             $fechas = explode(' to ', $request->fecha_range);
-
-            // Verificar que se hayan pasado dos fechas
             if (count($fechas) === 2) {
                 try {
                     $startDate = \Carbon\Carbon::createFromFormat('d/m/Y', trim($fechas[0]))->startOfDay();
                     $endDate = \Carbon\Carbon::createFromFormat('d/m/Y', trim($fechas[1]))->endOfDay();
-                    $query->whereBetween('created_at', [$startDate, $endDate]);
+                    $query->whereBetween('cotizaciones.created_at', [$startDate, $endDate]);
                 } catch (\Exception $e) {
                     return response()->json(['error' => 'Formato de fecha inválido'], 400);
                 }
             } else {
                 try {
                     $singleDate = \Carbon\Carbon::createFromFormat('d/m/Y', trim($fechas[0]))->startOfDay();
-                    $query->whereDate('created_at', $singleDate);
+                    $query->whereDate('cotizaciones.created_at', $singleDate);
                 } catch (\Exception $e) {
                     return response()->json(['error' => 'Formato de fecha inválido'], 400);
                 }
             }
         }
 
-        // Obtener las cotizaciones
+        // Obtener los datos
         $cotizaciones = $query->get();
 
         // Formatear las cotizaciones
         $cotizaciones = $cotizaciones->map(function ($cotizacion) {
-            // Convertir a array y agregar fecha_creada
             $cotizacionArray = $cotizacion->toArray();
-            $cotizacionArray['fecha_creada'] = $cotizacion->created_at->format('d/m/Y');
-
-            // Extraer los PDFs de las propuestas
-            $cotizacionArray['propuestas_pdf'] = $cotizacion->propuestasEconomicas->pluck('propuesta_pdf');
-
+            $cotizacionArray['fecha_creada'] = \Carbon\Carbon::parse($cotizacion['created_at'])->format('d/m/Y');
+            $cotizacionArray['propuestas_pdf'] = $cotizacion['propuestasEconomicas']->pluck('propuesta_pdf');
             return $cotizacionArray;
         });
 
         return response()->json($cotizaciones);
     }
+
 
     public function getCodigoCotizacion()
     {
