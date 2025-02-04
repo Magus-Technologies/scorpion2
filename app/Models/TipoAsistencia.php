@@ -14,7 +14,8 @@ class TipoAsistencia extends Model
         'abreviatura',
         'color',
         'code',
-        'ingreso'
+        'ingreso',
+        'es_ausentismo'
     ];
     public $timestamps = false;
 }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Empleado;
 use App\Models\Usuario;
 use Illuminate\Http\Request;
 
@@ -29,6 +30,8 @@ class UserController extends Controller
                 return response()->json(['message' => 'Usuario inactivo'], 403);
             }
 
+            $empleado = Empleado::where('nombre_completo', $user->nombre)->first();
+
             return response()->json([
                 'usuario_id' => $user->id,
                 'usuario' => $user->usuario,
@@ -36,6 +39,8 @@ class UserController extends Controller
                 'rol' => 1,
                 'lat' => $user->plantaRelacion->lat,
                 'lon' => $user->plantaRelacion->lon,
+                'sede' => $empleado->sede,
+                'cargo' => $empleado->cargo,
             ], 200);
         } catch (\Throwable $th) {
             return response()->json(['message' => 'Error del servidor', 'error' => $th->getMessage()], 500);

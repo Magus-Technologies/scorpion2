@@ -107,4 +107,10 @@ class AusentismoController extends Controller
         $pdf = Pdf::loadView('template.hojamovimiento', $data);
         return $pdf->stream('movimiento_personal.pdf');
     }
+
+    public function list()
+    {
+        $ausentismos = TipoAsistencia::where('es_ausentismo', 1)->get();
+        return response()->json($ausentismos);
+    }
 }
