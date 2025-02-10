@@ -49,36 +49,6 @@
         </div>
     </div>
 
-    <div class="modal fade" id="servicioModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-        aria-labelledby="staticBackdropLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h1 class="modal-title fs-5" id="servicioModalLabel">Servicios</h1>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="table-responsive">
-                        <table class="table">
-                            <thead>
-                                <tr>
-                                    <th scope="col">Servicio</th>
-                                    <th scope="col">Detalle</th>
-                                    <th scope="col">Estado</th>
-                                </tr>
-                            </thead>
-                            <tbody id="body_servicio">
-
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-                </div>
-            </div>
-        </div>
-    </div>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <!-- DataTables CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css">
@@ -143,7 +113,7 @@
                     "data": null,
                     "render": function(data, type, row) {
                         let buttons = '';
-                        if (!row.id_venta ) {
+                        if (!row.id_venta) {
                             buttons += `
                                 <button type="button" class="btn action-btn aprobarCotizacion" data-id='${row.id}' data-bs-toggle="tooltip" title="Generar Venta">
                                     <i class="bi bi-file-earmark-fill"></i>

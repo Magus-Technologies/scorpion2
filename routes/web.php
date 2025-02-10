@@ -43,6 +43,7 @@ use App\Http\Controllers\RiesgoController;
 use App\Http\Controllers\ServiciosController;
 use App\Http\Controllers\ServiciosEmpresaController;
 use App\Http\Controllers\SubProcesoController;
+use App\Http\Controllers\SunatController;
 use App\Http\Controllers\TareoController;
 use App\Http\Controllers\UbicacionGreograficaController;
 use App\Http\Controllers\UsuarioController;
@@ -295,8 +296,12 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('/ventas/listado', [VentasController::class, 'index'])->name('ventas.index');
     Route::get('/ventas/generar/{id}/{edit?}', [VentasController::class, 'cargarVenta'])->name('ventas.cargarVenta');
     Route::get('/ventas/pdf/{id}', [VentasController::class, 'pdfVenta'])->name('ventas.pdfVenta');
-    Route::get('/ventas', [VentasController::class, 'list'])->name('ventas.list');
+    Route::get('/ventas/facturadas', [VentasController::class, 'list'])->name('ventas.list');
     Route::post('/ventas/save', [VentasController::class, 'saveVenta'])->name('ventas.saveVenta');
     Route::get('/ventas/get/all', [VentasController::class, 'getAll'])->name('ventas.getAll');
     Route::get('/ventas/get/detalle/{id}', [VentasController::class, 'getDetalle'])->name('ventas.detalle');
+    Route::post('/ventas/enviar-email', [VentasController::class, 'enviarEmail'])->name('ventas.enviarEmail');
+
+    Route::post('guardar/certificado/{ruc}', [SunatController::class, 'guardarCertificado']);
+    Route::get('generar/venta', [VentasController::class, 'sendDocumentoSunat']);
 });

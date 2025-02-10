@@ -52,61 +52,141 @@
 
     <div class="modal fade" id="createModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
         aria-labelledby="staticBackdropLabel" aria-hidden="true">
-        <div class="modal-dialog">
+        <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h1 class="modal-title fs-5" id="exampleModalLabel">Crear Lugar</h1>
-                    <!-- El título cambiará en el JS -->
+                    <h5 class="modal-title">Punto de Acopio</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <form id="createForm" enctype="multipart/form-data">
+                    @csrf
                     <div class="modal-body">
-                        <input type="hidden" id="idModel"> <!-- Campo oculto para el ID -->
-                        <div class="mb-3">
-                            <label for="planta" class="form-label">Planta / Instalación</label>
-                            <select name="planta" id="planta" class="form-control">
-                                <option value="">--Elegir--</option>
-                                @foreach ($plantas as $planta)
-                                    <option value="{{ $planta->denominacion_planta }}">{{ $planta->denominacion_planta }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="mb-3">
-                            <label for="area" class="form-label">Área</label>
-                            <select name="area" id="area" class="form-control">
-                                <!-- Áreas dinámicas -->
-                            </select>
-                        </div>
-                        <div class="row" style="padding: 0 6px">
-                            <div class="mb-3 form-group col-md-4">
-                                <label for="codigo" class="form-label">Código</label>
-                                <input type="text" class="form-control" id="codigo" name="codigo" required>
-                            </div>
-                            <div class="mb-3 form-group col-md-8">
-                                <label for="lugar" class="form-label">Descripción</label>
-                                <input type="text" class="form-control" id="lugar" name="lugar" required>
-                            </div>
-                        </div>
-                        <div class="row" style="padding: 0 6px">
-                            <div class="mb-3 form-group col-md-4">
-                                <label for="lat" class="form-label">Latitud</label>
-                                <input type="text" class="form-control" id="lat" name="lat" required>
-                            </div>
-                            <div class="mb-3 form-group col-md-8">
-                                <label for="lon" class="form-label">Longitud</label>
-                                <input type="text" class="form-control" id="lon" name="lon" required>
-                            </div>
-                        </div>
-                        <div class="mb-3" style="display: flex; flex-direction: column;">
-                            <label for="vista" class="form-label">Subir fotografía</label>
-                            <input type="file" class="form-control" id="vista" name="vista" accept="image/*">
-                            <img id="preview" src="" alt="Vista previa"
-                                style="margin-top: 10px; max-width: 100%; height: 300px; display: none; border: 1px solid #ccc; padding: 5px; border-radius: 8px; text-align: center;">
-                        </div>
-                    </div>
+                        <input type="hidden" id="idModel">
+                        <div class="card-body">
+                            <ul class="nav nav-tabs nav-line nav-color-secondary" id="line-tab" role="tablist">
+                                <li class="nav-item submenu" role="presentation">
+                                    <a class="nav-link active" id="line-home-tab" data-bs-toggle="pill" href="#line-home"
+                                        role="tab" aria-controls="pills-home" aria-selected="true">
+                                        INFORMACIÓN GENERAL
+                                    </a>
+                                </li>
+                                <li class="nav-item submenu" role="presentation">
+                                    <a class="nav-link" id="line-profile-tab" data-bs-toggle="pill" href="#line-profile"
+                                        role="tab" aria-controls="pills-profile" aria-selected="false">
+                                        INFRAESTRUCTURA
+                                    </a>
+                                </li>
+                            </ul>
+                            <div class="tab-content mt-3 mb-3" id="line-tabContent">
+                                <!-- INFORMACIÓN GENERAL -->
+                                <div class="tab-pane fade show active" id="line-home" role="tabpanel"
+                                    aria-labelledby="line-home-tab">
+                                    <input type="hidden" id="idModel">
+                                    <div class="mb-3">
+                                        <label for="planta" class="form-label">Planta / Instalación</label>
+                                        <select name="planta" id="planta" class="form-control">
+                                            <option value="">--Elegir--</option>
+                                            @foreach ($plantas as $planta)
+                                                <option value="{{ $planta->denominacion_planta }}">
+                                                    {{ $planta->denominacion_planta }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="area" class="form-label">Área</label>
+                                        <select name="area" id="area" class="form-control">
+                                            <!-- Áreas dinámicas -->
+                                        </select>
+                                    </div>
+                                    <div class="row" style="padding: 0 6px">
+                                        <div class="mb-3 form-group col-md-4">
+                                            <label for="codigo" class="form-label">Código</label>
+                                            <input type="text" class="form-control" id="codigo" name="codigo"
+                                                required>
+                                        </div>
+                                        <div class="mb-3 form-group col-md-8">
+                                            <label for="codigo" class="form-label">Clasificación</label>
+                                            <select name="clasificacion" id="clasificacion" class="form-control">
+                                                @foreach ($clasificaciones as $clasificacion)
+                                                    <option value="{{ $clasificacion->nombre }}">
+                                                        {{ $clasificacion->nombre }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div class="mb-3 form-group col-md-12">
+                                            <label for="lugar" class="form-label">Descripción</label>
+                                            <input type="text" class="form-control" id="lugar" name="lugar"
+                                                required>
+                                        </div>
+                                    </div>
+                                    <div class="row" style="padding: 0 6px">
+                                        <div class="mb-3 form-group col-md-4">
+                                            <label for="lat" class="form-label">Latitud</label>
+                                            <input type="text" class="form-control" id="lat" name="lat"
+                                                required>
+                                        </div>
+                                        <div class="mb-3 form-group col-md-8">
+                                            <label for="lon" class="form-label">Longitud</label>
+                                            <input type="text" class="form-control" id="lon" name="lon"
+                                                required>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3" style="display: flex; flex-direction: column;">
+                                        <label for="vista" class="form-label">Subir fotografía</label>
+                                        <input type="file" class="form-control" id="vista" name="vista"
+                                            accept="image/*">
+                                        <img id="preview" src="" alt="Vista previa"
+                                            style="margin-top: 10px; max-width: 100%; height: 300px; display: none; 
+                                        border: 1px solid #ccc; padding: 5px; border-radius: 8px; text-align: center;">
+                                    </div>
+                                </div>
+
+                                <!-- INFRAESTRUCTURA -->
+                                <div class="tab-pane fade" id="line-profile" role="tabpanel"
+                                    aria-labelledby="line-profile-tab">
+                                    <div class="row">
+                                        @php
+                                            $infraestructuras = [
+                                                'techo' => 'Techo',
+                                                'puerta' => 'Puerta',
+                                                'rejas_cerco' => 'Rejas/Cerco',
+                                                'seguros' => 'Seguros',
+                                                'rampa_base' => 'Rampa/Base',
+                                                'bandejas' => 'Bandejas',
+                                                'panel_cartillas' => 'Panel/Cartillas',
+                                                'senalitica' => 'Señalética',
+                                                'iluminacion' => 'Iluminación',
+                                                'ventilacion' => 'Ventilación',
+                                            ];
+                                        @endphp
+
+                                        @foreach ($infraestructuras as $name => $label)
+                                            <div class="form-group col-md-6">
+                                                <label for="{{ $name }}"
+                                                    class="form-label">{{ $label }}:</label>
+                                                <select name="{{ $name }}" id="{{ $name }}"
+                                                    class="form-control">
+                                                    @foreach ($condicionesContenedor as $condicion)
+                                                        <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                        @endforeach
+                                        <div class="mb-3 form-group col-md-12">
+                                            <label for="lat" class="form-label">Observación</label>
+                                            <textarea type="text" class="form-control" id="obs" name="obs"required></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> <!-- Cierre de .tab-content -->
+                        </div> <!-- Cierre de .card-body -->
+                    </div> <!-- Cierre de .modal-body -->
+
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
                         <button type="submit" class="btn btn-primary">Guardar</button>
                     </div>
                 </form>
@@ -222,12 +302,23 @@
                 $('#lugar').val(data.lugar);
                 $('#lat').val(data.lat);
                 $('#lon').val(data.lon);
-
+                $('#clasificacion').val(data.clasificacion);
+                $('#techo').val(data.techo);
+                $('#puerta').val(data.puerta);
+                $('#rejas_cerco').val(data.rejas_cerco);
+                $('#seguros').val(data.seguros);
+                $('#rampa_base').val(data.rampa_base);
+                $('#bandejas').val(data.bandejas);
+                $('#panel_cartillas').val(data.panel_cartillas);
+                $('#senalitica').val(data.senalitica);
+                $('#iluminacion').val(data.iluminacion);
+                $('#ventilacion').val(data.ventilacion);
+                $('#obs').val(data.obs);
                 // Mostrar la previsualización de la imagen
                 const preview = $('#preview');
                 if (data.vista) {
                     preview.attr('src',
-                    `{{ env('APP_URL') }}/storage/${data.vista}`); // Asignar la URL de la imagen
+                        `{{ env('APP_URL') }}/storage/${data.vista}`); // Asignar la URL de la imagen
                     preview.show(); // Mostrar la imagen
                 } else {
                     preview.hide(); // Ocultar la imagen si no hay URL

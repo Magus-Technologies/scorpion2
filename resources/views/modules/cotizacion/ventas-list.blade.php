@@ -99,6 +99,54 @@
         </div>
     </div>
 
+    <div class="modal fade" id="mensajeDocumento" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="mensajeDocumentoLabel">Servicios</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="text" id="id_venta" value="" hidden>
+                    <div class="row text-start">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label>Enviar Por Email</label>
+                                <div class="input-group mb-3">
+                                    <input value="" required="" name="email" type="email"
+                                        class="form-control" placeholder="ejemplo@gmail.com" id="email">
+                                    <div class="input-group-prepend">
+                                        <button type="submit" class="btn btn-primary send-email"><i
+                                                class="fa fa-send"></i>
+                                            Enviar</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Enviar a Whatsapp</label>
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text" id="basic-addon1">+51</span>
+                                    <input type="text" class="form-control" placeholder="0000" aria-label="Username"
+                                        aria-describedby="basic-addon1" id="celular">
+                                    <div class="input-group-prepend">
+                                        <button type="submit" class="btn btn-primary send-whatsapp"><i
+                                                class="fa fa-send"></i>
+                                            Enviar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <!-- DataTables CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css">
@@ -128,7 +176,10 @@
                 "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
             },
             "columns": [{
-                    "data": "sn_v"
+                    "data": "sn_v",
+                    "render": function(data, type, row) {
+                        return `<a href="{{ env('APP_URL') }}/ventas/pdf/${row.id_coti}" target="_blank">${data}</a>`;
+                    }
                 },
                 {
                     "data": "fecha_emision"
@@ -148,8 +199,12 @@
                 {
                     "data": null,
                     "render": function(data, type, row) {
-                        return `<span class="badge bg-warning">Pendiente</span> 
-                        <i data-venta="${row.cod_v}" class="btn-send-sunat btn-sm btn btn-info bi bi-send-arrow-up-fill"></i>`;
+                        if(row.enviado_sunat == 1){
+                            return '<span class=" badge bg-success">Enviado</span>';
+                        }else{
+                            return `<span class="badge bg-warning">Pendiente</span> 
+                            <i data-venta="${row.cod_v}" class="btn-send-sunat btn-sm btn btn-info bi bi-send-arrow-up-fill"></i>`;
+                        }
                     }
                 },
                 {
@@ -161,21 +216,31 @@
                 {
                     "data": null,
                     "render": function(data, type, row) {
-                        return `<span id="129-nom-xml" style="display: none">-</span><button data-venta="129" type="button" class="btn-send-fac btn btn-sm btn-success"><i class="bi bi-send-arrow-up-fill"></i></button> 
-                        <a hidden="" href="https://lencika.com/files/facturacion/xml/20602281761/-.xml" target="_blank" class="btn btn-sm btn-info" alt="ver archivo XML" title="ver archivo XML"> <i class=""></i>XML</a> 
-                        <a hidden="" href="https://lencika.com/files/facturacion/cdr/20602281761/R--.zip" target="_blank" class="btn btn-sm btn-success" alt="Ver CDR" title="Ver CDR"> <i class="fa fa-file-zip"></i>CDR</a> 
-                        <button type="button" data-venta="${row.cod_v}" class="btn btn-sm btn-primary btn-detalle-vent" id="detalleVentaA" alt="Ver Detalle" title="Ver Detalle"><i class="bi bi-list-task"></i></button> 
-                        <button type="button" data-venta="129" class="btn-anular-vent btn btn-sm btn-danger" alt="Anular Venta" title="Anular Venta"><i class="bi bi-archive-fill"></i></button> 
-                        <a href="{{ env('APP_URL') }}/ventas/generar/${row.id_coti}/1" type="button" data-venta="129" class="btn-editar-venta btn btn-sm btn-warning" alt="btn-editar-venta" title="Editar"><i class="bi bi-pencil-square"></i></a>`
+                        let buttons ='';
+
+                        buttons += `<span id="129-nom-xml" style="display: none">-</span><button data-venta="${row.id_coti}" type="button" class="btn-send-fac btn btn-sm btn-success"><i class="bi bi-send-arrow-up-fill"></i></button> `;
+
+                        if(row.nombre_xml){
+                            buttons += `<a href="{{env('APP_URL')}}/xml_sunat/${row.nombre_xml}.xml" target="_blank" class="btn btn-sm btn-info" alt="ver archivo XML" title="ver archivo XML"> <i class=""></i>XML</a>  `;
+                        }
+
+                        if(row.enviado_sunat == 1){
+                            buttons += `<a href="{{env('APP_URL')}}/cdrs/R-${row.nombre_xml}.zip" target="_blank" class="btn btn-sm btn-success" alt="Ver CDR" title="Ver CDR"> <i class="fa fa-file-zip"></i>CDR</a> `;
+                        }
+                       
+                        buttons += `<button type="button" data-venta="${row.cod_v}" class="btn btn-sm btn-primary btn-detalle-vent" id="detalleVentaA" alt="Ver Detalle" title="Ver Detalle"><i class="bi bi-list-task"></i></button>`;
+
+                        buttons += `<button type="button" data-venta="${row.cod_v}" class="btn-anular-vent btn btn-sm btn-danger" alt="Anular Venta" title="Anular Venta"><i class="bi bi-archive-fill"></i></button>`;
+
+                        buttons += `<a href="{{ env('APP_URL') }}/ventas/generar/${row.id_coti}/1" type="button" data-venta="129" class="btn-editar-venta btn btn-sm btn-warning" alt="btn-editar-venta" title="Editar"><i class="bi bi-pencil-square"></i></a>`;
+                        return buttons;
                     }
                 },
 
             ]
         });
 
-
         $(document).ready(function() {
-
             $(document).on('click', '.aprobarCotizacion', function(e) {
                 let id = $(this).data('id');
                 Swal.fire({
@@ -213,6 +278,7 @@
                 );
             });
         });
+
         $(document).on('click', '.btn-detalle-vent', function(e) {
             let id = $(this).data('venta');
             $.get("{{ env('APP_URL') }}/ventas/get/detalle/" + id,
@@ -245,6 +311,77 @@
                     $('#ventaDetalle').modal('show');
                 },
             );
+        });
+
+        $(document).on('click', '.btn-send-fac', function(e) {
+            let id = $(this).data('venta');
+            $('#id_venta').val(id);
+            $('#mensajeDocumento').modal('show');
+        });
+
+        $(document).on('click', '.send-whatsapp', function(e) {
+            e.preventDefault();
+
+            let celular = $('#celular').val();
+            let idVenta = $('#id_venta').val();
+            let link = `{{ env('APP_URL') }}/ventas/pdf/${idVenta}`;
+
+            let mensaje =
+                `Por la presente, le hacemos llegar nuestros saludos cordiales y agradecemos su preferencia por nuestros servicios. Enseguida, ponemos a su disposición el documento de venta para su consideración: ${link}`;
+
+            let url = `https://wa.me/51${celular}?text=${encodeURIComponent(mensaje)}`;
+
+            window.open(url, '_blank');
+        });
+
+        $(document).on('click', '.send-email', function(e) {
+            e.preventDefault();
+
+            let email = $('#email').val();
+            let idVenta = $('#id_venta').val();
+
+            if (!email || !idVenta) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Campos incompletos',
+                    text: 'Por favor, ingresa un correo válido y asegúrate de tener un ID de venta.',
+                });
+                return;
+            }
+
+            Swal.fire({
+                title: 'Enviando correo...',
+                text: 'Por favor, espera mientras se envía el documento.',
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            $.ajax({
+                url: '{{ env('APP_URL') }}/ventas/enviar-email',
+                type: 'POST',
+                data: {
+                    email: email,
+                    id: idVenta,
+                    _token: token
+                },
+                success: function(response) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: '¡Correo enviado!',
+                        text: 'El correo se ha enviado correctamente.',
+                    });
+                },
+                error: function(error) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Hubo un problema al enviar el correo. Inténtalo nuevamente.',
+                    });
+                }
+            });
         });
     </script>
 @endsection

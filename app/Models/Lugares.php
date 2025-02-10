@@ -19,5 +19,17 @@ class Lugares extends Model
         'vista',
         'lat',
         'lon',
+        'clasificacion',
+        'techo',
+        'puerta',
+        'rejas_cerco',
+        'seguros',
+        'rampa_base',
+        'bandejas',
+        'panel_cartillas',
+        'senalitica',
+        'iluminacion',
+        'ventilacion',
+        'obs',
     ];
 }

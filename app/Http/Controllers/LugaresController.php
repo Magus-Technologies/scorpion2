@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\AreaEmpresa;
+use App\Models\Clasificacion;
+use App\Models\CondicionContenedor;
 use App\Models\Lugares;
 use App\Models\Planta;
 use Illuminate\Http\Request;
@@ -12,8 +14,10 @@ class LugaresController extends Controller
 {
     public function index()
     {
+        $condicionesContenedor = CondicionContenedor::all();
         $plantas = Planta::all();
-        return view('modules.estructura.lugares', compact('plantas'));
+        $clasificaciones = Clasificacion::all();
+        return view('modules.estructura.lugares', compact('plantas', 'condicionesContenedor', 'clasificaciones'));
     }
 
     public function getAll()
@@ -38,6 +42,18 @@ class LugaresController extends Controller
             'lat' => $request->lat,
             'lon' => $request->lon,
             'vista' => isset($imagePath) ? $imagePath : null,
+            'clasificacion' => $request->clasificacion,
+            'techo' => $request->techo,
+            'puerta' => $request->puerta,
+            'rejas_cerco' => $request->rejas_cerco,
+            'seguros' => $request->seguros,
+            'rampa_base' => $request->rampa_base,
+            'bandejas' => $request->bandejas,
+            'panel_cartillas' => $request->panel_cartillas,
+            'senalitica' => $request->senalitica,
+            'iluminacion' => $request->iluminacion,
+            'ventilacion' => $request->ventilacion,
+            'obs' => $request->obs,
         ]);
 
         return response()->json(['success' => 'Lugar creado correctamente']);
@@ -77,8 +93,19 @@ class LugaresController extends Controller
             'lugar' => $request->lugar,
             'lat' => $request->lat,
             'lon' => $request->lon,
-            // Si hay una nueva imagen, se actualiza la ruta, de lo contrario, se mantiene la anterior
             'vista' => isset($imagePath) ? $imagePath : $controles->vista,
+            'clasificacion' => $request->clasificacion,
+            'techo' => $request->techo,
+            'puerta' => $request->puerta,
+            'rejas_cerco' => $request->rejas_cerco,
+            'seguros' => $request->seguros,
+            'rampa_base' => $request->rampa_base,
+            'bandejas' => $request->bandejas,
+            'panel_cartillas' => $request->panel_cartillas,
+            'senalitica' => $request->senalitica,
+            'iluminacion' => $request->iluminacion,
+            'ventilacion' => $request->ventilacion,
+            'obs' => $request->obs,
         ]);
 
         return response()->json(['success' => 'Lugar actualizado correctamente']);
