@@ -20,7 +20,7 @@
                                     <a class="btn btn-primary" href="{{ route('dashboard') }}">
                                         Retornar
                                     </a>
-                                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createModal">
+                                    <button class="btn btn-primary" id="btnCrear">
                                         Agregar
                                     </button>
                                 </div>
@@ -253,6 +253,14 @@
             ],
 
         });
+        $('#btnCrear').click(function (e) { 
+            e.preventDefault();
+            $('#createForm')[0].reset();
+            $('#preview').hide();
+            $('#idModel').val('');
+            $('#createModal').modal('show');
+        });
+
 
         // Crear o editar
         $('#createForm').on('submit', function(e) {
@@ -277,6 +285,8 @@
                 processData: false, // Evita que jQuery procese los datos
                 success: function(response) {
                     $('#createModal').modal('hide');
+                    $('#createForm')[0].reset();
+                    $('#idModel').val();
                     tabla.ajax.reload();
                 },
                 error: function(error) {
