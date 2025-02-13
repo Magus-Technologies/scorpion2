@@ -177,7 +177,7 @@
                                         @endforeach
                                         <div class="mb-3 form-group col-md-12">
                                             <label for="lat" class="form-label">Observación</label>
-                                            <textarea type="text" class="form-control" id="obs" name="obs"required></textarea>
+                                            <textarea type="text" class="form-control" id="obs" name="obs"></textarea>
                                         </div>
                                     </div>
                                 </div>
@@ -253,7 +253,7 @@
             ],
 
         });
-        $('#btnCrear').click(function (e) { 
+        $('#btnCrear').click(function(e) {
             e.preventDefault();
             $('#createForm')[0].reset();
             $('#preview').hide();
@@ -289,9 +289,27 @@
                     $('#idModel').val();
                     tabla.ajax.reload();
                 },
-                error: function(error) {
-                    console.log(error);
-                    alert('Error al guardar el lugar');
+                error: function(xhr) {
+                    if (xhr.status === 422) {
+                        let errors = xhr.responseJSON;
+                        let errorMessages = '';
+
+                        $.each(errors, function(key, value) {
+                            errorMessages += value + '<br>';
+                        });
+
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error al guardar',
+                            html: errorMessages,
+                        });
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: 'Hubo un problema al procesar la solicitud.',
+                        });
+                    }
                 }
             });
         });

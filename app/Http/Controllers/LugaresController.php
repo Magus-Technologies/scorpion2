@@ -28,6 +28,13 @@ class LugaresController extends Controller
 
     public function store(Request $request)
     {
+        // Validar si el código ya existe
+        $existeCodigo = Lugares::where('codigo', $request->codigo)->exists();
+
+        if ($existeCodigo) {
+            return response()->json(['error' => 'El código ya existe'], 422);
+        }
+
         // Manejo de la imagen
         if ($request->hasFile('vista')) {
             $imagePath = $request->file('vista')->store('vista', 'custom_public');
