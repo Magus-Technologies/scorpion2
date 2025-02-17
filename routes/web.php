@@ -96,6 +96,7 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::resource('orden-op', OrdenTrabajoOpController::class)->middleware('check.module.access:25');
 
     Route::post('/puntos-acopio/{id}', [PuntoAcopioController::class, 'update']);
+    Route::get('/puntos-acopio/lugar/{id}', [PuntoAcopioController::class, 'getLugar'])->name('lugares.getLugar');
 
     Route::get('/controles', [ControlesController::class, 'index'])->name('controles.index')->middleware('check.module.access:10');
     Route::get('/controles/getAll', [ControlesController::class, 'getAll'])->name('controles.getAll');

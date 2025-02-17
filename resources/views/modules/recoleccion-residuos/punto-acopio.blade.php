@@ -90,207 +90,37 @@
                                         role="tab" aria-controls="pills-home" aria-selected="true">INFORMACIÓN
                                         GENERAL</a>
                                 </li>
-                                <li class="nav-item submenu" role="presentation">
-                                    <a class="nav-link" id="line-profile-tab" data-bs-toggle="pill" href="#line-profile"
-                                        role="tab" aria-controls="pills-profile" aria-selected="false"
-                                        tabindex="-1">INFRAESTRUCTURA</a>
-                                </li>
                             </ul>
                             <div class="tab-content mt-3 mb-3" id="line-tabContent">
                                 <div class="tab-pane fade active show" id="line-home" role="tabpanel"
                                     aria-labelledby="line-home-tab">
                                     <div class="row">
-                                        <div class="form-group col-md-6">
-                                            <label for="codigo">Código</label>
-                                            <input type="text" class="form-control" id="codigo" name="codigo"
-                                                required>
-                                        </div>
-                                        <div class="form-group col-md-6">
-                                            <label for="descripcion">Descripción</label>
-                                            <input type="text" class="form-control" id="descripcion"
-                                                name="descripcion" required>
+                                        <div class="form-group col-md-12">
+                                            <label for="lugar">Lugar</label>
+                                            <select class="form-control" id="lugar" name="lugar" required>
+                                                @foreach ($lugares as $lugar)
+                                                    <option value="{{ $lugar->id }}">{{ $lugar->lugar }}</option>
+                                                @endforeach
+                                            </select>
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-6">
-                                            <label for="lat">Coordenadas de ubicación:</label>
-                                            <input type="text" name="lat" class="form-control" id="lat"
-                                                required>
+                                            <label for="codigo">Código</label>
+                                            <input type="text" class="form-control" id="codigo" name="codigo"
+                                                required readonly>
                                         </div>
                                         <div class="form-group col-md-6">
-                                            <label for="lat">Coordenadas de ubicación:</label>
-                                            <input type="text" name="lon" class="form-control" id="lon"
-                                                required>
+                                            <label for="descripcion">Descripción</label>
+                                            <input type="text" class="form-control" id="descripcion"
+                                                name="descripcion" required readonly>
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-6">
                                             <label for="area">Área</label>
-                                            <select name="area" id="area" name="area" class="form-control">
-                                                @foreach ($areas as $area)
-                                                    <option value="{{ $area->denominacion_area }}">
-                                                        {{ $area->denominacion_area }}</option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                        <div class="form-group col-md-6">
-                                            <label for="foto">Fotografía:</label>
-                                            <input type="file" class="form-control" id="image" name="image"
-                                                accept="image/*" onchange="previewImage(event)">
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="column col-md-6 py-2 px3">
-                                            <div class="form-group col-md-12 p-0 py-1">
-                                                <label for="frecuencia">Frecuencia de recolección</label>
-                                                <select name="frecuencia" id="frecuencia" class="form-control" required>
-                                                    <option value="">--Seleccionar--</option>
-                                                    <option value="Diario">Diario</option>
-                                                    <option value="Interdiario">Interdiario</option>
-                                                    <option value="Semanal">Semanal</option>
-                                                    <option value="Quincenal">Quincenal</option>
-                                                    <option value="Mensual">Mensual</option>
-                                                    <option value="Trimestral">Trimestral</option>
-                                                    <option value="Semestral">Semestral</option>
-                                                    <option value="Anual">Anual</option>
-                                                    <option value="Otros">Otros</option>
-                                                </select>
-                                            </div>
-                                            <div class="form-group col-md-12 d-flex p-0">
-                                                <div class="form-check col-md-1 me-3 p-1">
-                                                    <label class="form-check-label" for="Lun">
-                                                        L
-                                                    </label>
-                                                    <input class="form-check-input" type="checkbox" value="1"
-                                                        name="lun" id="lun">
-                                                </div>
-                                                <div class="form-check col-md-1 me-3 p-1">
-                                                    <label class="form-check-label" for="mar">
-                                                        M
-                                                    </label>
-                                                    <input class="form-check-input" type="checkbox" value=""
-                                                        name="mar" id="mar">
-                                                </div>
-                                                <div class="form-check col-md-1 me-3 p-1">
-                                                    <label class="form-check-label" for="mie">
-                                                        M
-                                                    </label>
-                                                    <input class="form-check-input" type="checkbox" value=""
-                                                        name="mie" id="mie">
-                                                </div>
-                                                <div class="form-check col-md-1 me-3 p-1">
-                                                    <label class="form-check-label" for="jue">
-                                                        J
-                                                    </label>
-                                                    <input class="form-check-input" type="checkbox" value=""
-                                                        name="jue" id="jue">
-                                                </div>
-                                                <div class="form-check col-md-1 me-3 p-1">
-                                                    <label class="form-check-label" for="vie">
-                                                        V
-                                                    </label>
-                                                    <input class="form-check-input" type="checkbox" value=""
-                                                        name="vie" id="vie">
-                                                </div>
-                                                <div class="form-check col-md-1 me-3 p-1">
-                                                    <label class="form-check-label" for="sab">
-                                                        S
-                                                    </label>
-                                                    <input class="form-check-input" type="checkbox" value=""
-                                                        name="sab" id="sab">
-                                                </div>
-                                                <div class="form-check col-md-1 me-3 p-1">
-                                                    <label class="form-check-label" for="dom">
-                                                        D
-                                                    </label>
-                                                    <input class="form-check-input" type="checkbox" value=""
-                                                        name="dom" id="dom">
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="column col-md-6 d-flex justify-content-center">
-                                            <div class="form-group col-md-12 d-flex justify-content-center">
-                                                <img id="image_preview" src="#" alt="Vista previa de imagen"
-                                                    style="display:none; max-width:220px;">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="tab-pane fade" id="line-profile" role="tabpanel"
-                                    aria-labelledby="line-profile-tab">
-                                    <div class="row">
-                                        <div class="form-group col-md-6">
-                                            <label for="techo" class="form-label">Techo:</label>
-                                            <select name="techo" id="techo" class="form-control">
-                                                @foreach ($condicionesContenedor as $condicion)
-                                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}
-                                                    </option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                        <div class="form-group col-md-6">
-                                            <label for="puerta" class="form-label">Puerta:</label>
-                                            <select name="puerta" id="puerta" class="form-control">
-                                                @foreach ($condicionesContenedor as $condicion)
-                                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}
-                                                    </option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-
-                                        <div class="form-group col-md-6">
-                                            <label for="rejas_cerco" class="form-label">Rejas/cerco</label>
-                                            <select name="rejas_cerco" id="rejas_cerco" class="form-control">
-                                                @foreach ($condicionesContenedor as $condicion)
-                                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}
-                                                    </option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                        <div class="form-group col-md-6">
-                                            <label for="seguros" class="form-label">Seguros</label>
-                                            <select name="seguros" id="seguros" class="form-control">
-                                                @foreach ($condicionesContenedor as $condicion)
-                                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}
-                                                    </option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                        <div class="form-group col-md-6">
-                                            <label for="rampa_base" class="form-label">Rampa/Base</label>
-                                            <select name="rampa_base" id="rampa_base" class="form-control">
-                                                @foreach ($condicionesContenedor as $condicion)
-                                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}
-                                                    </option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                        <div class="form-group col-md-6">
-                                            <label for="bandejas" class="form-label">Bandejas</label>
-                                            <select name="bandejas" id="bandejas" class="form-control">
-                                                @foreach ($condicionesContenedor as $condicion)
-                                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}
-                                                    </option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                        <div class="form-group col-md-6">
-                                            <label for="panel_cartillas" class="form-label">Panel/Cartillas</label>
-                                            <select name="panel_cartillas" id="panel_cartillas" class="form-control">
-                                                @foreach ($condicionesContenedor as $condicion)
-                                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}
-                                                    </option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                        <div class="form-group col-md-6">
-                                            <label for="senalitica" class="form-label">Señalética</label>
-                                            <select name="senalitica" id="senalitica" class="form-control">
-                                                @foreach ($condicionesContenedor as $condicion)
-                                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}
-                                                    </option>
-                                                @endforeach
-                                            </select>
+                                            <input type="text" name="area" id="area" name="area"
+                                                class="form-control" readonly>
                                         </div>
                                     </div>
                                 </div>
@@ -949,6 +779,20 @@
                 } else {
                     // Desmarcar todos los checkboxes si seleccionan otra opción
                     $('input[type="checkbox"]').prop('checked', false);
+                }
+            });
+        });
+
+        $('#lugar').change(function(e) {
+            e.preventDefault();
+            let id = $(this).val();
+            $.ajax({
+                type: "GET",
+                url: "{{ env('APP_URL') }}/puntos-acopio/lugar/" + id,
+                success: function(response) {
+                    $('#codigo').val(response.codigo);
+                    $('#descripcion').val(response.lugar);
+                    $('#area').val(response.area);
                 }
             });
         });

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Area;
 use App\Models\AreaEmpresa;
 use App\Models\CondicionContenedor;
+use App\Models\Lugares;
 use Illuminate\Http\Request;
 use App\Models\PuntoAcopio;
 use App\Models\Residuo;
@@ -17,7 +18,8 @@ class PuntoAcopioController extends Controller
         $puntosAcopio = PuntoAcopio::withCount('detallesResiduos')->get();
         $areas = AreaEmpresa::where('id_planta', Session('id_planta'))->get();
         $condicionesContenedor = CondicionContenedor::all();
-        return view('modules.recoleccion-residuos.punto-acopio', compact('puntosAcopio', 'areas', 'condicionesContenedor'));
+        $lugares = Lugares::all();
+        return view('modules.recoleccion-residuos.punto-acopio', compact('puntosAcopio', 'areas', 'condicionesContenedor', 'lugares'));
     }
 
     public function store(Request $request)
@@ -76,5 +78,10 @@ class PuntoAcopioController extends Controller
         $puntoAcopio = PuntoAcopio::findOrFail($id);
         $puntoAcopio->delete();
         return response()->json(['message' => 'Residuo eliminado con éxito']);
+    }
+
+    public function getLugar($id){
+        $lugar = Lugares::where('id', $id)->first();
+        return response()->json($lugar);
     }
 }
