@@ -221,9 +221,10 @@ class OrdenTrabajoSupController extends Controller
             'puntosAcopio.puntoAcopio'
         ])->where('id_servicio', $id)->first();
         $planta = $serivicio->cotizacion->planta_instalacion;
-        $supervisores = Empleado::where('sede', 'like', '%' . $planta . '%')->get();
+        $supervisores = Empleado::where('sede', 'like', '%' . $planta . '%')->where('categoria', 'EMPLEADO')->get();
+        $empleados = Empleado::where('sede', 'like', '%' . $planta . '%')->get();
         $vehiculos = Vehiculo::where('ubicacion', 'like', '%' . $planta . '%')->get();
-        return response()->json(['servicio' => $serivicio, 'orden' => $orden, 'supervisores' => $supervisores, 'vehiculos' => $vehiculos]);
+        return response()->json(['servicio' => $serivicio, 'orden' => $orden, 'supervisores' => $supervisores, 'vehiculos' => $vehiculos, 'empleados' => $empleados]);
     }
 
     public function destroy($id)

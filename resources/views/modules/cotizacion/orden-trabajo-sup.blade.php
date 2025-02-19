@@ -521,14 +521,14 @@
                         $('#supervisor_responsable').html(opt);
 
                         let optlider_activdad = '';
-                        $.each(response.supervisores, function(i, v) {
+                        $.each(response.empleados, function(i, v) {
                             optlider_activdad +=
                                 `<option value="${v.id}">${v.nombre_completo}</option>`;
                         });
                         $('#lider_activdad').html(optlider_activdad);
 
                         let usuarios = '';
-                        $.each(response.supervisores, function(i, v) {
+                        $.each(response.empleados, function(i, v) {
                             usuarios +=
                                 `<option data-rol="${v.cargo}" data-id='${v.id}' value="${v.nombre_completo}">${v.nombre_completo}</option>`;
                         });
