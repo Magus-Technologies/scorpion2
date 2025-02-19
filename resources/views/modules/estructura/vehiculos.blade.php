@@ -43,13 +43,13 @@
                                 <table class="table table-striped table-bordered" id="vehiculos-table">
                                     <thead>
                                         <tr>
-                                            <th class="emcabezado">ID</th>
                                             <th class="emcabezado">Placa</th>
                                             <th class="emcabezado">Marca</th>
                                             <th class="emcabezado">Categoria</th>
                                             <th class="emcabezado">Color</th>
                                             <th class="emcabezado">Año</th>
                                             <th class="emcabezado">Condición</th>
+                                            <th class="emcabezado">Ubicación</th>
                                             <th class="emcabezado">Acciones</th>
                                         </tr>
                                     </thead>
@@ -153,9 +153,7 @@
             "order": [
                 [0, "DESC"]
             ],
-            "columns": [{
-                    "data": "id"
-                },
+            "columns": [
                 {
                     "data": "placa"
                 },
@@ -173,6 +171,9 @@
                 },
                 {
                     "data": "condicion"
+                },
+                {
+                    "data": "ubicacion"
                 },
                 {
                     "data": null,
