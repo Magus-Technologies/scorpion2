@@ -44,7 +44,7 @@
                                             <th class="emcabezado">Frecuencia</th>
                                             <th class="emcabezado">Responsable de la actividad</th>
                                             <th class="emcabezado">Cliente</th>
-                                            <th class="emcabezado">Ubicación (planta / instalación)</th>
+                                            <th class="emcabezado">Planta / Instalación</th>
                                             <th class="emcabezado">Estado</th>
                                             <th class="emcabezado">Acciones</th>
                                         </tr>
@@ -147,10 +147,7 @@
                                             <div class="form-group col-md-6">
                                                 <label for="servicioE" class="form-label">Supervisor / responsable</label>
                                                 <select class="form-control" id="supervisor_responsable">
-                                                    @foreach ($supervisores as $supervisor)
-                                                        <option value="{{ $supervisor->id }}">{{ $supervisor->nombre }}
-                                                        </option>
-                                                    @endforeach
+
                                                 </select>
                                             </div>
                                             <div class="form-group col-md-6">
@@ -164,32 +161,24 @@
                                                 </select>
                                             </div>
                                         </div>
-                                        <div class="row">
-                                            <div class="form-group col-md-6">
-                                                <label for="servicioE" class="form-label">Líder de la actividad</label>
-                                                <select class="form-control" id="lider_activdad">
-                                                    @foreach ($supervisores as $supervisor)
-                                                        <option value="{{ $supervisor->id }}">{{ $supervisor->nombre }}
-                                                        </option>
-                                                    @endforeach
-                                                </select>
-                                            </div>
-                                        </div>
                                     </div>
                                 </div>
                                 <div class="tab-pane fade" id="line-profile" role="tabpanel"
                                     aria-labelledby="line-profile-tab">
                                     <div class="row">
+                                        <div class="row align-items-center mb-3 ">
+                                            <div class="form-group col-md-6">
+                                                <label for="servicioE" class="form-label">Líder de la actividad</label>
+                                                <select class="form-control" id="lider_activdad">
+
+                                                </select>
+                                            </div>
+                                        </div>
                                         <div class="row align-items-center mb-3">
                                             <div class="col-md-8">
                                                 <label for="nuevoUsuario" class="form-label">Agregar Usuario</label>
                                                 <select class="form-control" id="nuevoUsuario">
-                                                    @foreach ($supervisores as $supervisor)
-                                                        <option data-rol="{{ $supervisor->rol->nombre ?? '' }}"
-                                                            data-id='{{ $supervisor->id }}'
-                                                            value="{{ $supervisor->nombre }}">
-                                                            {{ $supervisor->nombre }}</option>
-                                                    @endforeach
+
                                                 </select>
                                             </div>
                                             <div class="col-md-4">
@@ -222,14 +211,22 @@
                                     <div class="row">
                                         <div class="row align-items-center mb-3">
                                             <div class="col-md-8">
-                                                <label for="nuevoPunto" class="form-label">Agregar Punto Acopio</label>
-                                                <select class="form-control" id="nuevoPunto">
-                                                    @foreach ($puntosAcopio as $puntoAcopio)
-                                                        <option data-nombre="{{ $puntoAcopio->descripcion }}"
-                                                            value="{{ $puntoAcopio->codigo }}">
-                                                            {{ $puntoAcopio->codigo }} / {{ $puntoAcopio->descripcion }}
+                                                <label for="nuevoPunto" class="form-label">Clasificación</label>
+                                                <select class="form-control" id="clasificacion">
+                                                    <option value="">--Elegir--</option>
+                                                    @foreach ($clasificaciones as $clasi)
+                                                        <option value="{{ $clasi->nombre }}">
+                                                            {{ $clasi->nombre }}
                                                         </option>
                                                     @endforeach
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="row align-items-center mb-3">
+                                            <div class="col-md-8">
+                                                <label for="nuevoPunto" class="form-label">Lista de lugares</label>
+                                                <select class="form-control" id="nuevoPunto">
+
                                                 </select>
                                             </div>
                                             <div class="col-md-4">
@@ -289,13 +286,11 @@
                                                 <thead>
                                                     <tr>
                                                         <th style="text-align: center;">Descripción</th>
-                                                        <th style="text-align: center;">Tipo</th>
                                                         <th colspan="5" style="text-align: center;">MEDIDAS DE CONTROL
                                                         </th>
                                                         <th style="text-align: center;">Acciones</th>
                                                     </tr>
                                                     <tr>
-                                                        <th></th>
                                                         <th></th>
                                                         <th>ELIMINAR</th>
                                                         <th>SUSTITUIR</th>
@@ -532,6 +527,13 @@
                         });
                         $('#lider_activdad').html(optlider_activdad);
 
+                        let usuarios = '';
+                        $.each(response.supervisores, function(i, v) {
+                            usuarios +=
+                                `<option data-rol="${v.cargo}" data-id='${v.id}' value="${v.nombre_completo}">${v.nombre_completo}</option>`;
+                        });
+                        $('#nuevoUsuario').html(usuarios);
+
                         let vehiculo_asignado = '';
                         $.each(response.vehiculos, function(i, v) {
                             vehiculo_asignado +=
@@ -541,6 +543,7 @@
 
                         $('#supervisor_responsable').val(response.orden.supervisor_responsable);
                         $('#vehiculo_asignado').val(response.orden.vehiculo_asignado);
+                        $('#lider_activdad').val(response.orden.lider_activdad);
                         $('#lider_activdad').val(response.orden.lider_activdad);
 
                         //personal
@@ -680,7 +683,6 @@
             administrativo, epp) {
             fila = `<tr data-id='${id}'>
                         <td>${descripcion}</td>
-                        <td>${tipo}</td>
                         <td>${eliminar}</td>
                         <td>${sustituir}</td>
                         <td>${ingenieria}</td>
@@ -793,6 +795,23 @@
                 }
             });
 
+        });
+
+        $('#clasificacion').change(function(e) {
+            e.preventDefault();
+            let nombre = $(this).val();
+            $.ajax({
+                type: "GET",
+                url: `{{ env('APP_URL') }}/orden/acopio/${nombre}`,
+                success: function(response) {
+                    let opt = '';
+                    $.each(response, function(i, v) {
+                        opt +=
+                            `<option data-nombre="${v.lugar}" value="${v.codigo}">${v.codigo} / ${v.lugar}</option>`;
+                    });
+                    $('#nuevoPunto').html(opt);
+                }
+            });
         });
     </script>
 @endsection

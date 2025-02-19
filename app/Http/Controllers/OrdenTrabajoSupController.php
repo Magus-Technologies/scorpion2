@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Clasificacion;
 use App\Models\Cotizacion;
 use App\Models\CotizacionServicio;
 use App\Models\Empleado;
+use App\Models\Lugares;
 use App\Models\OrdenPeligro;
 use App\Models\OrdenPersonal;
 use App\Models\OrdenPuntosAcopio;
@@ -26,6 +28,7 @@ class OrdenTrabajoSupController extends Controller
         $planta = Planta::find(Session::get('id_planta'));
         $vehiculos = Vehiculo::where('ubicacion', $planta->denominacion_planta)->get();
         $puntosAcopio = PuntoAcopio::all();
+        $clasificaciones = Clasificacion::all();
         $peligros = Peligro::select(
             'peligros.id',
             'peligros.tipo',
@@ -43,7 +46,7 @@ class OrdenTrabajoSupController extends Controller
             ->leftJoin('controles AS rs', 'rs.id', '=', 'pr.id_control_sustitucion')
             ->leftJoin('controles AS rp', 'rp.id', '=', 'pr.id_control_epp')
             ->get();
-        return view('modules.cotizacion.orden-trabajo-sup', compact('supervisores', 'vehiculos', 'puntosAcopio', 'peligros'));
+        return view('modules.cotizacion.orden-trabajo-sup', compact('supervisores', 'vehiculos', 'puntosAcopio', 'peligros', 'clasificaciones'));
     }
 
     public function getAll(Request $request)
@@ -253,5 +256,11 @@ class OrdenTrabajoSupController extends Controller
         $servicio = Servicio::find($idServicio);
         $servicio->estado = 1;
         $servicio->save();
+    }
+
+    public function getLugaresAcopio($nombre)
+    {
+        $lugares = Lugares::where('clasificacion', $nombre)->get();
+        return response()->json($lugares);
     }
 }
