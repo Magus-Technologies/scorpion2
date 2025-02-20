@@ -549,9 +549,10 @@
                         //personal
                         if (response.orden.personal) {
                             $.each(response.orden.personal, function(i, v) {
-                                addPersonal(v.empleado.id, v.empleado.nombre_completo, v
-                                    .empleado
-                                    .cargo);
+                                if (v.empleado) {
+                                    addPersonal(v.empleado.id, v.empleado
+                                        .nombre_completo, v.empleado.cargo);
+                                }
                             });
                         }
 
