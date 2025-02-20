@@ -547,33 +547,44 @@
                         $('#lider_activdad').val(response.orden.lider_activdad);
 
                         //personal
-                        $.each(response.orden.personal, function(i, v) {
-                            addPersonal(v.personal.id, v.personal.nombre, v.personal.rol
-                                .nombre);
-                        });
+                        if (response.orden.personal) {
+                            $.each(response.orden.personal, function(i, v) {
+                                addPersonal(v.empleado.id, v.empleado.nombre_completo, v
+                                    .empleado
+                                    .cargo);
+                            });
+                        }
 
                         //puntos acopio
-                        $.each(response.orden.puntos_acopio, function(i, v) {
-                            addPuntoAcopio(v.punto_acopio.codigo, v.punto_acopio.codigo,
-                                v.punto_acopio.descripcion);
-                        });
+                        if (response.orden.puntos) {
+                            $.each(response.orden.puntos, function(i, v) {
+                                addPuntoAcopio(v.punto.id, v.punto.codigo, v.punto
+                                    .lugar);
+                            });
+                        }
 
-                        $.each(response.orden.peligros, function(i, v) {
-                            let peligros = v.peligro.riesgos[0];
+                        if (response.orden.peligros) {
+                            $.each(response.orden.peligros, function(i, v) {
+                                let peligros = v.peligro.riesgos[0];
 
-                            let eliminacion = peligros?.control_eliminacion?.nombre ||
-                                '';
-                            let sustitucion = peligros?.control_sustitucion?.nombre ||
-                                '';
-                            let ingenieria = peligros?.control_ingenieria?.nombre || '';
-                            let administrativo = peligros?.control_administrativo
-                                ?.nombre || '';
+                                let eliminacion = peligros?.control_eliminacion
+                                    ?.nombre ||
+                                    '';
+                                let sustitucion = peligros?.control_sustitucion
+                                    ?.nombre ||
+                                    '';
+                                let ingenieria = peligros?.control_ingenieria?.nombre ||
+                                    '';
+                                let administrativo = peligros?.control_administrativo
+                                    ?.nombre || '';
 
-                            let epp = peligros?.control_epp?.nombre || '';
-                            addPeligros(v.peligro.id, v.peligro.descripcion, v.peligro
-                                .tipo, eliminacion, sustitucion, ingenieria,
-                                administrativo, epp)
-                        });
+                                let epp = peligros?.control_epp?.nombre || '';
+                                addPeligros(v.peligro.id, v.peligro.descripcion, v
+                                    .peligro
+                                    .tipo, eliminacion, sustitucion, ingenieria,
+                                    administrativo, epp)
+                            });
+                        }
 
                         $('#ordenModalLabel').text('Editar Orden Trabajo');
                         $('#ordenModal').modal('show');
