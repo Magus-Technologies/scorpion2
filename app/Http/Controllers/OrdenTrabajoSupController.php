@@ -92,7 +92,10 @@ class OrdenTrabajoSupController extends Controller
         $codigo = $this->getCodigoOrden();
         $cotizacion = Cotizacion::find($request->id);
         $servicio = CotizacionServicio::find($request->idServicio);
-        return response()->json(["codigo" => $codigo, "cotizacion" => $cotizacion, "servicio" => $servicio]);
+        $supervisores = Empleado::where('sede', 'like', '%' . $servicio->planta . '%')->where('categoria', 'EMPLEADO')->get();
+        $empleados = Empleado::where('sede', 'like', '%' . $servicio->planta . '%')->get();
+        $vehiculos = Vehiculo::where('ubicacion', 'like', '%' . $servicio->planta . '%')->get();
+        return response()->json(["codigo" => $codigo, "cotizacion" => $cotizacion, "servicio" => $servicio, 'supervisores' => $supervisores, 'vehiculos' => $vehiculos, 'empleados' => $empleados]);
     }
 
     public function getCodigoOrden()

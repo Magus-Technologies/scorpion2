@@ -637,6 +637,35 @@
                         $('#plantaO').val(data.cotizacion.planta_instalacion);
                         $('#servicioO').val(data.servicio.nombre);
                         $('#detalleO').val(data.servicio.descripcion);
+
+                        let opt = '';
+                        $.each(data.supervisores, function(i, v) {
+                            opt +=
+                                `<option value="${v.id}">${v.nombre_completo}</option>`;
+                        });
+                        $('#supervisor_responsable').html(opt);
+
+                        let optlider_activdad = '';
+                        $.each(data.empleados, function(i, v) {
+                            optlider_activdad +=
+                                `<option value="${v.id}">${v.nombre_completo}</option>`;
+                        });
+                        $('#lider_activdad').html(optlider_activdad);
+
+                        let usuarios = '';
+                        $.each(data.empleados, function(i, v) {
+                            usuarios +=
+                                `<option data-rol="${v.cargo}" data-id='${v.id}' value="${v.nombre_completo}">${v.nombre_completo}</option>`;
+                        });
+                        $('#nuevoUsuario').html(usuarios);
+
+                        let vehiculo_asignado = '';
+                        $.each(data.vehiculos, function(i, v) {
+                            vehiculo_asignado +=
+                                `<option value="${v.id}">${v.placa}</option>`;
+                        });
+                        $('#vehiculo_asignado').html(vehiculo_asignado);
+
                         $('#ordenModal').modal('show');
                     },
                 );
