@@ -534,7 +534,7 @@
                         });
                         $('#nuevoUsuario').html(usuarios);
 
-                        let vehiculo_asignado = '';
+                        let vehiculo_asignado = '<option value="">--Elegir--</option>';
                         $.each(response.vehiculos, function(i, v) {
                             vehiculo_asignado +=
                                 `<option value="${v.id}">${v.placa}</option>`;
@@ -659,7 +659,7 @@
                         });
                         $('#nuevoUsuario').html(usuarios);
 
-                        let vehiculo_asignado = '';
+                        let vehiculo_asignado = '<option value="">--Elegir--</option>';
                         $.each(data.vehiculos, function(i, v) {
                             vehiculo_asignado +=
                                 `<option value="${v.id}">${v.placa}</option>`;
