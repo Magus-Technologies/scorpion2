@@ -93,7 +93,7 @@ class OrdenTrabajoSupController extends Controller
         $cotizacion = Cotizacion::find($request->id);
         $servicio = CotizacionServicio::find($request->idServicio);
         $supervisores = Empleado::where('sede', 'like', '%' . $cotizacion->planta_instalacion . '%')->where('categoria', 'EMPLEADO')->where('status', 'ACTIVO')->get();
-        $empleados = Empleado::where('sede', 'like', '%' . $cotizacion->planta_instalacion . '%')->get();
+        $empleados = Empleado::where('sede', 'like', '%' . $cotizacion->planta_instalacion . '%')->where('status', 'ACTIVO')->get();
         $vehiculos = Vehiculo::where('ubicacion', 'like', '%' . $cotizacion->planta_instalacion . '%')->get();
         return response()->json(["codigo" => $codigo, "cotizacion" => $cotizacion, "servicio" => $servicio, 'supervisores' => $supervisores, 'vehiculos' => $vehiculos, 'empleados' => $empleados]);
     }
@@ -224,8 +224,8 @@ class OrdenTrabajoSupController extends Controller
             'puntosAcopio.puntoAcopio'
         ])->where('id_servicio', $id)->first();
         $planta = $serivicio->cotizacion->planta_instalacion;
-        $supervisores = Empleado::where('sede', 'like', '%' . $planta . '%')->where('categoria', 'EMPLEADO')->get();
-        $empleados = Empleado::where('sede', 'like', '%' . $planta . '%')->get();
+        $supervisores = Empleado::where('sede', 'like', '%' . $planta . '%')->where('categoria', 'EMPLEADO')->where('status', 'ACTIVO')->get();
+        $empleados = Empleado::where('sede', 'like', '%' . $planta . '%')->where('status', 'ACTIVO')->get();
         $vehiculos = Vehiculo::where('ubicacion', 'like', '%' . $planta . '%')->get();
         return response()->json(['servicio' => $serivicio, 'orden' => $orden, 'supervisores' => $supervisores, 'vehiculos' => $vehiculos, 'empleados' => $empleados]);
     }
