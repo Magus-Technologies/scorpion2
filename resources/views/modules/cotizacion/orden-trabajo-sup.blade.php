@@ -582,7 +582,7 @@
                                     ?.nombre || '';
 
                                 let epp = peligros?.control_epp?.nombre || '';
-                                addPeligros(v.peligro.id, v.peligro.descripcion, v
+                                addPeligros(v.peligro.id, v.peligro.nombre, v
                                     .peligro
                                     .tipo, eliminacion, sustitucion, ingenieria,
                                     administrativo, epp)
