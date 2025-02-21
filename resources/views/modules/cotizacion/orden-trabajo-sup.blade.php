@@ -544,8 +544,10 @@
                         $('#supervisor_responsable').val(response.orden.supervisor_responsable);
                         $('#vehiculo_asignado').val(response.orden.vehiculo_asignado);
                         $('#lider_activdad').val(response.orden.lider_activdad);
-                        $('#lider_activdad').val(response.orden.lider_activdad);
 
+                        $('#tablaUsuarios').empty();
+                        $('#tablaPuntos').empty();
+                        $('#tablaRiesgo').empty();
                         //personal
                         if (response.orden.personal) {
                             $.each(response.orden.personal, function(i, v) {
@@ -555,11 +557,13 @@
                         }
 
                         //puntos acopio
-                        console.log(response.orden.puntos_acopio);
                         $.each(response.orden.puntos_acopio, function(i, v) {
-                            addPuntoAcopio(v.punto_acopio.id, v.punto_acopio.codigo, v
+                            if(v.punto_acopio){
+                                addPuntoAcopio(v.punto_acopio.id, v.punto_acopio.codigo, v
                                 .punto_acopio
                                 .descripcion);
+                            }
+                           
                         });
 
                         if (response.orden.peligros) {
