@@ -26,6 +26,6 @@ class OrdenPersonal extends Model
     // Relación con Usuario (Obtiene los detalles completos del usuario)
     public function personal()
     {
-        return $this->belongsTo(Usuario::class, 'id_personal');
+        return $this->belongsTo(Empleado::class, 'id_personal');
     }
 }

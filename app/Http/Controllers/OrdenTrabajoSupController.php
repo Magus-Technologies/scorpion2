@@ -212,7 +212,7 @@ class OrdenTrabajoSupController extends Controller
 
     public function show($id)
     {
-        $serivicio = Servicio::with(['cotizacion', 'propuestasEconomicas'])->where('id', $id)->first();
+        $serivicio = Servicio::with(['cotizacion', 'propuestasEconomicas', 'servicio'])->where('id', $id)->first();
         $orden = OrdenTrabajo::with([
             'peligros.peligro',
             'peligros.peligro.riesgos.controlEliminacion',
@@ -220,7 +220,7 @@ class OrdenTrabajoSupController extends Controller
             'peligros.peligro.riesgos.controlIngenieria',
             'peligros.peligro.riesgos.controlAdministrativo',
             'peligros.peligro.riesgos.controlEpp',
-            'personal.personal.rol',
+            'personal.personal',
             'puntosAcopio.puntoAcopio'
         ])->where('id_servicio', $id)->first();
         $planta = $serivicio->cotizacion->planta_instalacion;

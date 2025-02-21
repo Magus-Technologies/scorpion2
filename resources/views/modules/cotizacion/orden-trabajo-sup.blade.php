@@ -176,7 +176,7 @@
                                         </div>
                                         <div class="row align-items-center mb-3">
                                             <div class="col-md-8">
-                                                <label for="nuevoUsuario" class="form-label">Agregar Usuario</label>
+                                                <label for="nuevoUsuario" class="form-label">Personal Operativo</label>
                                                 <select class="form-control" id="nuevoUsuario">
 
                                                 </select>
@@ -185,7 +185,7 @@
                                                 <label for="botonAgregarUsuario" class="form-label">&nbsp;</label>
                                                 <button type="button" class="btn btn-primary w-100"
                                                     id="botonAgregarUsuario">Agregar
-                                                    Usuario</button>
+                                                    Personal</button>
                                             </div>
                                         </div>
 
@@ -506,8 +506,8 @@
                         $('#ordenNumero').val(response.servicio.cotizacion.cotizacion_numero);
                         $('#empresaO').val(response.servicio.cotizacion.empresa_compania);
                         $('#plantaO').val(response.servicio.cotizacion.planta_instalacion);
-                        $('#servicioO').val(response.servicio.cotizacion.servicio_cotizar);
-                        $('#detalleO').val(response.servicio.cotizacion.detalle_servicio);
+                        $('#servicioO').val(response.servicio.servicio.nombre);
+                        $('#detalleO').val(response.servicio.servicio.descripcion);
 
                         //orden
                         $('#fecha_ejecucion').val(response.orden.fecha_ejecucion);
@@ -549,20 +549,17 @@
                         //personal
                         if (response.orden.personal) {
                             $.each(response.orden.personal, function(i, v) {
-                                if (v.empleado) {
-                                    addPersonal(v.empleado.id, v.empleado
-                                        .nombre_completo, v.empleado.cargo);
-                                }
+                                addPersonal(v.personal.id, v.personal
+                                    .nombre_completo, v.personal.cargo);
                             });
                         }
 
                         //puntos acopio
-                        if (response.orden.puntos) {
-                            $.each(response.orden.puntos, function(i, v) {
-                                addPuntoAcopio(v.punto.id, v.punto.codigo, v.punto
-                                    .lugar);
-                            });
-                        }
+                        console.log(response.orden.puntos_acopio);
+                        $.each(response.orden.puntos_acopio, function(i, v) {
+                            addPuntoAcopio(v.punto_acopio.id, v.punto_acopio.codigo, v.punto_acopio
+                                .descripcion);
+                        });
 
                         if (response.orden.peligros) {
                             $.each(response.orden.peligros, function(i, v) {
