@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\CotizacionServicio;
+use App\Models\Empleado;
 use App\Models\OrdenPersonal;
 use App\Models\OrdenTrabajo;
 use App\Models\Servicio;
+use App\Models\Usuario;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 
@@ -33,7 +35,9 @@ class OrdenTrabajoOpController extends Controller
     {
         if (session('id_rol') !== 1) {
             $id_usuario = session('usuario_id');
-            $ordenesPersonal = OrdenPersonal::where('id_personal', $id_usuario)->get();
+            $usuario = Usuario::find($id_usuario);
+            $empleado = Empleado::where('nombre_completo', $usuario->nombre)->first();
+            $ordenesPersonal = OrdenPersonal::where('id_personal', $empleado->id)->get();
         } else {
             $ordenesPersonal = OrdenPersonal::all();
         }
