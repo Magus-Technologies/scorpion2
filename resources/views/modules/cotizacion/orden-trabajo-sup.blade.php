@@ -63,7 +63,7 @@
 
     <div class="modal fade" id="ordenModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
         aria-labelledby="staticBackdropLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
+        <div class="modal-dialog modal-xl">
             <div class="modal-content">
                 <div class="modal-header">
                     <h1 class="modal-title fs-5" id="exampleModalLabel">Crear Orden Trabajo</h1>
@@ -557,7 +557,8 @@
                         //puntos acopio
                         console.log(response.orden.puntos_acopio);
                         $.each(response.orden.puntos_acopio, function(i, v) {
-                            addPuntoAcopio(v.punto_acopio.id, v.punto_acopio.codigo, v.punto_acopio
+                            addPuntoAcopio(v.punto_acopio.id, v.punto_acopio.codigo, v
+                                .punto_acopio
                                 .descripcion);
                         });
 
@@ -682,13 +683,19 @@
         });
 
         function addPersonal(id, nuevoUsuario, rol) {
-            fila = `<tr data-id='${id}'>
-                        <td>${nuevoUsuario}</td>
-                        <td>${rol}</td>
-                        <td>
-                            <button class="btn btn-danger btn-sm btnEliminar">Eliminar</button>
-                        </td>
-                    </tr>`;
+            // Verificar si el usuario ya está en la tabla
+            if ($(`#tablaUsuarios tr[data-id='${id}']`).length > 0) {
+                return; // Si ya existe, no lo agregamos nuevamente
+            }
+
+            let fila = `<tr data-id='${id}'>
+                    <td>${nuevoUsuario}</td>
+                    <td>${rol}</td>
+                    <td>
+                        <button class="btn btn-danger btn-sm btnEliminar">Eliminar</button>
+                    </td>
+                </tr>`;
+
             // Agregar la fila a la tabla
             $('#tablaUsuarios').append(fila);
             $('#nuevoUsuario').val(''); // Limpiar el input
@@ -699,14 +706,20 @@
             });
         }
 
-        function addPuntoAcopio(nuevoPunto, nuevoPunto, descripcion) {
-            fila = `<tr data-id='${nuevoPunto}'>
-                        <td>${nuevoPunto}</td>
-                        <td>${descripcion}</td>
-                        <td>
-                            <button class="btn btn-danger btn-sm btnEliminar">Eliminar</button>
-                        </td>
-                    </tr>`;
+        function addPuntoAcopio(nuevoPunto, descripcion) {
+            // Verificar si el punto ya está en la tabla
+            if ($(`#tablaPuntos tr[data-id='${nuevoPunto}']`).length > 0) {
+                return; // Si ya existe, no lo agregamos nuevamente
+            }
+
+            let fila = `<tr data-id='${nuevoPunto}'>
+                    <td>${nuevoPunto}</td>
+                    <td>${descripcion}</td>
+                    <td>
+                        <button class="btn btn-danger btn-sm btnEliminar">Eliminar</button>
+                    </td>
+                </tr>`;
+
             // Agregar la fila a la tabla
             $('#tablaPuntos').append(fila);
             $('#nuevoPunto').val(''); // Limpiar el input
@@ -717,19 +730,24 @@
             });
         }
 
-        function addPeligros(id, descripcion, tipo, eliminar, sustituir, ingenieria,
-            administrativo, epp) {
-            fila = `<tr data-id='${id}'>
-                        <td>${descripcion}</td>
-                        <td>${eliminar}</td>
-                        <td>${sustituir}</td>
-                        <td>${ingenieria}</td>
-                        <td>${administrativo}</td>
-                        <td>${epp}</td>
-                        <td>
-                            <button class="btn btn-danger btn-sm btnEliminar">Eliminar</button>
-                        </td>
-                    </tr>`;
+        function addPeligros(id, descripcion, tipo, eliminar, sustituir, ingenieria, administrativo, epp) {
+            // Verificar si el peligro ya está en la tabla
+            if ($(`#tablaRiesgo tr[data-id='${id}']`).length > 0) {
+                return; // Si ya existe, no lo agregamos nuevamente
+            }
+
+            let fila = `<tr data-id='${id}'>
+                    <td>${descripcion}</td>
+                    <td>${eliminar}</td>
+                    <td>${sustituir}</td>
+                    <td>${ingenieria}</td>
+                    <td>${administrativo}</td>
+                    <td>${epp}</td>
+                    <td>
+                        <button class="btn btn-danger btn-sm btnEliminar">Eliminar</button>
+                    </td>
+                </tr>`;
+
             // Agregar la fila a la tabla
             $('#tablaRiesgo').append(fila);
             $('#nuevoRiesgo').val(''); // Limpiar el input
