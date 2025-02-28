@@ -306,4 +306,7 @@ Route::middleware(['auth.custom'])->group(function () {
 
     Route::post('guardar/certificado/{ruc}', [SunatController::class, 'guardarCertificado']);
     Route::get('generar/venta', [VentasController::class, 'sendDocumentoSunat']);
+
+    Route::get('render/lugares/map', [LugaresController::class, 'renderMap'])->name('lugares.renderMap');
+    Route::get('render/lugares/coordenadas', [LugaresController::class, 'renderCoordenadas'])->name('lugares.renderCoordenadas');
 });

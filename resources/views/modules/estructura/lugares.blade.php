@@ -23,6 +23,9 @@
                                     <button class="btn btn-primary" id="btnCrear">
                                         Agregar
                                     </button>
+                                    <a class="btn btn-primary" target="_blank" href="{{route('lugares.renderMap')}}">
+                                        Mapa
+                                    </a>
                                 </div>
                             </div>
                         </div>

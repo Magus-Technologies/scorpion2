@@ -42,12 +42,6 @@
                                                 <td>{{ $punto->area }}</td>
                                                 <td>{{ $punto->detalles_residuos_count }}</td>
                                                 <td>
-                                                    <button data-bs-toggle="tooltip" title="Editar"
-                                                        class="btn action-btn editPuntoAcopioBtn"><i
-                                                            class="bi bi-pencil-square"></i></button>
-                                                    <button data-bs-toggle="tooltip" title="Eliminar"
-                                                        class="btn action-btn deletePuntoAcopioBtn"><i
-                                                            class="bi bi-trash-fill"></i></button>
                                                     <button data-bs-toggle="tooltip" title="Lista de Residuos"
                                                         class="btn action-btn listResiduosBtn"
                                                         data-item="{{ $punto->id }}"><i
@@ -176,6 +170,38 @@
                         <div class="form-group">
                             <label for="id_medida">Unidad de Medida</label>
                             <select name="id_medida" id="id_medida" class="form-control" required>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label for="contenedores">Condición del contenedor</label>
+                            <select name="contenedores" id="contenedores" class="form-control" required>
+                                @foreach ($condicionesContenedor as $condicion)
+                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label for="tapa">Condición de la pintura</label>
+                            <select name="tapa" id="tapa" class="form-control" required>
+                                @foreach ($condicionesContenedor as $condicion)
+                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="material">Condición de la rotulación</label>
+                            <select name="rotulacion" id="rotulacion" class="form-control" required>
+                                @foreach ($condicionesContenedor as $condicion)
+                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tapa">Condición de la tapa</label>
+                            <select name="tapa" id="tapa" class="form-control" required>
+                                @foreach ($condicionesContenedor as $condicion)
+                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
+                                @endforeach
                             </select>
                         </div>
                         <div class="modal-footer">
@@ -628,9 +654,7 @@
                                         data-id="${row.id}" data-idacopio="${row.pivot.id_punto_acopio}" data-bs-toggle="tooltip" title="Eliminar">
                                             <i class="bi bi-trash-fill"></i></button>
                                         </button>
-                                        <button type="button" class="btn btn-icon btn-round btn-warning editCondicion" data-id="${row.id}" data-bs-toggle="tooltip" title="Estado de accesorios">
-                                            <i class="bi bi-exclamation-triangle-fill"></i>
-                                        </button>`;
+                                        `;
                             },
                         },
                     ],

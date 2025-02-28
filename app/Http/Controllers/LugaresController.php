@@ -131,4 +131,14 @@ class LugaresController extends Controller
         $data = AreaEmpresa::where('id_planta', $planta->id)->get();
         return response()->json($data);
     }
+
+    public function renderMap()
+    {
+        return view('modules.estructura.render-map');
+    }
+
+    public function renderCoordenadas()
+    {
+        return response()->json(Lugares::select('lugar', 'lat', 'lon')->get());
+    }
 }
