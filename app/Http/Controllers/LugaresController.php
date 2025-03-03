@@ -139,6 +139,6 @@ class LugaresController extends Controller
 
     public function renderCoordenadas()
     {
-        return response()->json(Lugares::select('lugar', 'lat', 'lon')->get());
+        return response()->json(Lugares::select('lugar', 'lat', 'lon', '')->get());
     }
 }
