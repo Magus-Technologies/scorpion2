@@ -35,7 +35,7 @@
                             <div class="mb-3">
                                 <input type="text" id="search-box" class="form-control" placeholder="Buscar lugar..." />
                             </div>
-                            
+
                             <div id="map"></div>
 
                         </div>
@@ -54,30 +54,35 @@
     <script>
         let token = "{{ csrf_token() }}";
         var map = L.map('map').setView([-12.0464, -77.0428], 6); // Centrado en Lima
-    
+
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '&copy; OpenStreetMap contributors'
         }).addTo(map);
-    
+
         let lugares = []; // Guardará los lugares obtenidos
         let markers = {}; // Guardará los marcadores
-    
+
+        // Obtener los lugares desde la API
         // Obtener los lugares desde la API
         $.get("{{ route('lugares.renderCoordenadas') }}", function(data) {
             lugares = data;
             lugares.forEach(lugar => {
                 let marker = L.marker([lugar.lat, lugar.lon])
                     .addTo(map)
-                    .bindPopup(`<b>${lugar.lugar}</b>`);
-                
+                    .bindPopup(`
+                <b>${lugar.lugar}</b><br>
+                <img src="{{ env('APP_URL') }}/storage/${lugar.vista}" alt="Imagen de ${lugar.lugar}" style="width: 150px; height: auto; border-radius: 5px; margin-top: 5px;">
+            `);
+
                 markers[lugar.lugar.toLowerCase()] = marker; // Guardar en objeto
             });
         });
-    
+
+
         // Evento para buscar el lugar
         $("#search-box").on("keyup", function() {
             let query = $(this).val().toLowerCase();
-    
+
             if (query.length > 0 && markers[query]) {
                 let marker = markers[query];
                 map.setView(marker.getLatLng(), 15); // Zoom al marcador
