@@ -86,7 +86,7 @@ class ServiciosController extends Controller
     {
         $cotizacion = Cotizacion::findOrFail($id);
         $servicio = CotizacionServicio::find($idServicio);
-        $empleados = Empleado::where('sede', 'like', '%' . $servicio->planta_instalacion . '%')->get();
+        $empleados = Empleado::where('sede', 'like', '%' . $cotizacion->planta_instalacion . '%')->get();
 
         return response()->json(["cotizacion" => $cotizacion, 'empleados' => $empleados, 'servicio' => $servicio]);
     }
