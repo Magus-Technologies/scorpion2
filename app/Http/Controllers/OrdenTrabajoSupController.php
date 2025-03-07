@@ -262,9 +262,9 @@ class OrdenTrabajoSupController extends Controller
         $servicio->save();
     }
 
-    public function getLugaresAcopio($nombre)
+    public function getLugaresAcopio($nombre, $planta)
     {
-        $lugares = Lugares::where('clasificacion', $nombre)->get();
+        $lugares = Lugares::where('clasificacion', $nombre)->where('planta', 'like', '%' . $planta . '%')->get();
         return response()->json($lugares);
     }
 }

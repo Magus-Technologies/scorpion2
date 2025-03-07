@@ -860,9 +860,10 @@
         $('#clasificacion').change(function(e) {
             e.preventDefault();
             let nombre = $(this).val();
+            let planta = $('#plantaO').val();
             $.ajax({
                 type: "GET",
-                url: `{{ env('APP_URL') }}/orden/acopio/${nombre}`,
+                url: `{{ env('APP_URL') }}/orden/acopio/${nombre}/${planta}`,
                 success: function(response) {
                     let opt = '';
                     $.each(response, function(i, v) {
