@@ -18,10 +18,9 @@ class ServiciosController extends Controller
 {
     public function index()
     {
-        $supervisores = Usuario::with(['rol', 'planta'])->where('planta',  Session::get('id_planta'))->get();
         $planta = Planta::find(Session::get('id_planta'));
         $vehiculos = Vehiculo::where('ubicacion', $planta->denominacion_planta)->get();
-        return view('modules.cotizacion.servicios', compact('supervisores', 'vehiculos'));
+        return view('modules.cotizacion.servicios', compact('vehiculos'));
     }
 
     public function getAll()
@@ -79,7 +78,7 @@ class ServiciosController extends Controller
     {
         $servicio = Cotizacion::with(['propuestasEconomicas', 'servicio'])->where('estado', 3)->where('id', $id)->first();
         $servicios = CotizacionServicio::find($idServicio);
-        $empleados = Empleado::where('sede', 'OPERACIONES RAURA')->get();
+        $empleados = Empleado::where('sede', 'like', '%' . $servicio->planta_instalacion . '%')->get();
         return response()->json(["servicio" => $servicio, 'empleados' => $empleados, 'servicios' => $servicios]);
     }
 
@@ -87,7 +86,7 @@ class ServiciosController extends Controller
     {
         $cotizacion = Cotizacion::findOrFail($id);
         $servicio = CotizacionServicio::find($idServicio);
-        $empleados = Empleado::where('sede', 'OPERACIONES RAURA')->get();
+        $empleados = Empleado::where('sede', 'like', '%' . $servicio->planta_instalacion . '%')->get();
 
         return response()->json(["cotizacion" => $cotizacion, 'empleados' => $empleados, 'servicio' => $servicio]);
     }

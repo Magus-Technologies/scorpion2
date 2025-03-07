@@ -363,7 +363,7 @@
             var id = $(this).data('id');
 
             // Establecer la URL del QR generado desde Laravel
-            $('#qr-code').attr('src', '{{ env('APP_URL') }}/generate-qr/' + id);
+            $('#qr-code').attr('src', '{{ env('APP_URL') }}/empleado/qr/' + id);
             $('#qr-modal').modal('show');
         });
 

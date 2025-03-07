@@ -448,5 +448,14 @@
 
         // Validar cuando la página se carga si la fecha programada ya está configurada
         window.addEventListener('load', actualizarMinFechaFinaliza);
+
+
+        document.addEventListener("DOMContentLoaded", function() {
+            let fechaInput = document.getElementById("fecha_programada");
+            let hoy = new Date();
+            hoy.setDate(hoy.getDate() - 1); // Restar un día a la fecha actual
+            let minDate = hoy.toISOString().split("T")[0];
+            fechaInput.setAttribute("min", minDate);
+        });
     </script>
 @endsection

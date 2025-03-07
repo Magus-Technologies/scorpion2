@@ -14,4 +14,12 @@ class GenerateQr extends Controller
 
         return response($qrCode)->header('Content-type', 'image/png');
     }
+
+    public function generarQrEmpleado($id)
+    {
+        $url = route('empleado.fotocheck', ['id' => $id]); // Ruta que mostrará el fotocheck
+        $qrCode = QrCode::format('png')->size(200)->generate($url);
+
+        return response($qrCode)->header('Content-type', 'image/png');
+    }
 }

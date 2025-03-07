@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Asistencia extends Model
 {
     protected $table = 'asistencias';
-    protected $fillable = ['empleado_id', 'fecha', 'tipo_asistencia'];
+    protected $fillable = ['empleado_id', 'fecha', 'tipo_asistencia', 'horas'];
 
     public function tipoDeAsistencia()
     {

@@ -145,4 +145,10 @@ class EmpleadoController extends Controller
 
         return response()->json($empleados);
     }
+
+    public function mostrarFotocheck($id)
+    {
+        $empleado = Empleado::findOrFail($id);
+        return view('modules.empleados.fotocheck', compact('empleado'));
+    }
 }

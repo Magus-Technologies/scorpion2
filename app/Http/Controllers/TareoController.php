@@ -96,10 +96,7 @@ class TareoController extends Controller
         $primero = Carbon::create($anio, intval($mes), 1)->format('Y-m-d');
         $ultimo = Carbon::create($anio, intval($mes), 1)->endOfMonth()->format('Y-m-d');
 
-
-        $empleados = Empleado::orderBy('nombre_completo', 'asc')
-            ->get();
-
+        $empleados = Empleado::orderBy('nombre_completo', 'asc')->get();
         $tipoAsis = TipoAsistencia::pluck('nombre')->toArray();
         $abrevs = TipoAsistencia::pluck('abreviatura')->toArray();
 
@@ -114,17 +111,18 @@ class TareoController extends Controller
         $fullHeaders = array_merge($headers, $tipoAsis);
         $columnWidths = array_fill(0, count($fullHeaders), 20);
 
-        // Letras
-        $i = chr(65);
-        $f = chr(65 + (count($fullHeaders) - 1));
+        // Primera y última columna en formato Excel
+        $i = $this->getExcelColumn(0);
+        $f = $this->getExcelColumn(count($fullHeaders) - 1);
 
         // Rellenar encabezados
         foreach ($fullHeaders as $index => $header) {
-            $col = chr(65 + $index); // Convertir a letras A, B, C, ...
+            $col = $this->getExcelColumn($index); // Convierte el índice en una columna válida de Excel
             $sheet->setCellValue($col . '1', $header);
             $sheet->getColumnDimension($col)->setWidth($columnWidths[$index]);
         }
 
+        // Aplicar negrita a los encabezados
         $sheet->getStyle("{$i}1:{$f}1")->getFont()->setBold(true);
 
         $row = 2;
@@ -136,28 +134,40 @@ class TareoController extends Controller
                 ->get();
 
             $sheet->setCellValue('A' . $row, $empleado->dni);
-            $sheet->setCellValue('B' . $row, $empleado->nombre);
+            $sheet->setCellValue('B' . $row, $empleado->nombre_completo);
             $sheet->setCellValue('C' . $row, $empleado->celular);
 
-            foreach ($abrevs as $tipo) {
+            foreach ($abrevs as $index => $tipo) {
                 $total = $conteos->where('tipo_asistencia', $tipo)->first();
                 $totalCount = $total ? $total->total : '-';
-                $col = chr(65 + 3 + array_search($tipo, $abrevs));
+                $col = $this->getExcelColumn(3 + $index); // Asegura que la columna es válida
                 $sheet->setCellValue($col . $row, $totalCount);
             }
 
+            // Alinear celdas a la izquierda
             $sheet->getStyle("{$i}{$row}:{$f}{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_LEFT);
             $row++;
         }
 
+        // Aplicar bordes a la tabla
         $sheet->getStyle("{$i}1:{$f}" . ($row - 1))->getBorders()->getAllBorders()
             ->setBorderStyle(Border::BORDER_THIN);
 
         // Crear el escritor y guardar el archivo
-        $writer = new Xlsx($spreadsheet);
         $fileName = "Tareo_{$mes}_{$anio}.xlsx";
+        $writer = new Xlsx($spreadsheet);
         $writer->save($fileName);
 
         return response()->download($fileName)->deleteFileAfterSend(true);
+    }
+
+    function getExcelColumn($index)
+    {
+        $column = '';
+        while ($index >= 0) {
+            $column = chr(($index % 26) + 65) . $column;
+            $index = floor($index / 26) - 1;
+        }
+        return $column;
     }
 }

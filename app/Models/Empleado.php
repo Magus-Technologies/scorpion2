@@ -87,4 +87,14 @@ class Empleado extends Model
 
         return $aniosServicio;
     }
+
+    public function costos()
+    {
+        return $this->hasOne(HrCostoLaboral::class, 'empleado_id');
+    }
+
+    public function laborales()
+    {
+        return $this->hasOne(HrEmpleadoLaboral::class, 'empleado_id');
+    }
 }

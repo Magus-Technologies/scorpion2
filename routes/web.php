@@ -10,6 +10,7 @@ use App\Http\Controllers\AusentismoController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AuxiliaresController;
 use App\Http\Controllers\AuxiliaresEstructuraController;
+use App\Http\Controllers\BeneficiosController;
 use App\Http\Controllers\BoletaController;
 use App\Http\Controllers\CargosController;
 use App\Http\Controllers\CodigoBasileaController;
@@ -143,6 +144,9 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::post('vehiculos/update', [VehiculoController::class, 'update'])->name('vehiculos.update');
 
     Route::get('/generate-qr/{id}', [GenerateQr::class, 'generateQr']);
+    Route::get('/fotocheck/{id}', [EmpleadoController::class, 'mostrarFotocheck'])->name('empleado.fotocheck');
+    Route::get('/empleado/qr/{id}', [GenerateQr::class, 'generarQrEmpleado'])->name('empleado.qr');
+
 
     Route::get('/riesgos', [RiesgoController::class, 'index'])->name('riesgos.index');
     Route::get('/riesgos/getAll', [RiesgoController::class, 'getAll'])->name('riesgos.getAll');
@@ -309,4 +313,15 @@ Route::middleware(['auth.custom'])->group(function () {
 
     Route::get('render/lugares/map', [LugaresController::class, 'renderMap'])->name('lugares.renderMap');
     Route::get('render/lugares/coordenadas', [LugaresController::class, 'renderCoordenadas'])->name('lugares.renderCoordenadas');
+
+    Route::get('beneficios/boleta/empleado', [BeneficiosController::class, 'generateBoleta'])->name('beneficios.generateBoleta');
+    Route::get('beneficios/all', [BeneficiosController::class, 'index'])->name('beneficios.index');
+    Route::get('beneficios/empleados', [BeneficiosController::class, 'getEmpleados'])->name('beneficios.getEmpleados');
+    Route::get('beneficios/reporte/zip', [BeneficiosController::class, 'generateZip'])->name('beneficios.generateZip');
+    Route::get('beneficios/archivo/txt', [BeneficiosController::class, 'generateTxt'])->name('beneficios.generateTxt');
+    Route::get('beneficios/archivo/excel', [BeneficiosController::class, 'generateExcel'])->name('beneficios.generateExcel');
+    Route::get('beneficios/obreros', [BeneficiosController::class, 'getObreros'])->name('beneficios.getObreros');
+    Route::get('beneficios/obreros/pdf', [BeneficiosController::class, 'getPdfObrero'])->name('beneficios.getPdfObrero');
+    Route::get('beneficios/obreros/txt', [BeneficiosController::class, 'getTxtObrero'])->name('beneficios.getTxtObrero');
+    Route::get('beneficios/reporte/obrero/zip', [BeneficiosController::class, 'generateZipObrero'])->name('beneficios.generateZipObrero');
 });
