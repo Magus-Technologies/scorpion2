@@ -528,9 +528,11 @@
                         $('#lider_activdad').html(optlider_activdad);
 
                         let usuarios = '';
+                        let selected = '';
                         $.each(response.empleados, function(i, v) {
+                            selected = response.supervisor_responsable == v.nombre_completo ? 'selected' : '';
                             usuarios +=
-                                `<option data-rol="${v.cargo}" data-id='${v.id}' value="${v.nombre_completo}">${v.nombre_completo}</option>`;
+                                `<option ${selected} data-rol="${v.cargo}" data-id='${v.id}' value="${v.nombre_completo}">${v.nombre_completo}</option>`;
                         });
                         $('#nuevoUsuario').html(usuarios);
 
