@@ -78,7 +78,7 @@ class ServiciosController extends Controller
     {
         $servicio = Cotizacion::with(['propuestasEconomicas', 'servicio'])->where('estado', 3)->where('id', $id)->first();
         $servicios = CotizacionServicio::find($idServicio);
-        $empleados = Empleado::where('sede', 'like', '%' . $servicio->planta_instalacion . '%')->where('status', 'ACTIVO')->get();
+        $empleados = Empleado::where('sede', 'like', '%' . $servicio->planta_instalacion . '%')->where('categoria', 'OBRERO')->where('status', 'ACTIVO')->get();
         return response()->json(["servicio" => $servicio, 'empleados' => $empleados, 'servicios' => $servicios]);
     }
 
@@ -86,7 +86,7 @@ class ServiciosController extends Controller
     {
         $cotizacion = Cotizacion::findOrFail($id);
         $servicio = CotizacionServicio::find($idServicio);
-        $empleados = Empleado::where('sede', 'like', '%' . $cotizacion->planta_instalacion . '%')->where('status', 'ACTIVO')->get();
+        $empleados = Empleado::where('sede', 'like', '%' . $cotizacion->planta_instalacion . '%')->where('categoria', 'OBRERO')->where('status', 'ACTIVO')->get();
 
         return response()->json(["cotizacion" => $cotizacion, 'empleados' => $empleados, 'servicio' => $servicio]);
     }
