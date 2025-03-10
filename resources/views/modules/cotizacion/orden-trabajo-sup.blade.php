@@ -664,8 +664,8 @@
                         '<option value="">Seleccione un supervisor</option>'; // Opción por defecto
                         let selected = '';
 
-                        $.each(response.supervisores, function(i, v) {
-                            selected = $.trim(response.supervisor_responsable) === $.trim(v
+                        $.each(data.supervisores, function(i, v) {
+                            selected = $.trim(data.supervisor_responsable) === $.trim(v
                                 .nombre_completo) ? 'selected' : '';
                             opt +=
                                 `<option ${selected} value="${v.id}">${v.nombre_completo}</option>`;
