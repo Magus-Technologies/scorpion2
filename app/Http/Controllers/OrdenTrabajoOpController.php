@@ -43,12 +43,13 @@ class OrdenTrabajoOpController extends Controller
         }
         $ordenes = [];
         foreach ($ordenesPersonal as $ordenePersonal) {
-            $orden = OrdenTrabajo::with(['supervisor', 'cotizacion'])
+            $orden = OrdenTrabajo::with(['cotizacion'])
                 ->where('id', $ordenePersonal->id_orden)
                 ->first();
             $servicio = Servicio::find($orden->id_servicio);
             $coti_servicio = CotizacionServicio::find($servicio->id_servicio_coti);
-            $ordenes[] = ["orden" => $orden, "cotiServicio" => $coti_servicio];
+            $supervisor = Empleado::find($orden->supervisor_responsable);
+            $ordenes[] = ["orden" => $orden, "cotiServicio" => $coti_servicio, 'supervisor' => $supervisor];
         }
         return $ordenes;
     }

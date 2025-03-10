@@ -130,7 +130,7 @@
                     "data": "orden.fecha_ejecucion",
                 },
                 {
-                    "data": "orden.supervisor.nombre"
+                    "data": "supervisor.nombre_completo"
                 },
                 {
                     "data": "orden.cotizacion.empresa_compania"
