@@ -16,8 +16,8 @@ class CotizacionesController extends Controller
     public function index()
     {
         $empresas = EmpresaGlobal::all();
-        $obreros = Empleado::where('categoria', 'OBRERO')->get();
-        $empleados = Empleado::where('categoria', 'EMPLEADO')->get();
+        $obreros = Empleado::where('categoria', 'OBRERO')->where('status', 'ACTIVO')->get();
+        $empleados = Empleado::where('categoria', 'EMPLEADO')->where('status', 'ACTIVO')->get();
         $servicios = ActividadServicio::all();
         return view('modules.cotizacion.index', compact('empresas', 'obreros', 'empleados', 'servicios'));
     }
