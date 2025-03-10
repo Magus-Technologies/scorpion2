@@ -514,9 +514,11 @@
                         $('#hora_inicio').val(response.orden.hora_inicio);
 
                         let opt = '';
+                        let selected = '';
                         $.each(response.supervisores, function(i, v) {
+                            selected = response.supervisor_responsable == v.nombre_completo ? 'selected' : '';
                             opt +=
-                                `<option value="${v.id}">${v.nombre_completo}</option>`;
+                                `<option ${selected} value="${v.id}">${v.nombre_completo}</option>`;
                         });
                         $('#supervisor_responsable').html(opt);
 
@@ -528,11 +530,9 @@
                         $('#lider_activdad').html(optlider_activdad);
 
                         let usuarios = '';
-                        let selected = '';
                         $.each(response.empleados, function(i, v) {
-                            selected = response.supervisor_responsable == v.nombre_completo ? 'selected' : '';
                             usuarios +=
-                                `<option ${selected} data-rol="${v.cargo}" data-id='${v.id}' value="${v.nombre_completo}">${v.nombre_completo}</option>`;
+                                `<option data-rol="${v.cargo}" data-id='${v.id}' value="${v.nombre_completo}">${v.nombre_completo}</option>`;
                         });
                         $('#nuevoUsuario').html(usuarios);
 
@@ -655,9 +655,11 @@
                         $('#detalleO').val(data.servicio.descripcion);
 
                         let opt = '';
-                        $.each(data.supervisores, function(i, v) {
+                        let selected = '';
+                        $.each(response.supervisores, function(i, v) {
+                            selected = response.supervisor_responsable == v.nombre_completo ? 'selected' : '';
                             opt +=
-                                `<option value="${v.id}">${v.nombre_completo}</option>`;
+                                `<option ${selected} value="${v.id}">${v.nombre_completo}</option>`;
                         });
                         $('#supervisor_responsable').html(opt);
 
