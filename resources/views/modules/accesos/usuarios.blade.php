@@ -61,7 +61,6 @@
                                 <table class="table" id="table">
                                     <thead>
                                         <tr>
-                                            <th class="emcabezado">#</th>
                                             <th class="emcabezado">Usuario</th>
                                             <th class="emcabezado">Nombre</th>
                                             <th class="emcabezado">Perfil</th>
@@ -132,7 +131,7 @@
                                         <option value="{{ $sede->id }}">{{ $sede->denominacion_planta }}</option>
                                     @endforeach
                                 </select>
-                                <input type="hidden" name="planta" value="{{ $sedes->first()->id }}">
+                                <input type="hidden" name="planta" id="planta_selected" value="">
                             </div>
                         </div>
                         <hr>
@@ -182,9 +181,7 @@
                 },
                 "dataSrc": ""
             },
-            "columns": [{
-                    "data": "id"
-                },
+            "columns": [
                 {
                     "data": "usuario"
                 },
@@ -411,7 +408,7 @@
             $('#nombre').val(nombre);
             $('#id_empleado').val(idEmpleado);
             $('#planta').val(sede).trigger('change');
-
+            $('#planta_selected').val(sede);
             $('#cod_sap_results').empty().hide();
         });
 
