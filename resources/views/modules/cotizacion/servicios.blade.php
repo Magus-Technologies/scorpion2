@@ -184,7 +184,10 @@
                     "data": "nombre"
                 },
                 {
-                    "data": "fecha_aprobacion"
+                    "data": null,
+                    'render': function(data, type, row) {
+                        return data.fecha_aprobacion.split(' ')[0] ?? ''; 
+                    }
                 },
                 {
                     "data": null,

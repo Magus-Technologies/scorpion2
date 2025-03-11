@@ -92,35 +92,30 @@ class OrdenTrabajoSupController extends Controller
         $codigo = $this->getCodigoOrden();
         $cotizacion = Cotizacion::find($request->id);
         $servicio = CotizacionServicio::find($request->idServicio);
+        $supervisorServicio = Servicio::where('id_cotizacion', $request->id)->first();
         $supervisores = Empleado::where('sede', 'like', '%' . $cotizacion->planta_instalacion . '%')->where('categoria', 'EMPLEADO')->where('status', 'ACTIVO')->get();
         $empleados = Empleado::where('sede', 'like', '%' . $cotizacion->planta_instalacion . '%')->where('status', 'ACTIVO')->get();
         $vehiculos = Vehiculo::where('ubicacion', 'like', '%' . $cotizacion->planta_instalacion . '%')->get();
-        return response()->json(["codigo" => $codigo, "cotizacion" => $cotizacion, "servicio" => $servicio, 'supervisores' => $supervisores, 'vehiculos' => $vehiculos, 'empleados' => $empleados]);
+        return response()->json(["codigo" => $codigo, "cotizacion" => $cotizacion, "servicio" => $servicio, 'supervisores' => $supervisores, 'vehiculos' => $vehiculos, 'empleados' => $empleados, 'supervisorServicio' => $supervisorServicio]);
     }
 
     public function getCodigoOrden()
     {
-        // Obtener la última cotización
-        $lastCotizacion = OrdenTrabajo::orderBy('id', 'desc')->first();
+        // Obtener la última orden de trabajo
+        $lastOrden = OrdenTrabajo::orderBy('id', 'desc')->first();
 
-        // Inicializar el número de la cotización
+        // Inicializar el número de orden
         $nextNumber = 1; // Por defecto es 1
 
-        // Si existe una cotización anterior, extraemos el número
-        if ($lastCotizacion) {
-            // Usar una expresión regular para obtener el número antes del guion
-            preg_match('/(\d+)-/', $lastCotizacion->cotizacion_numero, $matches);
-
-            // Si se encontró un número, incrementamos
-            if (isset($matches[1])) {
-                $nextNumber = intval($matches[1]) + 1;
-            }
+        // Si existe una orden previa, extraemos el número antes del guion
+        if ($lastOrden) {
+            $nextNumber = $lastOrden->id + 1;
         }
 
         // Obtener el año actual
         $currentYear = date('Y');
 
-        // Formatear el código en el formato deseado
+        // Formatear el código en el formato correcto
         return str_pad($nextNumber, 3, '0', STR_PAD_LEFT) . '-' . $currentYear;
     }
 

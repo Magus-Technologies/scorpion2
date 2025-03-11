@@ -665,7 +665,7 @@
                         let selected = '';
 
                         $.each(data.supervisores, function(i, v) {
-                            selected = $.trim(data.supervisor_responsable) === $.trim(v
+                            selected = $.trim(data.supervisorServicio.responsable) === $.trim(v
                                 .nombre_completo) ? 'selected' : '';
                             opt +=
                                 `<option ${selected} value="${v.id}">${v.nombre_completo}</option>`;
