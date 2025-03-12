@@ -26,6 +26,6 @@ class OrdenPuntosAcopio extends Model
     // Relación con PuntoAcopio (Obtiene los detalles completos del punto de acopio)
     public function puntoAcopio()
     {
-        return $this->belongsTo(PuntoAcopio::class, 'id_punto_acopio', 'codigo');
+        return $this->belongsTo(Lugares::class, 'id_punto_acopio', 'codigo');
     }
 }

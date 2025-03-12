@@ -514,12 +514,13 @@
                         $('#hora_inicio').val(response.orden.hora_inicio);
 
                         let opt =
-                        '<option value="">Seleccione un supervisor</option>'; // Opción por defecto
+                            '<option value="">Seleccione un supervisor</option>'; // Opción por defecto
                         let selected = '';
 
                         $.each(response.supervisores, function(i, v) {
-                            selected = $.trim(response.supervisor_responsable) === $.trim(v
-                                .nombre_completo) ? 'selected' : '';
+                            selected = $.trim(response.supervisor_responsable) === $
+                                .trim(v
+                                    .nombre_completo) ? 'selected' : '';
                             opt +=
                                 `<option ${selected} value="${v.id}">${v.nombre_completo}</option>`;
                         });
@@ -566,10 +567,10 @@
                         //puntos acopio
                         $.each(response.orden.puntos_acopio, function(i, v) {
                             if (v.punto_acopio) {
-                                addPuntoAcopio(v.punto_acopio.id, v.punto_acopio.codigo,
+                                addPuntoAcopio(v.punto_acopio.codigo,
                                     v
                                     .punto_acopio
-                                    .descripcion);
+                                    .lugar);
                             }
 
                         });
@@ -661,7 +662,7 @@
                         $('#detalleO').val(data.servicio.descripcion);
 
                         let opt =
-                        '<option value="">Seleccione un supervisor</option>'; // Opción por defecto
+                            '<option value="">Seleccione un supervisor</option>'; // Opción por defecto
                         let selected = '';
 
                         $.each(data.supervisores, function(i, v) {
