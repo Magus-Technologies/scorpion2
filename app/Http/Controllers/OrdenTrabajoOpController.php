@@ -29,6 +29,10 @@ class OrdenTrabajoOpController extends Controller
         $orden = OrdenTrabajo::find($request->id);
         $orden->estado = $request->estado;
         $orden->save();
+
+        $servicio = Servicio::where('id_cotizacion', $request->idCoti)->first();
+        $servicio->estado = 3;
+        $servicio->save();
     }
 
     private function getOrdenes()

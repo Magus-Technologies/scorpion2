@@ -32,6 +32,7 @@ use App\Http\Controllers\MisAusentismosController;
 use App\Http\Controllers\OrdenTrabajoOpController;
 use App\Http\Controllers\OrdenTrabajoSupController;
 use App\Http\Controllers\OrganizacionController;
+use App\Http\Controllers\PDFController;
 use App\Http\Controllers\PeligroController;
 use App\Http\Controllers\PlantaController;
 use App\Http\Controllers\ProcesoController;
@@ -324,4 +325,6 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('beneficios/obreros/pdf', [BeneficiosController::class, 'getPdfObrero'])->name('beneficios.getPdfObrero');
     Route::get('beneficios/obreros/txt', [BeneficiosController::class, 'getTxtObrero'])->name('beneficios.getTxtObrero');
     Route::get('beneficios/reporte/obrero/zip', [BeneficiosController::class, 'generateZipObrero'])->name('beneficios.generateZipObrero');
+
+    Route::get('/orden-trabajo/pdf/{id}', [PDFController::class, 'generarOrdenTrabajo']);
 });

@@ -108,13 +108,21 @@
                                                 <input type="text" class="form-control" id="ordenNumero"
                                                     value="" readonly>
                                             </div>
-                                        </div>
-                                        <div class="row">
                                             <div class="form-group col-md-6">
                                                 <label for="gestorComercial" class="form-label">Fecha de ejecución<span
                                                         class="text-danger">*</span></label>
                                                 <input type="date" class="form-control" id="fecha_ejecucion"
                                                     value="{{ now()->format('Y-m-d') }}">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="form-group col-md-6">
+                                                <label for="planta" class="form-label">Turno:<span
+                                                        class="text-danger">*</span></label>
+                                                <select class="form-control" name="turno" id="turno">
+                                                    <option value="Dia">Dia</option>
+                                                    <option value="Noche">Noche</option>
+                                                </select>
                                             </div>
                                             <div class="form-group col-md-6">
                                                 <label for="planta" class="form-label">Hora de inicio<span
@@ -305,6 +313,18 @@
                                                 </tbody>
                                             </table>
                                         </div>
+                                        <div class="row">
+                                            <div class="form-group col-md-6">
+                                                <label for="planta" class="form-label">Accion preventiva:<span
+                                                        class="text-danger">*</span></label>
+                                                <input type="text" class="form-control" id="accion_preventiva" name="accion_preventiva">
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label for="planta" class="form-label">Recomendaciones del supervisor<span
+                                                        class="text-danger">*</span></label>
+                                                <input type="text" class="form-control" id="recomendaciones_supervisor">
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -377,6 +397,7 @@
                     "data": null,
                     "render": function(data, type, row) {
                         let buttons = '';
+                        console.log(row.estado);
                         if (row.estado == '1') {
                             buttons += `
                                 <button type="button" class="btn action-btn generarOt" data-id='${row.id}' data-idServicio='${row.servicio.id}' data-idcoti='${row.cotizacion.id}' data-bs-toggle="tooltip" title="Generar OT">
@@ -391,7 +412,9 @@
                                 <i class="bi bi-trash3-fill" style="color: white;"></i>
                             </button>`;
                         } else if (row.estado == '3') {
-                            buttons = '';
+                            buttons = `<a type="button" href='{{env('APP_URL')}}/orden-trabajo/pdf/${row.id}' target='_blank' class="btn action-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                                <i class="bi bi-eye-fill"></i>
+                            </a>`;
                         }
                         return buttons;
                     }
@@ -472,6 +495,9 @@
                         'lider_activdad': $('#lider_activdad').val(),
                         'id_cotizacion': $('#id_cotizacion').val(),
                         'id_servicio': $('#id_servicio').val(),
+                        'turno': $('#turno').val(),
+                        'accion_preventiva': $('#accion_preventiva').val(),
+                        'recomendaciones_supervisor': $('#recomendaciones_supervisor').val(),
                         'idsPersonal': idsPersonal,
                         'idsPuntos': idsPuntos,
                         'idsPeligros': idsPeligros
@@ -552,6 +578,10 @@
                         $('#supervisor_responsable').val(response.orden.supervisor_responsable);
                         $('#vehiculo_asignado').val(response.orden.vehiculo_asignado);
                         $('#lider_activdad').val(response.orden.lider_activdad);
+
+                        $('#accion_preventiva').val(response.orden.accion_preventiva);
+                        $('#recomendaciones_supervisor').val(response.orden.recomendaciones_supervisor);
+                        $('#turno').val(response.orden.turno);
 
                         $('#tablaUsuarios').empty();
                         $('#tablaPuntos').empty();

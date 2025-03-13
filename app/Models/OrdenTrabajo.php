@@ -21,6 +21,9 @@ class OrdenTrabajo extends Model
         'id_cotizacion',
         'id_servicio',
         'estado',
+        'turno',
+        'accion_preventiva',
+        'recomendaciones_supervisor'
     ];
 
     // Relación con OrdenPeligro (Una orden puede tener muchos peligros)
@@ -51,5 +54,10 @@ class OrdenTrabajo extends Model
     public function cotizacion()
     {
         return $this->belongsTo(Cotizacion::class, 'id_cotizacion', 'id');
+    }
+
+    public function vehiculo()
+    {
+        return $this->belongsTo(Vehiculo::class, 'vehiculo_asignado', 'id');
     }
 }

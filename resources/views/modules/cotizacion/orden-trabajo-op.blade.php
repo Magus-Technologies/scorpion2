@@ -217,6 +217,8 @@
 
         $(document).on('click', '.firmarOt', function(e) {
             let id = $(this).data('id');
+            let idcoti = $(this).data('idcoti');
+            
             Swal.fire({
                 title: "Info",
                 text: "¿Esta seguro que quiere Firmar?",
@@ -231,7 +233,8 @@
                     $.post("{{ route('orden-op.changeEstadoOrden') }}", {
                             _token: token,
                             id: id,
-                            estado: 2
+                            estado: 2,
+                            idCoti: idcoti
                         },
                         function(data, textStatus, jqXHR) {
                             tabla.ajax.reload();
