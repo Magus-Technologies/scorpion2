@@ -10,6 +10,7 @@ use App\Models\Servicio;
 use App\Models\Usuario;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Storage;
 
 class OrdenTrabajoOpController extends Controller
 {
@@ -26,14 +27,51 @@ class OrdenTrabajoOpController extends Controller
 
     public function changeEstadoOrden(Request $request)
     {
+        // Buscar la orden de trabajo
         $orden = OrdenTrabajo::find($request->id);
+        if (!$orden) {
+            return response()->json(['error' => 'Orden no encontrada'], 404);
+        }
+
         $orden->estado = $request->estado;
+
+        // Guardar la firma en Storage
+
+
         $orden->save();
 
+        // Buscar y actualizar el servicio relacionado
         $servicio = Servicio::where('id_cotizacion', $request->idCoti)->first();
-        $servicio->estado = 3;
-        $servicio->save();
+        if ($servicio) {
+            $servicio->estado = 3;
+            $servicio->save();
+        }
+
+        // Buscar y actualizar el orden personal
+        $ordenPersonal = OrdenPersonal::where('id_orden', $orden->id)->first();
+        if ($ordenPersonal) {
+            $empleado = Empleado::find($ordenPersonal->id_personal);
+            if ($request->firma) {
+                $firmaBase64 = $request->firma;
+                $firmaBase64 = str_replace('data:image/png;base64,', '', $firmaBase64);
+                $firmaBase64 = str_replace(' ', '+', $firmaBase64);
+                $firmaImagen = base64_decode($firmaBase64);
+
+                $nombreArchivo = 'firma_' . $orden->id . '_' . time() . '.png';
+                $ruta = 'public/firmas/' . $nombreArchivo; // Ruta en storage
+
+                Storage::put($ruta, $firmaImagen); // Guardar la imagen en storage
+
+                // Guardar la ruta de la firma en la BD
+                $empleado->firma = 'storage/firmas/' . $nombreArchivo;
+            }
+            $empleado->save();
+        }
+
+        return response()->json(['success' => 'Orden firmada correctamente'], 200);
     }
+
+
 
     private function getOrdenes()
     {
@@ -61,7 +99,7 @@ class OrdenTrabajoOpController extends Controller
     public function obtenerEventos()
     {
         $datos = collect($this->getOrdenes());
-        $eventos = $datos->map(function($item) {
+        $eventos = $datos->map(function ($item) {
             return [
                 'title' => $item['cotiServicio']->nombre ?? 'Sin nombre', // Evita posibles errores de datos nulos
                 'start' => $item['orden']->fecha_ejecucion ?? 'Sin fecha'

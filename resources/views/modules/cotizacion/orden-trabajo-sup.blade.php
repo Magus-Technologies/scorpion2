@@ -40,7 +40,7 @@
                                     <thead>
                                         <tr>
                                             <th class="emcabezado">Servicios</th>
-                                            <th class="emcabezado">Fecha de programada</th>
+                                            <th class="emcabezado">Fecha programada</th>
                                             <th class="emcabezado">Frecuencia</th>
                                             <th class="emcabezado">Responsable de la actividad</th>
                                             <th class="emcabezado">Cliente</th>
@@ -360,7 +360,7 @@
                 "dataSrc": ""
             },
             "order": [
-                [0, "DESC"]
+                [1, "DESC"]
             ],
             "language": {
                 "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"

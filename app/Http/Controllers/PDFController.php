@@ -42,15 +42,6 @@ class PDFController extends Controller
 
         $personalIds = OrdenPersonal::where('id_orden', $orden->id)->pluck('id_personal');
         $operarios = Empleado::whereIn('id', $personalIds)->get();
-
-        foreach ($orden->peligros as $peligro) {
-            $peligros = $peligro->peligro->riesgos[0];
-            $eliminacion = $peligros->controlEliminacion->nombre ?? '';
-            $sustitucion = $peligros->controlSustitucion->nombre ?? '';
-            $ingenieria = $peligros->controlIngenieria->nombre ?? '';
-            $administrativo = $peligros->controlAdministrativo->nombr ?? '';
-            $epp = $peligros->controlEpp->nombre ?? '';
-        }
         $data = [
             'servicio' => $serivicio,
             'orden' => $orden,

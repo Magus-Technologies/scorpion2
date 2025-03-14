@@ -86,6 +86,27 @@
             </div>
         </div>
     </div>
+    <!-- Agrega este modal en tu HTML -->
+    <div id="modalFirma" class="modal fade" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Firmar Orden de Trabajo</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <canvas id="signatureCanvas" style="border: 1px solid #000; width: 100%; height: 200px;"></canvas>
+                </div>
+                <div class="modal-footer">
+                    <button id="limpiarFirma" class="btn btn-warning">Limpiar</button>
+                    <button id="guardarFirma" class="btn btn-success">Guardar Firma</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <!-- DataTables CSS -->
@@ -102,6 +123,7 @@
 
     <!-- FullCalendar en español -->
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.0/locales/es.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@2.3.2/dist/signature_pad.min.js"></script>
     <script>
         let token = "{{ csrf_token() }}";
 
@@ -215,37 +237,80 @@
             });
         });
 
+        // Definir variables globales
+        let idOrden = null;
+        let idCotizacion = null;
+
         $(document).on('click', '.firmarOt', function(e) {
-            let id = $(this).data('id');
-            let idcoti = $(this).data('idcoti');
-            
+            idOrden = $(this).data('id');
+            idCotizacion = $(this).data('idcoti');
+
             Swal.fire({
                 title: "Info",
-                text: "¿Esta seguro que quiere Firmar?",
+                text: "¿Está seguro que quiere firmar?",
                 icon: "info",
                 showCancelButton: true,
                 confirmButtonColor: "#3085d6",
                 cancelButtonColor: "#d33",
-                confirmButtonText: "Si",
+                confirmButtonText: "Sí",
                 cancelButtonText: "No"
             }).then((result) => {
                 if (result.isConfirmed) {
-                    $.post("{{ route('orden-op.changeEstadoOrden') }}", {
-                            _token: token,
-                            id: id,
-                            estado: 2,
-                            idCoti: idcoti
-                        },
-                        function(data, textStatus, jqXHR) {
-                            tabla.ajax.reload();
-                            Swal.fire({
-                                title: "OT firmada",
-                                text: "La orden ha sido denegado.",
-                                icon: "success"
+                    $("#modalFirma").modal("show"); // Mostrar modal de firma
+
+                    setTimeout(() => {
+                        let canvas = document.getElementById("signatureCanvas");
+                        let ctx = canvas.getContext("2d");
+
+                        // Ajustar tamaño del canvas al contenedor
+                        function resizeCanvas() {
+                            let ratio = Math.max(window.devicePixelRatio || 1, 1);
+                            canvas.width = canvas.offsetWidth * ratio;
+                            canvas.height = canvas.offsetHeight * ratio;
+                            ctx.scale(ratio, ratio);
+                        }
+                        resizeCanvas();
+
+                        // Si ya existe una instancia de SignaturePad, evitar duplicarla
+                        if (!window.signaturePad) {
+                            window.signaturePad = new SignaturePad(canvas, {
+                                backgroundColor: "rgba(255, 255, 255, 0)",
+                                penColor: "black"
                             });
-                        },
-                    );
+                        } else {
+                            window.signaturePad.clear();
+                        }
+                    }, 500); // Esperar a que el modal cargue completamente
                 }
+            });
+        });
+
+        // Botón para limpiar la firma
+        $("#limpiarFirma").on("click", function() {
+            if (window.signaturePad) {
+                window.signaturePad.clear();
+            }
+        });
+
+        // Botón para guardar la firma
+        $("#guardarFirma").on("click", function() {
+            if (!window.signaturePad || window.signaturePad.isEmpty()) {
+                Swal.fire("Error", "Debe firmar antes de guardar.", "warning");
+                return;
+            }
+
+            let firmaBase64 = window.signaturePad.toDataURL();
+
+            $.post("{{ route('orden-op.changeEstadoOrden') }}", {
+                _token: token,
+                id: idOrden,
+                estado: 2,
+                idCoti: idCotizacion,
+                firma: firmaBase64
+            }, function(data, textStatus, jqXHR) {
+                $("#modalFirma").modal("hide"); // Cerrar el modal
+                tabla.ajax.reload();
+                Swal.fire("OT firmada", "La orden ha sido firmada con éxito.", "success");
             });
         });
 

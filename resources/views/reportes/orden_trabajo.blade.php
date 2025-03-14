@@ -102,10 +102,10 @@
 
     <div style="clear: both;"></div> <!-- Para evitar que el siguiente contenido se superponga -->
 
-    <table width="100%" border="1" cellspacing="0" cellpadding="5">
+    <table width="100%" border="1" cellspacing="0" cellpadding="6">
         <thead>
             <tr style="text-align: center;">
-                <th colspan="3" style="background-color: #ddd; text-align: center;">Personal Participante en la
+                <th colspan="4" style="background-color: #ddd; text-align: center;">Personal Participante en la
                     Actividad</th>
             </tr>
         </thead>
@@ -114,22 +114,26 @@
                 <th style="background-color: #ddd; text-align: center;">Función</th>
                 <th style="background-color: #ddd; text-align: center;">Nombre</th>
                 <th style="background-color: #ddd; text-align: center;">Puesto</th>
+                <th style="background-color: #ddd; text-align: center;">firma</th>
             </tr>
             <tr>
                 <td>Supervisor</td>
                 <td>{{ $supervisor->nombre_completo }}</td>
                 <td>{{ $supervisor->cargo }}</td>
+                <td></td>
             </tr>
             <tr>
                 <td>Líder de la Actividad</td>
                 <td>{{ $lider->nombre_completo }}</td>
                 <td>{{ $supervisor->cargo }}</td>
+                <td></td>
             </tr>
             @foreach ($operarios as $operario)
                 <tr>
                     <td>Operario</td>
                     <td>{{ $operario->nombre_completo }}</td>
                     <td>{{ $operario->cargo }}</td>
+                    <td><img src="{{ $operario->firma ? env('APP_URL').'/'.$operario->firma : '' }}" style="width: 50px;"></td>
                 </tr>
             @endforeach
         </tbody>
