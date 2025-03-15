@@ -250,7 +250,6 @@ class PropuestaController extends Controller
                 }
             }
         }
-
         $data = [
             'cotizacion_numero' => $cotizacion->cotizacion_numero,
             'empresa_compania' => $cotizacion->empresa_compania,
@@ -262,7 +261,7 @@ class PropuestaController extends Controller
             'tipo_cambio' => $propuesta->tipo_cambio,
             'fecha_emision' => $propuesta->fecha_emision,
             'igv' => $propuesta->igv,
-            'servicios' => $cotizacion->servicios,
+            'servicios' => $servicios,
             'costo_unitario' => $propuesta->costo_unitario,
             'igv_total' => $propuesta->costo_total - $propuesta->costo_unitario,
             'costo_total' => $propuesta->costo_total,

@@ -48,7 +48,7 @@ class OrdenTrabajoOpController extends Controller
         }
 
         // Buscar y actualizar el orden personal
-        $ordenPersonal = OrdenPersonal::where('id_orden', $orden->id)->first();
+        $ordenPersonal = OrdenPersonal::where('id_personal', $request->idPersonal)->first();
         if ($ordenPersonal) {
             $empleado = Empleado::find($ordenPersonal->id_personal);
             if ($request->firma) {
@@ -88,6 +88,7 @@ class OrdenTrabajoOpController extends Controller
             $orden = OrdenTrabajo::with(['cotizacion'])
                 ->where('id', $ordenePersonal->id_orden)
                 ->first();
+            $orden->idPersonal = $ordenePersonal->id_personal;
             $servicio = Servicio::find($orden->id_servicio);
             $coti_servicio = CotizacionServicio::find($servicio->id_servicio_coti);
             $supervisor = Empleado::find($orden->supervisor_responsable);

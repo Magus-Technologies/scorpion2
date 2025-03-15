@@ -182,7 +182,8 @@
                                 <button type="button" class="btn action-btn denegarOt" data-id='${row.orden.id}' data-idcoti='${row.orden.cotizacion.id}' data-bs-toggle="tooltip" title="Denegar OT">
                                     <i class="bi bi-x-circle"></i>
                                 </button>
-                                <button type="button" class="btn action-btn firmarOt" data-id='${row.orden.id}' data-idcoti='${row.orden.cotizacion.id}' data-bs-toggle="tooltip" title="Firmar OT">
+                                <button type="button" class="btn action-btn firmarOt" data-id='${row.orden.id}' data-idcoti='${row.orden.cotizacion.id}'
+                                data-idpersonal='${row.orden.idPersonal}' data-bs-toggle="tooltip" title="Firmar OT">
                                     <i class="bi bi-file-earmark-richtext"></i>
                                 </button>
                                 `;
@@ -240,10 +241,12 @@
         // Definir variables globales
         let idOrden = null;
         let idCotizacion = null;
+        let idPersonal = null;
 
         $(document).on('click', '.firmarOt', function(e) {
             idOrden = $(this).data('id');
             idCotizacion = $(this).data('idcoti');
+            idPersonal = $(this).data('idpersonal');
 
             Swal.fire({
                 title: "Info",
@@ -306,7 +309,9 @@
                 id: idOrden,
                 estado: 2,
                 idCoti: idCotizacion,
-                firma: firmaBase64
+                firma: firmaBase64,
+                idPersonal: idPersonal,
+
             }, function(data, textStatus, jqXHR) {
                 $("#modalFirma").modal("hide"); // Cerrar el modal
                 tabla.ajax.reload();
