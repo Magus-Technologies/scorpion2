@@ -177,7 +177,7 @@
                     "data": null,
                     "render": function(data, type, row) {
                         let buttons = '';
-                        if (row.orden.estado == '1') {
+                        if (row.orden.estadoPersonal == '0') {
                             buttons += `
                                 <button type="button" class="btn action-btn denegarOt" data-id='${row.orden.id}' data-idcoti='${row.orden.cotizacion.id}' data-bs-toggle="tooltip" title="Denegar OT">
                                     <i class="bi bi-x-circle"></i>
@@ -242,6 +242,7 @@
         let idOrden = null;
         let idCotizacion = null;
         let idPersonal = null;
+        let hayfirma = null;
 
         $(document).on('click', '.firmarOt', function(e) {
             idOrden = $(this).data('id');
@@ -283,6 +284,25 @@
                         } else {
                             window.signaturePad.clear();
                         }
+
+                        // *** Obtener la firma guardada si existe ***
+                        $.post("{{env('APP_URL')}}/orden-op/obtenerFirma", {
+                            idOrden: idOrden,
+                            idPersonal: idPersonal,
+                            _token: token
+                        }, function(data) {
+                            if (data.firma) {
+                                let img = new Image();
+                                img.src = data.firma;
+                                hayfirma = data.firma;
+                                img.onload = function() {
+                                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                                    ctx.drawImage(img, 0, 0, canvas.width, canvas
+                                        .height);
+                                };
+                            }
+                        });
+
                     }, 500); // Esperar a que el modal cargue completamente
                 }
             });
@@ -297,7 +317,7 @@
 
         // Botón para guardar la firma
         $("#guardarFirma").on("click", function() {
-            if (!window.signaturePad || window.signaturePad.isEmpty()) {
+            if (!window.signaturePad || window.signaturePad.isEmpty() && hayfirma == null) {
                 Swal.fire("Error", "Debe firmar antes de guardar.", "warning");
                 return;
             }

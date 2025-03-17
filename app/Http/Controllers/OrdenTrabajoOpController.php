@@ -27,51 +27,59 @@ class OrdenTrabajoOpController extends Controller
 
     public function changeEstadoOrden(Request $request)
     {
-        // Buscar la orden de trabajo
+        // Validar la existencia de la orden
         $orden = OrdenTrabajo::find($request->id);
         if (!$orden) {
             return response()->json(['error' => 'Orden no encontrada'], 404);
         }
 
-        $orden->estado = $request->estado;
-
-        // Guardar la firma en Storage
-
-
-        $orden->save();
-
-        // Buscar y actualizar el servicio relacionado
+        // Buscar el servicio relacionado y actualizar su estado si existe
         $servicio = Servicio::where('id_cotizacion', $request->idCoti)->first();
         if ($servicio) {
-            $servicio->estado = 3;
-            $servicio->save();
+            $servicio->update(['estado' => 3]);
         }
 
-        // Buscar y actualizar el orden personal
-        $ordenPersonal = OrdenPersonal::where('id_personal', $request->idPersonal)->first();
-        if ($ordenPersonal) {
+        // Buscar el registro correcto en OrdenPersonal (asegurando que sea de la misma orden)
+        $ordenPersonal = OrdenPersonal::where('id_orden', $request->id)
+            ->where('id_personal', $request->idPersonal)
+            ->first();
+
+        if (!$ordenPersonal) {
+            return response()->json(['error' => 'Personal no encontrado en la orden'], 404);
+        }
+
+        // Marcar como firmado
+        $ordenPersonal->update(['firmado' => 2]); // Se asigna directamente el estado de firmado
+
+        // Verificar si todos los empleados han firmado la orden
+        $todosFirmados = OrdenPersonal::where('id_orden', $request->id)
+            ->where('firmado', '!=', 2)
+            ->doesntExist(); // Si no hay ninguno que NO haya firmado, todos han firmado
+
+        if ($todosFirmados) {
+            $orden->update(['estado' => 2]); // Se actualiza la orden solo si todos han firmado
+        }
+
+        // Guardar la firma del empleado si se proporciona
+        if ($request->filled('firma')) {
             $empleado = Empleado::find($ordenPersonal->id_personal);
-            if ($request->firma) {
-                $firmaBase64 = $request->firma;
-                $firmaBase64 = str_replace('data:image/png;base64,', '', $firmaBase64);
-                $firmaBase64 = str_replace(' ', '+', $firmaBase64);
+            if ($empleado) {
+                // Procesar la imagen de la firma
+                $firmaBase64 = str_replace(['data:image/png;base64,', ' '], ['', '+'], $request->firma);
                 $firmaImagen = base64_decode($firmaBase64);
 
                 $nombreArchivo = 'firma_' . $orden->id . '_' . time() . '.png';
-                $ruta = 'public/firmas/' . $nombreArchivo; // Ruta en storage
+                $ruta = "public/firmas/$nombreArchivo";
 
                 Storage::put($ruta, $firmaImagen); // Guardar la imagen en storage
 
-                // Guardar la ruta de la firma en la BD
-                $empleado->firma = 'storage/firmas/' . $nombreArchivo;
+                // Guardar la ruta en la BD
+                $empleado->update(['firma' => 'storage/firmas/' . $nombreArchivo]);
             }
-            $empleado->save();
         }
 
         return response()->json(['success' => 'Orden firmada correctamente'], 200);
     }
-
-
 
     private function getOrdenes()
     {
@@ -89,6 +97,7 @@ class OrdenTrabajoOpController extends Controller
                 ->where('id', $ordenePersonal->id_orden)
                 ->first();
             $orden->idPersonal = $ordenePersonal->id_personal;
+            $orden->estadoPersonal = $ordenePersonal->firmado;
             $servicio = Servicio::find($orden->id_servicio);
             $coti_servicio = CotizacionServicio::find($servicio->id_servicio_coti);
             $supervisor = Empleado::find($orden->supervisor_responsable);
@@ -107,5 +116,14 @@ class OrdenTrabajoOpController extends Controller
             ];
         });
         return response()->json($eventos);
+    }
+
+    public function obtenerFirma(Request $request)
+    {
+        $ordenPersonal = Empleado::where('id', $request->idPersonal)
+            ->first();
+        return response()->json([
+            'firma' => $ordenPersonal ? $ordenPersonal->firma : null
+        ]);
     }
 }

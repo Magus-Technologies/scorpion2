@@ -15,6 +15,7 @@ class OrdenPersonal extends Model
     protected $fillable = [
         'id_orden',
         'id_personal',
+        'firmado',
     ];
 
     // Relación inversa con OrdenTrabajo (Un personal pertenece a una orden)
