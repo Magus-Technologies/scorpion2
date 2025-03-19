@@ -317,12 +317,14 @@
                                             <div class="form-group col-md-6">
                                                 <label for="planta" class="form-label">Accion preventiva:<span
                                                         class="text-danger">*</span></label>
-                                                <input type="text" class="form-control" id="accion_preventiva" name="accion_preventiva">
+                                                <input type="text" class="form-control" id="accion_preventiva"
+                                                    name="accion_preventiva">
                                             </div>
                                             <div class="form-group col-md-6">
-                                                <label for="planta" class="form-label">Recomendaciones del supervisor<span
-                                                        class="text-danger">*</span></label>
-                                                <input type="text" class="form-control" id="recomendaciones_supervisor">
+                                                <label for="planta" class="form-label">Recomendaciones del
+                                                    supervisor<span class="text-danger">*</span></label>
+                                                <input type="text" class="form-control"
+                                                    id="recomendaciones_supervisor">
                                             </div>
                                         </div>
                                     </div>
@@ -333,8 +335,32 @@
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
                         <button type="submit" class="btn btn-primary">Guardar</button>
+                        <button type="button" class="btn action-btn firmarOt" data-bs-toggle="tooltip" title="Firmar OT">
+                            <i class="bi bi-file-earmark-richtext"></i>
+                        </button>
                     </div>
                 </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Agrega este modal en tu HTML -->
+    <div id="modalFirma" class="modal fade" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Firmar Orden de Trabajo</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <canvas id="signatureCanvas" style="border: 1px solid #000; width: 100%; height: 200px;"></canvas>
+                </div>
+                <div class="modal-footer">
+                    <button id="limpiarFirma" class="btn btn-warning">Limpiar</button>
+                    <button id="guardarFirma" class="btn btn-success">Guardar Firma</button>
+                </div>
             </div>
         </div>
     </div>
@@ -347,6 +373,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <!-- Flatpickr JS -->
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@2.3.2/dist/signature_pad.min.js"></script>
     <script>
         let token = "{{ csrf_token() }}";
 
@@ -412,7 +439,7 @@
                                 <i class="bi bi-trash3-fill" style="color: white;"></i>
                             </button>`;
                         } else if (row.estado == '3') {
-                            buttons = `<a type="button" href='{{env('APP_URL')}}/orden-trabajo/pdf/${row.id}' target='_blank' class="btn action-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                            buttons = `<a type="button" href='{{ env('APP_URL') }}/orden-trabajo/pdf/${row.id}' target='_blank' class="btn action-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                                 <i class="bi bi-eye-fill"></i>
                             </a>`;
                         }
@@ -538,6 +565,9 @@
                         //orden
                         $('#fecha_ejecucion').val(response.orden.fecha_ejecucion);
                         $('#hora_inicio').val(response.orden.hora_inicio);
+                        $('.firmarOt').attr('data-idpersonal', response.orden.lider_activdad);
+                        $('.firmarOt').attr('data-id', response.servicio.id);
+                        $('.firmarOt').attr('data-idcoti', response.servicio.id_cotizacion);
 
                         let opt =
                             '<option value="">Seleccione un supervisor</option>'; // Opción por defecto
@@ -580,7 +610,8 @@
                         $('#lider_activdad').val(response.orden.lider_activdad);
 
                         $('#accion_preventiva').val(response.orden.accion_preventiva);
-                        $('#recomendaciones_supervisor').val(response.orden.recomendaciones_supervisor);
+                        $('#recomendaciones_supervisor').val(response.orden
+                            .recomendaciones_supervisor);
                         $('#turno').val(response.orden.turno);
 
                         $('#tablaUsuarios').empty();
@@ -918,6 +949,107 @@
                     });
                     $('#nuevoPunto').html(opt);
                 }
+            });
+        });
+
+        // Definir variables globales
+        let idOrden = null;
+        let idCotizacion = null;
+        let idPersonal = null;
+        let hayfirma = null;
+
+        $(document).on('click', '.firmarOt', function(e) {
+            idOrden = $(this).data('id');
+            idCotizacion = $(this).data('idcoti');
+            idPersonal = $(this).data('idpersonal');
+
+            Swal.fire({
+                title: "Info",
+                text: "¿Está seguro que quiere firmar?",
+                icon: "info",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "Sí",
+                cancelButtonText: "No"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $("#modalFirma").modal("show"); // Mostrar modal de firma
+
+                    setTimeout(() => {
+                        let canvas = document.getElementById("signatureCanvas");
+                        let ctx = canvas.getContext("2d");
+
+                        // Ajustar tamaño del canvas al contenedor
+                        function resizeCanvas() {
+                            let ratio = Math.max(window.devicePixelRatio || 1, 1);
+                            canvas.width = canvas.offsetWidth * ratio;
+                            canvas.height = canvas.offsetHeight * ratio;
+                            ctx.scale(ratio, ratio);
+                        }
+                        resizeCanvas();
+
+                        // Si ya existe una instancia de SignaturePad, evitar duplicarla
+                        if (!window.signaturePad) {
+                            window.signaturePad = new SignaturePad(canvas, {
+                                backgroundColor: "rgba(255, 255, 255, 0)",
+                                penColor: "black"
+                            });
+                        } else {
+                            window.signaturePad.clear();
+                        }
+
+                        // *** Obtener la firma guardada si existe ***
+                        $.post("{{ env('APP_URL') }}/orden-op/obtenerFirma", {
+                            idOrden: idOrden,
+                            idPersonal: idPersonal,
+                            _token: token
+                        }, function(data) {
+                            if (data.firma) {
+                                let img = new Image();
+                                img.src = data.firma;
+                                hayfirma = data.firma;
+                                img.onload = function() {
+                                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                                    ctx.drawImage(img, 0, 0, canvas.width, canvas
+                                        .height);
+                                };
+                            }
+                        });
+
+                    }, 500); // Esperar a que el modal cargue completamente
+                }
+            });
+        });
+
+        // Botón para limpiar la firma
+        $("#limpiarFirma").on("click", function() {
+            if (window.signaturePad) {
+                window.signaturePad.clear();
+            }
+        });
+
+        // Botón para guardar la firma
+        $("#guardarFirma").on("click", function() {
+            if (!window.signaturePad || window.signaturePad.isEmpty() && hayfirma == null) {
+                Swal.fire("Error", "Debe firmar antes de guardar.", "warning");
+                return;
+            }
+
+            let firmaBase64 = window.signaturePad.toDataURL();
+
+            $.post("{{ route('orden-op.saveFirma') }}", {
+                _token: token,
+                id: idOrden,
+                estado: 2,
+                idCoti: idCotizacion,
+                firma: firmaBase64,
+                idPersonal: idPersonal,
+
+            }, function(data, textStatus, jqXHR) {
+                $("#modalFirma").modal("hide"); // Cerrar el modal
+                tabla.ajax.reload();
+                Swal.fire("OT firmada", "La orden ha sido firmada con éxito.", "success");
             });
         });
     </script>

@@ -81,6 +81,25 @@ class OrdenTrabajoOpController extends Controller
         return response()->json(['success' => 'Orden firmada correctamente'], 200);
     }
 
+    public function saveFirma(Request $request)
+    {
+        $orden = OrdenTrabajo::where('id_cotizacion', $request->idCoti)->where('id_servicio', $request->id)->first();
+        $empleado = Empleado::find($orden->supervisor_responsable);
+        if ($empleado) {
+            // Procesar la imagen de la firma
+            $firmaBase64 = str_replace(['data:image/png;base64,', ' '], ['', '+'], $request->firma);
+            $firmaImagen = base64_decode($firmaBase64);
+
+            $nombreArchivo = 'firma_' . $orden->id . '_' . time() . '.png';
+            $ruta = "public/firmas/$nombreArchivo";
+
+            Storage::put($ruta, $firmaImagen); // Guardar la imagen en storage
+
+            // Guardar la ruta en la BD
+            $empleado->update(['firma' => 'storage/firmas/' . $nombreArchivo]);
+        }
+    }
+
     private function getOrdenes()
     {
         if (session('id_rol') !== 1) {

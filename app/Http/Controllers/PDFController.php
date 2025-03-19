@@ -41,7 +41,11 @@ class PDFController extends Controller
         $lider = Empleado::find($orden->lider_activdad);
 
         $personalIds = OrdenPersonal::where('id_orden', $orden->id)->pluck('id_personal');
-        $operarios = Empleado::whereIn('id', $personalIds)->get();
+
+        $operarios = Empleado::whereIn('id', $personalIds)->get()->reject(function ($empleado) use ($lider) {
+            return $empleado->id == $lider->id;
+        });
+
         $data = [
             'servicio' => $serivicio,
             'orden' => $orden,

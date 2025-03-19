@@ -105,8 +105,8 @@
     <table width="100%" border="1" cellspacing="0" cellpadding="6">
         <thead>
             <tr style="text-align: center;">
-                <th colspan="4" style="background-color: #ddd; text-align: center;">Personal Participante en la
-                    Actividad</th>
+                <th colspan="4" style="background-color: #ddd; text-align: center;">PERSONAL PARTICIPABTE EN LA
+                    ACTIVIDAD</th>
             </tr>
         </thead>
         <tbody>
@@ -120,20 +120,23 @@
                 <td>Supervisor</td>
                 <td>{{ $supervisor->nombre_completo }}</td>
                 <td>{{ $supervisor->cargo }}</td>
-                <td></td>
+                <td><img src="{{ $supervisor->firma ? env('APP_URL') . '/' . $supervisor->firma : '' }}" style="width: 50px;">
+                </td>
             </tr>
             <tr>
                 <td>Líder de la Actividad</td>
                 <td>{{ $lider->nombre_completo }}</td>
-                <td>{{ $supervisor->cargo }}</td>
-                <td></td>
+                <td>{{ $lider->cargo }}</td>
+                <td><img src="{{ $lider->firma ? env('APP_URL') . '/' . $lider->firma : '' }}" style="width: 50px;">
+                </td>
             </tr>
             @foreach ($operarios as $operario)
                 <tr>
                     <td>Operario</td>
                     <td>{{ $operario->nombre_completo }}</td>
                     <td>{{ $operario->cargo }}</td>
-                    <td><img src="{{ $operario->firma ? env('APP_URL').'/'.$operario->firma : '' }}" style="width: 50px;"></td>
+                    <td><img src="{{ $operario->firma ? env('APP_URL') . '/' . $operario->firma : '' }}"
+                            style="width: 50px;"></td>
                 </tr>
             @endforeach
         </tbody>
@@ -142,8 +145,8 @@
     <table>
         <thead>
             <tr>
-                <th style="background-color: #ddd; text-align: center;">ACTIVIDADES A REALIZAR</th>
-                <th style="background-color: #ddd; text-align: center;">DETALLE</th>
+                <th style="background-color: #ddd; text-align: center; width: 40%">ACTIVIDADES A REALIZAR</th>
+                <th style="background-color: #ddd; text-align: center; width: 60%">DETALLE</th>
             </tr>
         </thead>
         <tbody>
@@ -157,17 +160,17 @@
     <table>
         <thead>
             <tr>
-                <th style="text-align: center;">Descripción</th>
+                <th style="text-align: center;">PELIGROS/ASPECTOS AMBIENTALES</th>
                 <th colspan="5" style="text-align: center;">MEDIDAS DE CONTROL
                 </th>
             </tr>
             <tr>
                 <th></th>
-                <th>ELIMINAR</th>
-                <th>SUSTITUIR</th>
-                <th>INGENIERÍA</th>
-                <th>ADMINISTRATIVOS</th>
-                <th>EPP</th>
+                <th style="width: 150px;text-align: center;">eliminar</th>
+                <th style="width: 150px;text-align: center;">sustituir</th>
+                <th style="width: 150px;text-align: center;">ingenieria</th>
+                <th style="width: 150px;text-align: center;">administrativos</th>
+                <th style="width: 150px;text-align: center;">epp</th>
             </tr>
         </thead>
         <tbody>
@@ -194,8 +197,8 @@
     </table>
     <table>
         <tr>
-            <td>ACCION PREVENTIVA</td>
-            <td>{{ $orden->accion_preventiva }}</td>
+            <td style="width: 20%">ACCION PREVENTIVA</td>
+            <td style="width: 80%">{{ $orden->accion_preventiva }}</td>
         </tr>
         <tr>
             <td>RECOMENDACIONES DEL SUPERVISOR</td>

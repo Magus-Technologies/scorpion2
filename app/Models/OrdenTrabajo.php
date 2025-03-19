@@ -60,4 +60,8 @@ class OrdenTrabajo extends Model
     {
         return $this->belongsTo(Vehiculo::class, 'vehiculo_asignado', 'id');
     }
+    public function servicio()
+    {
+        return $this->belongsTo(Servicio::class, 'id_servicio');
+    }
 }

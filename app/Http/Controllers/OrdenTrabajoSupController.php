@@ -52,7 +52,7 @@ class OrdenTrabajoSupController extends Controller
     public function getAll(Request $request)
     {
         // Inicializar la consulta base
-        $query = Servicio::with(['cotizacion', 'propuestasEconomicas', 'servicio']);
+        $query = Servicio::with(['cotizacion', 'propuestasEconomicas', 'servicio', 'orden']);
 
         // Aplicar filtro de rango de fechas si existe
         if ($request->fecha_range) {
@@ -130,6 +130,10 @@ class OrdenTrabajoSupController extends Controller
                     'id_personal' => $personal,
                 ]);
             }
+            OrdenPersonal::create([
+                'id_orden' => $orden->id,
+                'id_personal' => $request->lider_activdad,
+            ]);
         }
         if ($request->idsPuntos) {
             foreach ($request->idsPuntos as $puntos) {
@@ -172,6 +176,10 @@ class OrdenTrabajoSupController extends Controller
                     'id_personal' => $personal,
                 ]);
             }
+            OrdenPersonal::create([
+                'id_orden' => $id,
+                'id_personal' => $request->lider_activdad,
+            ]);
         }
 
         if ($request->idsPuntos) {

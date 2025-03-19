@@ -222,6 +222,7 @@ Route::middleware(['auth.custom'])->group(function () {
 
     Route::get('orden-op/get/all', [OrdenTrabajoOpController::class, 'getAll'])->name('orden-op.getAll');
     Route::post('orden-op/change/estado', [OrdenTrabajoOpController::class, 'changeEstadoOrden'])->name('orden-op.changeEstadoOrden');
+    Route::post('orden-op/save/firma', [OrdenTrabajoOpController::class, 'saveFirma'])->name('orden-op.saveFirma');
     Route::get('orden-op/obtener/eventos', [OrdenTrabajoOpController::class, 'obtenerEventos'])->name('orden-op.obtenerEventos');
 
     Route::get('/cotizacion/servicio/{id}', [cotizacionServicioController::class, 'get']);
