@@ -25,8 +25,27 @@
                         </div>
                         <div class="card-tools">
                             <div class="row">
-                                <div class="col-md-4">
-                                    <div class="form-group">
+                                <div class="d-flex">
+                                    <div class="form-group col-md-4">
+                                        <label for="daterange">Empresa/Compañía</label>
+                                        <select name="empresa" id="empresa" class="form-control">
+                                            <option value="">Todos</option>
+                                            @foreach ($empresas as $empresa)
+                                                <option value="{{ $empresa->razon_social }}">
+                                                    {{ $empresa->razon_social }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label for="daterange">Estado</label>
+                                        <select name="estado" id="estado" class="form-control">
+                                            <option value="">Todos</option>
+                                            <option value="1">Activo</option>
+                                            <option value="0">Inactivo</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-4">
                                         <label for="daterange">Rango de Fechas</label>
                                         <input type="text" id="daterange" class="form-control"
                                             placeholder="Seleccione un rango de fechas" />
@@ -43,8 +62,8 @@
                                             <th class="emcabezado">Fecha programada</th>
                                             <th class="emcabezado">Frecuencia</th>
                                             <th class="emcabezado">Responsable de la actividad</th>
-                                            <th class="emcabezado">Cliente</th>
-                                            <th class="emcabezado">Planta / Instalación</th>
+                                            <th class="emcabezado">Empresa/compañía</th>
+                                            <th class="emcabezado">Sede/Planta</th>
                                             <th class="emcabezado">Estado</th>
                                             <th class="emcabezado">Acciones</th>
                                         </tr>
@@ -92,9 +111,9 @@
                                         tabindex="-1">Lugares</a>
                                 </li>
                                 <li class="nav-item submenu" role="presentation">
-                                    <a class="nav-link" id="line-profile-tab" data-bs-toggle="pill" href="#line-controles"
-                                        role="tab" aria-controls="pills-controles" aria-selected="false"
-                                        tabindex="-1">Análisis de riesgos</a>
+                                    <a class="nav-link" id="line-profile-tab" data-bs-toggle="pill"
+                                        href="#line-controles" role="tab" aria-controls="pills-controles"
+                                        aria-selected="false" tabindex="-1">Análisis de riesgos</a>
                                 </li>
                             </ul>
                             <div class="tab-content mt-3 mb-3" id="line-tabContent">
@@ -335,7 +354,8 @@
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
                         <button type="submit" class="btn btn-primary">Guardar</button>
-                        <button type="button" class="btn action-btn firmarOt" data-bs-toggle="tooltip" title="Firmar OT">
+                        <button type="button" class="btn action-btn firmarOt" data-bs-toggle="tooltip"
+                            title="Firmar OT">
                             <i class="bi bi-file-earmark-richtext"></i>
                         </button>
                     </div>
@@ -382,7 +402,9 @@
             "ajax": {
                 "url": '{{ route('orden-sup.getAll') }}',
                 "data": function(d) {
-                    d.fecha_range = $('#daterange').val(); // Obtener rango de fechas
+                    d.fecha_range = $('#daterange').val();
+                    d.empresa = $('#empresa').val();
+                    d.estado = $('#estado').val();
                 },
                 "dataSrc": ""
             },
@@ -424,7 +446,6 @@
                     "data": null,
                     "render": function(data, type, row) {
                         let buttons = '';
-                        console.log(row.estado);
                         if (row.estado == '1') {
                             buttons += `
                                 <button type="button" class="btn action-btn generarOt" data-id='${row.id}' data-idServicio='${row.servicio.id}' data-idcoti='${row.cotizacion.id}' data-bs-toggle="tooltip" title="Generar OT">
@@ -432,10 +453,10 @@
                                 </button>`;
                         } else if (row.estado == '2') {
                             buttons += `
-                             <button type="button" class="btn action-btn edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
+                             <button type="button" class="btn btn-sm action-btn edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
                                 <i class="bi bi-pencil-square" style="color: white;"></i>
                             </button>
-                            <button type="button" class="btn action-btn delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                            <button type="button" class="btn btn-sm action-btn delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                                 <i class="bi bi-trash3-fill" style="color: white;"></i>
                             </button>`;
                         } else if (row.estado == '3') {
@@ -450,7 +471,7 @@
         });
 
         // Aplicar filtro cuando cambia el rango de fechas
-        $('#daterange').change(function() {
+        $('#daterange, #empresa, #estado').change(function() {
             tabla.ajax.reload(); // Recargar la tabla cuando cambia el rango de fechas
         });
 

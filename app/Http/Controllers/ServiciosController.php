@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Cotizacion;
 use App\Models\CotizacionServicio;
 use App\Models\Empleado;
+use App\Models\EmpresaGlobal;
 use App\Models\Planta;
 use App\Models\Servicio;
 use App\Models\Usuario;
@@ -18,15 +19,15 @@ class ServiciosController extends Controller
 {
     public function index()
     {
+        $empresas = EmpresaGlobal::all();
         $planta = Planta::find(Session::get('id_planta'));
         $vehiculos = Vehiculo::where('ubicacion', $planta->denominacion_planta)->get();
-        return view('modules.cotizacion.servicios', compact('vehiculos'));
+        return view('modules.cotizacion.servicios', compact('vehiculos', 'empresas'));
     }
 
-    public function getAll()
+    public function getAll(Request $request)
     {
-
-        $resultados = DB::table('cotizacion_servicio')
+        $query = DB::table('cotizacion_servicio')
             ->join('cotizaciones', 'cotizaciones.id', '=', 'cotizacion_servicio.id_cotizacion')
             ->join('propuesta_economica', 'propuesta_economica.id_cotizacion', '=', 'cotizacion_servicio.id_cotizacion')
             ->leftJoin('servicios', 'servicios.id_servicio_coti', '=', 'cotizacion_servicio.id')
@@ -44,9 +45,29 @@ class ServiciosController extends Controller
                 'servicios.estado'
             )
             ->where('cotizaciones.estado', 3)
-            ->where('cotizacion_servicio.estado', 1)
-            ->get();
+            ->where('cotizacion_servicio.estado', 1);
+        
+        // Filtro por fecha (rango)
+        if ($request->filled('fecha_range')) {
+            $fechas = explode(' - ', $request->fecha_range);
+            if (count($fechas) == 2) {
+                $fecha_inicio = date('Y-m-d', strtotime($fechas[0]));
+                $fecha_fin = date('Y-m-d', strtotime($fechas[1]));
+                $query->whereBetween('cotizaciones.fecha_aprobacion', [$fecha_inicio, $fecha_fin]);
+            }
+        }
 
+        // Filtro por empresa
+        if ($request->filled('empresa')) {
+            $query->where('cotizaciones.empresa_compania', $request->empresa);
+        }
+
+        // Filtro por estado
+        if ($request->filled('estado')) {
+            $query->where('servicios.estado', $request->estado);
+        }
+
+        $resultados = $query->get();
 
         return response()->json($resultados);
     }

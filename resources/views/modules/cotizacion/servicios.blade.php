@@ -25,8 +25,27 @@
                         </div>
                         <div class="card-tools">
                             <div class="row">
-                                <div class="col-md-4">
-                                    <div class="form-group">
+                                <div class="d-flex">
+                                    <div class="form-group col-md-4">
+                                        <label for="daterange">Empresa/Compañía</label>
+                                        <select name="empresa" id="empresa" class="form-control">
+                                            <option value="">Todos</option>
+                                            @foreach ($empresas as $empresa)
+                                                <option value="{{ $empresa->razon_social }}">
+                                                    {{ $empresa->razon_social }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label for="daterange">Estado</label>
+                                        <select name="estado" id="estado" class="form-control">
+                                            <option value="">Todos</option>
+                                            <option value="1">Activo</option>
+                                            <option value="0">Inactivo</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-4">
                                         <label for="daterange">Rango de Fechas</label>
                                         <input type="text" id="daterange" class="form-control"
                                             placeholder="Seleccione un rango de fechas" />
@@ -171,11 +190,13 @@
                 "url": '{{ route('servicios.getAll') }}',
                 "data": function(d) {
                     d.fecha_range = $('#daterange').val(); // Obtener rango de fechas
+                    d.empresa = $('#empresa').val();
+                    d.estado = $('#estado').val();
                 },
                 "dataSrc": ""
             },
             "order": [
-                [0, "DESC"]
+                [1, "DESC"]
             ],
             "language": {
                 "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
@@ -186,7 +207,7 @@
                 {
                     "data": null,
                     'render': function(data, type, row) {
-                        return data.fecha_aprobacion.split(' ')[0] ?? ''; 
+                        return data.fecha_aprobacion.split(' ')[0] ?? '';
                     }
                 },
                 {
@@ -260,7 +281,7 @@
         });
 
         // Aplicar filtro cuando cambia el rango de fechas
-        $('#daterange').change(function() {
+        $('#daterange, #empresa, #estado').change(function() {
             tabla.ajax.reload(); // Recargar la tabla cuando cambia el rango de fechas
         });
 

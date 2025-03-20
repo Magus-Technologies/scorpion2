@@ -6,6 +6,7 @@ use App\Models\Clasificacion;
 use App\Models\Cotizacion;
 use App\Models\CotizacionServicio;
 use App\Models\Empleado;
+use App\Models\EmpresaGlobal;
 use App\Models\Lugares;
 use App\Models\OrdenPeligro;
 use App\Models\OrdenPersonal;
@@ -24,6 +25,7 @@ class OrdenTrabajoSupController extends Controller
 {
     public function index()
     {
+        $empresas = EmpresaGlobal::all();
         $supervisores = Usuario::with(['rol', 'planta'])->where('planta',  Session::get('id_planta'))->get();
         $planta = Planta::find(Session::get('id_planta'));
         $vehiculos = Vehiculo::where('ubicacion', $planta->denominacion_planta)->get();
@@ -46,12 +48,12 @@ class OrdenTrabajoSupController extends Controller
             ->leftJoin('controles AS rs', 'rs.id', '=', 'pr.id_control_sustitucion')
             ->leftJoin('controles AS rp', 'rp.id', '=', 'pr.id_control_epp')
             ->get();
-        return view('modules.cotizacion.orden-trabajo-sup', compact('supervisores', 'vehiculos', 'puntosAcopio', 'peligros', 'clasificaciones'));
+        return view('modules.cotizacion.orden-trabajo-sup', compact('supervisores', 'vehiculos', 'puntosAcopio', 'peligros', 'clasificaciones', 'empresas'));
     }
 
     public function getAll(Request $request)
     {
-        // Inicializar la consulta base
+        // Inicializar la consulta base con relaciones
         $query = Servicio::with(['cotizacion', 'propuestasEconomicas', 'servicio', 'orden']);
 
         // Aplicar filtro de rango de fechas si existe
@@ -76,12 +78,24 @@ class OrdenTrabajoSupController extends Controller
             }
         }
 
+        // Filtro por empresa (desde la relación cotizacion)
+        if ($request->filled('empresa')) {
+            $query->whereHas('cotizacion', function ($q) use ($request) {
+                $q->where('empresa_compania', $request->empresa);
+            });
+        }
+
+        // Filtro por estado
+        if ($request->filled('estado')) {
+            $query->where('servicios.estado', $request->estado);
+        }
+
+        // Restricción según el rol del usuario
         if (session('id_rol') !== 1) {
             $query->where('servicios.responsable', session('nombre'));
         }
 
-
-        // Ejecutar la consulta y obtener los resultados
+        // Obtener los resultados
         $servicios = $query->get();
 
         return response()->json($servicios);

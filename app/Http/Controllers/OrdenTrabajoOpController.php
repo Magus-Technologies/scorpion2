@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\CotizacionServicio;
 use App\Models\Empleado;
+use App\Models\EmpresaGlobal;
 use App\Models\OrdenPersonal;
 use App\Models\OrdenTrabajo;
+use App\Models\Planta;
 use App\Models\Servicio;
 use App\Models\Usuario;
 use Illuminate\Http\Request;
@@ -16,12 +18,50 @@ class OrdenTrabajoOpController extends Controller
 {
     public function index()
     {
-        return view('modules.cotizacion.orden-trabajo-op');
+        $empresas = EmpresaGlobal::all();
+        return view('modules.cotizacion.orden-trabajo-op', compact('empresas'));
     }
 
-    public function getAll()
+    public function getAll(Request $request)
     {
-        $ordenes = $this->getOrdenes();
+        if (session('id_rol') !== 1) {
+            $id_usuario = session('usuario_id');
+            $usuario = Usuario::find($id_usuario);
+            $empleado = Empleado::where('nombre_completo', $usuario->nombre)->first();
+            $ordenesPersonal = OrdenPersonal::where('id_personal', $empleado->id)->get();
+        } else {
+            $ordenesPersonal = OrdenPersonal::all();
+        }
+
+        $ordenes = [];
+
+        foreach ($ordenesPersonal as $ordenePersonal) {
+            $query = OrdenTrabajo::with(['cotizacion'])
+                ->where('id', $ordenePersonal->id_orden);
+
+            // Filtro de Empresa (si existe en la request)
+            if ($request->filled('empresa')) {
+                $query->whereHas('cotizacion', function ($q) use ($request) {
+                    $q->where('empresa_compania', $request->empresa);
+                });
+            }
+
+            // Filtro de Estado (si existe en la request)
+            if ($request->filled('estado')) {
+                $query->where('estado', $request->estado);
+            }
+
+            $orden = $query->first();
+
+            if ($orden) {
+                $orden->idPersonal = $ordenePersonal->id_personal;
+                $orden->estadoPersonal = $ordenePersonal->firmado;
+                $servicio = Servicio::find($orden->id_servicio);
+                $coti_servicio = CotizacionServicio::find($servicio->id_servicio_coti);
+                $supervisor = Empleado::find($orden->supervisor_responsable);
+                $ordenes[] = ["orden" => $orden, "cotiServicio" => $coti_servicio, 'supervisor' => $supervisor];
+            }
+        }
         return response()->json($ordenes);
     }
 

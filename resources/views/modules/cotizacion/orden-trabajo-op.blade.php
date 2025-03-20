@@ -31,8 +31,27 @@
                         </div>
                         <div class="card-tools">
                             <div class="row">
-                                <div class="col-md-4">
-                                    <div class="form-group">
+                                <div class="d-flex">
+                                    <div class="form-group col-md-4">
+                                        <label for="daterange">Empresa/Compañía</label>
+                                        <select name="empresa" id="empresa" class="form-control">
+                                            <option value="">Todos</option>
+                                            @foreach ($empresas as $empresa)
+                                                <option value="{{ $empresa->razon_social }}">
+                                                    {{ $empresa->razon_social }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label for="daterange">Estado</label>
+                                        <select name="estado" id="estado" class="form-control">
+                                            <option value="">Todos</option>
+                                            <option value="1">Activo</option>
+                                            <option value="0">Inactivo</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-4">
                                         <label for="daterange">Rango de Fechas</label>
                                         <input type="text" id="daterange" class="form-control"
                                             placeholder="Seleccione un rango de fechas" />
@@ -67,8 +86,8 @@
                                                     <th class="emcabezado">Servicio</th>
                                                     <th class="emcabezado">Fecha programada</th>
                                                     <th class="emcabezado">Supervisor</th>
-                                                    <th class="emcabezado">Cliente</th>
-                                                    <th class="emcabezado">Ubicación (planta / instalación)</th>
+                                                    <th class="emcabezado">Empresa/Compañía</th>
+                                                    <th class="emcabezado">Sede/Planta</th>
                                                     <th class="emcabezado">Estado</th>
                                                     <th class="emcabezado">Acciones</th>
                                                 </tr>
@@ -132,7 +151,9 @@
             "ajax": {
                 "url": '{{ route('orden-op.getAll') }}',
                 "data": function(d) {
-                    d.fecha_range = $('#daterange').val(); // Obtener rango de fechas
+                    d.fecha_range = $('#daterange').val();
+                    d.empresa = $('#empresa').val();
+                    d.estado = $('#estado').val();
                 },
                 "dataSrc": ""
             },
@@ -203,8 +224,8 @@
         });
 
         // Aplicar filtro cuando cambia el rango de fechas
-        $('#daterange').change(function() {
-            tabla.ajax.reload(); // Recargar la tabla cuando cambia el rango de fechas
+        $('#daterange, #empresa, #estado').change(function() {
+            tabla.ajax.reload();
         });
 
         $(document).on('click', '.denegarOt', function(e) {
@@ -286,7 +307,7 @@
                         }
 
                         // *** Obtener la firma guardada si existe ***
-                        $.post("{{env('APP_URL')}}/orden-op/obtenerFirma", {
+                        $.post("{{ env('APP_URL') }}/orden-op/obtenerFirma", {
                             idOrden: idOrden,
                             idPersonal: idPersonal,
                             _token: token
