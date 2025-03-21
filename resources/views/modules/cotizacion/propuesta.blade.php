@@ -89,7 +89,7 @@
         <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content modal-xl">
                 <div class="modal-header">
-                    <h5 class="modal-title">Propuesta Económica</h5>
+                    <h5 class="modal-title">Propuesta Técnica y Económica</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <form id="cotizacionForm" enctype="multipart/form-data">
@@ -180,8 +180,7 @@
                                     <div class="row" id="pdf_propuesta_div" style="display: none;">
                                         <div class="form-group col-md-4">
                                             <a href="" class="btn btn-primary" id="btn_propuesta"
-                                                Target="_blank">Ver Propuesta
-                                                Tecnica</a>
+                                                Target="_blank">Ver propuesta</a>
                                         </div>
                                     </div>
                                 </div>
@@ -251,7 +250,7 @@
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
                         <button type="submit" class="btn btn-primary">Guardar</button>
-                        <button type="button" class="btn btn-primary sendPropuesta">Enviar propuesta</button>
+                        <button type="button" class="btn btn-primary sendPropuesta">Enviar</button>
                     </div>
                 </form>
             </div>
@@ -583,7 +582,7 @@
                             .propuesta_pdf);
                     }
 
-                    $('#cotizacionModalLabel').text('Editar Residuo');
+                    $('#cotizacionModalLabel').text('Propuesta Técnica y Económica');
                     $('#cotizacionModal').modal('show');
                 },
                 error: function(error) {
@@ -616,8 +615,8 @@
 
         $('.sendPropuesta').on('click', function() {
             Swal.fire({
-                title: "Está seguro?",
-                text: "Desea enviar la propuesta",
+                title: "¿Desea enviar la propuesta?",
+                text: "",
                 icon: "info",
                 showCancelButton: true,
                 confirmButtonColor: "#3085d6",

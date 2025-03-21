@@ -13,7 +13,7 @@
         <div class="page-inner">
             <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
                 <div>
-                    <h3 class="fw-bold mb-3">MIS ÓRDENES DE TRABAJO</h3>
+                    <h3 class="fw-bold mb-3">ÓRDENES DE TRABAJO OPERARIOS</h3>
                 </div>
             </div>
             <div class="row">
@@ -21,7 +21,7 @@
                     <div class="card card-round">
                         <div class="card-header">
                             <div class="card-head-row">
-                                <div class="card-title">Lista de Mis Ordenes de Trabajo</div>
+                                <div class="card-title">Lista de Órdenes de Trabajo</div>
                                 <div class="card-tools">
                                     <a class="btn btn-primary" href="{{ route('dashboard') }}">
                                         Retornar

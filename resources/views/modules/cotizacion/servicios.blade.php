@@ -7,7 +7,7 @@
         <div class="page-inner">
             <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
                 <div>
-                    <h3 class="fw-bold mb-3">SERVICIOS</h3>
+                    <h3 class="fw-bold mb-3">APROBAR Y PROGRAMAR</h3>
                 </div>
             </div>
             <div class="row">
@@ -15,7 +15,7 @@
                     <div class="card card-round">
                         <div class="card-header">
                             <div class="card-head-row">
-                                <div class="card-title">Lista de Servicios</div>
+                                <div class="card-title">Aprobar y programar</div>
                                 <div class="card-tools">
                                     <a class="btn btn-primary" href="{{ route('dashboard') }}">
                                         Retornar
@@ -60,9 +60,9 @@
                                         <tr>
                                             <th class="emcabezado">Servicios</th>
                                             <th class="emcabezado">Fecha de contrato</th>
-                                            <th class="emcabezado">Frecuencia</th>
-                                            <th class="emcabezado">Cliente</th>
-                                            <th class="emcabezado">Ubicación (planta / instalación)</th>
+                                            <th class="emcabezado">Modalidad</th>
+                                            <th class="emcabezado">Empresa/Compañía</th>
+                                            <th class="emcabezado">Planta/Instalación</th>
                                             <th class="emcabezado">Importe S/.</th>
                                             <th class="emcabezado">Ver documento</th>
                                             <th class="emcabezado">Estado</th>
@@ -86,7 +86,7 @@
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="cotizacionModalLabel">Formulario de Servicio</h5>
+                    <h5 class="modal-title" id="cotizacionModalLabel">Aprobar y Programar</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -116,17 +116,10 @@
                                 <input type="number" class="form-control" id="dias_servicio" readonly>
                             </div>
                             <div class="form-group col-md-6">
-                                <label for="frecuencia" class="form-label">Frecuencia:</label>
+                                <label for="frecuencia" class="form-label">Modalidad:</label>
                                 <select class="form-control" name="frecuencia" id="frecuencia">
-                                    <option value="Diario">Diario</option>
-                                    <option value="Interdiario">Interdiario</option>
-                                    <option value="Semanal">Semanal</option>
-                                    <option value="Quincenal">Quincenal</option>
-                                    <option value="Mensual">Mensual</option>
-                                    <option value="Trimestral">Trimestral</option>
-                                    <option value="Semestral">Semestral</option>
-                                    <option value="Anual">Anual</option>
-                                    <option value="Otros">Otros</option>
+                                    <option value="Servicio permanente">Servicio permanente</option>
+                                    <option value="Servicio ocasional">Servicio ocasional</option>
                                 </select>
                             </div>
                         </div>
@@ -165,7 +158,7 @@
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                            <button type="submit" class="btn btn-primary">Programar</button>
+                            <button type="submit" class="btn btn-primary">Aprobar</button>
                         </div>
                     </form>
                 </div>
@@ -196,7 +189,12 @@
                 "dataSrc": ""
             },
             "order": [
-                [1, "DESC"]
+                [1, "desc"]
+            ], // Ordenar por la segunda columna (fecha_aprobacion)
+            "columnDefs": [{
+                    "type": "date",
+                    "targets": 1
+                } // Indicar que es una columna de fecha
             ],
             "language": {
                 "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
@@ -205,20 +203,14 @@
                     "data": "nombre"
                 },
                 {
-                    "data": null,
-                    'render': function(data, type, row) {
-                        return data.fecha_aprobacion.split(' ')[0] ?? '';
+                    "data": "fecha_aprobacion",
+                    "render": function(data, type, row) {
+                        return data ? data.split(' ')[0] : '';
                     }
                 },
                 {
-                    "data": null,
-                    "render": function(data, type, row) {
-                        if (row.frecuencia) {
-                            return row.frecuencia;
-                        } else {
-                            return '-';
-                        }
-                    }
+                    "data": "frecuencia",
+                    "defaultContent": "-"
                 },
                 {
                     "data": "empresa_compania"
@@ -230,24 +222,18 @@
                     "data": "costo_total"
                 },
                 {
-                    "data": null,
+                    "data": "propuesta_pdf",
                     "render": function(data, type, row) {
-                        return `<a class="btn btn-primary" href="{{ env('APP_URL') }}/storage/${row.propuesta_pdf}">
-                            <i class="bi bi-file-earmark-pdf"></i></a>`;
+                        return `<a class="btn btn-primary" href="{{ env('APP_URL') }}/storage/${data}">
+                    <i class="bi bi-file-earmark-pdf"></i></a>`;
                     }
                 },
                 {
-                    "data": null,
+                    "data": "estado",
                     "render": function(data, type, row) {
-                        let estado = 'Por Programar';
-                        if (row.estado && row.estado == 1) {
-                            estado = 'Programado'
-                        }
-
-                        if (row.estado && row.estado == 2) {
-                            estado = 'En proceso'
-                        }
-                        return estado;
+                        if (data == 1) return 'Programado';
+                        if (data == 2) return 'En proceso';
+                        return 'Por Programar';
                     }
                 },
                 {
@@ -256,27 +242,21 @@
                         let buttons = '';
                         if (!row.estado) {
                             buttons += `
-                                <button type="button" class="btn action-btn programar" data-id='${row.id_cotizacion}' data-idservicio="${row.id_coti_servicio}" data-bs-toggle="tooltip" title="Programar">
-                                    <i class="bi bi-pass-fill"></i>
-                                </button>`;
-                        } else {
-                            if (row.estado == 1) {
-                                buttons += `
-                                    <button type="button" class="btn action-btn edit-btn" data-id='${row.id_cotizacion}' data-idservicio="${row.id_coti_servicio}" data-bs-toggle="tooltip" title="Editar">
-                                        <i class="bi bi-pencil-square" style="color: white;"></i>
-                                    </button>
-                                    <button type="button" class="btn action-btn delete" data-id='${row.id_servicio}' data-bs-toggle="tooltip" title="Eliminar">
-                                        <i class="bi bi-trash3-fill" style="color: white;"></i>
-                                    </button>`;
-                            }
-                            if (row.estado == 2) {
-                                buttons = '';
-                            }
+                        <button type="button" class="btn action-btn programar" data-id='${row.id_cotizacion}' data-idservicio="${row.id_coti_servicio}" data-bs-toggle="tooltip" title="Programar">
+                            <i class="bi bi-pass-fill"></i>
+                        </button>`;
+                        } else if (row.estado == 1) {
+                            buttons += `
+                        <button type="button" class="btn action-btn edit-btn" data-id='${row.id_cotizacion}' data-idservicio="${row.id_coti_servicio}" data-bs-toggle="tooltip" title="Editar">
+                            <i class="bi bi-pencil-square" style="color: white;"></i>
+                        </button>
+                        <button type="button" class="btn action-btn delete" data-id='${row.id_servicio}' data-bs-toggle="tooltip" title="Eliminar">
+                            <i class="bi bi-trash3-fill" style="color: white;"></i>
+                        </button>`;
                         }
-
                         return buttons;
                     }
-                },
+                }
             ]
         });
 
@@ -336,27 +316,54 @@
             // Crear o editar cotizacionForm
             $('#cotizacionForm').on('submit', function(e) {
                 e.preventDefault();
-                let url = `{{ env('APP_URL') }}/servicios`;
-                $.ajax({
-                    url: url,
-                    type: 'POST',
-                    data: {
-                        _token: token,
-                        id_cotizacion: $('#id_cotizacion').val(),
-                        id_servicio_coti: $('#id_servicio_coti').val(),
-                        fecha_programada: $('#fecha_programada').val(),
-                        fecha_finaliza: $('#fecha_finaliza').val(),
-                        dias_servicio: $('#dias_servicio').val(),
-                        frecuencia: $('#frecuencia').val(),
-                        responsable: $('#responsable').val()
-                    },
-                    success: function(response) {
-                        $('#cotizacionModal').modal('hide');
-                        tabla.ajax.reload();
-                    },
-                    error: function(error) {
-                        console.log(error);
-                        alert('Error al guardar el residuo');
+
+                Swal.fire({
+                    title: "¿Está seguro?",
+                    text: "¿Desea aprobar la cotización?",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#3085d6",
+                    cancelButtonColor: "#d33",
+                    confirmButtonText: "Sí, aprobar",
+                    cancelButtonText: "Cancelar"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        let url = `{{ env('APP_URL') }}/servicios`;
+
+                        $.ajax({
+                            url: url,
+                            type: 'POST',
+                            data: {
+                                _token: token,
+                                id_cotizacion: $('#id_cotizacion').val(),
+                                id_servicio_coti: $('#id_servicio_coti').val(),
+                                fecha_programada: $('#fecha_programada').val(),
+                                fecha_finaliza: $('#fecha_finaliza').val(),
+                                dias_servicio: $('#dias_servicio').val(),
+                                frecuencia: $('#frecuencia').val(),
+                                responsable: $('#responsable').val()
+                            },
+                            success: function(response) {
+                                $('#cotizacionModal').modal('hide');
+                                tabla.ajax.reload();
+
+                                Swal.fire({
+                                    title: "¡Aprobado!",
+                                    text: "La cotización ha sido aprobada correctamente.",
+                                    icon: "success",
+                                    confirmButtonColor: "#3085d6"
+                                });
+                            },
+                            error: function(error) {
+                                console.log(error);
+                                Swal.fire({
+                                    title: "Error",
+                                    text: "Hubo un problema al aprobar la cotización.",
+                                    icon: "error",
+                                    confirmButtonColor: "#d33"
+                                });
+                            }
+                        });
                     }
                 });
             });
@@ -398,7 +405,7 @@
 
                         $('#responsable').val(responsable).trigger(
                             'change');
-                        $('#cotizacionModalLabel').text('Editar Programación');
+                        $('#cotizacionModalLabel').text('Aprobar y Programar');
                         $('#cotizacionModal').modal('show');
                     },
                     error: function(error) {

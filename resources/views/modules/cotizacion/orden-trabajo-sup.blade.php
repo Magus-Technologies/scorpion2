@@ -7,7 +7,7 @@
         <div class="page-inner">
             <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
                 <div>
-                    <h3 class="fw-bold mb-3">ORDENES DE TRABAJO</h3>
+                    <h3 class="fw-bold mb-3">óRDENES DE TRABAJO SUPERVISIÓN</h3>
                 </div>
             </div>
             <div class="row">
@@ -60,7 +60,7 @@
                                         <tr>
                                             <th class="emcabezado">Servicios</th>
                                             <th class="emcabezado">Fecha programada</th>
-                                            <th class="emcabezado">Frecuencia</th>
+                                            <th class="emcabezado">Modalidad</th>
                                             <th class="emcabezado">Responsable de la actividad</th>
                                             <th class="emcabezado">Empresa/compañía</th>
                                             <th class="emcabezado">Sede/Planta</th>

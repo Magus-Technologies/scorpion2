@@ -186,7 +186,7 @@
                                     aria-labelledby="line-profile-tab">
                                     <div class="row">
                                         <div class="row align-items-center mb-3">
-                                            <div class="col-md-8">
+                                            <div class="col-md-10">
                                                 <label for="nuevoUsuario" class="form-label">Agregar Servicio</label>
                                                 <select class="form-control" id="servicio">
                                                     @foreach ($servicios as $servicio)
@@ -196,10 +196,10 @@
                                                     @endforeach
                                                 </select>
                                             </div>
-                                            <div class="col-md-4">
+                                            <div class="col-md-2">
                                                 <label for="botonAgregarUsuario" class="form-label">&nbsp;</label>
                                                 <button type="button" class="btn btn-primary w-100"
-                                                    id="botonAgregarUsuario">Agregar</button>
+                                                    id="botonAgregarUsuario">+</button>
                                             </div>
                                         </div>
 
@@ -225,7 +225,7 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                        <button type="submit" class="btn btn-primary">Guardar Cotización</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
                     </div>
                 </form>
             </div>
