@@ -59,10 +59,10 @@
                                     <thead>
                                         <tr>
                                             <th class="emcabezado">Servicios</th>
-                                            <th class="emcabezado">Fecha de contrato</th>
+                                            <th class="emcabezado">Fecha contrato</th>
                                             <th class="emcabezado">Modalidad</th>
-                                            <th class="emcabezado">Empresa/Compañía</th>
-                                            <th class="emcabezado">Planta/Instalación</th>
+                                            <th class="emcabezado">Empresa / Compañía</th>
+                                            <th class="emcabezado">Planta / Instalación</th>
                                             <th class="emcabezado">Importe S/.</th>
                                             <th class="emcabezado">Ver documento</th>
                                             <th class="emcabezado">Estado</th>
@@ -224,7 +224,7 @@
                 {
                     "data": "propuesta_pdf",
                     "render": function(data, type, row) {
-                        return `<a class="btn btn-primary" href="{{ env('APP_URL') }}/storage/${data}">
+                        return `<a class="btn action-btn btn-sm" href="{{ env('APP_URL') }}/storage/${data}">
                     <i class="bi bi-file-earmark-pdf"></i></a>`;
                     }
                 },
@@ -247,10 +247,10 @@
                         </button>`;
                         } else if (row.estado == 1) {
                             buttons += `
-                        <button type="button" class="btn action-btn edit-btn" data-id='${row.id_cotizacion}' data-idservicio="${row.id_coti_servicio}" data-bs-toggle="tooltip" title="Editar">
+                        <button type="button" class="btn action-btn btn-sm edit-btn" data-id='${row.id_cotizacion}' data-idservicio="${row.id_coti_servicio}" data-bs-toggle="tooltip" title="Editar">
                             <i class="bi bi-pencil-square" style="color: white;"></i>
                         </button>
-                        <button type="button" class="btn action-btn delete" data-id='${row.id_servicio}' data-bs-toggle="tooltip" title="Eliminar">
+                        <button type="button" class="btn action-btn btn-sm delete" data-id='${row.id_servicio}' data-bs-toggle="tooltip" title="Eliminar">
                             <i class="bi bi-trash3-fill" style="color: white;"></i>
                         </button>`;
                         }

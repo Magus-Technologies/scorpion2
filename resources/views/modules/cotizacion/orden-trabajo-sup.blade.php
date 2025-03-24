@@ -7,7 +7,7 @@
         <div class="page-inner">
             <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
                 <div>
-                    <h3 class="fw-bold mb-3">óRDENES DE TRABAJO SUPERVISIÓN</h3>
+                    <h3 class="fw-bold mb-3">ÓRDENES DE TRABAJO SUPERVISIÓN</h3>
                 </div>
             </div>
             <div class="row">
@@ -61,9 +61,9 @@
                                             <th class="emcabezado">Servicios</th>
                                             <th class="emcabezado">Fecha programada</th>
                                             <th class="emcabezado">Modalidad</th>
-                                            <th class="emcabezado">Responsable de la actividad</th>
-                                            <th class="emcabezado">Empresa/compañía</th>
-                                            <th class="emcabezado">Sede/Planta</th>
+                                            <th class="emcabezado">Responsable</th>
+                                            <th class="emcabezado">Empresa / compañía</th>
+                                            <th class="emcabezado">Sede / Planta</th>
                                             <th class="emcabezado">Estado</th>
                                             <th class="emcabezado">Acciones</th>
                                         </tr>
@@ -202,17 +202,16 @@
                                             </div>
                                         </div>
                                         <div class="row align-items-center mb-3">
-                                            <div class="col-md-8">
+                                            <div class="col-md-10">
                                                 <label for="nuevoUsuario" class="form-label">Personal Operativo</label>
                                                 <select class="form-control" id="nuevoUsuario">
 
                                                 </select>
                                             </div>
-                                            <div class="col-md-4">
+                                            <div class="col-md-2">
                                                 <label for="botonAgregarUsuario" class="form-label">&nbsp;</label>
                                                 <button type="button" class="btn btn-primary w-100"
-                                                    id="botonAgregarUsuario">Agregar
-                                                    Personal</button>
+                                                    id="botonAgregarUsuario">+</button>
                                             </div>
                                         </div>
 
@@ -237,7 +236,7 @@
                                     aria-labelledby="line-seguros-tab">
                                     <div class="row">
                                         <div class="row align-items-center mb-3">
-                                            <div class="col-md-8">
+                                            <div class="col-md-10">
                                                 <label for="nuevoPunto" class="form-label">Clasificación</label>
                                                 <select class="form-control" id="clasificacion">
                                                     <option value="">--Elegir--</option>
@@ -256,11 +255,10 @@
 
                                                 </select>
                                             </div>
-                                            <div class="col-md-4">
+                                            <div class="col-md-2">
                                                 <label for="botonAgregarUsuario" class="form-label">&nbsp;</label>
                                                 <button type="button" class="btn btn-primary w-100"
-                                                    id="botonAgregarPunto">Agregar
-                                                    Punto Acopio</button>
+                                                    id="botonAgregarPunto">+</button>
                                             </div>
                                         </div>
 
@@ -283,7 +281,7 @@
                                     aria-labelledby="line-controles-tab">
                                     <div class="row">
                                         <div class="row align-items-center mb-3">
-                                            <div class="col-md-8">
+                                            <div class="col-md-10">
                                                 <label for="nuevoPunto" class="form-label">Agregar Riesgo</label>
                                                 <select class="form-control" id="nuevoRiesgo">
                                                     @foreach ($peligros as $peligro)
@@ -300,10 +298,10 @@
                                                     @endforeach
                                                 </select>
                                             </div>
-                                            <div class="col-md-4">
+                                            <div class="col-md-2">
                                                 <label for="botonAgregarUsuario" class="form-label">&nbsp;</label>
                                                 <button type="button" class="btn btn-primary w-100"
-                                                    id="botonAgregarRiesgo">Agregar Riesgo</button>
+                                                    id="botonAgregarRiesgo">+</button>
                                             </div>
                                         </div>
 
