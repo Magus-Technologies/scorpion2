@@ -352,7 +352,7 @@
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
                         <button type="submit" class="btn btn-primary">Guardar</button>
-                        <button type="button" class="btn action-btn firmarOt" data-bs-toggle="tooltip"
+                        <button type="button" class="btn action-btn btn-sm firmarOt" data-bs-toggle="tooltip"
                             title="Firmar OT">
                             <i class="bi bi-file-earmark-richtext"></i>
                         </button>
@@ -446,19 +446,19 @@
                         let buttons = '';
                         if (row.estado == '1') {
                             buttons += `
-                                <button type="button" class="btn action-btn generarOt" data-id='${row.id}' data-idServicio='${row.servicio.id}' data-idcoti='${row.cotizacion.id}' data-bs-toggle="tooltip" title="Generar OT">
+                                <button type="button" class="btn action-btn btn-sm generarOt" data-id='${row.id}' data-idServicio='${row.servicio.id}' data-idcoti='${row.cotizacion.id}' data-bs-toggle="tooltip" title="Generar OT">
                                     <i class="bi bi-file-earmark-fill"></i>
                                 </button>`;
                         } else if (row.estado == '2') {
                             buttons += `
-                             <button type="button" class="btn btn-sm action-btn edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
+                             <button type="button" class="btn btn-sm action-btn btn-sm edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
                                 <i class="bi bi-pencil-square" style="color: white;"></i>
                             </button>
-                            <button type="button" class="btn btn-sm action-btn delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                            <button type="button" class="btn btn-sm action-btn btn-sm delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                                 <i class="bi bi-trash3-fill" style="color: white;"></i>
                             </button>`;
                         } else if (row.estado == '3') {
-                            buttons = `<a type="button" href='{{ env('APP_URL') }}/orden-trabajo/pdf/${row.id}' target='_blank' class="btn action-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                            buttons = `<a type="button" href='{{ env('APP_URL') }}/orden-trabajo/pdf/${row.id}' target='_blank' class="btn action-btn btn-sm" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                                 <i class="bi bi-eye-fill"></i>
                             </a>`;
                         }

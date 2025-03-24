@@ -224,7 +224,7 @@
                 {
                     "data": "propuesta_pdf",
                     "render": function(data, type, row) {
-                        return `<a class="btn action-btn btn-sm" href="{{ env('APP_URL') }}/storage/${data}">
+                        return `<a class="btn action-btn btn-sm btn-sm" href="{{ env('APP_URL') }}/storage/${data}">
                     <i class="bi bi-file-earmark-pdf"></i></a>`;
                     }
                 },
@@ -242,15 +242,15 @@
                         let buttons = '';
                         if (!row.estado) {
                             buttons += `
-                        <button type="button" class="btn action-btn programar" data-id='${row.id_cotizacion}' data-idservicio="${row.id_coti_servicio}" data-bs-toggle="tooltip" title="Programar">
+                        <button type="button" class="btn action-btn btn-sm programar" data-id='${row.id_cotizacion}' data-idservicio="${row.id_coti_servicio}" data-bs-toggle="tooltip" title="Programar">
                             <i class="bi bi-pass-fill"></i>
                         </button>`;
                         } else if (row.estado == 1) {
                             buttons += `
-                        <button type="button" class="btn action-btn btn-sm edit-btn" data-id='${row.id_cotizacion}' data-idservicio="${row.id_coti_servicio}" data-bs-toggle="tooltip" title="Editar">
+                        <button type="button" class="btn action-btn btn-sm btn-sm edit-btn" data-id='${row.id_cotizacion}' data-idservicio="${row.id_coti_servicio}" data-bs-toggle="tooltip" title="Editar">
                             <i class="bi bi-pencil-square" style="color: white;"></i>
                         </button>
-                        <button type="button" class="btn action-btn btn-sm delete" data-id='${row.id_servicio}' data-bs-toggle="tooltip" title="Eliminar">
+                        <button type="button" class="btn action-btn btn-sm btn-sm delete" data-id='${row.id_servicio}' data-bs-toggle="tooltip" title="Eliminar">
                             <i class="bi bi-trash3-fill" style="color: white;"></i>
                         </button>`;
                         }

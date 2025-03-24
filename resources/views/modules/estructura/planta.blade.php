@@ -266,14 +266,14 @@
                     "data": null,
                     "render": function(data, type, row) {
                         return ` 
-                    <button type="button" class="btn action-btn edit-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Editar">
+                    <button type="button" class="btn action-btn btn-sm edit-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Editar">
                         <i class="bi bi-pencil-square" style="color: white;"></i>
                     </button>
-                    <button type="button" class="btn action-btn delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                    <button type="button" class="btn action-btn btn-sm delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                         <i class="bi bi-trash3-fill" style="color: white;"></i>
                     </button>
                     <a data-bs-toggle="tooltip" title="Áreas" href="{{ env('APP_URL') }}/area/empresa/${row.id}/{{ $id }}" 
-                            class="btn action-btn"><i class="bi bi-buildings"></i></a>
+                            class="btn action-btn btn-sm"><i class="bi bi-buildings"></i></a>
                 `;
                     },
                 },
@@ -442,7 +442,7 @@
                             $('#distrito').html(options).val(data.distrito_planta);
                         }
                     );
-                    
+
                     $('#createPlantaModal').modal('show');
                 }
             });

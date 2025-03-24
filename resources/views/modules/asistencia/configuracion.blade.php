@@ -162,10 +162,10 @@
                     "data": null,
                     "render": function(data, type, row) {
                         return ` 
-                            <a type="button" class="btn btn-sm action-btn" onclick="editarAsistencia(${row.id})">
+                            <a type="button" class="btn btn-sm action-btn btn-sm" onclick="editarAsistencia(${row.id})">
                                 <i class="bi bi-pen" style="color: white;"></i>
                             </a>
-                            <a type="button" class="btn btn-sm action-btn" onclick="eliminarAsistencia(${row.id})">
+                            <a type="button" class="btn btn-sm action-btn btn-sm" onclick="eliminarAsistencia(${row.id})">
                                 <i class="bi bi-trash" style="color: white;"></i>
                             </a>
                         `;

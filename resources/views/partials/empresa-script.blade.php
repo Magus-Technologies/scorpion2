@@ -29,14 +29,14 @@
                 {
                     "data": null,
                     "render": function(data, type, row) {
-                        return ` <button type="button" class="btn action-btn edit-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Editar">
+                        return ` <button type="button" class="btn action-btn btn-sm edit-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Editar">
                                     <i class="bi bi-pencil-square" style="color: white;"></i>
                             </button>
-                            <button type="button" class="btn action-btn delete"
+                            <button type="button" class="btn action-btn btn-sm delete"
                                     data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                                     <i class="bi bi-trash3-fill" style="color: white;"></i>
                             </button>
-                            <button data-bs-toggle="tooltip" title="Lista de Empresa" class="btn action-btn listResiduosBtn"
+                            <button data-bs-toggle="tooltip" title="Lista de Empresa" class="btn action-btn btn-sm listResiduosBtn"
                                 data-item="${row.id}"><i class="bi bi-list-task"></i></button>
                             `;
                     },
@@ -254,7 +254,7 @@
                                             <i class="bi bi-trash-fill"></i></button>
                                         </button>
                                         <a data-bs-toggle="tooltip" title="Planta / instalación" href="{{ env('APP_URL') }}/planta/${row.id}" 
-                                        class="btn action-btn"><i class="bi bi-buildings"></i></a>
+                                        class="btn action-btn btn-sm"><i class="bi bi-buildings"></i></a>
                                         `;
                         },
                     },

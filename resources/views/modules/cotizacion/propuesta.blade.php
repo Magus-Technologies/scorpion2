@@ -325,7 +325,7 @@
                 {
                     "data": null,
                     "render": function(data, type, row) {
-                        return `<button type="button" class="btn action-btn servicios-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Servicios">
+                        return `<button type="button" class="btn action-btn btn-sm servicios-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Servicios">
                                     <i class="bi bi-eye-fill"></i>
                                 </button>`;
                     }
@@ -368,17 +368,17 @@
                         let buttons = '';
                         if (row.fecha_atencion) {
                             buttons += `
-                                 <button type="button" class="btn btn-sm action-btn edit-btn" data-id='${row.id}' data-propuestaId='${row.propuestaId}' data-bs-toggle="tooltip" title="Editar">
+                                 <button type="button" class="btn btn-sm action-btn btn-sm edit-btn" data-id='${row.id}' data-propuestaId='${row.propuestaId}' data-bs-toggle="tooltip" title="Editar">
                                     <i class="bi bi-pencil-square" style="color: white;"></i>
                                 </button>
-                                <button type="button" class="btn btn-sm action-btn delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                                <button type="button" class="btn btn-sm action-btn btn-sm delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                                     <i class="bi bi-trash3-fill" style="color: white;"></i>
                                 </button>
                                 `;
                         }
 
                         if (!row.fecha_atencion) {
-                            buttons += `<button type="button" class="btn action-btn btnPropuesta" data-id='${row.id}' data-bs-toggle="tooltip" title="Generar Propuesta">
+                            buttons += `<button type="button" class="btn action-btn btn-sm btnPropuesta" data-id='${row.id}' data-bs-toggle="tooltip" title="Generar Propuesta">
                                     <i class="bi bi-file-earmark-fill"></i>
                                 </button>`
                         }

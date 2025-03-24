@@ -266,22 +266,22 @@
                         let buttons = '';
                         if (row.estado == 1) {
                             buttons += `
-                                <button type="button" class="btn btn-sm action-btn edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
+                                <button type="button" class="btn btn-sm action-btn btn-sm edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
                                     <i class="bi bi-pencil-square" style="color: white;"></i>
                                 </button>
-                                <button type="button" class="btn btn-sm action-btn delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Anular">
+                                <button type="button" class="btn btn-sm action-btn btn-sm delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Anular">
                                     <i class="bi bi-trash3-fill" style="color: white;"></i>
                                 </button>
-                                <button type="button" class="btn btn-sm action-btn aprobar" data-id='${row.id}' data-bs-toggle="tooltip" title="Aprobar">
+                                <button type="button" class="btn btn-sm action-btn btn-sm aprobar" data-id='${row.id}' data-bs-toggle="tooltip" title="Aprobar">
                                    <i class="bi bi-check-circle-fill"></i>
                                 </button>
-                                <button type="button" class="btn btn-sm action-btn hoja-movimiento" data-id='${row.id}' data-bs-toggle="tooltip" title="Hoja de movimiento">
+                                <button type="button" class="btn btn-sm action-btn btn-sm hoja-movimiento" data-id='${row.id}' data-bs-toggle="tooltip" title="Hoja de movimiento">
                                     <i class="bi bi-file"></i>
                                 </button>
                                 `;
                         } else {
                             buttons += `
-                                <button type="button" class="btn btn-sm action-btn hoja-movimiento" data-id='${row.id}' data-bs-toggle="tooltip" title="Hoja de movimiento">
+                                <button type="button" class="btn btn-sm action-btn btn-sm hoja-movimiento" data-id='${row.id}' data-bs-toggle="tooltip" title="Hoja de movimiento">
                                    <i class="bi bi-file"></i>
                                 </button> 
                                 `;

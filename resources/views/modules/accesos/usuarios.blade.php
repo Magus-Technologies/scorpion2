@@ -181,8 +181,7 @@
                 },
                 "dataSrc": ""
             },
-            "columns": [
-                {
+            "columns": [{
                     "data": "usuario"
                 },
                 {
@@ -203,11 +202,11 @@
                 {
                     "data": null,
                     "render": function(data, type, row) {
-                        return `<button type="button" class="btn action-btn editIngresoBtn" data-id="${row.id}"
+                        return `<button type="button" class="btn action-btn btn-sm editIngresoBtn" data-id="${row.id}"
                                  data-bs-toggle="tooltip" title="Editar">
                                     <i class="bi bi-pencil-square"></i>
                                 </button>
-                                <button type="button" class="btn action-btn deleteIngresoBtn"
+                                <button type="button" class="btn action-btn btn-sm deleteIngresoBtn"
                                 data-id="${row.id}"  data-bs-toggle="tooltip" title="Eliminar">
                                     <i class="bi bi-trash-fill"></i></button>
                                 </button>

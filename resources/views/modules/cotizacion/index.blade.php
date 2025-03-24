@@ -299,7 +299,7 @@
                 {
                     "data": null,
                     "render": function(data, type, row) {
-                        return `<a type="button" class="btn action-btn servicios-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Servicios">
+                        return `<a type="button" class="btn action-btn btn-sm servicios-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Servicios">
                                     <i class="bi bi-eye-fill"></i>
                                 </button>`;
                     }
@@ -307,8 +307,9 @@
                 {
                     "data": null,
                     "render": function(data, type, row) {
-                        if (row.propuestas_pdf && row.propuestas_pdf.length && row.propuestas_pdf[0] !== null) {
-                            return `<a href="{{ env('APP_URL') }}/storage/${row.propuestas_pdf[0]}" class="btn action-btn"  data-bs-toggle="tooltip" title="Propuesta PDF">
+                        if (row.propuestas_pdf && row.propuestas_pdf.length && row.propuestas_pdf[0] !==
+                            null) {
+                            return `<a href="{{ env('APP_URL') }}/storage/${row.propuestas_pdf[0]}" class="btn action-btn btn-sm"  data-bs-toggle="tooltip" title="Propuesta PDF">
                                     <i class="bi bi-file-pdf-fill"></i>
                                 </a>`;
                         }
@@ -344,17 +345,17 @@
                         let buttons = '';
                         if (row.estado == 1) {
                             buttons += `
-                                <button type="button" class="btn action-btn edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
+                                <button type="button" class="btn action-btn btn-sm edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
                                     <i class="bi bi-pencil-square" style="color: white;"></i>
                                 </a>
-                                <button type="button" class="btn action-btn delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                                <button type="button" class="btn action-btn btn-sm delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                                     <i class="bi bi-trash3-fill" style="color: white;"></i>
                                 </button>`;
                         }
 
                         if (row.estado == 2) {
                             buttons += `
-                                <button type="button" class="btn action-btn aprobarCotizacion" data-id='${row.id}' data-bs-toggle="tooltip" title="Aprobar cotización">
+                                <button type="button" class="btn action-btn btn-sm aprobarCotizacion" data-id='${row.id}' data-bs-toggle="tooltip" title="Aprobar cotización">
                                     <i class="bi bi-file-earmark-fill"></i>
                                 </button>`;
                         }
@@ -642,7 +643,7 @@
                         <td>${nuevoServicio}</td>
                         <td><input class="form-control" type="text" value="${detalle}"></td>
                         <td>
-                            <button class="btn action-btn btnEliminar"><i class="bi bi-trash3-fill" style="color: white;"></i></button>
+                            <button class="btn action-btn btn-sm btnEliminar"><i class="bi bi-trash3-fill" style="color: white;"></i></button>
                         </td>
                     </tr>`;
                 // Agregar la fila a la tabla

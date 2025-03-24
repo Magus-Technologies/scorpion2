@@ -200,20 +200,20 @@
                         let buttons = '';
                         if (row.orden.estadoPersonal == '0') {
                             buttons += `
-                                <button type="button" class="btn action-btn denegarOt" data-id='${row.orden.id}' data-idcoti='${row.orden.cotizacion.id}' data-bs-toggle="tooltip" title="Denegar OT">
+                                <button type="button" class="btn action-btn btn-sm denegarOt" data-id='${row.orden.id}' data-idcoti='${row.orden.cotizacion.id}' data-bs-toggle="tooltip" title="Denegar OT">
                                     <i class="bi bi-x-circle"></i>
                                 </button>
-                                <button type="button" class="btn action-btn firmarOt" data-id='${row.orden.id}' data-idcoti='${row.orden.cotizacion.id}'
+                                <button type="button" class="btn action-btn btn-sm firmarOt" data-id='${row.orden.id}' data-idcoti='${row.orden.cotizacion.id}'
                                 data-idpersonal='${row.orden.idPersonal}' data-bs-toggle="tooltip" title="Firmar OT">
                                     <i class="bi bi-file-earmark-richtext"></i>
                                 </button>
                                 `;
                         } else if (row.orden.estado == '2') {
                             // buttons += `
-                        //  <button type="button" class="btn action-btn edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
+                        //  <button type="button" class="btn action-btn btn-sm edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
                         //     <i class="bi bi-pencil-square" style="color: white;"></i>
                         // </button>
-                        // <button type="button" class="btn action-btn delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                        // <button type="button" class="btn action-btn btn-sm delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                         //     <i class="bi bi-trash3-fill" style="color: white;"></i>
                         // </button>`;
                         }
