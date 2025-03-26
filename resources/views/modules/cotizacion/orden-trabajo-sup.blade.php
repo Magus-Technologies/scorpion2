@@ -462,6 +462,9 @@
                                 <i class="bi bi-eye-fill"></i>
                             </a>`;
                         }
+                        if(row.orden.firmado == 1){
+                            buttons = '';
+                        }
                         return buttons;
                     }
                 },
@@ -907,7 +910,7 @@
 
                     if (!existePunto) {
                         // Crear una nueva fila para la tabla si no está repetido
-                        const fila = addPuntoAcopio(nuevoPunto, nuevoPunto, descripcion);
+                        const fila = addPuntoAcopio(nuevoPunto, descripcion);
                     } else {
                         alert('El punto ya está asignado en la lista.');
                     }
@@ -1069,6 +1072,7 @@
                 $("#modalFirma").modal("hide"); // Cerrar el modal
                 tabla.ajax.reload();
                 Swal.fire("OT firmada", "La orden ha sido firmada con éxito.", "success");
+                $('#ordenModal').modal('hide');
             });
         });
     </script>

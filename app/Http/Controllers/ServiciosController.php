@@ -44,7 +44,7 @@ class ServiciosController extends Controller
                 'propuesta_economica.propuesta_pdf',
                 'servicios.estado'
             )
-            ->where('cotizaciones.estado', 3)
+            ->where('cotizaciones.estado', 2)
             ->where('cotizacion_servicio.estado', 1);
         
         // Filtro por fecha (rango)
@@ -97,7 +97,7 @@ class ServiciosController extends Controller
 
     public function show($id, $idServicio)
     {
-        $servicio = Cotizacion::with(['propuestasEconomicas', 'servicio'])->where('estado', 3)->where('id', $id)->first();
+        $servicio = Cotizacion::with(['propuestasEconomicas', 'servicio'])->where('estado', 2)->where('id', $id)->first();
         $servicios = CotizacionServicio::find($idServicio);
         $empleados = Empleado::where('sede', 'like', '%' . $servicio->planta_instalacion . '%')->where('categoria', 'EMPLEADO')->where('status', 'ACTIVO')->get();
         return response()->json(["servicio" => $servicio, 'empleados' => $empleados, 'servicios' => $servicios]);

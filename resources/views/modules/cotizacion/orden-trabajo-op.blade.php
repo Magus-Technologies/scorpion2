@@ -84,10 +84,10 @@
                                                 <tr>
                                                     <th class="emcabezado">OT Número</th>
                                                     <th class="emcabezado">Servicio</th>
-                                                    <th class="emcabezado">Fecha programada</th>
-                                                    <th class="emcabezado">Supervisor</th>
-                                                    <th class="emcabezado">Empresa/Compañía</th>
                                                     <th class="emcabezado">Sede/Planta</th>
+                                                    <th class="emcabezado">Fecha programada</th>
+                                                    <th class="emcabezado">Personal Asignado</th>
+                                                    <th class="emcabezado">Cargo</th>
                                                     <th class="emcabezado">Estado</th>
                                                     <th class="emcabezado">Acciones</th>
                                                 </tr>
@@ -170,17 +170,18 @@
                     "data": "cotiServicio.nombre"
                 },
                 {
+                    "data": "orden.cotizacion.planta_instalacion"
+                },
+                {
                     "data": "orden.fecha_ejecucion",
                 },
                 {
                     "data": "supervisor.nombre_completo"
                 },
                 {
-                    "data": "orden.cotizacion.empresa_compania"
+                    "data": "supervisor.cargo"
                 },
-                {
-                    "data": "orden.cotizacion.planta_instalacion"
-                },
+               
                 {
                     "data": null,
                     "render": function(data, type, row) {
@@ -208,15 +209,7 @@
                                     <i class="bi bi-file-earmark-richtext"></i>
                                 </button>
                                 `;
-                        } else if (row.orden.estado == '2') {
-                            // buttons += `
-                        //  <button type="button" class="btn action-btn edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
-                        //     <i class="bi bi-pencil-square" style="color: white;"></i>
-                        // </button>
-                        // <button type="button" class="btn action-btn delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
-                        //     <i class="bi bi-trash3-fill" style="color: white;"></i>
-                        // </button>`;
-                        }
+                        } 
                         return buttons;
                     }
                 },

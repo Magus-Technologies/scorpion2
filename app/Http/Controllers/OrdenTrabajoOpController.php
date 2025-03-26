@@ -58,7 +58,7 @@ class OrdenTrabajoOpController extends Controller
                 $orden->estadoPersonal = $ordenePersonal->firmado;
                 $servicio = Servicio::find($orden->id_servicio);
                 $coti_servicio = CotizacionServicio::find($servicio->id_servicio_coti);
-                $supervisor = Empleado::find($orden->supervisor_responsable);
+                $supervisor = Empleado::find($ordenePersonal->id_personal);
                 $ordenes[] = ["orden" => $orden, "cotiServicio" => $coti_servicio, 'supervisor' => $supervisor];
             }
         }
@@ -126,6 +126,8 @@ class OrdenTrabajoOpController extends Controller
         $orden = OrdenTrabajo::where('id_cotizacion', $request->idCoti)->where('id_servicio', $request->id)->first();
         $empleado = Empleado::find($orden->supervisor_responsable);
         if ($empleado) {
+            $orden->firmado = 1;
+            $orden->save();
             // Procesar la imagen de la firma
             $firmaBase64 = str_replace(['data:image/png;base64,', ' '], ['', '+'], $request->firma);
             $firmaImagen = base64_decode($firmaBase64);

@@ -28,7 +28,7 @@
                                 <div class="d-flex">
                                     <div class="form-group col-md-4">
                                         <label for="daterange">Empresa/Compañía</label>
-                                        <select name="empresa" id="empresa" class="form-control">
+                                        <select name="empresa" id="empresaFiltro" class="form-control">
                                             <option value="">Todos</option>
                                             @foreach ($empresas as $empresa)
                                                 <option value="{{ $empresa->razon_social }}">
@@ -183,7 +183,7 @@
                 "url": '{{ route('servicios.getAll') }}',
                 "data": function(d) {
                     d.fecha_range = $('#daterange').val(); // Obtener rango de fechas
-                    d.empresa = $('#empresa').val();
+                    d.empresa = $('#empresaFiltro').val();
                     d.estado = $('#estado').val();
                 },
                 "dataSrc": ""
@@ -240,11 +240,12 @@
                     "data": null,
                     "render": function(data, type, row) {
                         let buttons = '';
+                        
                         if (!row.estado) {
                             buttons += `
-                        <button type="button" class="btn action-btn programar" data-id='${row.id_cotizacion}' data-idservicio="${row.id_coti_servicio}" data-bs-toggle="tooltip" title="Programar">
-                            <i class="bi bi-pass-fill"></i>
-                        </button>`;
+                            <button type="button" class="btn action-btn programar" data-id='${row.id_cotizacion}' data-idservicio="${row.id_coti_servicio}" data-bs-toggle="tooltip" title="Programar">
+                                <i class="bi bi-pass-fill"></i>
+                            </button>`;
                         } else if (row.estado == 1) {
                             buttons += `
                         <button type="button" class="btn action-btn btn-sm edit-btn" data-id='${row.id_cotizacion}' data-idservicio="${row.id_coti_servicio}" data-bs-toggle="tooltip" title="Editar">
@@ -261,7 +262,7 @@
         });
 
         // Aplicar filtro cuando cambia el rango de fechas
-        $('#daterange, #empresa, #estado').change(function() {
+        $('#daterange, #empresaFiltro, #estado').change(function() {
             tabla.ajax.reload(); // Recargar la tabla cuando cambia el rango de fechas
         });
 
@@ -274,6 +275,7 @@
                     $('#id_servicio_coti').val(idservicio);
                     $('#cotizacionNumero').val(data.cotizacion.cotizacion_numero);
                     $('#servicio_realizar').val(data.servicio.nombre);
+                    console.log(data.cotizacion.empresa_compania);
                     $('#empresa').val(data.cotizacion.empresa_compania);
                     $('#planta').val(data.cotizacion.planta_instalacion);
                     $('#contacto').val(data.cotizacion.contacto);

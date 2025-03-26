@@ -351,13 +351,6 @@
                                     <i class="bi bi-trash3-fill" style="color: white;"></i>
                                 </button>`;
                         }
-
-                        if (row.estado == 2) {
-                            buttons += `
-                                <button type="button" class="btn action-btn aprobarCotizacion" data-id='${row.id}' data-bs-toggle="tooltip" title="Aprobar cotización">
-                                    <i class="bi bi-file-earmark-fill"></i>
-                                </button>`;
-                        }
                         return buttons;
                     }
                 },

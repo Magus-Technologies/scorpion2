@@ -23,7 +23,8 @@ class OrdenTrabajo extends Model
         'estado',
         'turno',
         'accion_preventiva',
-        'recomendaciones_supervisor'
+        'recomendaciones_supervisor',
+        'firmado'
     ];
 
     // Relación con OrdenPeligro (Una orden puede tener muchos peligros)
