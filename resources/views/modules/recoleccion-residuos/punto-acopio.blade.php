@@ -22,38 +22,49 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="card-tools">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="empresa">Área</label>
+                                        <select class="form-control" name="empresa" id="empresa">
+                                            <option value="">Todos</option>
+                                            @foreach ($areas as $area)
+                                                <option data-id="{{ $area->id }}" value="{{ $area->denominacion_area }}">
+                                                    {{ $area->denominacion_area }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="estado">Frecuencia del servicio</label>
+                                        <select class="form-control" name="estado" id="estado">
+                                            <option value="">Todos</option>
+                                            <option value="Diario">Diario</option>
+                                            <option value="Interdiario">Interdiario</option>
+                                            <option value="Semanal">Semanal</option>
+                                            <option value="Otros">Otros</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table class="table">
+                                <table class="table" id="tableacopio">
                                     <thead>
                                         <tr>
                                             <th class="emcabezado">Código</th>
                                             <th class="emcabezado">Descripción</th>
                                             <th class="emcabezado">Área</th>
                                             <th class="emcabezado">Contenedores</th>
+                                            <th class="emcabezado">Frecuencia</th>
                                             <th class="emcabezado">Acciones</th>
                                         </tr>
                                     </thead>
                                     <tbody id="puntosAcopioTable">
-                                        @foreach ($puntosAcopio as $punto)
-                                            <tr data-id="{{ $punto->id }}">
-                                                <td>{{ $punto->codigo }}</td>
-                                                <td>{{ $punto->descripcion }}</td>
-                                                <td>{{ $punto->area }}</td>
-                                                <td>{{ $punto->detalles_residuos_count }}</td>
-                                                <td>
-                                                    <button data-bs-toggle="tooltip" title="Lista de Residuos"
-                                                        class="btn action-btn btn-sm listResiduosBtn"
-                                                        data-item="{{ $punto->id }}"><i
-                                                            class="bi bi-list-task"></i></button>
-                                                    <button type="button" class="btn action-btn btn-sm generate-qr"
-                                                        data-id='{{ $punto->id }}' data-bs-toggle="tooltip"
-                                                        title="Código Qr">
-                                                        <i class="bi bi-qr-code"></i>
-                                                    </button>
-                                                </td>
-                                            </tr>
-                                        @endforeach
+
                                     </tbody>
                                 </table>
                             </div>
@@ -67,8 +78,8 @@
     <!-- Modal for Punto Acopio -->
     <div class="modal fade" id="puntoAcopioModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
         aria-labelledby="staticBackdropLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content modal-lg">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Punto de Acopio</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -105,17 +116,66 @@
                                                 required readonly>
                                         </div>
                                         <div class="form-group col-md-6">
-                                            <label for="descripcion">Descripción</label>
-                                            <input type="text" class="form-control" id="descripcion" name="descripcion"
-                                                required readonly>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="form-group col-md-6">
                                             <label for="area">Área</label>
                                             <input type="text" name="area" id="area" name="area"
                                                 class="form-control" readonly>
                                         </div>
+
+                                    </div>
+                                    <div class="row">
+                                        <div class="form-group col-md-12">
+                                            <label for="descripcion">Descripción</label>
+                                            <input type="text" class="form-control" id="descripcion"
+                                                name="descripcion" required readonly>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="form-group col-md-4">
+                                            <label for="frecuencia">Frecuencia de recolección</label>
+                                            <select name="frecuencia" id="frecuencia" class="form-control" required>
+                                                <option value="Diario">Diario</option>
+                                                <option value="Interdiario">Interdiario</option>
+                                                <option value="Semanal">Semanal</option>
+                                                <option value="Otros">Otros</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-8">
+                                            <div class="row">
+                                                <div class="form-group col-md-2">
+                                                    <label for="lun">Lun</label>
+                                                    <input type="checkbox" name="lun" id="lun">
+                                                </div>
+                                                <div class="form-group col-md-2">
+                                                    <label for="mar">Mar</label>
+                                                    <input type="checkbox" name="mar" id="mar">
+                                                </div>
+                                                <div class="form-group col-md-2">
+                                                    <label for="mie">Mie</label>
+                                                    <input type="checkbox" name="mie" id="mie">
+                                                </div>
+                                                <div class="form-group col-md-2">
+                                                    <label for="jue">Jue</label>
+                                                    <input type="checkbox" name="jue" id="jue">
+                                                </div>
+                                                <div class="form-group col-md-2">
+                                                    <label for="vie">Vie</label>
+                                                    <input type="checkbox" name="vie" id="vie">
+                                                </div>
+                                                <div class="form-group col-md-2">
+                                                    <label for="sab">Sáb</label>
+                                                    <input type="checkbox" name="sab" id="sab">
+                                                </div>
+                                                <div class="form-group col-md-2">
+                                                    <label for="dom">Dom</label>
+                                                    <input type="checkbox" name="dom" id="dom">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-12">
+                                        <label for="descripcion">Detalle</label>
+                                        <input type="text" class="form-control" id="detalles" name="detalles"
+                                            required>
                                     </div>
                                 </div>
                             </div>
@@ -357,8 +417,59 @@
         let token = "{{ csrf_token() }}";
         let csrfToken = '{{ csrf_token() }}';
         $(document).ready(function() {
-            $('.table').DataTable();
             $('[data-bs-toggle="tooltip"]').tooltip();
+        });
+
+        var tabla = $('#tableacopio').DataTable({
+            responsive: false,
+            "ajax": {
+                "url": '{{ route('pruebaacopio.getAllAcopio') }}',
+                "data": function(d) {
+                    d.empresa = $('#empresa').val(); // Obtener valor de Empresa
+                    d.estado = $('#estado').val(); // Obtener valor de Estado
+                },
+                "dataSrc": ""
+            },
+            "order": [
+                [0, "DESC"]
+            ],
+            "columns": [{
+                    "data": "codigo"
+                },
+                {
+                    "data": "descripcion"
+                },
+                {
+                    "data": "area"
+                },
+                {
+                    "data": "detalles_residuos_count"
+                },
+                {
+                    "data": "frecuencia"
+                },
+                {
+                    "data": null,
+                    "render": function(data, type, row) {
+                        let buttons = `<button data-bs-toggle="tooltip" title="Lista de Residuos"
+                                                        class="btn action-btn btn-sm listResiduosBtn"
+                                                        data-item="${ row.id }"><i
+                                                            class="bi bi-list-task"></i></button>
+                                                    <button type="button" class="btn action-btn btn-sm generate-qr"
+                                                        data-id='${ row.id }' data-bs-toggle="tooltip"
+                                                        title="Código Qr">
+                                                        <i class="bi bi-qr-code"></i>
+                                                    </button>`;
+
+                        return buttons;
+                    }
+                },
+            ]
+        });
+
+        // Aplicar los filtros cuando se seleccionan
+        $('#empresa, #estado').change(function() {
+            tabla.ajax.reload(); // Recargar la tabla cuando cambian los selectores
         });
 
         $(document).ready(function() {

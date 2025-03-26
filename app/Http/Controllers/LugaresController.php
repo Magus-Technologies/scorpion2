@@ -14,15 +14,28 @@ class LugaresController extends Controller
 {
     public function index()
     {
+        $areas = AreaEmpresa::all();
         $condicionesContenedor = CondicionContenedor::all();
         $plantas = Planta::all();
         $clasificaciones = Clasificacion::all();
-        return view('modules.estructura.lugares', compact('plantas', 'condicionesContenedor', 'clasificaciones'));
+        return view('modules.estructura.lugares', compact('plantas', 'condicionesContenedor', 'clasificaciones', 'areas'));
     }
 
-    public function getAll()
+    public function getAll(Request $request)
     {
-        $data = Lugares::all();
+        $query = Lugares::query();
+
+        if ($request->filled('areaFiltro')) {
+            $query->where('area', $request->areaFiltro);
+        }
+        if ($request->filled('plantaFiltro')) {
+            $query->where('planta', $request->plantaFiltro);
+        }
+        if ($request->filled('clasificacionFiltro')) {
+            $query->where('clasificacion', $request->clasificacionFiltro);
+        }
+
+        $data = $query->get();
         return response()->json($data);
     }
 

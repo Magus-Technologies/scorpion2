@@ -29,6 +29,49 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="card-tools">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="plantaFiltro">Planta / Instalación</label>
+                                        <select class="form-control" name="plantaFiltro" id="plantaFiltro">
+                                            <option value="">Todos</option>
+                                            @foreach ($plantas as $planta)
+                                                <option value="{{ $planta->denominacion_planta }}">
+                                                    {{ $planta->denominacion_planta }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="areaFiltro">Área</label>
+                                        <select class="form-control" name="areaFiltro" id="areaFiltro">
+                                            <option value="">Todos</option>
+                                            @foreach ($areas as $area)
+                                                <option data-id="{{ $area->id }}"
+                                                    value="{{ $area->denominacion_area }}">
+                                                    {{ $area->denominacion_area }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="clasificacionFiltro">Clasificación</label>
+                                        <select class="form-control" name="clasificacionFiltro" id="clasificacionFiltro">
+                                            <option value="">Todos</option>
+                                            @foreach ($clasificaciones as $clasificacion)
+                                                <option value="{{ $clasificacion->nombre }}">
+                                                    {{ $clasificacion->nombre }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                         <div class="card-body">
                             <div class="table-responsive">
                                 <table class="table" id="table">
@@ -36,9 +79,9 @@
                                         <tr>
                                             <th class="emcabezado">PLANTA / INSTALACIÓN</th>
                                             <th class="emcabezado">AREA</th>
+                                            <th class="emcabezado">CÓDIGO</th>
                                             <th class="emcabezado">DESCRIPCIÓN</th>
-                                            <th class="emcabezado">LUGAR</th>
-                                            <th class="emcabezado">VISTA FOTOGRÁFICA</th>
+                                            <th class="emcabezado">CLASIFICACIÓN</th>
                                             <th class="emcabezado">ACCIONES</th>
                                         </tr>
                                     </thead>
@@ -211,6 +254,11 @@
             responsive: false,
             "ajax": {
                 "url": '{{ route('lugares.getAll') }}',
+                "data": function(d) {
+                    d.areaFiltro = $('#areaFiltro').val();
+                    d.plantaFiltro = $('#plantaFiltro').val();
+                    d.clasificacionFiltro = $('#clasificacionFiltro').val();
+                },
                 "dataSrc": ""
             },
             "order": [
@@ -232,15 +280,8 @@
                     "data": "lugar",
                 },
                 {
-                    "data": null,
-                    "render": function(data, type, row) {
-                        if (row.vista) {
-                            return `<a class="btn action-btn btn-sm" href="{{ env('APP_URL') }}/storage/${row.vista}" target="_blank"><i class="bi bi-eye-fill"></i></a>`;
-                        }
-                        return ``;
-                    },
+                    "data": "clasificacion",
                 },
-
                 {
                     "data": null,
                     "render": function(data, type, row) {
@@ -256,6 +297,11 @@
             ],
 
         });
+
+        $('#areaFiltro, #plantaFiltro, #clasificacionFiltro').change(function() {
+            tabla.ajax.reload(); // Recargar la tabla cuando cambian los selectores
+        });
+
         $('#btnCrear').click(function(e) {
             e.preventDefault();
             $('#createForm')[0].reset();

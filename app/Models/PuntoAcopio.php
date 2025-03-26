@@ -35,6 +35,7 @@ class PuntoAcopio extends Model
         'vie',
         'sab',
         'dom',
+        'detalles'
     ];
 
     // Define the relationship with DetalleResiduo through PuntoAcopioResiduo

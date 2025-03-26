@@ -79,13 +79,10 @@
             lugares.forEach(lugar => {
                 let marker = L.marker([lugar.lat, lugar.lon])
                     .addTo(map)
-                    .bindPopup(`
-                <div style="text-align: center;">
-                    <b><a href="#" onclick='showInfoPanel(${JSON.stringify(lugar)})'>${lugar.lugar}</a></b><br>
-                    <img src="{{ env('APP_URL') }}/storage/${lugar.vista}" alt="Imagen de ${lugar.lugar}" style="width: 150px; height: auto; border-radius: 5px; margin-top: 5px;">
-                    <span>${lugar.codigo}</span>    
-                </div>
-            `);
+                    .on("click", function() {
+                        showInfoPanel(lugar);
+                    });
+
                 markers[lugar.lugar.toLowerCase()] = marker; // Guardar en objeto
             });
         });
@@ -117,8 +114,8 @@
                 <p><strong>Planta:</strong> ${lugar.planta}</p>
                 <p><strong>Área:</strong> ${lugar.area}</p>
                 <p><strong>Clasificación:</strong> ${lugar.clasificacion}</p>
-                <p><strong>Techo:</strong> ${lugar.techo}</p>
-                <p><strong>Puerta:</strong> ${lugar.puerta}</p>
+                <p><strong>Latitud:</strong> ${lugar.lat}</p>
+                <p><strong>Longitud:</strong> ${lugar.lon}</p>
                 <p><strong>Observaciones:</strong> ${lugar.obs ?? '-'}</p>
             `;
             $("#info-details").html(details);

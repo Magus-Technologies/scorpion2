@@ -15,12 +15,30 @@ class PuntoAcopioController extends Controller
 {
     public function index()
     {
-        $puntosAcopio = PuntoAcopio::withCount('detallesResiduos')->get();
-        $areas = AreaEmpresa::where('id_planta', Session('id_planta'))->get();
+
+        $areas = AreaEmpresa::all();
         $condicionesContenedor = CondicionContenedor::all();
         $lugares = Lugares::all();
-        return view('modules.recoleccion-residuos.punto-acopio', compact('puntosAcopio', 'areas', 'condicionesContenedor', 'lugares'));
+        return view('modules.recoleccion-residuos.punto-acopio', compact('areas', 'condicionesContenedor', 'lugares'));
     }
+
+    public function getAllAcopio(Request $request)
+    {
+        $query = PuntoAcopio::withCount('detallesResiduos');
+
+        if ($request->has('empresa') && !empty($request->empresa)) {
+            $query->where('area', $request->empresa);
+        }
+
+        if ($request->has('estado') && !empty($request->estado)) {
+            $query->where('frecuencia', $request->estado);
+        }
+
+        $puntosAcopio = $query->get();
+
+        return response()->json($puntosAcopio);
+    }
+
 
     public function store(Request $request)
     {
@@ -80,7 +98,8 @@ class PuntoAcopioController extends Controller
         return response()->json(['message' => 'Residuo eliminado con éxito']);
     }
 
-    public function getLugar($id){
+    public function getLugar($id)
+    {
         $lugar = Lugares::where('id', $id)->first();
         return response()->json($lugar);
     }
