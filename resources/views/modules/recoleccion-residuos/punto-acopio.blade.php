@@ -43,10 +43,10 @@
                                                 <td>{{ $punto->detalles_residuos_count }}</td>
                                                 <td>
                                                     <button data-bs-toggle="tooltip" title="Lista de Residuos"
-                                                        class="btn action-btn listResiduosBtn"
+                                                        class="btn action-btn btn-sm listResiduosBtn"
                                                         data-item="{{ $punto->id }}"><i
                                                             class="bi bi-list-task"></i></button>
-                                                    <button type="button" class="btn action-btn generate-qr"
+                                                    <button type="button" class="btn action-btn btn-sm generate-qr"
                                                         data-id='{{ $punto->id }}' data-bs-toggle="tooltip"
                                                         title="Código Qr">
                                                         <i class="bi bi-qr-code"></i>
@@ -106,8 +106,8 @@
                                         </div>
                                         <div class="form-group col-md-6">
                                             <label for="descripcion">Descripción</label>
-                                            <input type="text" class="form-control" id="descripcion"
-                                                name="descripcion" required readonly>
+                                            <input type="text" class="form-control" id="descripcion" name="descripcion"
+                                                required readonly>
                                         </div>
                                     </div>
                                     <div class="row">

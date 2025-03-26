@@ -219,14 +219,14 @@
                     "data": null,
                     "render": function(data, type, row) {
                         return `<button data-bs-toggle="tooltip" title="Editar"
-                                        class="btn action-btn editPuntoAcopioBtn" data-item="${row.id}"><i
+                                        class="btn action-btn btn-sm editPuntoAcopioBtn" data-item="${row.id}"><i
                                             class="bi bi-pencil-square"></i></button>
                                     <button data-bs-toggle="tooltip" title="Lista de sub códigos"
-                                        class="btn action-btn listResiduosBtn"
+                                        class="btn action-btn btn-sm listResiduosBtn"
                                         data-item="${row.id}"><i
                                             class="bi bi-list-task"></i></button>
                                     <button data-bs-toggle="tooltip" title="Eliminar"
-                                        class="btn action-btn deletePuntoAcopioBtn"><i
+                                        class="btn action-btn btn-sm deletePuntoAcopioBtn"><i
                                             class="bi bi-trash-fill"></i></button>`;
                     },
                 },

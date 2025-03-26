@@ -336,10 +336,10 @@
                     "data": null,
                     "render": function(data, type, row) {
                         return `
-                        <a type="button" class="btn btn-sm action-btn" onclick="takeAttendance(${row.id})"  data-toggle="tooltip" data-placement="top" title="Asignar asistencia">
+                        <a type="button" class="btn btn-sm action-btn btn-sm" onclick="takeAttendance(${row.id})"  data-toggle="tooltip" data-placement="top" title="Asignar asistencia">
                                 <i class="bi bi-calendar-check-fill"></i>
                             </a>
-                            <a href="{{ env('APP_URL') }}/asistencia/detalle/${row.id}" class="btn btn-sm action-btn" 
+                            <a href="{{ env('APP_URL') }}/asistencia/detalle/${row.id}" class="btn btn-sm action-btn btn-sm" 
                             data-toggle="tooltip" data-placement="top" title="Ver Detalles Asistencia">
                                 <i class="bi bi-calendar-week-fill"></i>
                             </a>

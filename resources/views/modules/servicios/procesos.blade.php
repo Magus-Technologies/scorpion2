@@ -104,14 +104,14 @@
                 {
                     "data": null,
                     "render": function(data, type, row) {
-                        return ` <button type="button" class="btn action-btn edit-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Editar">
+                        return ` <button type="button" class="btn action-btn btn-sm edit-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Editar">
                             <i class="bi bi-pencil-square" style="color: white;"></i>
                             </button>
-                            <button type="button" class="btn action-btn delete"
+                            <button type="button" class="btn action-btn btn-sm delete"
                                     data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                                     <i class="bi bi-trash3-fill" style="color: white;"></i>
                             </button>
-                            <a href="{{ env('APP_URL') }}/subprocesos/${row.id}" type="button" class="btn action-btn"
+                            <a href="{{ env('APP_URL') }}/subprocesos/${row.id}" type="button" class="btn action-btn btn-sm"
                                 data-bs-toggle="tooltip" title="Subprocesos">
                                 <i class="bi bi-list"></i>
                             </a>`;

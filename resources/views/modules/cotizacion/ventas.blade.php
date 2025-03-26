@@ -86,7 +86,7 @@
                 {
                     "data": null,
                     "render": function(data, type, row) {
-                        return `<a type="button" class="btn action-btn servicios-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Servicios">
+                        return `<a type="button" class="btn action-btn btn-sm servicios-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Servicios">
                                     <i class="bi bi-eye-fill"></i>
                                 </button>`;
                     }
@@ -96,7 +96,7 @@
                     "render": function(data, type, row) {
                         if (row.propuestas_pdf && row.propuestas_pdf.length && row.propuestas_pdf[0] !==
                             null) {
-                            return `<a href="{{ env('APP_URL') }}/storage/${row.propuestas_pdf[0]}" class="btn action-btn"  data-bs-toggle="tooltip" title="Propuesta PDF">
+                            return `<a href="{{ env('APP_URL') }}/storage/${row.propuestas_pdf[0]}" class="btn action-btn btn-sm"  data-bs-toggle="tooltip" title="Propuesta PDF">
                                     <i class="bi bi-file-pdf-fill"></i>
                                 </a>`;
                         }
@@ -115,7 +115,7 @@
                         let buttons = '';
                         if (!row.id_venta) {
                             buttons += `
-                                <button type="button" class="btn action-btn aprobarCotizacion" data-id='${row.id}' data-bs-toggle="tooltip" title="Generar Venta">
+                                <button type="button" class="btn action-btn btn-sm aprobarCotizacion" data-id='${row.id}' data-bs-toggle="tooltip" title="Generar Venta">
                                     <i class="bi bi-file-earmark-fill"></i>
                                 </button>`;
                         }

@@ -153,8 +153,7 @@
             "order": [
                 [0, "DESC"]
             ],
-            "columns": [
-                {
+            "columns": [{
                     "data": "placa"
                 },
                 {
@@ -179,15 +178,15 @@
                     "data": null,
                     "render": function(data, type, row) {
                         return `
-                    <button type="button" class="btn action-btn view-documents" data-id='${row.id}' data-bs-toggle="tooltip" title="Documentos del Vehículo">
+                    <button type="button" class="btn action-btn btn-sm view-documents" data-id='${row.id}' data-bs-toggle="tooltip" title="Documentos del Vehículo">
                         <i class="bi bi-file-earmark-text"></i> </button>
-                    <button type="button" class="btn action-btn edit-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Editar">
+                    <button type="button" class="btn action-btn btn-sm edit-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Editar">
                         <i class="bi bi-pencil-square" style="color: white;"></i>
                     </button>
-                    <button type="button" class="btn action-btn delete-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                    <button type="button" class="btn action-btn btn-sm delete-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                         <i class="bi bi-trash3-fill" style="color: white;"></i>
                     </button>
-                    <button type="button" class="btn action-btn generate-qr" data-id='${row.id}' data-bs-toggle="tooltip" title="Generar Qr">
+                    <button type="button" class="btn action-btn btn-sm generate-qr" data-id='${row.id}' data-bs-toggle="tooltip" title="Generar Qr">
                         <i class="bi bi-qr-code"></i> 
                     </button>`;
                     }

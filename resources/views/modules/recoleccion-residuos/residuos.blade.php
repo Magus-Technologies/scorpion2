@@ -49,11 +49,13 @@
                                                 <td>{{ $residuo->estado }}</td>
                                                 <td>{{ $residuo->unidad->nombre }}</td>
                                                 <td>
-                                                    <button class="btn action-btn editResiduoBtn" data-bs-toggle="tooltip"
-                                                        title="Editar" data-id="{{ $residuo->id }}"><i
+                                                    <button class="btn action-btn btn-sm editResiduoBtn"
+                                                        data-bs-toggle="tooltip" title="Editar"
+                                                        data-id="{{ $residuo->id }}"><i
                                                             class="bi bi-pencil-square"></i></button>
-                                                    <button class="btn action-btn deleteResiduoBtn" data-bs-toggle="tooltip"
-                                                        title="Borrar" data-id="{{ $residuo->id }}"><i
+                                                    <button class="btn action-btn btn-sm deleteResiduoBtn"
+                                                        data-bs-toggle="tooltip" title="Borrar"
+                                                        data-id="{{ $residuo->id }}"><i
                                                             class="bi bi-trash-fill"></i></button>
                                                 </td>
                                             </tr>

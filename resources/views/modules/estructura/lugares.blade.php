@@ -23,7 +23,7 @@
                                     <button class="btn btn-primary" id="btnCrear">
                                         Agregar
                                     </button>
-                                    <a class="btn btn-primary" target="_blank" href="{{route('lugares.renderMap')}}">
+                                    <a class="btn btn-primary" target="_blank" href="{{ route('lugares.renderMap') }}">
                                         Mapa
                                     </a>
                                 </div>
@@ -235,7 +235,7 @@
                     "data": null,
                     "render": function(data, type, row) {
                         if (row.vista) {
-                            return `<a class="btn action-btn" href="{{ env('APP_URL') }}/storage/${row.vista}" target="_blank"><i class="bi bi-eye-fill"></i></a>`;
+                            return `<a class="btn action-btn btn-sm" href="{{ env('APP_URL') }}/storage/${row.vista}" target="_blank"><i class="bi bi-eye-fill"></i></a>`;
                         }
                         return ``;
                     },
@@ -244,10 +244,10 @@
                 {
                     "data": null,
                     "render": function(data, type, row) {
-                        return ` <button type="button" class="btn action-btn edit-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Editar">
+                        return ` <button type="button" class="btn action-btn btn-sm edit-btn" data-id='${row.id}' data-bs-toggle="tooltip" title="Editar">
                             <i class="bi bi-pencil-square" style="color: white;"></i>
                     </button>
-                    <button type="button" class="btn action-btn delete"
+                    <button type="button" class="btn action-btn btn-sm delete"
                             data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                             <i class="bi bi-trash3-fill" style="color: white;"></i>
                     </button>`;
