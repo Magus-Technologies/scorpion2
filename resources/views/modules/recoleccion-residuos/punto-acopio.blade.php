@@ -139,29 +139,29 @@
                                                 <option value="Otros">Otros</option>
                                             </select>
                                         </div>
-                                        <div class="form-group col-md-8">
+                                        <div class="form-group col-md-8 mt-4">
                                             <div class="row">
-                                                <div class="form-group col-md-2">
+                                                <div class="form-group col-md-1">
                                                     <label for="lun">Lun</label>
                                                     <input type="checkbox" name="lun" id="lun">
                                                 </div>
-                                                <div class="form-group col-md-2">
+                                                <div class="form-group col-md-1">
                                                     <label for="mar">Mar</label>
                                                     <input type="checkbox" name="mar" id="mar">
                                                 </div>
-                                                <div class="form-group col-md-2">
+                                                <div class="form-group col-md-1">
                                                     <label for="mie">Mie</label>
                                                     <input type="checkbox" name="mie" id="mie">
                                                 </div>
-                                                <div class="form-group col-md-2">
+                                                <div class="form-group col-md-1">
                                                     <label for="jue">Jue</label>
                                                     <input type="checkbox" name="jue" id="jue">
                                                 </div>
-                                                <div class="form-group col-md-2">
+                                                <div class="form-group col-md-1">
                                                     <label for="vie">Vie</label>
                                                     <input type="checkbox" name="vie" id="vie">
                                                 </div>
-                                                <div class="form-group col-md-2">
+                                                <div class="form-group col-md-1">
                                                     <label for="sab">Sáb</label>
                                                     <input type="checkbox" name="sab" id="sab">
                                                 </div>

@@ -462,8 +462,10 @@
                                 <i class="bi bi-eye-fill"></i>
                             </a>`;
                         }
-                        if(row.orden.firmado == 1){
-                            buttons = '';
+                        if(row.orden.firmado && row.orden.firmado == 1){
+                            buttons = `<a type="button" href='{{ env('APP_URL') }}/orden-trabajo/pdf/${row.id}' target='_blank' class="btn action-btn btn-sm" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                                <i class="bi bi-eye-fill"></i>
+                            </a>`;
                         }
                         return buttons;
                     }
