@@ -43,7 +43,7 @@
                 </td>
                 <!-- Título centrado -->
                 <td style="width: 60%; text-align: center; font-size: 18px; font-weight: bold;border: none;">
-                    ORDEN DE TRABAJO
+                    ORDEN DE TRABAJO {{$orden->orden_numero}}
                 </td>
                 <!-- Información de Código, Versión y Fecha -->
                 <td style="width: 20%; text-align: right; font-size: 12px; padding: 0px;border: none;">
@@ -197,7 +197,7 @@
     </table>
     <table>
         <tr>
-            <td style="width: 20%">ACCION PREVENTIVA</td>
+            <td style="width: 22.3%">ACCION PREVENTIVA</td>
             <td style="width: 80%">{{ $orden->accion_preventiva }}</td>
         </tr>
         <tr>

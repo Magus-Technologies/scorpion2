@@ -82,7 +82,6 @@
                                         <table id="table" class="display" style="width: 100%;">
                                             <thead>
                                                 <tr>
-                                                    <th class="emcabezado">OT Número</th>
                                                     <th class="emcabezado">Servicio</th>
                                                     <th class="emcabezado">Sede/Planta</th>
                                                     <th class="emcabezado">Fecha programada</th>
@@ -163,9 +162,7 @@
             "language": {
                 "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
             },
-            "columns": [{
-                    "data": "orden.orden_numero"
-                },
+            "columns": [
                 {
                     "data": "cotiServicio.nombre"
                 },
