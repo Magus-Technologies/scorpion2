@@ -103,4 +103,20 @@ class PuntoAcopioController extends Controller
         $lugar = Lugares::where('id', $id)->first();
         return response()->json($lugar);
     }
+
+    public function renderMap()
+    {
+        return view('modules.recoleccion-residuos.render-map');
+    }
+
+    public function renderCoordenadas()
+    {
+        $puntosAcopio = PuntoAcopio::all();
+        $lugares = [];
+        foreach ($puntosAcopio as $puntoAcopio) {
+            $lugar = Lugares::where('codigo', $puntoAcopio->codigo)->first();
+            $lugares[] = $lugar;
+        }
+        return response()->json($lugares);
+    }
 }

@@ -19,6 +19,9 @@
                                         Retornar
                                     </a>
                                     <button id="addPuntoAcopioBtn" class="btn btn-primary">Agregar</button>
+                                    <a class="btn btn-primary" target="_blank" href="{{ route('puntos.renderMap') }}">
+                                        Mapa
+                                    </a>
                                 </div>
                             </div>
                         </div>
