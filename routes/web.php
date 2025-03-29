@@ -317,6 +317,9 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('render/lugares/map', [LugaresController::class, 'renderMap'])->name('lugares.renderMap');
     Route::get('render/lugares/coordenadas', [LugaresController::class, 'renderCoordenadas'])->name('lugares.renderCoordenadas');
 
+    Route::get('render/puntos/map', [PuntoAcopioController::class, 'renderMap'])->name('puntos.renderMap');
+    Route::get('render/puntos/coordenadas', [PuntoAcopioController::class, 'renderCoordenadas'])->name('puntos.renderCoordenadas');
+
     Route::get('beneficios/boleta/empleado', [BeneficiosController::class, 'generateBoleta'])->name('beneficios.generateBoleta');
     Route::get('beneficios/all', [BeneficiosController::class, 'index'])->name('beneficios.index');
     Route::get('beneficios/empleados', [BeneficiosController::class, 'getEmpleados'])->name('beneficios.getEmpleados');

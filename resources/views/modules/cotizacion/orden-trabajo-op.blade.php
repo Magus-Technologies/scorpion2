@@ -82,7 +82,6 @@
                                         <table id="table" class="display" style="width: 100%;">
                                             <thead>
                                                 <tr>
-                                                    <th class="emcabezado">OT Número</th>
                                                     <th class="emcabezado">Servicio</th>
                                                     <th class="emcabezado">Sede/Planta</th>
                                                     <th class="emcabezado">Fecha programada</th>
@@ -163,9 +162,7 @@
             "language": {
                 "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
             },
-            "columns": [{
-                    "data": "orden.orden_numero"
-                },
+            "columns": [
                 {
                     "data": "cotiServicio.nombre"
                 },
@@ -181,7 +178,7 @@
                 {
                     "data": "supervisor.cargo"
                 },
-               
+
                 {
                     "data": null,
                     "render": function(data, type, row) {
@@ -208,8 +205,12 @@
                                 data-idpersonal='${row.orden.idPersonal}' data-bs-toggle="tooltip" title="Firmar OT">
                                     <i class="bi bi-file-earmark-richtext"></i>
                                 </button>
+                                <a type="button" href='{{ env('APP_URL') }}/orden-trabajo/pdf/${row.orden.id_servicio}' target='_blank' class="btn action-btn btn-sm" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                                <i class="bi bi-eye-fill"></i>
+                            </a>
                                 `;
-                        } 
+                        }
+
                         return buttons;
                     }
                 },
