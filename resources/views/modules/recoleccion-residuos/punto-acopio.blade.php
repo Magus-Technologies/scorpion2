@@ -30,7 +30,8 @@
                                         <select class="form-control" name="empresa" id="empresa">
                                             <option value="">Todos</option>
                                             @foreach ($areas as $area)
-                                                <option data-id="{{ $area->id }}" value="{{ $area->denominacion_area }}">
+                                                <option data-id="{{ $area->id }}"
+                                                    value="{{ $area->denominacion_area }}">
                                                     {{ $area->denominacion_area }}</option>
                                             @endforeach
                                         </select>
@@ -204,65 +205,73 @@
                     <form id="residuoForm">
                         <input type="hidden" id="residuoId">
                         <input type="hidden" id="puntoAcopioIdForResiduo">
-                        <div class="form-group">
-                            <label for="tipo">Tipo Residuo</label>
-                            <select name="id_tipo_residuo" id="id_tipo_residuo" class="form-control" required>
-                            </select>
+                        <div class="row">
+                            <div class="form-group col-md-12">
+                                <label for="tipo">Tipo Residuo</label>
+                                <select name="id_tipo_residuo" id="id_tipo_residuo" class="form-control" required>
+                                </select>
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <label for="contenedor">Contenedor</label>
-                            <select name="id_contendor" id="id_contendor" class="form-control" required>
-                            </select>
+                        <div class="row">
+                            <div class="form-group col-md-6">
+                                <label for="contenedor">Contenedor</label>
+                                <select name="id_contendor" id="id_contendor" class="form-control" required>
+                                </select>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="material">Material</label>
+                                <select name="id_material" id="id_material" class="form-control" required>
+                                </select>
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <label for="material">Material</label>
-                            <select name="id_material" id="id_material" class="form-control" required>
-                            </select>
+                        <div class="row">
+                            <div class="form-group col-md-6">
+                                <label for="cantidad">Cantidad</label>
+                                <input type="number" class="form-control" id="cantidad" name="cantidad" required>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="capacidad">Capacidad</label>
+                                <input type="number" class="form-control" id="capacidad" name="capacidad" required>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="id_medida">Unidad de Medida</label>
+                                <select name="id_medida" id="id_medida" class="form-control" required>
+                                </select>
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <label for="cantidad">Cantidad</label>
-                            <input type="number" class="form-control" id="cantidad" name="cantidad" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="capacidad">Capacidad</label>
-                            <input type="number" class="form-control" id="capacidad" name="capacidad" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="id_medida">Unidad de Medida</label>
-                            <select name="id_medida" id="id_medida" class="form-control" required>
-                            </select>
-                        </div>
-                        <div class="form-group col-md-4">
-                            <label for="contenedores">Condición del contenedor</label>
-                            <select name="contenedores" id="contenedores" class="form-control" required>
-                                @foreach ($condicionesContenedor as $condicion)
-                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="form-group col-md-4">
-                            <label for="tapa">Condición de la pintura</label>
-                            <select name="tapa" id="tapa" class="form-control" required>
-                                @foreach ($condicionesContenedor as $condicion)
-                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="material">Condición de la rotulación</label>
-                            <select name="rotulacion" id="rotulacion" class="form-control" required>
-                                @foreach ($condicionesContenedor as $condicion)
-                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="tapa">Condición de la tapa</label>
-                            <select name="tapa" id="tapa" class="form-control" required>
-                                @foreach ($condicionesContenedor as $condicion)
-                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
-                                @endforeach
-                            </select>
+                        <div class="row">
+                            <div class="form-group col-md-6">
+                                <label for="contenedores">Condición del contenedor</label>
+                                <select name="contenedores" id="contenedores" class="form-control" required>
+                                    @foreach ($condicionesContenedor as $condicion)
+                                        <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="tapa">Condición de la pintura</label>
+                                <select name="tapa" id="tapa" class="form-control" required>
+                                    @foreach ($condicionesContenedor as $condicion)
+                                        <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="material">Condición de la rotulación</label>
+                                <select name="rotulacion" id="rotulacion" class="form-control" required>
+                                    @foreach ($condicionesContenedor as $condicion)
+                                        <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="tapa">Condición de la tapa</label>
+                                <select name="tapa" id="tapa" class="form-control" required>
+                                    @foreach ($condicionesContenedor as $condicion)
+                                        <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
@@ -280,10 +289,11 @@
         <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Detalle de Residuos del Punto de Acopio</h5>
+                    <h5 class="modal-title title-listado">Detalle de Residuos del Punto de Acopio</h5>
                     <div class="ms-auto">
-                        <button data-bs-toggle="tooltip" title="Nuevo Residuo" class="btn btn-info addResiduoBtn"><i
-                                class="bi bi-plus-circle"></i>Nuevo Residuo</button>
+                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Retornar</button>
+                        <button data-bs-toggle="tooltip" title="Nuevo Residuo"
+                            class="btn btn-primary addResiduoBtn">Agregar</button>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                 </div>
@@ -293,16 +303,16 @@
                             <input type="text" value="" hidden id="idPuntoAcopio">
                             <thead>
                                 <tr>
-                                    <th scope="col" style="font-size: 10px">Tipo Residuo</th>
-                                    <th scope="col" style="font-size: 10px">Contenedor</th>
-                                    <th scope="col" style="font-size: 10px">Material</th>
-                                    <th scope="col" style="font-size: 10px">Cantidad</th>
-                                    <th scope="col" style="font-size: 10px">Capacidad</th>
-                                    <th scope="col" style="font-size: 10px">Um</th>
-                                    <th scope="col" style="font-size: 10px">Tapas</th>
-                                    <th scope="col" style="font-size: 10px">Contenedor</th>
-                                    <th scope="col" style="font-size: 10px">Rotulación</th>
-                                    <th scope="col" style="font-size: 10px">Acciones</th>
+                                    <th scope="col" style="emcabezado">Tipo Residuo</th>
+                                    <th scope="col" style="emcabezado">Contenedor</th>
+                                    <th scope="col" style="emcabezado">Material</th>
+                                    <th scope="col" style="emcabezado">Cantidad</th>
+                                    <th scope="col" style="emcabezado">Capacidad</th>
+                                    <th scope="col" style="emcabezado">Um</th>
+                                    <th scope="col" style="emcabezado">Tapas</th>
+                                    <th scope="col" style="emcabezado">Contenedor</th>
+                                    <th scope="col" style="emcabezado">Rotulación</th>
+                                    <th scope="col" style="emcabezado">Acciones</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -311,9 +321,9 @@
                         </table>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Retornar</button>
-                </div>
+                {{-- <div class="modal-footer">
+                   
+                </div> --}}
             </div>
         </div>
     </div>
@@ -453,7 +463,7 @@
                     "render": function(data, type, row) {
                         let buttons = `<button data-bs-toggle="tooltip" title="Lista de Residuos"
                                                         class="btn action-btn btn-sm listResiduosBtn"
-                                                        data-item="${ row.id }"><i
+                                                        data-item="${ row.id }" data-codigo="${row.codigo}" data-descripcion="${row.descripcion}"><i
                                                             class="bi bi-list-task"></i></button>
                                                     <button type="button" class="btn action-btn btn-sm generate-qr"
                                                         data-id='${ row.id }' data-bs-toggle="tooltip"
@@ -706,11 +716,15 @@
             $(document).on('click', '.listResiduosBtn', function(e) {
                 let id = $(this).data('item');
                 let idPuntoAcopio = $('#idPuntoAcopio').val(id);
+                let codigo = $(this).data('codigo');
+                let descripcion = $(this).data('descripcion');
 
                 // Inicializar el DataTable si no está ya inicializado
                 if ($.fn.DataTable.isDataTable('#tableResiduo')) {
                     $('#tableResiduo').DataTable().destroy();
                 }
+
+                $('.title-listado').text(`Detalle: ${codigo} - ${descripcion}`);
 
                 $('#tableResiduo').DataTable({
                     responsive: false,
@@ -757,11 +771,11 @@
                         {
                             "data": null,
                             "render": function(data, type, row) {
-                                return `<button type="button" class="btn btn-icon btn-round btn-success editResiduoBtn" data-id="${row.id}"
+                                return `<button type="button" class="btn action-btn btn-sm editResiduoBtn" data-id="${row.id}"
                                         data-idacopio="${row.pivot.id_punto_acopio}" data-bs-toggle="tooltip" title="Editar">
                                             <i class="bi bi-pencil-square"></i>
                                         </button>
-                                       <button type="button" class="btn btn-icon btn-round btn-danger deleteResiduoBtn"
+                                       <button type="button" class="btn action-btn btn-sm deleteResiduoBtn"
                                         data-id="${row.id}" data-idacopio="${row.pivot.id_punto_acopio}" data-bs-toggle="tooltip" title="Eliminar">
                                             <i class="bi bi-trash-fill"></i></button>
                                         </button>
@@ -769,6 +783,9 @@
                             },
                         },
                     ],
+                    "createdRow": function(row) {
+                        $('td', row).css('padding', '0'); // Elimina padding en cada celda
+                    }
                 });
                 $('#listadoResiduoModal').modal('show');
             });
