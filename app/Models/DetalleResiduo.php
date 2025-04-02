@@ -22,6 +22,7 @@ class DetalleResiduo extends Model
         'tapa',
         'contenedores',
         'rotulacion',
+        'pintura',
     ];
 
     // Relación con PuntoAcopio

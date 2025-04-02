@@ -253,7 +253,7 @@
                             </div>
                             <div class="form-group col-md-6">
                                 <label for="tapa">Condición de la pintura</label>
-                                <select name="tapa" id="tapa" class="form-control" required>
+                                <select name="pintura" id="pintura" class="form-control" required>
                                     @foreach ($condicionesContenedor as $condicion)
                                         <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
                                     @endforeach
@@ -302,7 +302,7 @@
                 </div>
                 <div class="modal-body">
                     <div class="table-responsive">
-                        <table class="table" id="tableResiduo">}
+                        <table class="table" id="tableResiduo">
                             <input type="text" value="" hidden id="idPuntoAcopio">
                             <thead>
                                 <tr>
@@ -699,6 +699,10 @@
                         cantidad: $('#cantidad').val(),
                         capacidad: $('#capacidad').val(),
                         id_medida: $('#id_medida').val(),
+                        contenedores: $('#contenedores').val(),
+                        tapa: $('#tapa').val(),
+                        pintura: $('#pintura').val(),
+                        rotulacion: $('#rotulacion').val(),
                         _token: '{{ csrf_token() }}',
                     },
                     success: function(response) {
@@ -772,7 +776,8 @@
                         {
                             "data": null,
                             "render": function(data, type, row) {
-                                return `<button type="button" class="btn action-btn btn-sm editResiduoBtn" data-id="${row.id}"
+                                return `<div class="d-flex">
+                                    <button type="button" class="btn action-btn btn-sm editResiduoBtn" data-id="${row.id}"
                                         data-idacopio="${row.pivot.id_punto_acopio}" data-bs-toggle="tooltip" title="Editar">
                                             <i class="bi bi-pencil-square"></i>
                                         </button>
@@ -780,7 +785,7 @@
                                         data-id="${row.id}" data-idacopio="${row.pivot.id_punto_acopio}" data-bs-toggle="tooltip" title="Eliminar">
                                             <i class="bi bi-trash-fill"></i></button>
                                         </button>
-                                        `;
+                                </div>`;
                             },
                         },
                     ],
@@ -814,6 +819,10 @@
                         $('#cantidad').val(response.cantidad);
                         $('#capacidad').val(response.capacidad);
                         $('#id_medida').val(response.id_medida).trigger('change');
+                        $('#rotulacion').val(response.rotulacion).trigger('change');
+                        $('#tapa').val(response.tapa).trigger('change');
+                        $('#contenedores').val(response.contenedores).trigger('change');
+                        $('#pintura').val(response.pintura).trigger('change');
 
                         $('#puntoAcopioIdForResiduo').val(idAcopio);
                         $('#listadoResiduoModal').modal('hide');
