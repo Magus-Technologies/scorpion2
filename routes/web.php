@@ -336,4 +336,8 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::post('/orden-op/obtenerFirma', [OrdenTrabajoOpController::class, 'obtenerFirma'])->name('orden-op.obtenerFirma');
 
     Route::get('/recoleccion/programa', [RecoleccionController::class, 'getPrograma'])->name('recoleccion.getPrograma');
+    Route::get('generate-pdf', [RecoleccionController::class, 'generatePdf'])->name('generatePdf');
+    Route::get('recoleccion/acopio/getall', [RecoleccionController::class, 'getAllAcopio'])->name('recoleccion.getAllAcopio');
+    Route::get('recoleccion/orden', [RecoleccionController::class, 'getOrden'])->name('recoleccion.orden');
+
 });

@@ -302,7 +302,7 @@
                 </div>
                 <div class="modal-body">
                     <div class="table-responsive">
-                        <table class="table" id="tableResiduo">
+                        <table class="table" id="tableResiduo">}
                             <input type="text" value="" hidden id="idPuntoAcopio">
                             <thead>
                                 <tr>
@@ -310,8 +310,6 @@
                                     <th scope="col" style="emcabezado">Contenedor</th>
                                     <th scope="col" style="emcabezado">Material</th>
                                     <th scope="col" style="emcabezado">Cantidad</th>
-                                    <th scope="col" style="emcabezado">Capacidad</th>
-                                    <th scope="col" style="emcabezado">Um</th>
                                     <th scope="col" style="emcabezado">Tapas</th>
                                     <th scope="col" style="emcabezado">Contenedor</th>
                                     <th scope="col" style="emcabezado">Rotulación</th>
@@ -472,7 +470,13 @@
                                                         data-id='${ row.id }' data-bs-toggle="tooltip"
                                                         title="Código Qr">
                                                         <i class="bi bi-qr-code"></i>
-                                                    </button>`;
+                                                    </button>
+                                                    <button type="button" class="btn action-btn btn-sm editPuntoAcopioBtn"
+                                                        data-id='${ row.id }' data-bs-toggle="tooltip"
+                                                        title="Editar">
+                                                        <i class="bi bi-pencil-square"></i>
+                                                    </button>
+                                                    `;
 
                         return buttons;
                     }
@@ -580,8 +584,8 @@
             });
 
             // Edit Punto Acopio
-            $('.editPuntoAcopioBtn').on('click', function() {
-                let id = $(this).closest('tr').data('id');
+            $(document).on('click', '.editPuntoAcopioBtn', function(e) {
+                let id = $(this).data('id');
                 $.get(`{{ env('APP_URL') }}/puntos-acopio/${id}`, function(data) {
                     $('#puntoAcopioId').val(id);
 
@@ -605,7 +609,7 @@
                             }
                         }
                     });
-
+                    $('#lugar').prop('disabled', true);
                     // Mostrar la imagen cargada en una etiqueta <img>
                     if (data.image) {
                         $('#image_preview').attr('src',
@@ -755,12 +759,6 @@
                         },
                         {
                             "data": "cantidad"
-                        },
-                        {
-                            "data": "capacidad"
-                        },
-                        {
-                            "data": "medida.abreviatura"
                         },
                         {
                             "data": "tapa"

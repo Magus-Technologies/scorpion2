@@ -77,13 +77,28 @@
         $.get("{{ route('puntos.renderCoordenadas') }}", function(data) {
             lugares = data;
             lugares.forEach(lugar => {
-                let marker = L.marker([lugar.lat, lugar.lon])
-                    .addTo(map)
-                    .on("click", function() {
-                        showInfoPanel(lugar);
-                    });
+                let marker = L.marker([lugar.lat, lugar.lon]).addTo(map);
 
-                markers[lugar.lugar.toLowerCase()] = marker; // Guardar en objeto
+                // Mostrar el nombre en un popup debajo del punto
+                // marker.bindPopup(`<b>${lugar.lugar}</b>`);
+
+                // Mostrar imagen cuando pasas el mouse por encima
+                marker.bindTooltip(`
+            <img src="{{ env('APP_URL') }}/storage/${lugar.vista}" 
+                 style="width: 100px; height: 100px; border-radius: 5px;">
+        `, {
+                    permanent: false,
+                    direction: "top",
+                    opacity: 0.9
+                });
+
+                // Guardar el marcador en el objeto para la búsqueda
+                markers[lugar.lugar.toLowerCase()] = marker;
+
+                // Mostrar panel con detalles al hacer clic
+                marker.on("click", function() {
+                    showInfoPanel(lugar);
+                });
             });
         });
 

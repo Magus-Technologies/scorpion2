@@ -15,6 +15,7 @@
                             <div class="card-head-row">
                                 <div class="card-title">PROGRAMA DE RECOLECCIÓN DE RESIDUOS</div>
                                 <div class="card-tools">
+                                    <button id="generatePdfBtn" class="btn btn-primary">Generar PDF</button>
                                 </div>
                             </div>
                         </div>
@@ -22,8 +23,21 @@
                             <div class="row">
                                 <div class="col-md-4">
                                     <div class="form-group">
-                                        <label for="plantaFiltro">Planta / Instalación</label>
-                                        <select class="form-control" name="plantaFiltro" id="plantaFiltro">
+                                        <label for="empresa">Empresa</label>
+                                        <select class="form-control" name="empresa" id="empresa">
+                                            <option value="">Todos</option>
+                                            @foreach ($empresas as $empresa)
+                                                <option value="{{ $empresa->razon_social }}">
+                                                    {{ $empresa->razon_social }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="planta">Planta / Instalación</label>
+                                        <select class="form-control" name="planta" id="planta">
                                             <option value="">Todos</option>
                                             @foreach ($plantas as $planta)
                                                 <option value="{{ $planta->denominacion_planta }}">
@@ -35,8 +49,8 @@
                                 </div>
                                 <div class="col-md-4">
                                     <div class="form-group">
-                                        <label for="areaFiltro">Área</label>
-                                        <select class="form-control" name="areaFiltro" id="areaFiltro">
+                                        <label for="area">Área</label>
+                                        <select class="form-control" name="area" id="area">
                                             <option value="">Todos</option>
                                             @foreach ($areas as $area)
                                                 <option data-id="{{ $area->id }}"
@@ -89,12 +103,13 @@
 
         var tabla = $('#table').DataTable({
             responsive: false,
-            "pageLength": 100, 
+            "pageLength": 100,
             "ajax": {
-                "url": '{{ route('pruebaacopio.getAllAcopio') }}',
+                "url": '{{ route('recoleccion.getAllAcopio') }}',
                 "data": function(d) {
                     d.empresa = $('#empresa').val(); // Obtener valor de Empresa
-                    d.estado = $('#estado').val(); // Obtener valor de Estado
+                    d.area = $('#area').val(); // Obtener valor de Empresa
+                    d.planta = $('#planta').val(); // Obtener valor de Estado
                 },
                 "dataSrc": ""
             },
@@ -152,7 +167,7 @@
                         return row.dom == 1 ? 'X' : '';
                     }
                 },
-                
+
                 {
                     "data": null,
                     "render": function(data, type, row) {
@@ -160,6 +175,21 @@
                     }
                 },
             ]
+        });
+        
+        $('#empresa, #planta, #area').change(function() {
+            tabla.ajax.reload(); // Recargar la tabla cuando cambian los selectores
+        });
+
+
+        $('#generatePdfBtn').on('click', function() {
+            // Obtener los filtros actuales
+            let empresa = $('#empresa').val();
+            let planta = $('#planta').val();
+            let area = $('#area').val();
+
+            // Redirigir al controlador para generar el PDF
+            window.location.href = `{{ route('generatePdf') }}?empresa=${empresa}&planta=${planta}&area=${area}`;
         });
     </script>
 @endsection

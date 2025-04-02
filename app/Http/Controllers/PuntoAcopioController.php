@@ -34,6 +34,13 @@ class PuntoAcopioController extends Controller
             $query->where('frecuencia', $request->estado);
         }
 
+        if ($request->has('area') && !empty($request->area)) {
+            $query->where('area', $request->area);
+        }
+        if ($request->has('planta') && !empty($request->planta)) {
+            $query->where('planta', $request->planta);
+        }
+
         $puntosAcopio = $query->get();
 
         return response()->json($puntosAcopio);
