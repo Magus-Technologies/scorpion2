@@ -136,6 +136,23 @@
 
                         <div class="row">
                             <div class="form-group col-md-4">
+                                <label for="factor" class="form-label">Factor de conversión (de UM a Kg.)</label>
+                                <input type="text" class="form-control" id="factor" name="factor">
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label for="costo" class="form-label">Costo por comercialización (S/. x UM)</label>
+                                <input type="text" class="form-control" id="costo_comercializacion"
+                                    name="costo_comercializacion">
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label for="um" class="form-label">Costo por disposición final (S/. x Ton)</label>
+                                <input type="text" class="form-control" id="costo_disposición"
+                                    name="costo_disposición">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="form-group col-md-4">
                                 <label for="codigo_basilea" class="form-label">Código Basilea</label>
                                 <input type="text" class="form-control" id="codigo_basilea" required
                                     list="codigo_basilea_suggestions">
@@ -365,6 +382,9 @@
                         sub_cod_basilea: $('#sub_cod_basilea').val(),
                         um: $('#um').val(),
                         descripcion: $('#descripcion').val(),
+                        factor: $('#factor').val(),
+                        costo_comercializacion: $('#costo_comercializacion').val(),
+                        costo_disposición: $('#costo_disposición').val(),
                     },
                     success: function(response) {
                         $('#residuoModal').modal('hide');
@@ -394,6 +414,9 @@
                         $('#codigo_basilea').val(residuo.codigo_basilea);
                         $('#um').val(residuo.um);
                         $('#descripcion').val(residuo.descripcion);
+                        $('#factor').val(residuo.factor);
+                        $('#costo_comercializacion').val(residuo.costo_comercializacion);
+                        $('#costo_disposición').val(residuo.costo_disposición);
                         $('#created_at').val(residuo.created_at);
                         $('#updated_at').val(residuo.updated_at);
 

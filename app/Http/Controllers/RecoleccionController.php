@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\AreaEmpresa;
+use App\Models\CondicionContenedor;
 use App\Models\Empleado;
 use App\Models\EmpresaGlobal;
 use App\Models\Lugares;
+use App\Models\Medida;
 use App\Models\OrdenPuntosAcopio;
 use App\Models\OrdenTrabajo;
 use App\Models\Planta;
@@ -134,5 +136,42 @@ class RecoleccionController extends Controller
             "puntos" => $puntos
         ];
         return response()->json($respuesta);
+    }
+
+    public function create()
+    {
+        $ordenes = OrdenTrabajo::all();
+        $tipos = TipoResiduo::orderBy('nombre', 'asc')->get();
+        $condicionesContenedor = CondicionContenedor::all();
+        $medidas = Medida::all();
+        return view('modules.recoleccion-residuos.recoleccion-create', compact('ordenes', 'tipos', 'condicionesContenedor', 'medidas'));
+    }
+
+    public function getLugarRecoleccion(Request $request)
+    {
+        $data = Lugares::where('codigo', $request->id)->first();
+        return response()->json($data);
+    }
+
+    public function updateLugarRecoleccion(Request $request)
+    {
+        // Buscar el lugar que se va a actualizar
+        $controles = Lugares::find($request->codigoPunto);
+        // Actualizar el lugar con los datos del formulario
+        $controles->update([
+            'techo' => $request->techo,
+            'puerta' => $request->puerta,
+            'rejas_cerco' => $request->rejas_cerco,
+            'seguros' => $request->seguros,
+            'rampa_base' => $request->rampa_base,
+            'bandejas' => $request->bandejas,
+            'panel_cartillas' => $request->panel_cartillas,
+            'senalitica' => $request->senalitica,
+            'iluminacion' => $request->iluminacion,
+            'ventilacion' => $request->ventilacion,
+            'obs' => $request->obs,
+        ]);
+
+        return response()->json(['success' => 'Lugar actualizado correctamente']);
     }
 }

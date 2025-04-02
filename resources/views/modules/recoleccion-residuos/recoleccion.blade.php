@@ -15,7 +15,7 @@
                             <div class="card-head-row">
                                 <div class="card-title">Listado de recolección</div>
                                 <div class="card-tools">
-                                    <button id="generateAdd" class="btn btn-primary">Agregar</button>
+                                    <a href="{{ route('recoleccion.create') }}" class="btn btn-primary" ro>Agregar</a>
                                 </div>
                             </div>
                         </div>
@@ -85,9 +85,16 @@
                             <input type="text" class="form-control" id="vehiculo" name="vehiculo" readonly>
                         </div>
                     </div>
-                    <div class="mb-3">
-                        <label for="puntoacopio" class="form-label">Punto de acopio</label>
-                        <select class="form-control" name="puntoacopio" id="puntoacopio"></select>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label for="puntoacopio" class="form-label">Punto de acopio</label>
+                            <div class="input-group">
+                                <select class="form-control" name="puntoacopio" id="puntoacopio"></select>
+                                <button class="btn btn-primary mt-2y" type="button" id="search-btn">
+                                    <i class="bi bi-exclamation-triangle-fill"></i>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                     <div class="table-responsive">
                         <table class="table">
@@ -187,43 +194,6 @@
         //     ],
 
         // });
-
-        $('#generateAdd').click(function(e) {
-            e.preventDefault();
-            $('#addModal').modal('show');
-        });
-
-        $('#orden').change(function(e) {
-            let codigo = $(this).val();
-            e.preventDefault();
-            $.get("{{ route('recoleccion.orden') }}", {
-                    codigo: codigo
-                },
-                function(data, textStatus, jqXHR) {
-                    $('#lider').val(data.lider);
-                    $('#vehiculo').val(data.vehiculo);
-                    let opt = '';
-                    $.each(data.puntos, function(i, v) {
-                        opt += `<option value="${v.descripcion}">${v.descripcion}</option>`;
-                    });
-                    $('#puntoacopio').html(opt);
-                },
-            );
-        });
-
-        document.addEventListener("DOMContentLoaded", function() {
-            // Obtener la fecha actual en formato YYYY-MM-DD
-            let today = new Date();
-            let formattedDate = today.toISOString().split("T")[0];
-
-            // Obtener la hora actual en formato HH:MM
-            let hours = today.getHours().toString().padStart(2, "0");
-            let minutes = today.getMinutes().toString().padStart(2, "0");
-            let formattedTime = `${hours}:${minutes}`;
-
-            // Asignar valores a los inputs
-            document.getElementById("fecha").value = formattedDate;
-            document.getElementById("hora").value = formattedTime;
-        });
+        
     </script>
 @endsection

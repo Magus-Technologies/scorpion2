@@ -21,6 +21,9 @@ class Residuo extends Model
         'sub_cod_basilea',
         'um',
         'descripcion',
+        'factor',
+        'costo_comercializacion',
+        'costo_disposición',
     ];
 
     public function tipoResiduo()
