@@ -342,5 +342,7 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('recoleccion/create', [RecoleccionController::class, 'create'])->name('recoleccion.create');
     Route::get('recoleccion/getLugarRecoleccion', [RecoleccionController::class, 'getLugarRecoleccion'])->name('recoleccion.getLugarRecoleccion');
     Route::post('recoleccion/updateLugarRecoleccion', [RecoleccionController::class, 'updateLugarRecoleccion'])->name('recoleccion.updateLugarRecoleccion');
+    Route::post('recoleccion/store', [RecoleccionController::class, 'store'])->name('recoleccion.store');
+    Route::get('recoleccion/getAll', [RecoleccionController::class, 'getAll'])->name('recoleccion.getAll');
 
 });

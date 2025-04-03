@@ -56,7 +56,11 @@ class DetalleResiduoController extends Controller
 
     public function getAll(Request $request)
     {
-        $puntoAcopio = PuntoAcopio::findOrFail($request->id);
+        if ($request->codigo) {
+            $puntoAcopio = PuntoAcopio::where('codigo', $request->codigo)->first();
+        } else {
+            $puntoAcopio = PuntoAcopio::findOrFail($request->id);
+        }
 
         $detallesResiduos = $puntoAcopio->detallesResiduos()
             ->with('contenedor', 'material', 'medida', 'tipoResiduo')

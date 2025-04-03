@@ -18,83 +18,80 @@
                             </div>
                         </div>
                         <div class="card-body">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <label for="fecha" class="form-label">Fecha</label>
-                                    <input type="date" class="form-control" id="fecha" name="fecha" readonly>
-                                </div>
-                                <div class="col-md-6">
-                                    <label for="hora" class="form-label">Hora</label>
-                                    <input type="time" class="form-control" id="hora" name="hora" readonly>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <label for="fecha" class="form-label">Orden de trabajo</label>
-                                    <select class="form-control" name="orden" id="orden">
-                                        <option value="">--Elegir--</option>
-                                        @foreach ($ordenes as $orden)
-                                            <option value="{{ $orden->orden_numero }}">{{ $orden->orden_numero }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <label for="lider" class="form-label">Líder de la actividad</label>
-                                    <input type="text" class="form-control" id="lider" name="lider" readonly>
-                                </div>
-                                <div class="col-md-6">
-                                    <label for="vehiculo" class="form-label">Vehículo</label>
-                                    <input type="text" class="form-control" id="vehiculo" name="vehiculo" readonly>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <label for="puntoacopio" class="form-label">Punto de acopio</label>
-                                    <div class="input-group">
-                                        <select class="form-control" name="puntoacopio" id="puntoacopio"></select>
-                                        <button class="btn btn-primary mt-2y" type="button" id="search-btn">
-                                            <i class="bi bi-exclamation-triangle-fill"></i>
-                                        </button>
+                            <form id="formPuntoAcopio" enctype="multipart/form-data">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label for="fecha" class="form-label">Fecha</label>
+                                        <input type="date" class="form-control" id="fecha" name="fecha" readonly>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="hora" class="form-label">Hora</label>
+                                        <input type="time" class="form-control" id="hora" name="hora" readonly>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="table-responsive">
-                                <table class="table">
-                                    <thead>
-                                        <tr>
-                                            <th scope="col">TIPO DE RESIDUO</th>
-                                            <th scope="col">U.M.</th>
-                                            <th scope="col">CANTIDAD</th>
-                                            <th scope="col">ACCIONES</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @foreach ($tipos as $tipo)
-                                            <tr>
-                                                <th scope="row">{{ $tipo->nombre }}</th>
-                                                <td><select name="um" id="um" class="form-control">
-                                                        @foreach ($medidas as $medida)
-                                                            <option value="{{ $medida->id }}">{{ $medida->nombre }}
-                                                            </option>
-                                                        @endforeach
-                                                    </select></td>
-                                                <td><input type="number" class="form-control"></td>
-                                                <td><button type="button" class="btn action-btn btn-sm">
-                                                        <i class="bi bi-exclamation-triangle-fill"></i>
-                                                    </button></td>
-                                            </tr>
-                                        @endforeach
-                                    </tbody>
-                                </table>
-                            </div>
-                            <div class="row">
-                                <div class="mb-3">
-                                    <label for="observaciones" class="form-label">Observaciones:</label>
-                                    <input class="form-control" name="observaciones" id="observaciones">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <label for="fecha" class="form-label">Orden de trabajo</label>
+                                        <select class="form-control" name="orden" id="orden">
+                                            <option value="">--Elegir--</option>
+                                            @foreach ($ordenes as $orden)
+                                                <option value="{{ $orden->orden_numero }}">{{ $orden->orden_numero }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                 </div>
-                            </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label for="lider" class="form-label">Líder de la actividad</label>
+                                        <input type="text" class="form-control" id="lider" name="lider" readonly>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="vehiculo" class="form-label">Vehículo</label>
+                                        <input type="text" class="form-control" id="vehiculo" name="vehiculo" readonly>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <label for="puntoacopio" class="form-label">Punto de acopio</label>
+                                        <div class="input-group">
+                                            <select class="form-control" name="puntoacopio" id="puntoacopio"></select>
+                                            <button class="btn btn-primary mt-2y" type="button" id="search-btn">
+                                                <i class="bi bi-exclamation-triangle-fill"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table" id="tipoResiduo">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">TIPO DE RESIDUO</th>
+                                                <th scope="col">U.M.</th>
+                                                <th scope="col">CANTIDAD</th>
+                                                <th scope="col">ACCIONES</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="row">
+                                    <div class="mb-3">
+                                        <label for="observaciones" class="form-label">Observaciones:</label>
+                                        <input class="form-control" name="observaciones" id="observaciones">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <label for="evidencia" class="form-label">Subir evidencia</label>
+                                        <input type="file" class="form-control" id="evidencia" name="evidencia"
+                                            accept="application/pdf">
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary" id="guardarPuntoAcopio" type="submit">Guardar</button>
+                            </form>
                         </div>
                     </div>
                 </div>
@@ -155,6 +152,61 @@
         </div>
     </div>
 
+    <div class="modal fade" id="residuoModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Detalle de Residuos del Punto de Acopio</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="residuoForm">
+                        <input type="hidden" id="residuoId">
+                        <div class="row">
+                            <div class="form-group col-md-6">
+                                <label for="contenedores">Condición del contenedor</label>
+                                <select name="contenedores" id="contenedores" class="form-control" required>
+                                    @foreach ($condicionesContenedor as $condicion)
+                                        <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="tapa">Condición de la pintura</label>
+                                <select name="pintura" id="pintura" class="form-control" required>
+                                    @foreach ($condicionesContenedor as $condicion)
+                                        <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="material">Condición de la rotulación</label>
+                                <select name="rotulacion" id="rotulacion" class="form-control" required>
+                                    @foreach ($condicionesContenedor as $condicion)
+                                        <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="tapa">Condición de la tapa</label>
+                                <select name="tapa" id="tapa" class="form-control" required>
+                                    @foreach ($condicionesContenedor as $condicion)
+                                        <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                            <button class="btn btn-primary">Guardar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <!-- DataTables CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css">
@@ -194,9 +246,50 @@
             let id = $(this).find(':selected').data('id');
             if (id) {
                 $("#search-btn").attr('data-id', id);
+
+                $.post("{{ route('detalleResiduo.getAll') }}", {
+                        codigo: id,
+                        _token: token
+                    },
+                    function(data, textStatus, jqXHR) {
+                        if (data) {
+                            let tr = ""
+                            $.each(data, function(i, v) {
+                                tr += `<tr>
+                                            <th scope="row">${ v.tipo_residuo.nombre }</th>
+                                            <td><select name="um" id="um" class="form-control">
+                                                        @foreach ($medidas as $medida)
+                                                        <option value="{{ $medida->id }}">{{ $medida->nombre }}
+                                                        </option>
+                                                    @endforeach
+                                                </select></td>
+                                            <td><input type="number" class="form-control"></td>
+                                            <td><button type="button" class="btn action-btn btn-sm editResiduoBtn" data-id="${v.id}">
+                                                    <i class="bi bi-exclamation-triangle-fill"></i>
+                                                </button></td>
+                                        </tr>`;
+                            });
+                            $('#tipoResiduo tbody').html(tr);
+                        }
+                    },
+                );
             }
         });
 
+        $(document).on('click', '.editResiduoBtn', function(e) {
+            let id = $(this).data('id');
+            $.get(`{{ env('APP_URL') }}/detalle-residuo/${id}`, function(response) {
+                $('#residuoId').val(id);
+                // Solicitar los datos para llenar los select
+                $('#rotulacion').val(response.rotulacion).trigger('change');
+                $('#tapa').val(response.tapa).trigger('change');
+                $('#contenedores').val(response.contenedores).trigger('change');
+                $('#pintura').val(response.pintura).trigger('change');
+
+                $('#listadoResiduoModal').modal('hide');
+                $('#residuoModal').modal('show');
+            });
+        });
 
         $('#search-btn').click(function(e) {
             e.preventDefault();
@@ -271,6 +364,35 @@
             });
         });
 
+        $('#residuoForm').on('submit', function(e) {
+            e.preventDefault();
+            let id = $('#residuoId').val();
+            let url = `{{ env('APP_URL') }}/detalle-residuo/${id}`;
+            let type = 'PUT';
+
+            $.ajax({
+                url: url,
+                type: type,
+                data: {
+                    contenedores: $('#contenedores').val(),
+                    tapa: $('#tapa').val(),
+                    pintura: $('#pintura').val(),
+                    rotulacion: $('#rotulacion').val(),
+                    _token: '{{ csrf_token() }}',
+                },
+                success: function(response) {
+                    Swal.fire({
+                        icon: "success",
+                        title: "Info",
+                        text: "Se guardo correctamente",
+                    });
+                    $('#tableResiduo').DataTable().ajax.reload();
+                    // listado.ajax.reload();
+                    $('#residuoModal').modal('hide');
+                }
+            });
+        });
+
         document.addEventListener("DOMContentLoaded", function() {
             // Obtener la fecha actual en formato YYYY-MM-DD
             let today = new Date();
@@ -284,6 +406,74 @@
             // Asignar valores a los inputs
             document.getElementById("fecha").value = formattedDate;
             document.getElementById("hora").value = formattedTime;
+        });
+
+        $(document).ready(function() {
+            $("#guardarPuntoAcopio").click(function(e) {
+                e.preventDefault();
+
+                let formData = new FormData(); // Se usa FormData para incluir el archivo
+
+                // Agregar datos al formData
+                formData.append("_token", token);
+                formData.append("fecha", $("#fecha").val());
+                formData.append("hora", $("#hora").val());
+                formData.append("orden", $("#orden").val());
+                formData.append("lider", $("#lider").val());
+                formData.append("vehiculo", $("#vehiculo").val());
+                formData.append("observaciones", $("#observaciones").val());
+
+                // Obtener el archivo de evidencia
+                let evidencia = $("#evidencia")[0].files[0]; // Obtiene el archivo seleccionado
+                if (evidencia) {
+                    formData.append("evidencia", evidencia);
+                }
+
+                // Crear un array para los residuos
+                let residuos = [];
+                $("#tipoResiduo tbody tr").each(function() {
+                    let tipoResiduo = $(this).find("th").text().trim();
+                    let unidadMedida = $(this).find("select[name='um']").val();
+                    let cantidad = $(this).find("input[type='number']").val();
+
+                    if (cantidad && cantidad > 0) {
+                        residuos.push({
+                            tipo: tipoResiduo,
+                            unidad_medida: unidadMedida,
+                            cantidad: cantidad
+                        });
+                    }
+                });
+
+                // Validar que al menos un residuo tenga cantidad válida
+                if (residuos.length === 0) {
+                    Swal.fire("Error", "Debe ingresar al menos un residuo con cantidad válida.", "warning");
+                    return;
+                }
+
+                // Agregar los residuos al FormData como JSON
+                formData.append("residuos", JSON.stringify(residuos));
+
+                // Enviar datos al servidor mediante AJAX
+                $.ajax({
+                    url: "{{ route('recoleccion.store') }}",
+                    type: "POST",
+                    data: formData,
+                    processData: false, // No procesar datos, ya que es FormData
+                    contentType: false, // No establecer el tipo de contenido, lo maneja FormData
+                    dataType: "json",
+                    success: function(response) {
+                        Swal.fire("Éxito", "Punto de acopio guardado correctamente.", "success")
+                            .then(() => {
+                                location.href = "{{ route('recoleccion.index') }}";
+                            });
+                    },
+                    error: function(xhr) {
+                        Swal.fire("Error", "Hubo un problema al guardar el punto de acopio.",
+                            "error");
+                    }
+                });
+            });
         });
     </script>
 @endsection

@@ -24,13 +24,13 @@
                                 <table class="table" id="table">
                                     <thead>
                                         <tr>
-                                            <th>Fecha/Hora</th>
-                                            <th>Orden Trabajo</th>
-                                            <th>Lider Actividad</th>
-                                            <th>Vehículo</th>
-                                            <th>Punto de Acopio</th>
-                                            <th>Evidencia</th>
-                                            <th>Acciones</th>
+                                            <th class="emcabezado">Fecha/Hora</th>
+                                            <th class="emcabezado">Orden Trabajo</th>
+                                            <th class="emcabezado">Lider Actividad</th>
+                                            <th class="emcabezado">Vehículo</th>
+                                            <th class="emcabezado">Punto de Acopio</th>
+                                            <th class="emcabezado">Evidencia</th>
+                                            <th class="emcabezado">Acciones</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -145,55 +145,55 @@
     <script>
         let token = "{{ csrf_token() }}";
 
-        // var tabla = $('.table').DataTable({
-        //     responsive: false,
-        //     "ajax": {
-        //         "url": '{{ route('empleados.show') }}',
-        //         "dataSrc": ""
-        //     },
-        //     "order": [
-        //         [0, "desc"]
-        //     ],
-        //     "columns": [{
-        //             "data": "codigo"
-        //         },
-        //         {
-        //             "data": "fecha"
-        //         },
-        //         {
-        //             "data": "recolector"
-        //         },
-        //         {
-        //             "data": "operacion"
-        //         },
-        //         {
-        //             "data": "cod_orden"
-        //         },
-        //         {
-        //             "data": "unidad"
-        //         },
-        //         {
-        //             "data": "punto_acopio"
-        //         },
-        //         {
-        //             "data": null,
-        //             "render": function(data, type, row) {
-        //                 return ` <button type="button" class="btn btn-secondary edit-btn" data-id='${row.id}'>
-    //                     <i class="bi bi-pencil-square" style="color: white;"></i>
-    //             </button>
-    //             <button type="button" class="btn btn-danger delete"
-    //                     data-id='${row.id}'>
-    //                     <i class="bi bi-trash3-fill" style="color: white;"></i>
-    //             </button>
-    //             <a type="button" class="btn btn-secondary"
-    //                     href='{{ route('boleta.generate') }}' target="_blank">
-    //                    <i class="bi bi-file-fill"></i>
-    //             </a>`;
-        //             },
-        //         },
-        //     ],
+        var tabla = $('.table').DataTable({
+            responsive: false,
+            "ajax": {
+                "url": '{{ route('recoleccion.getAll') }}',
+                "dataSrc": ""
+            },
+            "order": [
+                [0, "desc"]
+            ],
+            "columns": [{
+                    "data": null,
+                    "render": function(data, type, row) {
+                        return row.fecha + " " + row.hora;
+                    },
+                },
+                {
+                    "data": "orden"
+                },
+                {
+                    "data": "lider"
+                },
+                {
+                    "data": "vehiculo"
+                },
+                {
+                    "data": "observaciones"
+                },
+                {
+                    "data": null,
+                    "render": function(data, type, row) {
+                        if (row.evidencia) {
+                            return `<a href="{{ env('APP_URL') }}/storage/${row.evidencia}" class="btn action-btn btn-sm"  data-bs-toggle="tooltip" title="Evidencia">
+                                    <i class="bi bi-file-pdf-fill"></i>
+                                </a>`;
+                        }
+                        return '-'
+                    },
+                },
+                {
+                    "data": null,
+                    "render": function(data, type, row) {
+                        return ` <button type="button" class="btn action-btn btn-sm edit-btn" data-id='${row.id}'>
+                        <i class="bi bi-pencil-square" style="color: white;"></i>
+                </button>
+               `;
+                    },
+                },
+            ],
 
-        // });
-        
+        });
     </script>
 @endsection

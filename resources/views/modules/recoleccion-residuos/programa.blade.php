@@ -78,6 +78,7 @@
                                             <th>S</th>
                                             <th>D</th>
                                             <th>DETALLES</th>
+                                            <th>Acciones</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -91,6 +92,92 @@
             </div>
         </div>
     </div>
+
+    <div class="modal fade" id="puntoAcopioModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Punto de Acopio</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="puntoAcopioForm" enctype="multipart/form-data">
+                    @csrf
+                    <div class="modal-body">
+                        <input type="hidden" id="puntoAcopioId">
+                        <div class="card-body">
+                            <ul class="nav nav-tabs nav-line nav-color-secondary" id="line-tab" role="tablist">
+                                <li class="nav-item submenu" role="presentation">
+                                    <a class="nav-link active" id="line-home-tab" data-bs-toggle="pill" href="#line-home"
+                                        role="tab" aria-controls="pills-home" aria-selected="true">INFORMACIÓN
+                                        GENERAL</a>
+                                </li>
+                            </ul>
+                            <div class="tab-content mt-3 mb-3" id="line-tabContent">
+                                <div class="tab-pane fade active show" id="line-home" role="tabpanel"
+                                    aria-labelledby="line-home-tab">
+                                    <div class="row">
+                                        <div class="form-group col-md-4">
+                                            <label for="frecuencia">Frecuencia de recolección</label>
+                                            <select name="frecuencia" id="frecuencia" class="form-control" required>
+                                                <option value="Diario">Diario</option>
+                                                <option value="Interdiario">Interdiario</option>
+                                                <option value="Semanal">Semanal</option>
+                                                <option value="Otros">Otros</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-8 mt-4">
+                                            <div class="row">
+                                                <div class="form-group col-md-1">
+                                                    <label for="lun">Lun</label>
+                                                    <input type="checkbox" name="lun" id="lun">
+                                                </div>
+                                                <div class="form-group col-md-1">
+                                                    <label for="mar">Mar</label>
+                                                    <input type="checkbox" name="mar" id="mar">
+                                                </div>
+                                                <div class="form-group col-md-1">
+                                                    <label for="mie">Mie</label>
+                                                    <input type="checkbox" name="mie" id="mie">
+                                                </div>
+                                                <div class="form-group col-md-1">
+                                                    <label for="jue">Jue</label>
+                                                    <input type="checkbox" name="jue" id="jue">
+                                                </div>
+                                                <div class="form-group col-md-1">
+                                                    <label for="vie">Vie</label>
+                                                    <input type="checkbox" name="vie" id="vie">
+                                                </div>
+                                                <div class="form-group col-md-1">
+                                                    <label for="sab">Sáb</label>
+                                                    <input type="checkbox" name="sab" id="sab">
+                                                </div>
+                                                <div class="form-group col-md-2">
+                                                    <label for="dom">Dom</label>
+                                                    <input type="checkbox" name="dom" id="dom">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-12">
+                                        <label for="descripcion">Detalle</label>
+                                        <input type="text" class="form-control" id="detalles" name="detalles"
+                                            required>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <!-- DataTables CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css">
@@ -174,13 +261,110 @@
                         return row.detalles ?? '-';
                     }
                 },
+                {
+                    "data": null,
+                    "render": function(data, type, row) {
+                        return ` <button type="button" class="btn action-btn btn-sm editPuntoAcopioBtn"
+                                                        data-id='${ row.id }' data-bs-toggle="tooltip"
+                                                        title="Editar">
+                                                        <i class="bi bi-pencil-square"></i>
+                                                    </button>`;
+                    }
+                }
             ]
         });
-        
+
         $('#empresa, #planta, #area').change(function() {
             tabla.ajax.reload(); // Recargar la tabla cuando cambian los selectores
         });
 
+
+        $('#frecuencia').on('change', function() {
+            if ($(this).val() === 'Diario') {
+                // Marcar todos los checkboxes si seleccionan "Diario"
+                $('input[type="checkbox"]').prop('checked', true);
+            } else {
+                // Desmarcar todos los checkboxes si seleccionan otra opción
+                $('input[type="checkbox"]').prop('checked', false);
+            }
+        });
+
+        $(document).on('click', '.editPuntoAcopioBtn', function(e) {
+            let id = $(this).data('id');
+            $.get(`{{ env('APP_URL') }}/puntos-acopio/${id}`, function(data) {
+                $('#puntoAcopioId').val(id);
+
+                // Asignar valores a los campos, excluyendo el campo de imagen y manejando los checkbox
+                $.each(data, function(i, v) {
+                    // Excluir el campo de archivo (image)
+                    if (i !== 'image') {
+                        let $element = $('#' + i);
+
+                        // Comprobar si el elemento es un checkbox
+                        if ($element.is(':checkbox')) {
+                            // Marcar o desmarcar el checkbox según el valor (1 o true para marcado)
+                            if (v == 1 || v === true) {
+                                $element.prop('checked', true);
+                            } else {
+                                $element.prop('checked', false);
+                            }
+                        } else {
+                            // Para los demás tipos de campos
+                            $element.val(v);
+                        }
+                    }
+                });
+                $('#puntoAcopioModal').modal('show');
+            });
+        });
+
+        $('#puntoAcopioForm').on('submit', function(e) {
+            e.preventDefault();
+
+            // Crear el FormData del formulario
+            let formData = new FormData(this);
+            formData.append('_token', token); // Agregar el token CSRF
+
+            // Asegurar que se envíen los valores correctos de los checkboxes
+            $('#puntoAcopioForm input[type="checkbox"]').each(function() {
+                if (!this.checked) {
+                    formData.append(this.name, 0); // Si no está marcado, agregar como 0
+                } else {
+                    formData.append(this.name, 1); // Si está marcado, agregar como 1
+                }
+            });
+
+            // Obtener el ID para determinar si es crear o actualizar
+            let id = $('#puntoAcopioId').val();
+            let url = `{{ env('APP_URL') }}/puntos-acopio/${id}`;
+            let type = 'POST';
+
+            $.ajax({
+                url: url,
+                type: type,
+                data: formData,
+                processData: false, // No procesar los datos como una cadena de consulta
+                contentType: false, // Dejar que el navegador determine el tipo de contenido
+                success: function(response) {
+                    Swal.fire({
+                        title: 'Éxito',
+                        text: 'Los datos se guardaron correctamente.',
+                        icon: 'success',
+                        confirmButtonText: 'OK'
+                    }).then(() => {
+                        location.reload(); // Recargar la página
+                    });
+                },
+                error: function(response) {
+                    Swal.fire({
+                        title: 'Error',
+                        text: 'Ocurrió un error al guardar los datos.',
+                        icon: 'error',
+                        confirmButtonText: 'Aceptar'
+                    });
+                }
+            });
+        });
 
         $('#generatePdfBtn').on('click', function() {
             // Obtener los filtros actuales

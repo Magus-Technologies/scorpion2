@@ -12,6 +12,8 @@ use App\Models\OrdenPuntosAcopio;
 use App\Models\OrdenTrabajo;
 use App\Models\Planta;
 use App\Models\PuntoAcopio;
+use App\Models\Recoleccion;
+use App\Models\RecoleccionResiduo;
 use App\Models\TipoResiduo;
 use App\Models\Vehiculo;
 use Illuminate\Http\Request;
@@ -25,6 +27,12 @@ class RecoleccionController extends Controller
         $ordenes = OrdenTrabajo::all();
         $tipos = TipoResiduo::orderBy('nombre', 'asc')->get();
         return view('modules.recoleccion-residuos.recoleccion', compact('ordenes', 'tipos'));
+    }
+
+    public function getAll()
+    {
+        $recoleccion = Recoleccion::all();
+        return response()->json($recoleccion);
     }
 
     public function getPrograma()
@@ -173,5 +181,30 @@ class RecoleccionController extends Controller
         ]);
 
         return response()->json(['success' => 'Lugar actualizado correctamente']);
+    }
+
+    public function store(Request $request)
+    {
+        // Crear la recolección
+        $recoleccion = Recoleccion::create($request->except('residuos', 'evidencia'));
+
+        // Guardar el archivo si se subió
+        if ($request->hasFile('evidencia')) {
+            $rutaArchivo = $request->file('evidencia')->store('evidencias', 'public');
+            $recoleccion->update(['evidencia' => $rutaArchivo]); // Guarda la ruta en la BD
+        }
+
+        // Guardar los residuos asociados
+        $residuos = json_decode($request->residuos, true);
+        foreach ($residuos as $residuo) {
+            RecoleccionResiduo::create([
+                'id_recoleccion' => $recoleccion->id,
+                'tipo' => $residuo['tipo'],
+                'unidad_medida' => $residuo['unidad_medida'],
+                'cantidad' => $residuo['cantidad']
+            ]);
+        }
+
+        return response()->json(['message' => 'Punto de acopio guardado con éxito'], 200);
     }
 }
