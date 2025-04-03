@@ -60,6 +60,7 @@ class EmpleadoController extends Controller
     // Guardar un nuevo empleado
     public function store(Request $request)
     {
+        dd($request);
         // Crear un nuevo empleado
         $empleado = new Empleado($request->except(['pdf_document', 'image']));
 
@@ -68,8 +69,7 @@ class EmpleadoController extends Controller
             $pdfPath = $request->file('pdf_document')->store('pdfs', 'custom_public');
             $empleado->pdf_document = $pdfPath;
         }
-
-        // Subir imagen
+        // Subir imagen 
         if ($request->hasFile('image')) {
             $imagePath = $request->file('image')->store('images', 'custom_public');
             $empleado->image = $imagePath;
@@ -89,17 +89,16 @@ class EmpleadoController extends Controller
     public function update(Request $request)
     {
         $empleado = Empleado::findOrFail($request->id);
-
         // Actualizar campos excepto los archivos
-        $empleado->update($request->except(['pdf_document', 'image']));
+        $empleado->update($request->except(['pdf', 'image']));
 
         // Actualizar PDF si se carga uno nuevo
-        if ($request->hasFile('pdf_document')) {
+        if ($request->hasFile('pdf')) {
             // Eliminar el PDF anterior si existe
-            if ($empleado->pdf_document) {
-                Storage::delete('public/' . $empleado->pdf_document);
+            if ($empleado->pdf) {
+                Storage::delete('public/' . $empleado->pdf);
             }
-            $pdfPath = $request->file('pdf_document')->store('pdfs', 'custom_public');
+            $pdfPath = $request->file('pdf')->store('pdfs', 'custom_public');
             $empleado->pdf_document = $pdfPath;
         }
 
