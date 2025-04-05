@@ -17,6 +17,7 @@ class Recoleccion extends Model
         'orden',
         'lider',
         'vehiculo',
+        'puntoacopio',
         'observaciones',
         'evidencia',
     ];

@@ -19,6 +19,7 @@
                         </div>
                         <div class="card-body">
                             <form id="formPuntoAcopio" enctype="multipart/form-data">
+                                <input type="text" id='id_recoleccion' name="id_recoleccion" value="">
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label for="fecha" class="form-label">Fecha</label>
@@ -88,9 +89,15 @@
                                         <label for="evidencia" class="form-label">Subir evidencia</label>
                                         <input type="file" class="form-control" id="evidencia" name="evidencia"
                                             accept="application/pdf">
+                                        <div id="evidencia-actual" class="mt-2"></div>
                                     </div>
                                 </div>
-                                <button class="btn btn-primary" id="guardarPuntoAcopio" type="submit">Guardar</button>
+                                <div class="row mt-3 d-flex justify-content-end ">
+                                    <div class="col-md-12">
+                                        <button class="btn btn-primary" id="guardarPuntoAcopio"
+                                            type="submit">Guardar</button>
+                                    </div>
+                                </div>
                             </form>
                         </div>
                     </div>
@@ -222,9 +229,8 @@
             $('#addModal').modal('show');
         });
 
-        $('#orden').change(function(e) {
+        function getPuntoAcopio() {
             let codigo = $(this).val();
-            e.preventDefault();
             $.get("{{ route('recoleccion.orden') }}", {
                     codigo: codigo
                 },
@@ -234,47 +240,79 @@
                     let opt = '<option value="">--Elegir--</option>';
                     $.each(data.puntos, function(i, v) {
                         opt +=
-                            `<option data-id="${v.codigo}" value="${v.descripcion}">${v.descripcion}</option>`;
+                            `<option data-id="${v.codigo}" value="${v.codigo}">${v.descripcion}</option>`;
                     });
                     $('#puntoacopio').html(opt);
                 },
             );
+        }
+        $('#orden').change(function(e) {
+            let codigo = $(this).val();
+            e.preventDefault();
+            getPuntoAcopio(codigo);
         });
+
+
+        function getPuntoAcopio(codigo, callback = null) {
+            $.get("{{ route('recoleccion.orden') }}", {
+                codigo: codigo
+            }, function(data) {
+                $('#lider').val(data.lider);
+                $('#vehiculo').val(data.vehiculo);
+                let opt = '<option value="">--Elegir--</option>';
+                $.each(data.puntos, function(i, v) {
+                    opt += `<option data-id="${v.codigo}" value="${v.codigo}">${v.descripcion}</option>`;
+                });
+                $('#puntoacopio').html(opt);
+
+                if (callback) callback(); // Ejecuta callback si existe
+            });
+        }
 
         $('#puntoacopio').change(function(e) {
             e.preventDefault();
             let id = $(this).find(':selected').data('id');
             if (id) {
-                $("#search-btn").attr('data-id', id);
-
-                $.post("{{ route('detalleResiduo.getAll') }}", {
-                        codigo: id,
-                        _token: token
-                    },
-                    function(data, textStatus, jqXHR) {
-                        if (data) {
-                            let tr = ""
-                            $.each(data, function(i, v) {
-                                tr += `<tr>
-                                            <th scope="row">${ v.tipo_residuo.nombre }</th>
-                                            <td><select name="um" id="um" class="form-control">
-                                                        @foreach ($medidas as $medida)
-                                                        <option value="{{ $medida->id }}">{{ $medida->nombre }}
-                                                        </option>
-                                                    @endforeach
-                                                </select></td>
-                                            <td><input type="number" class="form-control"></td>
-                                            <td><button type="button" class="btn action-btn btn-sm editResiduoBtn" data-id="${v.id}">
-                                                    <i class="bi bi-exclamation-triangle-fill"></i>
-                                                </button></td>
-                                        </tr>`;
-                            });
-                            $('#tipoResiduo tbody').html(tr);
-                        }
-                    },
-                );
+                getResiduo(id);
             }
         });
+
+        function getResiduo(id, callback = null) {
+            $("#search-btn").attr('data-id', id);
+
+            $.post("{{ route('detalleResiduo.getAll') }}", {
+                codigo: id,
+                _token: token
+            }, function(data) {
+                if (data) {
+                    let tr = "";
+                    $.each(data, function(i, v) {
+                        tr += `<tr data-id="${v.tipo_residuo.nombre}">
+                            <th scope="row">${v.tipo_residuo.nombre}</th>
+                            <td>
+                                <select name="unidad_medida" class="form-control unidad-medida">
+                                    @foreach ($medidas as $medida)
+                                        <option value="{{ $medida->id }}">{{ $medida->nombre }}</option>
+                                    @endforeach
+                                </select>
+                            </td>
+                            <td>
+                                <input type="number" class="form-control cantidad" min="0" step="0.1">
+                            </td>
+                            <td>
+                                <button type="button" class="btn action-btn btn-sm editResiduoBtn" data-id="${v.id}">
+                                    <i class="bi bi-exclamation-triangle-fill"></i>
+                                </button>
+                            </td>
+                        </tr>`;
+                    });
+                    $('#tipoResiduo tbody').html(tr);
+
+                    // Si hay callback, lo llamamos ahora
+                    if (callback) callback();
+                }
+            });
+        }
 
         $(document).on('click', '.editResiduoBtn', function(e) {
             let id = $(this).data('id');
@@ -393,21 +431,6 @@
             });
         });
 
-        document.addEventListener("DOMContentLoaded", function() {
-            // Obtener la fecha actual en formato YYYY-MM-DD
-            let today = new Date();
-            let formattedDate = today.toISOString().split("T")[0];
-
-            // Obtener la hora actual en formato HH:MM
-            let hours = today.getHours().toString().padStart(2, "0");
-            let minutes = today.getMinutes().toString().padStart(2, "0");
-            let formattedTime = `${hours}:${minutes}`;
-
-            // Asignar valores a los inputs
-            document.getElementById("fecha").value = formattedDate;
-            document.getElementById("hora").value = formattedTime;
-        });
-
         $(document).ready(function() {
             $("#guardarPuntoAcopio").click(function(e) {
                 e.preventDefault();
@@ -416,6 +439,7 @@
 
                 // Agregar datos al formData
                 formData.append("_token", token);
+                formData.append("id_recoleccion", $("#id_recoleccion").val());
                 formData.append("fecha", $("#fecha").val());
                 formData.append("hora", $("#hora").val());
                 formData.append("orden", $("#orden").val());
@@ -433,7 +457,7 @@
                 let residuos = [];
                 $("#tipoResiduo tbody tr").each(function() {
                     let tipoResiduo = $(this).find("th").text().trim();
-                    let unidadMedida = $(this).find("select[name='um']").val();
+                    let unidadMedida = $(this).find("select[name='unidad_medida']").val();
                     let cantidad = $(this).find("input[type='number']").val();
 
                     if (cantidad && cantidad > 0) {
@@ -475,5 +499,62 @@
                 });
             });
         });
+
+        let recoleccion = @json($recoleccion);
+
+        if (recoleccion) {
+            $('#orden').val(recoleccion.orden).trigger('change');
+            $('#id_recoleccion').val(recoleccion.id);
+            getPuntoAcopio(recoleccion.orden, function() {
+                $('#puntoacopio').val(recoleccion.puntoacopio.trim()).trigger('change');
+            });
+
+            // Pasa un callback para ejecutar luego de cargar los residuos
+            getResiduo(recoleccion.puntoacopio, function() {
+                let residuos = @json($residuos);
+                // Itera sobre cada fila de la tabla
+                $('#tipoResiduo tbody tr').each(function() {
+                    let tr = $(this);
+                    let residuoId = tr.data('id');
+                    // Busca el residuo correspondiente
+                    let residuoData = residuos.find(r => r.tipo === residuoId);
+                    if (residuoData) {
+                        tr.find('.unidad-medida').val(residuoData.unidad_medida);
+                        tr.find('.cantidad').val(residuoData.cantidad);
+                    }
+                });
+            });
+
+            $('#lider').val(recoleccion.lider);
+            $('#vehiculo').val(recoleccion.vehiculo);
+            $('#observaciones').val(recoleccion.observaciones);
+            $('#fecha').val(recoleccion.fecha.trim());
+            $('#hora').val(recoleccion.hora);
+
+            if (recoleccion.evidencia) {
+                let evidenciaUrl =
+                    `{{ env('APP_URL') }}/storage/${recoleccion.evidencia}`; // ajusta la ruta según tu estructura
+                $('#evidencia-actual').html(`
+                    <a href="${evidenciaUrl}" target="_blank" class="btn btn-outline-primary btn-sm">
+                        Ver evidencia actual <i class="bi bi-file-earmark-pdf-fill"></i>
+                    </a>
+                `);
+            }
+        } else {
+            document.addEventListener("DOMContentLoaded", function() {
+                // Obtener la fecha actual en formato YYYY-MM-DD
+                let today = new Date();
+                let formattedDate = today.toISOString().split("T")[0];
+
+                // Obtener la hora actual en formato HH:MM
+                let hours = today.getHours().toString().padStart(2, "0");
+                let minutes = today.getMinutes().toString().padStart(2, "0");
+                let formattedTime = `${hours}:${minutes}`;
+
+                // Asignar valores a los inputs
+                document.getElementById("fecha").value = formattedDate;
+                document.getElementById("hora").value = formattedTime;
+            });
+        }
     </script>
 @endsection

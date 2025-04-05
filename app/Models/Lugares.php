@@ -31,5 +31,6 @@ class Lugares extends Model
         'iluminacion',
         'ventilacion',
         'obs',
+        'capacidad',
     ];
 }

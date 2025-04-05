@@ -33,6 +33,10 @@ class DetalleResiduoController extends Controller
             'capacidad' => 'required|numeric',
             'id_medida' => 'required|integer',
             'punto_acopio_id' => 'required|integer',
+            'contenedores' => 'required|string',
+            'tapa' =>'required|string',
+            'pintura' => 'required|string',
+            'rotulacion' => 'required|string',
         ]);
 
         $detalle = DetalleResiduo::create([
@@ -42,6 +46,10 @@ class DetalleResiduoController extends Controller
             'cantidad' => $validated['cantidad'],
             'capacidad' => $validated['capacidad'],
             'id_medida' => $validated['id_medida'],
+            'contenedores' => $validated['contenedores'],
+            'tapa' => $validated['tapa'],
+            'pintura' => $validated['pintura'],
+            'rotulacion' => $validated['rotulacion'],
         ]);
 
         $puntoAcopioId = $validated['punto_acopio_id'];

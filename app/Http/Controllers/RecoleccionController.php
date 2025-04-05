@@ -19,6 +19,7 @@ use App\Models\Vehiculo;
 use Illuminate\Http\Request;
 use Dompdf\Dompdf;
 use Dompdf\Options;
+use Illuminate\Support\Facades\DB;
 
 class RecoleccionController extends Controller
 {
@@ -146,13 +147,20 @@ class RecoleccionController extends Controller
         return response()->json($respuesta);
     }
 
-    public function create()
+    public function create($id = null)
     {
+        $recoleccion = null;
+        $residuos = null;
+        // Si se pasa un ID, buscar la recolección y sus residuos
+        if ($id) {
+            $recoleccion = Recoleccion::find($id);
+            $residuos = RecoleccionResiduo::where('id_recoleccion', $recoleccion->id)->get();
+        }
         $ordenes = OrdenTrabajo::all();
         $tipos = TipoResiduo::orderBy('nombre', 'asc')->get();
         $condicionesContenedor = CondicionContenedor::all();
         $medidas = Medida::all();
-        return view('modules.recoleccion-residuos.recoleccion-create', compact('ordenes', 'tipos', 'condicionesContenedor', 'medidas'));
+        return view('modules.recoleccion-residuos.recoleccion-create', compact('ordenes', 'tipos', 'condicionesContenedor', 'medidas', 'recoleccion', 'residuos'));
     }
 
     public function getLugarRecoleccion(Request $request)
@@ -185,26 +193,129 @@ class RecoleccionController extends Controller
 
     public function store(Request $request)
     {
-        // Crear la recolección
-        $recoleccion = Recoleccion::create($request->except('residuos', 'evidencia'));
-
-        // Guardar el archivo si se subió
-        if ($request->hasFile('evidencia')) {
-            $rutaArchivo = $request->file('evidencia')->store('evidencias', 'public');
-            $recoleccion->update(['evidencia' => $rutaArchivo]); // Guarda la ruta en la BD
+        if ($request->id_recoleccion) {
+            $recoleccion = Recoleccion::findOrFail($request->id_recoleccion);
+            $recoleccion->update($request->except('residuos', 'evidencia'));
+        } else {
+            $recoleccion = Recoleccion::create($request->except('residuos', 'evidencia'));
         }
 
-        // Guardar los residuos asociados
+        // Guardar evidencia si se subió archivo
+        if ($request->hasFile('evidencia')) {
+            $rutaArchivo = $request->file('evidencia')->store('evidencias', 'public');
+            $recoleccion->update(['evidencia' => $rutaArchivo]);
+        }
+
+        // Guardar o actualizar residuos asociados
         $residuos = json_decode($request->residuos, true);
+
         foreach ($residuos as $residuo) {
-            RecoleccionResiduo::create([
-                'id_recoleccion' => $recoleccion->id,
-                'tipo' => $residuo['tipo'],
-                'unidad_medida' => $residuo['unidad_medida'],
-                'cantidad' => $residuo['cantidad']
-            ]);
+            RecoleccionResiduo::updateOrCreate(
+                [
+                    'id_recoleccion' => $recoleccion->id,
+                    'tipo' => $residuo['tipo']
+                ],
+                [
+                    'unidad_medida' => $residuo['unidad_medida'],
+                    'cantidad' => $residuo['cantidad']
+                ]
+            );
         }
 
         return response()->json(['message' => 'Punto de acopio guardado con éxito'], 200);
+    }
+
+    public function dashboard()
+    {
+        $residuosRaw = DB::select('
+        SELECT
+            p.codigo,
+            p.descripcion AS punto_acopio,
+            rr.tipo AS tipo_residuo,
+            SUM(rr.cantidad) AS total_cantidad
+        FROM
+            puntos_acopio p
+        LEFT JOIN recoleccion r 
+            ON CONVERT(r.puntoacopio USING utf8mb4) COLLATE utf8mb4_general_ci = p.codigo
+        LEFT JOIN recoleccion_residuo rr 
+            ON rr.id_recoleccion = r.id
+        WHERE rr.tipo IS NOT NULL
+        GROUP BY p.codigo, p.descripcion, rr.tipo
+        ORDER BY p.descripcion, rr.tipo
+    ');
+
+        // Agrupar datos en matriz asociativa
+        $residuos = [];
+        $tipos = [];
+
+        foreach ($residuosRaw as $row) {
+            $keyTipo = $this->normalizarTipoResiduo(trim($row->tipo_residuo));
+
+            $residuos[$row->codigo]['descripcion'] = $row->punto_acopio;
+            $residuos[$row->codigo]['tipos'][$keyTipo] = $row->total_cantidad;
+
+            if (!in_array($keyTipo, $tipos)) {
+                $tipos[] = $keyTipo;
+            }
+        }
+
+        $totales = [
+            'noreaprovechables' => 0,
+            'plastico' => 0,
+            'metales' => 0,
+            'papelcarton' => 0,
+            'vidrio' => 0,
+            'organicos' => 0,
+            'peligrososnoreaprovechables' => 0,
+            'hospitalariosbiocontaminados' => 0,
+            'total_kilos' => 0,
+        ];
+
+        foreach ($residuos as $key => $residuo) {
+            $tipos = $residuo['tipos'];
+
+            $noreaprovechables = $tipos['noreaprovechables'] ?? 0;
+            $plastico = $tipos['plstico'] ?? 0;
+            $metales = $tipos['metales'] ?? 0;
+            $papelcarton = $tipos['papelcartn'] ?? 0;
+            $vidrio = $tipos['vidrio'] ?? 0;
+            $organicos = $tipos['orgnicos'] ?? 0;
+            $peligrosos = $tipos['peligrososnoreaprovechables'] ?? 0;
+            $hospitalarios = $tipos['hospitalariosbiocontaminados'] ?? 0;
+
+            $suma = $noreaprovechables + $plastico + $metales + $papelcarton + $vidrio + $organicos + $peligrosos + $hospitalarios;
+
+            $residuos[$key]['suma'] = $suma;
+            $totales['total_kilos'] += $suma;
+
+            // Acumular totales individuales
+            $totales['noreaprovechables'] += $noreaprovechables;
+            $totales['plastico'] += $plastico;
+            $totales['metales'] += $metales;
+            $totales['papelcarton'] += $papelcarton;
+            $totales['vidrio'] += $vidrio;
+            $totales['organicos'] += $organicos;
+            $totales['peligrososnoreaprovechables'] += $peligrosos;
+            $totales['hospitalariosbiocontaminados'] += $hospitalarios;
+        }
+
+        foreach ($residuos as $key => $residuo) {
+            $suma = $residuo['suma'];
+            $residuos[$key]['porcentaje'] = $totales['total_kilos'] > 0 ? round(($suma / $totales['total_kilos']) * 100, 2) : 0;
+        }
+
+
+        $areas = AreaEmpresa::all();
+        $plantas = Planta::all();
+        $empresas = EmpresaGlobal::all();
+        return view('modules.recoleccion-residuos.dashboard', compact('residuos', 'areas', 'plantas', 'empresas', 'totales'));
+    }
+
+    private function normalizarTipoResiduo($tipo)
+    {
+        $tipo = strtolower($tipo); // minúsculas
+        $tipo = iconv('UTF-8', 'ASCII//TRANSLIT', $tipo); // quita tildes
+        $tipo = preg_replace('/[^a-z0-9]/', '', $tipo); // quita espacios y símbolos
+        return $tipo;
     }
 }

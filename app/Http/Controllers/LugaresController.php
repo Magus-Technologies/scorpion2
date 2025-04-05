@@ -74,6 +74,7 @@ class LugaresController extends Controller
             'iluminacion' => $request->iluminacion,
             'ventilacion' => $request->ventilacion,
             'obs' => $request->obs,
+            'capacidad' => $request->capacidad,
         ]);
 
         return response()->json(['success' => 'Lugar creado correctamente']);
@@ -126,6 +127,7 @@ class LugaresController extends Controller
             'iluminacion' => $request->iluminacion,
             'ventilacion' => $request->ventilacion,
             'obs' => $request->obs,
+            'capacidad' => $request->capacidad,
         ]);
 
         return response()->json(['success' => 'Lugar actualizado correctamente']);

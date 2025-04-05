@@ -339,10 +339,11 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('generate-pdf', [RecoleccionController::class, 'generatePdf'])->name('generatePdf');
     Route::get('recoleccion/acopio/getall', [RecoleccionController::class, 'getAllAcopio'])->name('recoleccion.getAllAcopio');
     Route::get('recoleccion/orden', [RecoleccionController::class, 'getOrden'])->name('recoleccion.orden');
-    Route::get('recoleccion/create', [RecoleccionController::class, 'create'])->name('recoleccion.create');
+    Route::get('recoleccion/create/{id?}', [RecoleccionController::class, 'create'])->name('recoleccion.create');
     Route::get('recoleccion/getLugarRecoleccion', [RecoleccionController::class, 'getLugarRecoleccion'])->name('recoleccion.getLugarRecoleccion');
     Route::post('recoleccion/updateLugarRecoleccion', [RecoleccionController::class, 'updateLugarRecoleccion'])->name('recoleccion.updateLugarRecoleccion');
     Route::post('recoleccion/store', [RecoleccionController::class, 'store'])->name('recoleccion.store');
     Route::get('recoleccion/getAll', [RecoleccionController::class, 'getAll'])->name('recoleccion.getAll');
 
+    Route::get('recoleccion/dashboard', [RecoleccionController::class, 'dashboard'])->name('recoleccion.dashboard');
 });

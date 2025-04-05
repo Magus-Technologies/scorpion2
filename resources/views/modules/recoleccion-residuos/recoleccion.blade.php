@@ -176,7 +176,7 @@
                     "data": null,
                     "render": function(data, type, row) {
                         if (row.evidencia) {
-                            return `<a href="{{ env('APP_URL') }}/storage/${row.evidencia}" class="btn action-btn btn-sm"  data-bs-toggle="tooltip" title="Evidencia">
+                            return `<a href="{{ env('APP_URL') }}/storage/${row.evidencia}" target="_blank" class="btn action-btn btn-sm"  data-bs-toggle="tooltip" title="Evidencia">
                                     <i class="bi bi-file-pdf-fill"></i>
                                 </a>`;
                         }
@@ -186,9 +186,9 @@
                 {
                     "data": null,
                     "render": function(data, type, row) {
-                        return ` <button type="button" class="btn action-btn btn-sm edit-btn" data-id='${row.id}'>
+                        return ` <a type="button" href="{{ env('APP_URL') }}/recoleccion/create/${row.id}" class="btn action-btn btn-sm edit-btn" data-id='${row.id}'>
                         <i class="bi bi-pencil-square" style="color: white;"></i>
-                </button>
+                </a>
                `;
                     },
                 },
