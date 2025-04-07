@@ -88,7 +88,7 @@ class ServiciosController extends Controller
         ]);
 
         $cotizacion = Cotizacion::findOrFail($request->id_cotizacion);
-        $cotizacion->estado = 3;
+        $cotizacion->estado = 2;
         $cotizacion->fecha_aprobacion = Carbon::now();
         $cotizacion->save();
     }
@@ -99,7 +99,7 @@ class ServiciosController extends Controller
         $servicio->update($request->all());
 
         $cotizacion = Cotizacion::findOrFail($request->id_cotizacion);
-        $cotizacion->estado = 3;
+        $cotizacion->estado = 2;
         $cotizacion->fecha_aprobacion = Carbon::now();
         $cotizacion->save();
 
