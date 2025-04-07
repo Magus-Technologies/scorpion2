@@ -318,4 +318,9 @@ class RecoleccionController extends Controller
         $tipo = preg_replace('/[^a-z0-9]/', '', $tipo); // quita espacios y símbolos
         return $tipo;
     }
+
+    public function grafica()
+    {
+        return view('modules.recoleccion-residuos.grafica');
+    }
 }

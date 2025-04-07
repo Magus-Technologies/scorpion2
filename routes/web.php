@@ -346,4 +346,5 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('recoleccion/getAll', [RecoleccionController::class, 'getAll'])->name('recoleccion.getAll');
 
     Route::get('recoleccion/dashboard', [RecoleccionController::class, 'dashboard'])->name('recoleccion.dashboard');
+    Route::get('recoleccion/grafica', [RecoleccionController::class, 'grafica'])->name('recoleccion.grafica');
 });

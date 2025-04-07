@@ -10,6 +10,7 @@ use App\Models\Planta;
 use App\Models\Servicio;
 use App\Models\Usuario;
 use App\Models\Vehiculo;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
@@ -46,7 +47,7 @@ class ServiciosController extends Controller
             )
             ->where('cotizaciones.estado', 2)
             ->where('cotizacion_servicio.estado', 1);
-        
+
         // Filtro por fecha (rango)
         if ($request->filled('fecha_range')) {
             $fechas = explode(' - ', $request->fecha_range);
@@ -85,12 +86,22 @@ class ServiciosController extends Controller
             'frecuencia' => $request->frecuencia,
             'responsable' => $request->responsable
         ]);
+
+        $cotizacion = Cotizacion::findOrFail($request->id_cotizacion);
+        $cotizacion->estado = 3;
+        $cotizacion->fecha_aprobacion = Carbon::now();
+        $cotizacion->save();
     }
 
     public function update(Request $request)
     {
         $servicio = Servicio::where('id_cotizacion', $request->id_cotizacion)->where('id_servicio_coti', $request->id_servicio_coti)->first();
         $servicio->update($request->all());
+
+        $cotizacion = Cotizacion::findOrFail($request->id_cotizacion);
+        $cotizacion->estado = 3;
+        $cotizacion->fecha_aprobacion = Carbon::now();
+        $cotizacion->save();
 
         return response()->json($servicio);
     }
