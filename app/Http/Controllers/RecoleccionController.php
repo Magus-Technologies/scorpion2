@@ -228,21 +228,21 @@ class RecoleccionController extends Controller
     public function dashboard()
     {
         $residuosRaw = DB::select('
-        SELECT
-            p.codigo,
-            p.descripcion AS punto_acopio,
-            rr.tipo AS tipo_residuo,
-            SUM(rr.cantidad) AS total_cantidad
-        FROM
-            puntos_acopio p
-        LEFT JOIN recoleccion r 
-            ON CONVERT(r.puntoacopio USING utf8mb4) COLLATE utf8mb4_general_ci = p.codigo
-        LEFT JOIN recoleccion_residuo rr 
-            ON rr.id_recoleccion = r.id
-        WHERE rr.tipo IS NOT NULL
-        GROUP BY p.codigo, p.descripcion, rr.tipo
-        ORDER BY p.descripcion, rr.tipo
-    ');
+            SELECT
+                p.codigo,
+                p.descripcion AS punto_acopio,
+                rr.tipo AS tipo_residuo,
+                SUM(rr.cantidad) AS total_cantidad
+            FROM
+                puntos_acopio p
+            LEFT JOIN recoleccion r 
+                ON CONVERT(r.puntoacopio USING utf8mb4) COLLATE utf8mb4_general_ci = p.codigo
+            LEFT JOIN recoleccion_residuo rr 
+                ON rr.id_recoleccion = r.id
+            WHERE rr.tipo IS NOT NULL
+            GROUP BY p.codigo, p.descripcion, rr.tipo
+            ORDER BY p.descripcion, rr.tipo
+        ');
 
         // Agrupar datos en matriz asociativa
         $residuos = [];
@@ -321,6 +321,121 @@ class RecoleccionController extends Controller
 
     public function grafica()
     {
-        return view('modules.recoleccion-residuos.grafica');
+        $cobertura = DB::select('
+            SELECT
+                COUNT(op.id) AS total_puntos_acopio,
+                COUNT(r.id) AS puntos_con_recoleccion
+            FROM
+                orden_trabajo o
+            INNER JOIN orden_punto_acopio op ON op.id_orden = o.id
+            LEFT JOIN recoleccion r 
+                ON r.orden = o.orden_numero 
+                AND r.puntoacopio = op.id_punto_acopio')[0] ?? [];
+        $porcentaje = 0;
+        if ($cobertura->total_puntos_acopio > 0) {
+            $porcentaje = round(($cobertura->puntos_con_recoleccion / $cobertura->total_puntos_acopio) * 100, 2);
+        }
+        $cobertura->porcentaje = $porcentaje;
+
+        $mapaAcopio = DB::select('SELECT
+                l.lat,
+                l.lon,
+                CASE 
+                    WHEN r.id IS NOT NULL THEN 1 
+                    ELSE 0 
+                END AS tiene_recoleccion
+            FROM
+                orden_trabajo o
+            INNER JOIN orden_punto_acopio op ON op.id_orden = o.id
+            LEFT JOIN recoleccion r ON r.orden = o.orden_numero 
+                AND r.puntoacopio = op.id_punto_acopio
+            INNER JOIN lugares l ON l.codigo = op.id_punto_acopio');
+
+
+        $residuosRaw = DB::select('
+SELECT
+    p.codigo,
+    p.descripcion AS punto_acopio,
+    rr.tipo AS tipo_residuo,
+    SUM(rr.cantidad) AS total_cantidad
+FROM
+    puntos_acopio p
+LEFT JOIN recoleccion r 
+    ON CONVERT(r.puntoacopio USING utf8mb4) COLLATE utf8mb4_general_ci = p.codigo
+LEFT JOIN recoleccion_residuo rr 
+    ON rr.id_recoleccion = r.id
+WHERE rr.tipo IS NOT NULL
+GROUP BY p.codigo, p.descripcion, rr.tipo
+ORDER BY p.descripcion, rr.tipo
+');
+
+        // Agrupar datos en matriz asociativa
+        $residuos = [];
+        $tipos = [];
+
+        foreach ($residuosRaw as $row) {
+            $keyTipo = $this->normalizarTipoResiduo(trim($row->tipo_residuo));
+
+            $residuos[$row->codigo]['descripcion'] = $row->punto_acopio;
+            $residuos[$row->codigo]['tipos'][$keyTipo] = $row->total_cantidad;
+
+            if (!in_array($keyTipo, $tipos)) {
+                $tipos[] = $keyTipo;
+            }
+        }
+
+        $totales = [
+            'noreaprovechables' => 0,
+            'plastico' => 0,
+            'metales' => 0,
+            'papelcarton' => 0,
+            'vidrio' => 0,
+            'organicos' => 0,
+            'peligrososnoreaprovechables' => 0,
+            'hospitalariosbiocontaminados' => 0,
+            'total_kilos' => 0,
+        ];
+
+        foreach ($residuos as $key => $residuo) {
+            $tipos = $residuo['tipos'];
+
+            $noreaprovechables = $tipos['noreaprovechables'] ?? 0;
+            $plastico = $tipos['plstico'] ?? 0;
+            $metales = $tipos['metales'] ?? 0;
+            $papelcarton = $tipos['papelcartn'] ?? 0;
+            $vidrio = $tipos['vidrio'] ?? 0;
+            $organicos = $tipos['orgnicos'] ?? 0;
+            $peligrosos = $tipos['peligrososnoreaprovechables'] ?? 0;
+            $hospitalarios = $tipos['hospitalariosbiocontaminados'] ?? 0;
+
+            $suma = $noreaprovechables + $plastico + $metales + $papelcarton + $vidrio + $organicos + $peligrosos + $hospitalarios;
+
+            $residuos[$key]['suma'] = $suma;
+            $totales['total_kilos'] += $suma;
+
+            // Acumular totales individuales
+            $totales['noreaprovechables'] += $noreaprovechables;
+            $totales['plastico'] += $plastico;
+            $totales['metales'] += $metales;
+            $totales['papelcarton'] += $papelcarton;
+            $totales['vidrio'] += $vidrio;
+            $totales['organicos'] += $organicos;
+            $totales['peligrososnoreaprovechables'] += $peligrosos;
+            $totales['hospitalariosbiocontaminados'] += $hospitalarios;
+        }
+
+        foreach ($residuos as $key => $residuo) {
+            $suma = $residuo['suma'];
+            $residuos[$key]['porcentaje'] = $totales['total_kilos'] > 0 ? round(($suma / $totales['total_kilos']) * 100, 2) : 0;
+        }
+
+        $valores = array_slice($totales, 0, -1);
+
+        $totalesPeligros = $totales['peligrososnoreaprovechables'] + $totales['hospitalariosbiocontaminados'];
+        $totalesNoPeligros = $totales['noreaprovechables'] + $totales['plastico'] + $totales['metales'] + $totales['papelcarton'] + $totales['vidrio'] + $totales['organicos'];
+
+        $noreaprovechables = $totales['noreaprovechables'] + $totales['organicos'] + $totales['peligrososnoreaprovechables'] + $totales['hospitalariosbiocontaminados'];
+        $reaprovechables = $totales['plastico'] + $totales['metales'] + $totales['papelcarton'] + $totales['vidrio'] + $totales['organicos'];
+        return view('modules.recoleccion-residuos.grafica', compact('cobertura', 'mapaAcopio', 'residuos', 'totales', 'valores', 'totalesPeligros', 'totalesNoPeligros', 'noreaprovechables', 'reaprovechables'));
     }
 }
