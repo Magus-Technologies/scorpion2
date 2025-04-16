@@ -129,4 +129,12 @@ class ServiciosController extends Controller
         $sucursal->delete();
         return response()->json(['message' => 'Residuo eliminado con éxito']);
     }
+
+    public function change($id)
+    {
+        $servicio = Servicio::findOrFail($id);
+        $servicio->estado = 3;
+        $servicio->save();
+        return response()->json($servicio);
+    }
 }

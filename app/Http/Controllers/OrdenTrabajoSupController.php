@@ -48,13 +48,14 @@ class OrdenTrabajoSupController extends Controller
             ->leftJoin('controles AS rs', 'rs.id', '=', 'pr.id_control_sustitucion')
             ->leftJoin('controles AS rp', 'rp.id', '=', 'pr.id_control_epp')
             ->get();
-        return view('modules.cotizacion.orden-trabajo-sup', compact('supervisores', 'vehiculos', 'puntosAcopio', 'peligros', 'clasificaciones', 'empresas'));
+        $servicios = Servicio::with(['cotizacion', 'propuestasEconomicas', 'servicio'])->get();
+        return view('modules.cotizacion.orden-trabajo-sup', compact('supervisores', 'vehiculos', 'puntosAcopio', 'peligros', 'clasificaciones', 'empresas', 'servicios'));
     }
 
     public function getAll(Request $request)
     {
         // Inicializar la consulta base con relaciones
-        $query = Servicio::with(['cotizacion', 'propuestasEconomicas', 'servicio', 'orden']);
+        $query = OrdenTrabajo::with(['cotizacion', 'servicio', 'servicio.servicio']);
 
         // Aplicar filtro de rango de fechas si existe
         if ($request->fecha_range) {
@@ -110,6 +111,13 @@ class OrdenTrabajoSupController extends Controller
         $supervisores = Empleado::where('sede', 'like', '%' . $cotizacion->planta_instalacion . '%')->where('categoria', 'EMPLEADO')->where('status', 'ACTIVO')->get();
         $empleados = Empleado::where('sede', 'like', '%' . $cotizacion->planta_instalacion . '%')->where('status', 'ACTIVO')->get();
         $vehiculos = Vehiculo::where('ubicacion', 'like', '%' . $cotizacion->planta_instalacion . '%')->get();
+
+        $ordenesCreadas = OrdenTrabajo::where('id_servicio', $request->idServicioCoti)->count();
+        $servicios = Servicio::where('id', $request->idServicioCoti)->first();
+        $totalOrdenes = $servicios->dias_servicio - $ordenesCreadas;
+        if($totalOrdenes == 0){
+            return response()->json(['error' => 'No se puede crear más ordenes de trabajo para este servicio'], 400);
+        }
         return response()->json(["codigo" => $codigo, "cotizacion" => $cotizacion, "servicio" => $servicio, 'supervisores' => $supervisores, 'vehiculos' => $vehiculos, 'empleados' => $empleados, 'supervisorServicio' => $supervisorServicio]);
     }
 

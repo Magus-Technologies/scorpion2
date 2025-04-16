@@ -344,7 +344,10 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::post('recoleccion/updateLugarRecoleccion', [RecoleccionController::class, 'updateLugarRecoleccion'])->name('recoleccion.updateLugarRecoleccion');
     Route::post('recoleccion/store', [RecoleccionController::class, 'store'])->name('recoleccion.store');
     Route::get('recoleccion/getAll', [RecoleccionController::class, 'getAll'])->name('recoleccion.getAll');
-
+    
     Route::get('recoleccion/dashboard', [RecoleccionController::class, 'dashboard'])->name('recoleccion.dashboard');
     Route::get('recoleccion/grafica', [RecoleccionController::class, 'grafica'])->name('recoleccion.grafica');
+
+    Route::get('punto/acopio/dia', [PuntoAcopioController::class, 'obtenerPuntosAcopioHoy'])->name('acopio.getDiaAcopio');
+    Route::get('servicio/change/estado/{id}', [ServiciosController::class, 'change'])->name('servicios.change');
 });

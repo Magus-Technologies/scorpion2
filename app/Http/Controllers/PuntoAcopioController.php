@@ -9,6 +9,7 @@ use App\Models\Lugares;
 use Illuminate\Http\Request;
 use App\Models\PuntoAcopio;
 use App\Models\Residuo;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Session;
 
 class PuntoAcopioController extends Controller
@@ -125,5 +126,33 @@ class PuntoAcopioController extends Controller
             $lugares[] = $lugar;
         }
         return response()->json($lugares);
+    }
+
+    public function obtenerPuntosAcopioHoy()
+    {
+        // Obtener el día actual en formato de texto (lunes, martes, etc.)
+        $diaHoy = Carbon::now()->format('l'); // Ejemplo: "Monday"
+
+        // Mapeo de los días de la semana
+        $diasSemana = [
+            'Monday' => 'lun',
+            'Tuesday' => 'mar',
+            'Wednesday' => 'mie',
+            'Thursday' => 'jue',
+            'Friday' => 'vie',
+            'Saturday' => 'sab',
+            'Sunday' => 'dom'
+        ];
+
+        // Verifica si el día actual está en los días de la semana que tienen acopio
+        $campoDia = $diasSemana[$diaHoy] ?? null;
+
+        if ($campoDia) {
+            // Trae los puntos de acopio donde el día actual está marcado como activo
+            $puntosAcopioHoy = PuntoAcopio::where($campoDia, 1)->get();
+            return response()->json($puntosAcopioHoy);
+        } else {
+            return response()->json(['error' => 'No se encontraron puntos de acopio para hoy'], 404);
+        }
     }
 }

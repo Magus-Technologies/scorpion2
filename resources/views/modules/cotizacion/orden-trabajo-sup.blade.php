@@ -17,6 +17,10 @@
                             <div class="card-head-row">
                                 <div class="card-title">Lista de Ordenes de Trabajo</div>
                                 <div class="card-tools">
+                                    <button type="button" class="btn btn-primary generarOt" data-bs-toggle="tooltip"
+                                        title="Generar OT">
+                                        Agregar
+                                    </button>
                                     <a class="btn btn-primary" href="{{ route('dashboard') }}">
                                         Retornar
                                     </a>
@@ -62,7 +66,6 @@
                                             <th class="emcabezado">Fecha programada</th>
                                             <th class="emcabezado">Modalidad</th>
                                             <th class="emcabezado">Responsable</th>
-                                            <th class="emcabezado">Empresa / compañía</th>
                                             <th class="emcabezado">Sede / Planta</th>
                                             <th class="emcabezado">Estado</th>
                                             <th class="emcabezado">Acciones</th>
@@ -120,6 +123,21 @@
                                 <div class="tab-pane fade active show" id="line-home" role="tabpanel"
                                     aria-labelledby="line-home-tab">
                                     <div class="row">
+                                        <div class="row">
+                                            <div class="form-group col-md-6">
+                                                <label for="cotizacionNumero" class="form-label">Servicio</label>
+                                                <select class="form-control" name="serviciopt" id="serviciopt">
+                                                    <option value="">--Elegir--</option>
+                                                    @foreach ($servicios as $servicio)
+                                                        <option data-id="{{ $servicio->id }}"
+                                                            data-idcoti="{{ $servicio->cotizacion->id }}"
+                                                            data-idservicio="{{ $servicio->id_servicio_coti }}"
+                                                            value="{{ $servicio->servicio->id_servicio }}">
+                                                            {{ $servicio->servicio->nombre }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                        </div>
                                         <div class="row">
                                             <div class="form-group col-md-6">
                                                 <label for="cotizacionNumero" class="form-label">Orden de trabajo
@@ -413,19 +431,16 @@
                 "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
             },
             "columns": [{
-                    "data": "servicio.nombre"
+                    "data": "servicio.servicio.nombre"
                 },
                 {
-                    "data": "fecha_programada"
+                    "data": "servicio.fecha_programada"
                 },
                 {
-                    "data": "frecuencia",
+                    "data": "servicio.frecuencia",
                 },
                 {
-                    "data": "responsable"
-                },
-                {
-                    "data": "cotizacion.empresa_compania"
+                    "data": "servicio.responsable"
                 },
                 {
                     "data": "cotizacion.planta_instalacion"
@@ -444,26 +459,21 @@
                     "data": null,
                     "render": function(data, type, row) {
                         let buttons = '';
-                        if (row.estado == '1') {
+                        if (row.servicio.estado == '2') {
                             buttons += `
-                                <button type="button" class="btn action-btn btn-sm generarOt" data-id='${row.id}' data-idServicio='${row.servicio.id}' data-idcoti='${row.cotizacion.id}' data-bs-toggle="tooltip" title="Generar OT">
-                                    <i class="bi bi-file-earmark-fill"></i>
-                                </button>`;
-                        } else if (row.estado == '2') {
-                            buttons += `
-                             <button type="button" class="btn btn-sm action-btn btn-sm edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
+                             <button type="button" class="btn btn-sm action-btn btn-sm edit-btn" data-id='${row.servicio.id}'' data-bs-toggle="tooltip" title="Editar">
                                 <i class="bi bi-pencil-square" style="color: white;"></i>
                             </button>
-                            <button type="button" class="btn btn-sm action-btn btn-sm delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                            <button type="button" class="btn btn-sm action-btn btn-sm delete" data-id='${row.servicio.id}' data-bs-toggle="tooltip" title="Eliminar">
                                 <i class="bi bi-trash3-fill" style="color: white;"></i>
                             </button>`;
-                        } else if (row.estado == '3') {
-                            buttons = `<a type="button" href='{{ env('APP_URL') }}/orden-trabajo/pdf/${row.id}' target='_blank' class="btn action-btn btn-sm" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                        } else if (row.servicio.estado == '3') {
+                            buttons = `<a type="button" href='{{ env('APP_URL') }}/orden-trabajo/pdf/${row.servicio.id}' target='_blank' class="btn action-btn btn-sm" data-id='${row.servicio.id}' data-bs-toggle="tooltip" title="Eliminar">
                                 <i class="bi bi-eye-fill"></i>
                             </a>`;
                         }
-                        if (row.orden?.firmado == 1) {
-                            buttons = `<a type="button" href='{{ env('APP_URL') }}/orden-trabajo/pdf/${row.id}' target='_blank' class="btn action-btn btn-sm" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                        if (row.firmado == 1) {
+                            buttons = `<a type="button" href='{{ env('APP_URL') }}/orden-trabajo/pdf/${row.servicio.id}' target='_blank' class="btn action-btn btn-sm" data-id='${row.servicio.id}' data-bs-toggle="tooltip" title="Eliminar">
                                 <i class="bi bi-eye-fill"></i>
                             </a>`;
                         }
@@ -730,14 +740,31 @@
             });
 
             $(document).on('click', '.generarOt', function(e) {
-                let id = $(this).data('id');
-                let idCoti = $(this).data('idcoti');
-                let idServicio = $(this).data('idservicio');
+                $.get("{{ route('acopio.getDiaAcopio') }}",
+                    function(data, textStatus, jqXHR) {
+                        $.each(data, function(i, v) {
+                            addPuntoAcopio(v.codigo,
+                                v.descripcion);
+                        });
+                        $('#ordenModal').modal('show');
+                    },
+                );
+            });
+
+
+            $(document).on('change', '#serviciopt', function(e) {
+                let selected = $(this).find('option:selected'); // obtener el option seleccionado
+                let id = selected.data('id');
+                let idCoti = selected.data('idcoti');
+                let idServicio = selected.data('idservicio');
+
                 $.get("{{ route('orden-sup.getDetalleOrden') }}", {
                         id: idCoti,
+                        idServicioCoti: id,
                         idServicio: idServicio
-                    },
-                    function(data, textStatus, jqXHR) {
+                    })
+                    .done(function(data) {
+                        // Si todo va bien, llenamos los campos y mostramos el modal
                         $('#id_servicio').val(id);
                         $('#id_cotizacion').val(idCoti);
                         $('#ordenNumero').val(data.codigo);
@@ -746,18 +773,14 @@
                         $('#servicioO').val(data.servicio.nombre);
                         $('#detalleO').val(data.servicio.descripcion);
 
-                        let opt =
-                            '<option value="">Seleccione un supervisor</option>'; // Opción por defecto
+                        let opt = '<option value="">Seleccione un supervisor</option>';
                         let selected = '';
-
                         $.each(data.supervisores, function(i, v) {
                             selected = $.trim(data.supervisorServicio.responsable) === $.trim(v
                                 .nombre_completo) ? 'selected' : '';
                             opt +=
                                 `<option ${selected} value="${v.id}">${v.nombre_completo}</option>`;
                         });
-
-                        // Insertar opciones en el select y forzar actualización
                         $('#supervisor_responsable').html(opt).trigger('change');
 
                         let optlider_activdad = '';
@@ -776,14 +799,29 @@
 
                         let vehiculo_asignado = '<option value="">--Elegir--</option>';
                         $.each(data.vehiculos, function(i, v) {
-                            vehiculo_asignado +=
-                                `<option value="${v.id}">${v.placa}</option>`;
+                            vehiculo_asignado += `<option value="${v.id}">${v.placa}</option>`;
                         });
                         $('#vehiculo_asignado').html(vehiculo_asignado);
 
                         $('#ordenModal').modal('show');
-                    },
-                );
+                    })
+                    .fail(function(xhr) {
+                        if (xhr.status === 400 && xhr.responseJSON && xhr.responseJSON.error) {
+                            Swal.fire({
+                                icon: 'warning',
+                                title: '¡Atención!',
+                                text: xhr.responseJSON.error,
+                                confirmButtonText: 'Entendido'
+                            });
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error inesperado',
+                                text: 'Ha ocurrido un error al obtener los datos.',
+                                confirmButtonText: 'OK'
+                            });
+                        }
+                    });
             });
         });
 

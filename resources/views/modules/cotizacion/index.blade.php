@@ -30,6 +30,19 @@
                             <div class="row">
                                 <div class="col-md-4">
                                     <div class="form-group">
+                                        <label for="grupo">Grupo/Organización</label>
+                                        <select class="form-control" name="empresa" id="empresa">
+                                            <option value="">Todos</option>
+                                            @foreach ($organizaciones as $organizacion)
+                                                <option data-id="{{ $organizacion->id }}"
+                                                    value="{{ $organizacion->razon_social }}">
+                                                    {{ $organizacion->razon_social }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
                                         <label for="empresa">Empresa/Compañía</label>
                                         <select class="form-control" name="empresa" id="empresa">
                                             <option value="">Todos</option>
@@ -67,9 +80,8 @@
                                         <tr>
                                             <th class="emcabezado">No. Cotización</th>
                                             <th class="emcabezado">Empresa / Compañía </th>
-                                            <th class="emcabezado">Servicio solicitado</th>
-                                            <th class="emcabezado">Propuesta</th>
-                                            <th class="emcabezado">Fecha de solicitud</th>
+                                            <th class="emcabezado">Planta / Instalación </th>
+                                            <th class="emcabezado">Solicitado</th>
                                             <th class="emcabezado">Asignado a</th>
                                             <th class="emcabezado">Estado</th>
                                             <th class="emcabezado">Acciones</th>
@@ -297,24 +309,7 @@
                     "data": "empresa_compania"
                 },
                 {
-                    "data": null,
-                    "render": function(data, type, row) {
-                        return `<a type="button" class="btn action-btn btn-sm servicios-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Servicios">
-                                    <i class="bi bi-eye-fill"></i>
-                                </button>`;
-                    }
-                },
-                {
-                    "data": null,
-                    "render": function(data, type, row) {
-                        if (row.propuestas_pdf && row.propuestas_pdf.length && row.propuestas_pdf[0] !==
-                            null) {
-                            return `<a href="{{ env('APP_URL') }}/storage/${row.propuestas_pdf[0]}" class="btn action-btn btn-sm"  data-bs-toggle="tooltip" title="Propuesta PDF">
-                                    <i class="bi bi-file-pdf-fill"></i>
-                                </a>`;
-                        }
-                        return '-'
-                    }
+                    "data": "planta_instalacion"
                 },
                 {
                     "data": "fecha_creada"
@@ -351,6 +346,16 @@
                                 <button type="button" class="btn action-btn btn-sm delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                                     <i class="bi bi-trash3-fill" style="color: white;"></i>
                                 </button>`;
+                        }
+                        buttons += `<a type="button" class="btn action-btn btn-sm servicios-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Servicios">
+                                    <i class="bi bi-eye-fill"></i>
+                                </button>`;
+
+                        if (row.propuestas_pdf && row.propuestas_pdf.length && row.propuestas_pdf[0] !==
+                            null) {
+                            buttons += `<a href="{{ env('APP_URL') }}/storage/${row.propuestas_pdf[0]}" class="btn action-btn btn-sm"  data-bs-toggle="tooltip" title="Propuesta PDF">
+                                    <i class="bi bi-file-pdf-fill"></i>
+                                </a>`;
                         }
                         return buttons;
                     }

@@ -6,6 +6,7 @@ use App\Mail\PropuestaMail;
 use App\Models\Cotizacion;
 use App\Models\CotizacionServicio;
 use App\Models\EmpresaGlobal;
+use App\Models\Organizacion;
 use App\Models\PropuestaEconomica;
 use App\Models\ServicioEmpresa;
 use Carbon\Carbon;
@@ -16,9 +17,10 @@ class PropuestaController extends Controller
 {
     public function index()
     {
+        $organizaciones = Organizacion::all();
         $empresas = EmpresaGlobal::all();
         $servicios = ServicioEmpresa::all();
-        return view('modules.cotizacion.propuesta', compact('empresas', 'servicios'));
+        return view('modules.cotizacion.propuesta', compact('empresas', 'servicios', 'organizaciones'));
     }
 
     public function getAll(Request $request)
@@ -28,6 +30,7 @@ class PropuestaController extends Controller
             'cotizaciones.id',
             'cotizaciones.cotizacion_numero',
             'cotizaciones.empresa_compania',
+            'cotizaciones.planta_instalacion',
             'cotizaciones.created_at as fecha_solicitud',
             'propuesta_economica.created_at as fecha_atencion',
             'cotizaciones.estado',
@@ -90,6 +93,7 @@ class PropuestaController extends Controller
                 'fecha_atencion' => $cotizacion->fecha_atencion ? \Carbon\Carbon::parse($cotizacion->fecha_atencion)->format('d/m/Y') : null, // Manejo de fecha_atencion
                 'estado' => $cotizacion->estado,
                 'costo_total' => $cotizacion->costo_total,
+                'planta_instalacion' => $cotizacion->planta_instalacion,
             ];
         });
 

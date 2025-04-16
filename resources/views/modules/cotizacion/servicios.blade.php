@@ -63,8 +63,7 @@
                                             <th class="emcabezado">Modalidad</th>
                                             <th class="emcabezado">Empresa / Compañía</th>
                                             <th class="emcabezado">Planta / Instalación</th>
-                                            <th class="emcabezado">Importe S/.</th>
-                                            <th class="emcabezado">Ver documento</th>
+                                            <th class="emcabezado">Costo total</th>
                                             <th class="emcabezado">Estado</th>
                                             <th class="emcabezado">Acciones</th>
                                         </tr>
@@ -222,13 +221,6 @@
                     "data": "costo_total"
                 },
                 {
-                    "data": "propuesta_pdf",
-                    "render": function(data, type, row) {
-                        return `<a class="btn action-btn btn-sm btn-sm" href="{{ env('APP_URL') }}/storage/${data}">
-                    <i class="bi bi-file-earmark-pdf"></i></a>`;
-                    }
-                },
-                {
                     "data": "estado",
                     "render": function(data, type, row) {
                         if (data == 1) return 'Programado';
@@ -240,7 +232,7 @@
                     "data": null,
                     "render": function(data, type, row) {
                         let buttons = '';
-                        
+
                         if (!row.estado) {
                             buttons += `
                             <button type="button" class="btn action-btn programar" data-id='${row.id_cotizacion}' data-idservicio="${row.id_coti_servicio}" data-bs-toggle="tooltip" title="Programar">
@@ -254,6 +246,18 @@
                         <button type="button" class="btn action-btn btn-sm btn-sm delete" data-id='${row.id_servicio}' data-bs-toggle="tooltip" title="Eliminar">
                             <i class="bi bi-trash3-fill" style="color: white;"></i>
                         </button>`;
+                        }
+                        if (row.estado == 2) {
+                                buttons += `<button type="button" class="btn action-btn btn-sm btn-sm edit-btn" data-id='${row.id_cotizacion}' data-idservicio="${row.id_coti_servicio}" data-bs-toggle="tooltip" title="Editar">
+                                <i class="bi bi-pencil-square" style="color: white;"></i>
+                            </button>`;
+                            buttons += `<button type="button" class="btn action-btn btn-sm btn-sm edit-change" data-id='${row.id_servicio}' data-idservicio="${row.id_coti_servicio}" data-bs-toggle="tooltip" title="Editar">
+                                <i class="bi bi-sign-stop"></i></button>`;
+                        }
+
+                        if (row.propuesta_pdf) {
+                            buttons += `<a class="btn action-btn btn-sm btn-sm" href="{{ env('APP_URL') }}/storage/${row.propuesta_pdf}">
+                                <i class="bi bi-file-earmark-pdf"></i></a>`;
                         }
                         return buttons;
                     }
@@ -413,6 +417,39 @@
                     error: function(error) {
                         console.log(error);
                         alert('Error al cargar los datos del residuo');
+                    }
+                });
+            });
+            
+            $(document).on('click', '.edit-change', function(e) {
+                let id = $(this).data('id');
+                Swal.fire({
+                    title: "Esta seguro",
+                    text: "¿Desea Finalizar el servicio?",
+                    icon: "info",
+                    showCancelButton: true,
+                    confirmButtonColor: "#3085d6",
+                    cancelButtonColor: "#d33",
+                    confirmButtonText: "Confirmar",
+                    cancelButtonText: "Cancelar"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: `{{ env('APP_URL') }}/servicio/change/estado/${id}`,
+                            type: 'GET',
+                            success: function(response) {
+                                Swal.fire({
+                                    title: "Finalizado!",
+                                    text: "Registro finalizado correctamente.",
+                                    icon: "success"
+                                });
+                                tabla.ajax.reload();
+                            },
+                            error: function(error) {
+                                tabla.ajax.reload();
+                                alert('Error al eliminar el residuo');
+                            }
+                        });
                     }
                 });
             });

@@ -38,8 +38,8 @@ class Servicio extends Model
         return $this->belongsTo(CotizacionServicio::class, 'id_servicio_coti');
     }
 
-    public function orden()
+    public function ordenes()
     {
-        return $this->belongsTo(OrdenTrabajo::class, 'id_cotizacion', 'id_cotizacion');
+        return $this->hasMany(OrdenTrabajo::class, 'id_servicio', 'id');
     }
 }
