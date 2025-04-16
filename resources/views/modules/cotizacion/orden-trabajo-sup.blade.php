@@ -692,6 +692,7 @@
                                     administrativo, epp)
                             });
                         }
+                        $('.firmarOt').show();
 
                         $('#ordenModalLabel').text('Editar Orden Trabajo');
                         $('#ordenModal').modal('show');
@@ -746,6 +747,7 @@
                             addPuntoAcopio(v.codigo,
                                 v.descripcion);
                         });
+                        $('.firmarOt').hide();
                         $('#ordenModal').modal('show');
                     },
                 );

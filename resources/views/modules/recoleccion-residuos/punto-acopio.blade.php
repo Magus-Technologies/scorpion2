@@ -530,6 +530,7 @@
                 $('#puntoAcopioId').val('');
                 $('#codigo').val('');
                 $('#descripcion').val('');
+                $('#lugar').prop('disabled', false);
                 $('#puntoAcopioModal').modal('show');
             });
 
