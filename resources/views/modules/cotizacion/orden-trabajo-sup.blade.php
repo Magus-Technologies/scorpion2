@@ -29,8 +29,21 @@
                         </div>
                         <div class="card-tools">
                             <div class="row">
-                                <div class="d-flex">
-                                    <div class="form-group col-md-4">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="daterange">Grupo / Organización</label>
+                                        <select name="empresa" id="grupo" class="form-control">
+                                            <option value="">Todos</option>
+                                            @foreach ($empresas as $empresa)
+                                                <option value="{{ $empresa->razon_social }}">
+                                                    {{ $empresa->razon_social }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
                                         <label for="daterange">Empresa/Compañía</label>
                                         <select name="empresa" id="empresa" class="form-control">
                                             <option value="">Todos</option>
@@ -41,7 +54,9 @@
                                             @endforeach
                                         </select>
                                     </div>
-                                    <div class="form-group col-md-4">
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
                                         <label for="daterange">Estado</label>
                                         <select name="estado" id="estado" class="form-control">
                                             <option value="">Todos</option>
@@ -49,7 +64,9 @@
                                             <option value="0">Inactivo</option>
                                         </select>
                                     </div>
-                                    <div class="form-group col-md-4">
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
                                         <label for="daterange">Rango de Fechas</label>
                                         <input type="text" id="daterange" class="form-control"
                                             placeholder="Seleccione un rango de fechas" />
@@ -133,7 +150,7 @@
                                                             data-idcoti="{{ $servicio->cotizacion->id }}"
                                                             data-idservicio="{{ $servicio->id_servicio_coti }}"
                                                             value="{{ $servicio->servicio->id_servicio }}">
-                                                            {{ $servicio->servicio->nombre }}</option>
+                                                            {{ $servicio->cotizacion->cotizacion_numero }} / {{ $servicio->servicio->nombre }}</option>
                                                     @endforeach
                                                 </select>
                                             </div>
@@ -421,6 +438,7 @@
                     d.fecha_range = $('#daterange').val();
                     d.empresa = $('#empresa').val();
                     d.estado = $('#estado').val();
+                    d.grupo = $('#grupo').val();
                 },
                 "dataSrc": ""
             },
@@ -484,7 +502,7 @@
         });
 
         // Aplicar filtro cuando cambia el rango de fechas
-        $('#daterange, #empresa, #estado').change(function() {
+        $('#daterange, #empresa, #estado, #grupo').change(function() {
             tabla.ajax.reload(); // Recargar la tabla cuando cambia el rango de fechas
         });
 
@@ -704,6 +722,18 @@
                 });
             });
 
+            $(document).on('change', '#supervisor_responsable', function(e) {
+                e.preventDefault();
+                console.log("dddd");
+                let id = $(this).data('id');
+                let idCoti = $(this).data('idcoti');
+                let idPersonal = $(this).val();
+
+                $('.firmarOt').attr('data-id', id);
+                $('.firmarOt').attr('data-idcoti', idCoti);
+                $('.firmarOt').attr('data-idpersonal', idPersonal);
+            });
+
             $(document).on('click', '.delete', function(e) {
                 let id = $(this).data('id');
                 Swal.fire({
@@ -747,7 +777,6 @@
                             addPuntoAcopio(v.codigo,
                                 v.descripcion);
                         });
-                        $('.firmarOt').hide();
                         $('#ordenModal').modal('show');
                     },
                 );
@@ -783,7 +812,12 @@
                             opt +=
                                 `<option ${selected} value="${v.id}">${v.nombre_completo}</option>`;
                         });
-                        $('#supervisor_responsable').html(opt).trigger('change');
+
+                        $('#supervisor_responsable')
+                            .html(opt)
+                            .attr('data-id', id)
+                            .attr('data-idcoti', idCoti)
+                            .trigger('change');
 
                         let optlider_activdad = '';
                         $.each(data.empleados, function(i, v) {

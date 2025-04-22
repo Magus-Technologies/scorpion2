@@ -13,7 +13,7 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $modulos = Modulos::all();
+        $modulos = Modulos::where('estado', 1)->get();
         if(session('id_rol') !== 1){
             $modulos = ModulosUsuario::where('id_usuario', session('usuario_id'))
                 ->where('estado', 1)

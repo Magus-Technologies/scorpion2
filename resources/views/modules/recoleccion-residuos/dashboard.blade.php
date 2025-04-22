@@ -146,26 +146,26 @@
                                         </tr>
                                         <tr style="background-color: #eee;">
                                             <td colspan="3"><strong>TOTAL %</strong></td>
-                                            <td><strong>{{ round(($totales['noreaprovechables'] / $totales['total_kilos']) * 100, 2) }}%</strong>
+                                            <td><strong>{{ $totales['total_kilos'] > 0 ? round(($totales['noreaprovechables'] / $totales['total_kilos']) * 100, 2) : 0 }}%</strong>
                                             </td>
-                                            <td><strong>{{ round(($totales['plastico'] / $totales['total_kilos']) * 100, 2) }}%</strong>
+                                            <td><strong>{{ $totales['total_kilos'] > 0 ? round(($totales['plastico'] / $totales['total_kilos']) * 100, 2) : 0 }}%</strong>
                                             </td>
-                                            <td><strong>{{ round(($totales['metales'] / $totales['total_kilos']) * 100, 2) }}%</strong>
+                                            <td><strong>{{ $totales['total_kilos'] > 0 ? round(($totales['metales'] / $totales['total_kilos']) * 100, 2) : 0 }}%</strong>
                                             </td>
-                                            <td><strong>{{ round(($totales['papelcarton'] / $totales['total_kilos']) * 100, 2) }}%</strong>
+                                            <td><strong>{{ $totales['total_kilos'] > 0 ? round(($totales['papelcarton'] / $totales['total_kilos']) * 100, 2) : 0 }}%</strong>
                                             </td>
-                                            <td><strong>{{ round(($totales['vidrio'] / $totales['total_kilos']) * 100, 2) }}%</strong>
+                                            <td><strong>{{ $totales['total_kilos'] > 0 ? round(($totales['vidrio'] / $totales['total_kilos']) * 100, 2) : 0 }}%</strong>
                                             </td>
-                                            <td><strong>{{ round(($totales['organicos'] / $totales['total_kilos']) * 100, 2) }}%</strong>
+                                            <td><strong>{{ $totales['total_kilos'] > 0 ? round(($totales['organicos'] / $totales['total_kilos']) * 100, 2) : 0 }}%</strong>
                                             </td>
-                                            <td><strong>{{ round(($totales['organicos'] / $totales['total_kilos']) * 100, 2) }}%</strong>
-                                            </td> {{-- si quieres separar organicos/otros, agrega más --}}
-                                            <td><strong>{{ round(($totales['peligrososnoreaprovechables'] / $totales['total_kilos']) * 100, 2) }}%</strong>
+                                            <td><strong>{{ $totales['total_kilos'] > 0 ? round(($totales['organicos'] / $totales['total_kilos']) * 100, 2) : 0 }}%</strong>
                                             </td>
-                                            <td><strong>{{ round(($totales['hospitalariosbiocontaminados'] / $totales['total_kilos']) * 100, 2) }}%</strong>
+                                            <td><strong>{{ $totales['total_kilos'] > 0 ? round(($totales['peligrososnoreaprovechables'] / $totales['total_kilos']) * 100, 2) : 0 }}%</strong>
+                                            </td>
+                                            <td><strong>{{ $totales['total_kilos'] > 0 ? round(($totales['hospitalariosbiocontaminados'] / $totales['total_kilos']) * 100, 2) : 0 }}%</strong>
                                             </td>
                                             <td><strong>{{ $totales['total_kilos'] }}</strong></td>
-                                            <td><strong>100%</strong></td>
+                                            <td><strong>{{ $totales['total_kilos'] > 0 ? '100%' : '0%' }}</strong></td>
                                         </tr>
                                     </tbody>
                                 </table>
