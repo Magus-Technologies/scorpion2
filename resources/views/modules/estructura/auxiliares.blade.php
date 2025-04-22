@@ -22,7 +22,7 @@
                                         <option value="TipoArea">TIPO DE ÁREA</option>
                                         <option value="TipoPlanta">TIPO DE PLANTA</option>
                                         <option value="SectorSubsector">SECTOR / SUBSECTOR</option>
-                                        <option value="clasificacion">CLASIFICACIÓN</option>
+                                        <option value="Clasificacion">CLASIFICACIÓN</option>
                                     </select>
                                     <button id="addBtn" class="btn btn-primary">Agregar</button>
                                 </div>
