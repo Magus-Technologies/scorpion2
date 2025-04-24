@@ -140,12 +140,12 @@
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-6">
-                                            <label for="empresa_compania">Empresa / Compañía</label>
+                                            <label for="empresa_compania">RUC</label>
                                             <input type="text" class="form-control" id="empresa_compania"
                                                 name="empresa_compania" required readonly>
                                         </div>
                                         <div class="form-group col-md-6">
-                                            <label for="planta_instalacion">Planta / Instalación:</label>
+                                            <label for="planta_instalacion">Razón Social:</label>
                                             <input type="text" class="form-control" id="planta_instalacion"
                                                 name="planta_instalacion" required readonly>
                                         </div>

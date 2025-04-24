@@ -137,4 +137,10 @@ class ServiciosController extends Controller
         $servicio->save();
         return response()->json($servicio);
     }
+
+    public function getEmpleadosPlanta(Request $request)
+    {
+        $empleados = Empleado::where('sede', 'like', '%' . $request->planta . '%')->where('categoria', 'EMPLEADO')->where('status', 'ACTIVO')->get();
+        return response()->json($empleados);
+    }
 }

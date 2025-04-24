@@ -146,24 +146,33 @@
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-6">
-                                            <label for="empresa" class="form-label">Empresa / Compañía <span
+                                            <label for="empresa" class="form-label">RUC <span
                                                     class="text-danger">*</span></label>
                                             {{-- <input type="text" class="form-control" id="empresaC" required> --}}
-                                            <select class="form-control" name="empresaC" id="empresaC" required>
+                                            {{-- <select class="form-control" name="empresaC" id="empresaC" required>
                                                 <option value="">--Elegir--</option>
                                                 @foreach ($empresas as $empresa)
                                                     <option data-id="{{ $empresa->id }}"
                                                         value="{{ $empresa->razon_social }}">
                                                         {{ $empresa->razon_social }}</option>
                                                 @endforeach
-                                            </select>
+                                            </select> --}}
+                                            <div class="input-group">
+                                                <input type="text" class="form-control documento" id="empresaC" name="empresaC"
+                                                    required>
+                                                <button class="btn btn-primary mt-2y search-btn" type="button" data-tipo="ruc"
+                                                    data-razon="planta" data-dirreccion="direccion_empresa">
+                                                    <i class="bi bi-search"></i>
+                                                </button>
+                                            </div>
                                         </div>
                                         <div class="form-group col-md-6">
-                                            <label for="planta" class="form-label">Planta / Instalación <span
+                                            <label for="planta" class="form-label">Razón Social<span
                                                     class="text-danger">*</span></label>
-                                            <select class="form-control" name="planta" id="planta" required>
+                                            {{-- <select class="form-control" name="planta" id="planta" required>
 
-                                            </select>
+                                            </select> --}}
+                                            <input class="form-control" name="planta" id="planta" required>
                                         </div>
                                     </div>
                                     <div class="row">
@@ -655,5 +664,61 @@
             }
 
         }
+
+        $('.search-btn').on('click', function() {
+            // Obtener el valor del input correspondiente al botón clickeado
+            let documento = $(this).siblings('.documento').val();
+
+            if (!documento) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Campo Vacío',
+                    text: 'Por favor, ingrese el DNI.'
+                });
+                return;
+            }
+
+            // Mostrar mensaje de carga sin temporizador
+            Swal.fire({
+                title: 'Buscando...',
+                html: 'Por favor, espere.',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading(); // Mostrar el indicador de carga
+                }
+            });
+
+            let ruta = '{{ route('apidocumento.ruc') }}';
+
+            $.ajax({
+                url: ruta,
+                method: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    documento: documento
+                },
+                success: function(response) {
+                    Swal.close(); // Cerrar el mensaje de carga cuando la solicitud sea exitosa
+                    if (response) {
+                        $('#planta').val(response.razonSocial);
+                    } else {
+                        Swal.fire({
+                            icon: 'info',
+                            title: 'Datos no encontrados',
+                            text: 'No se encontraron datos para el DNI proporcionado.'
+                        });
+                    }
+                },
+                error: function(xhr) {
+                    Swal.close(); // Cerrar el mensaje de carga si hay un error
+                    console.error('Error:', xhr.responseText);
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Hubo un error al buscar el DNI.'
+                    });
+                }
+            });
+        });
     </script>
 @endsection

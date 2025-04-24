@@ -97,23 +97,6 @@
                                 <label for="cotizacionNumero" class="form-label">Cotización Nro.</label>
                                 <input type="text" class="form-control" id="cotizacionNumero" value="" readonly>
                             </div>
-                        </div>
-                        <div class="row">
-                            <div class="form-group col-md-6">
-                                <label for="gestorComercial" class="form-label">Fecha programada<span
-                                        class="text-danger">*</span></label>
-                                <input type="date" class="form-control" id="fecha_programada" required>
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label for="planta" class="form-label">Fecha fin<span class="text-danger">*</span></label>
-                                <input type="date" class="form-control" id="fecha_finaliza" required>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="form-group col-md-6">
-                                <label for="dias_servicio" class="form-label">Días de servicio</label>
-                                <input type="number" class="form-control" id="dias_servicio" readonly>
-                            </div>
                             <div class="form-group col-md-6">
                                 <label for="frecuencia" class="form-label">Modalidad:</label>
                                 <select class="form-control" name="frecuencia" id="frecuencia">
@@ -124,25 +107,46 @@
                         </div>
                         <div class="row">
                             <div class="form-group col-md-6">
-                                <label for="servicio_realizar" class="form-label">Servicio a realizar</label>
-                                <input type="text" class="form-control" id="servicio_realizar" readonly>
+                                <label for="gestorComercial" class="form-label">Fecha programada<span
+                                        class="text-danger">*</span></label>
+                                <input type="date" class="form-control" id="fecha_programada" required>
                             </div>
                             <div class="form-group col-md-6">
-                                <label for="servicio" class="form-label">Responsable del servicio<span
+                                <label for="planta" class="form-label">Fecha fin<span
                                         class="text-danger">*</span></label>
-                                {{-- <input type="text" class="form-control" id="responsable" required> --}}
-                                <select class="form-control" id="responsable"></select>
+                                <input type="date" class="form-control" id="fecha_finaliza" required>
                             </div>
                         </div>
                         <div class="row">
                             <div class="form-group col-md-6">
-                                <label for="empresa" class="form-label">Empresa / Compañía</label>
-                                <input type="text" class="form-control" id="empresa" readonly>
+                                <label for="dias_servicio" class="form-label">Días de servicio</label>
+                                <input type="number" class="form-control" id="dias_servicio" readonly>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="servicio_realizar" class="form-label">Servicio a realizar</label>
+                                <input type="text" class="form-control" id="servicio_realizar" readonly>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="form-group col-md-6">
+                                <label for="empresa" class="form-label">Empresa / Compañía <span
+                                        class="text-danger">*</span></label>
+                                {{-- <input type="text" class="form-control" id="empresaC" required> --}}
+                                <select class="form-control" name="empresa" id="empresa" required>
+                                    <option value="">--Elegir--</option>
+                                    @foreach ($empresas as $empresa)
+                                        <option data-id="{{ $empresa->id }}" value="{{ $empresa->razon_social }}">
+                                            {{ $empresa->razon_social }}</option>
+                                    @endforeach
+                                </select>
                             </div>
                             <div class="form-group col-md-6">
                                 <label for="planta" class="form-label">Planta / Instalación<span
                                         class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="planta" readonly>
+                                <select class="form-control" name="planta" id="planta" required>
+
+                                </select>
                             </div>
                         </div>
                         <div class="row">
@@ -153,6 +157,14 @@
                             <div class="form-group col-md-6">
                                 <label for="Correo" class="form-label">Correo<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="correo" readonly>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-6">
+                                <label for="servicio" class="form-label">Responsable del servicio<span
+                                        class="text-danger">*</span></label>
+                                {{-- <input type="text" class="form-control" id="responsable" required> --}}
+                                <select class="form-control" id="responsable"></select>
                             </div>
                         </div>
                         <div class="modal-footer">
@@ -235,7 +247,7 @@
 
                         if (!row.estado) {
                             buttons += `
-                            <button type="button" class="btn action-btn programar" data-id='${row.id_cotizacion}' data-idservicio="${row.id_coti_servicio}" data-bs-toggle="tooltip" title="Programar">
+                            <button type="button" class="btn action-btn btn-sm programar" data-id='${row.id_cotizacion}' data-idservicio="${row.id_coti_servicio}" data-bs-toggle="tooltip" title="Programar">
                                 <i class="bi bi-pass-fill"></i>
                             </button>`;
                         } else if (row.estado == 1) {
@@ -248,10 +260,10 @@
                         </button>`;
                         }
                         if (row.estado == 2) {
-                                buttons += `<button type="button" class="btn action-btn btn-sm btn-sm edit-btn" data-id='${row.id_cotizacion}' data-idservicio="${row.id_coti_servicio}" data-bs-toggle="tooltip" title="Editar">
+                            buttons += `<button type="button" class="btn action-btn btn-sm edit-btn" data-id='${row.id_cotizacion}' data-idservicio="${row.id_coti_servicio}" data-bs-toggle="tooltip" title="Editar">
                                 <i class="bi bi-pencil-square" style="color: white;"></i>
                             </button>`;
-                            buttons += `<button type="button" class="btn action-btn btn-sm btn-sm edit-change" data-id='${row.id_servicio}' data-idservicio="${row.id_coti_servicio}" data-bs-toggle="tooltip" title="Editar">
+                            buttons += `<button type="button" class="btn action-btn btn-sm edit-change" data-id='${row.id_servicio}' data-idservicio="${row.id_coti_servicio}" data-bs-toggle="tooltip" title="Editar">
                                 <i class="bi bi-sign-stop"></i></button>`;
                         }
 
@@ -279,7 +291,6 @@
                     $('#id_servicio_coti').val(idservicio);
                     $('#cotizacionNumero').val(data.cotizacion.cotizacion_numero);
                     $('#servicio_realizar').val(data.servicio.nombre);
-                    console.log(data.cotizacion.empresa_compania);
                     $('#empresa').val(data.cotizacion.empresa_compania);
                     $('#planta').val(data.cotizacion.planta_instalacion);
                     $('#contacto').val(data.cotizacion.contacto);
@@ -420,7 +431,7 @@
                     }
                 });
             });
-            
+
             $(document).on('click', '.edit-change', function(e) {
                 let id = $(this).data('id');
                 Swal.fire({
@@ -526,6 +537,38 @@
             hoy.setDate(hoy.getDate() - 1); // Restar un día a la fecha actual
             let minDate = hoy.toISOString().split("T")[0];
             fechaInput.setAttribute("min", minDate);
+        });
+
+        $('#empresa').change(function() {
+            let selectedOption = $(this).find('option:selected');
+            let dataId = selectedOption.data('id');
+            $.get("{{ route('cotizacion.getPlanta') }}", {
+                    id: dataId
+                },
+                function(data, textStatus, jqXHR) {
+                    let opt = '<option value="">--Elegir--</option>';
+                    $.each(data, function(i, v) {
+                        opt +=
+                            `<option value="${v.denominacion_planta}">${v.denominacion_planta}</option>`;
+                    });
+                    $('#planta').html(opt);
+                },
+            );
+        });
+
+        $('#planta').change(function() {
+            let selectedOption = $(this).val();
+            $.get("{{ route('servicios.getEmpleadosPlanta') }}", {
+                    planta: selectedOption
+                },
+                function(data, textStatus, jqXHR) {
+                    let opt = '';
+                    $.each(data, function(i, v) {
+                        opt += `<option value="${v.nombre_completo}">${v.nombre_completo}</option>`;
+                    });
+                    $('#responsable').html(opt);
+                },
+            );
         });
     </script>
 @endsection

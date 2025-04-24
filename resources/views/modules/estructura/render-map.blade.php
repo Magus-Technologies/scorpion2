@@ -66,6 +66,18 @@
         let token = "{{ csrf_token() }}";
         var map = L.map('map').setView([-12.0464, -77.0428], 6); // Centrado en Lima
 
+        // Función para obtener parámetros de la URL
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        // Obtener filtros
+        const plantaFiltro = getQueryParam('planta');
+        const areaFiltro = getQueryParam('area');
+        const clasificacionFiltro = getQueryParam('clasificacion');
+
+
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '&copy; OpenStreetMap contributors'
         }).addTo(map);
@@ -73,8 +85,12 @@
         let lugares = []; // Guardará los lugares obtenidos
         let markers = {}; // Guardará los marcadores
 
-        // Obtener los lugares desde la API
-        $.get("{{ route('lugares.renderCoordenadas') }}", function(data) {
+        // Obtener los lugares desde la API, pasándole los filtros si existen
+        $.get("{{ route('lugares.renderCoordenadas') }}", {
+            planta: plantaFiltro,
+            area: areaFiltro,
+            clasificacion: clasificacionFiltro
+        }, function(data) {
             lugares = data;
             lugares.forEach(lugar => {
                 let marker = L.marker([lugar.lat, lugar.lon])
@@ -83,7 +99,7 @@
                         showInfoPanel(lugar);
                     });
 
-                markers[lugar.lugar.toLowerCase()] = marker; // Guardar en objeto
+                markers[lugar.lugar.toLowerCase()] = marker;
             });
         });
 

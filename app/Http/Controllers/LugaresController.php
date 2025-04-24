@@ -152,8 +152,22 @@ class LugaresController extends Controller
         return view('modules.estructura.render-map');
     }
 
-    public function renderCoordenadas()
+    public function renderCoordenadas(Request $request)
     {
-        return response()->json(Lugares::all());
+        $query = Lugares::query();
+
+        if ($request->filled('planta')) {
+            $query->where('planta', $request->planta);
+        }
+
+        if ($request->filled('area')) {
+            $query->where('area', $request->area);
+        }
+
+        if ($request->filled('clasificacion')) {
+            $query->where('clasificacion', $request->clasificacion);
+        }
+
+        return response()->json($query->get());
     }
 }

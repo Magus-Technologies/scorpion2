@@ -23,7 +23,7 @@
                                     <button class="btn btn-primary" id="btnCrear">
                                         Agregar
                                     </button>
-                                    <a class="btn btn-primary" target="_blank" href="{{ route('lugares.renderMap') }}">
+                                    <a id="btnMapa" class="btn btn-primary" target="_blank" href="#">
                                         Mapa
                                     </a>
                                 </div>
@@ -207,12 +207,12 @@
                                             $infraestructuras = [
                                                 'techo' => 'Techo',
                                                 'puerta' => 'Puerta',
-                                                'rejas_cerco' => 'Rejas/Cerco',
+                                                'rejas_cerco' => 'Cerco/Paredes',
                                                 'seguros' => 'Seguros',
-                                                'rampa_base' => 'Rampa/Base',
-                                                'bandejas' => 'Bandejas',
+                                                'rampa_base' => 'Rampa/Piso',
+                                                'bandejas' => 'Bandejas/Papeleras',
                                                 'panel_cartillas' => 'Panel/Cartillas',
-                                                'senalitica' => 'Señalética',
+                                                'senalitica' => 'Señalética/Código',
                                                 'iluminacion' => 'Iluminación',
                                                 'ventilacion' => 'Ventilación',
                                             ];
@@ -506,6 +506,22 @@
                 preview.style.display = 'none';
                 preview.src = '';
             }
+        });
+
+        document.getElementById('btnMapa').addEventListener('click', function(e) {
+            e.preventDefault(); // Evita el redireccionamiento por defecto
+
+            const planta = document.getElementById('plantaFiltro').value;
+            const area = document.getElementById('areaFiltro').value;
+            const clasificacion = document.getElementById('clasificacionFiltro').value;
+
+            const url = new URL("{{ route('lugares.renderMap') }}");
+
+            if (planta) url.searchParams.append('planta', planta);
+            if (area) url.searchParams.append('area', area);
+            if (clasificacion) url.searchParams.append('clasificacion', clasificacion);
+
+            window.open(url.toString(), '_blank'); // Abre en una nueva pestaña
         });
     </script>
 @endsection
