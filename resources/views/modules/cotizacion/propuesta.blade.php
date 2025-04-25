@@ -27,20 +27,7 @@
                             <div class="row">
                                 <div class="col-md-4">
                                     <div class="form-group">
-                                        <label for="grupo">Grupo/Organización</label>
-                                        <select class="form-control" name="empresa" id="empresa">
-                                            <option value="">Todos</option>
-                                            @foreach ($organizaciones as $organizacion)
-                                                <option data-id="{{ $organizacion->id }}"
-                                                    value="{{ $organizacion->razon_social }}">
-                                                    {{ $organizacion->razon_social }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <label for="empresa">Empresa/Compañía</label>
+                                        <label for="empresa">Razón Social</label>
                                         <select class="form-control" name="empresa" id="empresa">
                                             <option value="">Todos</option>
                                             @foreach ($empresas as $empresa)
@@ -48,6 +35,13 @@
                                                     {{ $empresa->razon_social }}</option>
                                             @endforeach
                                         </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="daterange">Rango de Fechas</label>
+                                        <input type="text" id="daterange" class="form-control"
+                                            placeholder="Seleccione un rango de fechas" />
                                     </div>
                                 </div>
                                 <div class="col-md-4">
@@ -61,13 +55,6 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <label for="daterange">Rango de Fechas</label>
-                                        <input type="text" id="daterange" class="form-control"
-                                            placeholder="Seleccione un rango de fechas" />
-                                    </div>
-                                </div>
                             </div>
                         </div>
                         <div class="card-body">
@@ -76,8 +63,8 @@
                                     <thead>
                                         <tr>
                                             <th class="emcabezado">No. Cotización</th>
-                                            <th class="emcabezado">Empresa / Compañía </th>
-                                            <th class="emcabezado">Planta / Instalación </th>
+                                            <th class="emcabezado">RUC</th>
+                                            <th class="emcabezado">Razón Social</th>
                                             <th class="emcabezado">Solicitado</th>
                                             <th class="emcabezado">Atendido</th>
                                             <th class="emcabezado">Estado</th>
@@ -741,11 +728,8 @@
                     tbody += `<tr>`;
                     tbody += `<td>${v.nombre}</td>`;
                     tbody += `<td>${v.descripcion}</td>`;
-                    tbody += `<td>
-                        <input type="checkbox" class="estadoCheckbox ${v.estado == 1 ? 'checked' : ''}>
-                      </td>`;
                     tbody += `<td class="costo-servicio" data-costo="${v.costo || 0}">
-                        ${v.costo || 0}
+                        ${v.estado == 1 ? 'Activo' : 'Inactivo'}
                       </td>`;
                     tbody += `</tr>`;
                 });

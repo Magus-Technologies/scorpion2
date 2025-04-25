@@ -30,7 +30,7 @@
                             <div class="row">
                                 <div class="col-md-4">
                                     <div class="form-group">
-                                        <label for="grupo">Grupo/Organización</label>
+                                        <label for="grupo">Razón Social</label>
                                         <select class="form-control" name="empresa" id="empresa">
                                             <option value="">Todos</option>
                                             @foreach ($organizaciones as $organizacion)
@@ -43,14 +43,9 @@
                                 </div>
                                 <div class="col-md-4">
                                     <div class="form-group">
-                                        <label for="empresa">Empresa/Compañía</label>
-                                        <select class="form-control" name="empresa" id="empresa">
-                                            <option value="">Todos</option>
-                                            @foreach ($empresas as $empresa)
-                                                <option data-id="{{ $empresa->id }}" value="{{ $empresa->razon_social }}">
-                                                    {{ $empresa->razon_social }}</option>
-                                            @endforeach
-                                        </select>
+                                        <label for="daterange">Rango de Fechas</label>
+                                        <input type="text" id="daterange" class="form-control"
+                                            placeholder="Seleccione un rango de fechas" />
                                     </div>
                                 </div>
                                 <div class="col-md-4">
@@ -64,13 +59,6 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <label for="daterange">Rango de Fechas</label>
-                                        <input type="text" id="daterange" class="form-control"
-                                            placeholder="Seleccione un rango de fechas" />
-                                    </div>
-                                </div>
                             </div>
                         </div>
                         <div class="card-body">
@@ -79,8 +67,8 @@
                                     <thead>
                                         <tr>
                                             <th class="emcabezado">No. Cotización</th>
-                                            <th class="emcabezado">Empresa / Compañía </th>
-                                            <th class="emcabezado">Planta / Instalación </th>
+                                            <th class="emcabezado">RUC</th>
+                                            <th class="emcabezado">Razón Social</th>
                                             <th class="emcabezado">Solicitado</th>
                                             <th class="emcabezado">Asignado a</th>
                                             <th class="emcabezado">Estado</th>
@@ -158,10 +146,11 @@
                                                 @endforeach
                                             </select> --}}
                                             <div class="input-group">
-                                                <input type="text" class="form-control documento" id="empresaC" name="empresaC"
-                                                    required>
-                                                <button class="btn btn-primary mt-2y search-btn" type="button" data-tipo="ruc"
-                                                    data-razon="planta" data-dirreccion="direccion_empresa">
+                                                <input type="text" class="form-control documento" id="empresaC"
+                                                    name="empresaC" required>
+                                                <button class="btn btn-primary mt-2y search-btn" type="button"
+                                                    data-tipo="ruc" data-razon="planta"
+                                                    data-dirreccion="direccion_empresa">
                                                     <i class="bi bi-search"></i>
                                                 </button>
                                             </div>

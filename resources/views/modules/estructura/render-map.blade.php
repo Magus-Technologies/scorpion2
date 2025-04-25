@@ -97,8 +97,14 @@
                     .addTo(map)
                     .on("click", function() {
                         showInfoPanel(lugar);
-                    });
-
+                    }).bindTooltip(`
+            <img src="{{ env('APP_URL') }}/storage/${lugar.vista}" 
+                 style="width: 100px; height: 100px; border-radius: 5px;">
+        `, {
+                    permanent: false,
+                    direction: "top",
+                    opacity: 0.9
+                });
                 markers[lugar.lugar.toLowerCase()] = marker;
             });
         });

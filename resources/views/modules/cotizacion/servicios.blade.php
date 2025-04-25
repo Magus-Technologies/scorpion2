@@ -27,7 +27,7 @@
                             <div class="row">
                                 <div class="d-flex">
                                     <div class="form-group col-md-4">
-                                        <label for="daterange">Empresa/Compañía</label>
+                                        <label for="daterange">Razón Social</label>
                                         <select name="empresa" id="empresaFiltro" class="form-control">
                                             <option value="">Todos</option>
                                             @foreach ($empresas as $empresa)
@@ -38,17 +38,17 @@
                                         </select>
                                     </div>
                                     <div class="form-group col-md-4">
+                                        <label for="daterange">Rango de Fechas</label>
+                                        <input type="text" id="daterange" class="form-control"
+                                            placeholder="Seleccione un rango de fechas" />
+                                    </div>
+                                    <div class="form-group col-md-4">
                                         <label for="daterange">Estado</label>
                                         <select name="estado" id="estado" class="form-control">
                                             <option value="">Todos</option>
                                             <option value="1">Activo</option>
                                             <option value="0">Inactivo</option>
                                         </select>
-                                    </div>
-                                    <div class="form-group col-md-4">
-                                        <label for="daterange">Rango de Fechas</label>
-                                        <input type="text" id="daterange" class="form-control"
-                                            placeholder="Seleccione un rango de fechas" />
                                     </div>
                                 </div>
                             </div>
@@ -61,8 +61,8 @@
                                             <th class="emcabezado">Servicios</th>
                                             <th class="emcabezado">Fecha contrato</th>
                                             <th class="emcabezado">Modalidad</th>
-                                            <th class="emcabezado">Empresa / Compañía</th>
-                                            <th class="emcabezado">Planta / Instalación</th>
+                                            <th class="emcabezado">RUC</th>
+                                            <th class="emcabezado">Razón Social</th>
                                             <th class="emcabezado">Costo total</th>
                                             <th class="emcabezado">Estado</th>
                                             <th class="emcabezado">Acciones</th>
@@ -127,7 +127,16 @@
                                 <input type="text" class="form-control" id="servicio_realizar" readonly>
                             </div>
                         </div>
-
+                        <div class="row">
+                            <div class="form-group col-md-6">
+                                <label for="contacto" class="form-label">Contacto</label>
+                                <input type="text" class="form-control" id="contacto" readonly>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="Correo" class="form-label">Correo<span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="correo" readonly>
+                            </div>
+                        </div>
                         <div class="row">
                             <div class="form-group col-md-6">
                                 <label for="empresa" class="form-label">Empresa / Compañía <span
@@ -147,16 +156,6 @@
                                 <select class="form-control" name="planta" id="planta" required>
 
                                 </select>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="form-group col-md-6">
-                                <label for="contacto" class="form-label">Contacto</label>
-                                <input type="text" class="form-control" id="contacto" readonly>
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label for="Correo" class="form-label">Correo<span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="correo" readonly>
                             </div>
                         </div>
                         <div class="row">
