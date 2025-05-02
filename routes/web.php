@@ -352,4 +352,7 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('servicio/change/estado/{id}', [ServiciosController::class, 'change'])->name('servicios.change');
 
     Route::get('servicio/get/empleado/planta', [ServiciosController::class, 'getEmpleadosPlanta'])->name('servicios.getEmpleadosPlanta');
+
+    Route::get('/verificar-empresa/{id}', [VentasController::class, 'verificarEmpresa']);
+
 });

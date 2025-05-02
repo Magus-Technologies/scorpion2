@@ -382,7 +382,7 @@
                         }
                         buttons += `<button type="button" class="btn action-btn btn-sm servicios-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Servicios">
                                     <i class="bi bi-eye-fill"></i>
-                                </button>`; 
+                                </button>`;
                         return buttons;
                     }
                 },
@@ -832,6 +832,24 @@
         document.addEventListener('DOMContentLoaded', (event) => {
             document.getElementById('costo_unitario').addEventListener('input', calcularValores);
             document.getElementById('igv').addEventListener('input', calcularValores);
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const fileInput = document.querySelector('input[name="propuesta_pdf"]');
+            const maxSizeMB = 2; // Máximo permitido en MB
+            const maxSizeBytes = maxSizeMB * 1024 * 1024;
+
+            fileInput.addEventListener('change', function() {
+                const file = this.files[0];
+                if (file && file.size > maxSizeBytes) {
+                    Swal.fire({
+                        title: "PDF muy pesado",
+                        text: `El archivo supera los ${maxSizeMB} MB permitidos.`,
+                        icon: "warning"
+                    });
+                    this.value = ""; // Limpiar el archivo seleccionado
+                }
+            });
         });
     </script>
 @endsection

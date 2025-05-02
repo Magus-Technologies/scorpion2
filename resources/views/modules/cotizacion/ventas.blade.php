@@ -129,9 +129,11 @@
         $(document).ready(function() {
 
             $(document).on('click', '.aprobarCotizacion', function(e) {
+                e.preventDefault();
                 let id = $(this).data('id');
+
                 Swal.fire({
-                    title: "Esta seguro",
+                    title: "Está seguro",
                     text: "¿Desea generar la Venta?",
                     icon: "info",
                     showCancelButton: true,
@@ -141,11 +143,19 @@
                     cancelButtonText: "Cancelar"
                 }).then((result) => {
                     if (result.isConfirmed) {
-                        window.location.href = `{{ env('APP_URL') }}/ventas/generar/${id}`;
+                        // Verifica si existe la empresa antes de redirigir
+                        $.get(`/verificar-empresa/${id}`, function(response) {
+                            if (response.status === 'error') {
+                                Swal.fire('Advertencia', response.message, 'warning');
+                            } else {
+                                // Si todo está bien, redirige
+                                window.location.href = `/ventas/generar/${id}`;
+                            }
+                        });
                     }
                 });
-
             });
+
 
             $(document).on('click', '.servicios-btn', function(e) {
                 let id = $(this).data('id');

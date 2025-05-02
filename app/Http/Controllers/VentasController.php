@@ -45,10 +45,29 @@ class VentasController extends Controller
         $propuesta = PropuestaEconomica::where('id_cotizacion', $id)->first();
         $servicios = CotizacionServicio::where('id_cotizacion', $id)->where('estado', 1)->get();
         $empresa = EmpresaGlobal::where('razon_social', $cotizacion->empresa_compania)->first();
+
+        if (!$empresa) {
+            return response()->json(['status' => 'error', 'message' => 'Falta registrar la empresa en el sistema.']);
+        }
+
         $tipo = $propuesta->tipo_doc == 'Factura'  ? 2 : 1;
         $documento = DocumentoEmpresa::where('id_tido', $tipo)->first();
+
         return view('modules.cotizacion.cargar_venta', compact('id', 'servicios', 'cotizacion', 'propuesta', 'empresa', 'documento'));
     }
+
+    public function verificarEmpresa($id)
+    {
+        $cotizacion = Cotizacion::find($id);
+        $empresa = EmpresaGlobal::where('razon_social', $cotizacion->empresa_compania)->first();
+
+        if (!$empresa) {
+            return response()->json(['status' => 'error', 'message' => 'Falta registrar la empresa en el sistema.']);
+        }
+
+        return response()->json(['status' => 'ok']);
+    }
+
 
     public function saveVenta(Request $request)
     {
