@@ -142,6 +142,25 @@
                                     <div class="row">
                                         <div class="row">
                                             <div class="form-group col-md-6">
+                                                <label for="cotizacionNumero" class="form-label">Orden de trabajo
+                                                    No.</label>
+                                                <input type="text" class="form-control" id="ordenNumero"
+                                                    value="" readonly>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="form-group col-md-6">
+                                                <label for="empresa" class="form-label">Empresa / Compañía</label>
+                                                <input type="text" class="form-control" id="empresaO" readonly>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label for="planta" class="form-label">Planta / Instalación<span
+                                                        class="text-danger">*</span></label>
+                                                <input type="text" class="form-control" id="plantaO" readonly>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="form-group col-md-6">
                                                 <label for="cotizacionNumero" class="form-label">Servicio</label>
                                                 <select class="form-control" name="serviciopt" id="serviciopt">
                                                     <option value="">--Elegir--</option>
@@ -150,17 +169,10 @@
                                                             data-idcoti="{{ $servicio->cotizacion->id }}"
                                                             data-idservicio="{{ $servicio->id_servicio_coti }}"
                                                             value="{{ $servicio->servicio->id_servicio }}">
-                                                            {{ $servicio->cotizacion->cotizacion_numero }} / {{ $servicio->servicio->nombre }}</option>
+                                                            {{ $servicio->cotizacion->cotizacion_numero }} /
+                                                            {{ $servicio->servicio->nombre }}</option>
                                                     @endforeach
                                                 </select>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="form-group col-md-6">
-                                                <label for="cotizacionNumero" class="form-label">Orden de trabajo
-                                                    No.</label>
-                                                <input type="text" class="form-control" id="ordenNumero"
-                                                    value="" readonly>
                                             </div>
                                             <div class="form-group col-md-6">
                                                 <label for="gestorComercial" class="form-label">Fecha de ejecución<span
@@ -182,17 +194,6 @@
                                                 <label for="planta" class="form-label">Hora de inicio<span
                                                         class="text-danger">*</span></label>
                                                 <input type="time" class="form-control" id="hora_inicio" required>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="form-group col-md-6">
-                                                <label for="empresa" class="form-label">Empresa / Compañía</label>
-                                                <input type="text" class="form-control" id="empresaO" readonly>
-                                            </div>
-                                            <div class="form-group col-md-6">
-                                                <label for="planta" class="form-label">Planta / Instalación<span
-                                                        class="text-danger">*</span></label>
-                                                <input type="text" class="form-control" id="plantaO" readonly>
                                             </div>
                                         </div>
                                         <div class="row">
