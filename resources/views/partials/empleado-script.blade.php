@@ -199,6 +199,8 @@
 
                     // Manejar la selección de departamento, provincia y distrito
                     $('#edt-departamento').val(data.departamento).trigger('change');
+                    
+                    $('#edt-organizacion').val(data.organizacion).trigger('change');
 
                     // Cargar las opciones del select de planta y luego asignar el valor
                     $.get("{{ route('cotizacion.getPlanta') }}", {

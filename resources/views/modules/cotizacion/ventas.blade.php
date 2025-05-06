@@ -144,7 +144,7 @@
                 }).then((result) => {
                     if (result.isConfirmed) {
                         // Verifica si existe la empresa antes de redirigir
-                        $.get(`/verificar-empresa/${id}`, function(response) {
+                        $.get(`{{env('APP_URL')}}/verificar-empresa/${id}`, function(response) {
                             if (response.status === 'error') {
                                 Swal.fire('Advertencia', response.message, 'warning');
                             } else {

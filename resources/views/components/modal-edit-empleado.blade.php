@@ -168,7 +168,18 @@ aria-labelledby="staticBackdropLabel" aria-hidden="true">
                                     aria-labelledby="line-profile-edt-tab">
                                     <div class="row">
                                         <div class="form-group col-md-4">
-                                            <label for="empresa">Empresa</label>
+                                            <label for="empresa">Grupo / Organización</label>
+                                            <select class="form-control" id="edt-organizacion" name="organizacion" required>
+                                                <option value="">--Elegir--</option>
+                                                @foreach ($ogarnizaciones as $organizacion)
+                                                    <option data-id="{{ $organizacion->id }}"
+                                                        value="{{ $organizacion->razon_social }}">
+                                                        {{ $organizacion->razon_social }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-4">
+                                            <label for="empresa">Empresa / Compañía</label>
                                             <div class="input-group">
                                                 <select class="form-control" id="edt-empresa" name="empresa">
                                                     <option value="">--Elegir--</option>
@@ -185,7 +196,7 @@ aria-labelledby="staticBackdropLabel" aria-hidden="true">
                                             </div>
                                         </div>
                                         <div class="form-group col-md-4">
-                                            <label for="sede">Sede/Planta</label>
+                                            <label for="sede">Sede / Planta</label>
                                             <select class="form-control" id="edt-sede" name="sede">
                                                 
                                             </select>
@@ -273,11 +284,11 @@ aria-labelledby="staticBackdropLabel" aria-hidden="true">
                                                 <option value="OTROS">OTROS</option>
                                             </select>
                                         </div>
-                                        <div class="form-group col-md-4">
+                                        {{-- <div class="form-group col-md-4">
                                             <label for="observaciones_cese">Observaciones del Cese</label>
                                             <input type="text" class="form-control" id="edt-observaciones_cese"
                                                 name="observaciones_cese">
-                                        </div>
+                                        </div> --}}
                                         <div class="form-group col-md-4" hidden>
                                             <label for="anios_servicio">Años de Servicio</label>
                                             <input type="number" class="form-control" id="edt-anios_servicio"

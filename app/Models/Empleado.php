@@ -74,6 +74,7 @@ class Empleado extends Model
         'cuspp',
         'horario',
         'firma',
+        'organizacion',
     ];
 
     // Atributo calculado para 'anios_servicio'

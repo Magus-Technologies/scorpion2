@@ -32,5 +32,7 @@ class Lugares extends Model
         'ventilacion',
         'obs',
         'capacidad',
+        'responsable',
+        'asignado',
     ];
 }

@@ -152,7 +152,7 @@ class CotizacionesController extends Controller
     {
         $residuo = Cotizacion::findOrFail($id);
         $residuo->delete();
-        return response()->json(['message' => 'Residuo eliminado con éxito']);
+        return response()->json(['message' => 'Cotizacion eliminada con exito'], 200);
     }
 
     public function updateEstado(Request $request)

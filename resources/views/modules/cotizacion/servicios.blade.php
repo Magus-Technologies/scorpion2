@@ -97,32 +97,21 @@
                                 <label for="cotizacionNumero" class="form-label">Cotización Nro.</label>
                                 <input type="text" class="form-control" id="cotizacionNumero" value="" readonly>
                             </div>
-                            <div class="form-group col-md-6">
-                                <label for="frecuencia" class="form-label">Modalidad:</label>
-                                <select class="form-control" name="frecuencia" id="frecuencia">
-                                    <option value="Servicio permanente">Servicio permanente</option>
-                                    <option value="Servicio ocasional">Servicio ocasional</option>
-                                </select>
-                            </div>
                         </div>
                         <div class="row">
                             <div class="form-group col-md-6">
-                                <label for="gestorComercial" class="form-label">Fecha programada<span
+                                <label for="gestorComercial" class="form-label">RUC<span
                                         class="text-danger">*</span></label>
-                                <input type="date" class="form-control" id="fecha_programada" required>
+                                <input type="text" class="form-control" id="empresa_compania" readonly>
                             </div>
                             <div class="form-group col-md-6">
-                                <label for="planta" class="form-label">Fecha fin<span
+                                <label for="planta" class="form-label">Razón Social<span
                                         class="text-danger">*</span></label>
-                                <input type="date" class="form-control" id="fecha_finaliza" required>
+                                <input type="text" class="form-control" id="planta_instalacion" readonly>
                             </div>
                         </div>
                         <div class="row">
-                            <div class="form-group col-md-6">
-                                <label for="dias_servicio" class="form-label">Días de servicio</label>
-                                <input type="number" class="form-control" id="dias_servicio" readonly>
-                            </div>
-                            <div class="form-group col-md-6">
+                            <div class="form-group col-md-12">
                                 <label for="servicio_realizar" class="form-label">Servicio a realizar</label>
                                 <input type="text" class="form-control" id="servicio_realizar" readonly>
                             </div>
@@ -139,8 +128,34 @@
                         </div>
                         <div class="row">
                             <div class="form-group col-md-6">
-                                <label for="empresa" class="form-label">Empresa / Compañía <span
+                                <label for="gestorComercial" class="form-label">Fecha de inicio<span
                                         class="text-danger">*</span></label>
+                                <input type="date" class="form-control" id="fecha_programada" required>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="planta" class="form-label">Fecha de finalización<span
+                                        class="text-danger">*</span></label>
+                                <input type="date" class="form-control" id="fecha_finaliza" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-6">
+                                <label for="dias_servicio" class="form-label">Días de servicio</label>
+                                <input type="number" class="form-control" id="dias_servicio" readonly>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="frecuencia" class="form-label">Modalidad:</label>
+                                <select class="form-control" name="frecuencia" id="frecuencia">
+                                    <option value="Servicio permanente">Servicio permanente</option>
+                                    <option value="Servicio ocasional">Servicio ocasional</option>
+                                </select>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-6">
+                                <label for="empresa" class="form-label">Empresa / Compañía donde se realizará el
+                                    servicio<span class="text-danger">*</span></label>
                                 {{-- <input type="text" class="form-control" id="empresaC" required> --}}
                                 <select class="form-control" name="empresa" id="empresa" required>
                                     <option value="">--Elegir--</option>
@@ -158,22 +173,22 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="row">
+                        {{-- <div class="row">
                             <div class="form-group col-md-6">
                                 <label for="servicio" class="form-label">Responsable del servicio<span
                                         class="text-danger">*</span></label>
-                                {{-- <input type="text" class="form-control" id="responsable" required> --}}
+                                <input type="text" class="form-control" id="responsable" required>
                                 <select class="form-control" id="responsable"></select>
-                            </div>
-                        </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                            <button type="submit" class="btn btn-primary">Aprobar</button>
-                        </div>
-                    </form>
+                            </div> --}}
                 </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Aprobar</button>
+                </div>
+                </form>
             </div>
         </div>
+    </div>
     </div>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -294,6 +309,8 @@
                     $('#planta').val(data.cotizacion.planta_instalacion);
                     $('#contacto').val(data.cotizacion.contacto);
                     $('#correo').val(data.cotizacion.correo);
+                    $('#empresa_compania').val(data.cotizacion.empresa_compania);
+                    $('#planta_instalacion').val(data.cotizacion.planta_instalacion);
                     let opt = '';
                     $.each(data.empleados, function(i, v) {
                         opt += `<option value="${v.nombre_completo}">${v.nombre_completo}</option>`;
@@ -411,7 +428,8 @@
                         $('#planta').val(servicio.planta_instalacion);
                         $('#contacto').val(servicio.contacto);
                         $('#correo').val(servicio.correo);
-
+                        $('#empresa_compania').val(data.cotizacion.empresa_compania);
+                        $('#planta_instalacion').val(data.cotizacion.planta_instalacion);
                         let opt = '';
                         $.each(cotizacion.empleados, function(i, v) {
                             opt +=

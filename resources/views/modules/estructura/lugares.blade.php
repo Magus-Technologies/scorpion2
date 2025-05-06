@@ -166,6 +166,25 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-md-6">
+                                            <label for="planta" class="form-label">Responsable</label>
+                                            <select name="responsable" id="responsable" class="form-control">
+                                                <option value="Titular">Titular</option>
+                                                <option value="Contratista">Contratista</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="asignado" class="form-label">Asignado a</label>
+                                            <select name="asignado" id="asignado" class="form-control">
+                                                @foreach ($plantas as $planta)
+                                                    <option value="{{ $planta->denominacion_planta }}">
+                                                        {{ $planta->denominacion_planta }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
                                             <label for="lugar" class="form-label">Descripción</label>
                                             <input type="text" class="form-control" id="lugar" name="lugar"
                                                 required>

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AsistenciaController;
 use App\Http\Controllers\AusentismoController;
+use App\Http\Controllers\CotizacionesController;
 use App\Http\Controllers\PreguntaController;
 use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
@@ -26,3 +27,6 @@ Route::get('/getAsistencias', [AsistenciaController::class, 'getAsistencias'])->
 Route::post('/ausentismos/store', [AusentismoController::class, 'store']);$tipos = 
 Route::get('/ausentismos/getAll', [AusentismoController::class, 'getAll'])->name('ausentismo.getAll');
 Route::get('/ausentismos/list', [AusentismoController::class, 'list'])->name('ausentismo.list');
+
+Route::get('/cotizaciones', [CotizacionesController::class, 'getAll']);
+Route::get('/cotizaciones/delete/{id}', [CotizacionesController::class, 'destroy']);

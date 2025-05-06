@@ -13,6 +13,7 @@ use App\Models\Estadocivil;
 use App\Models\GradoInstruccion;
 use App\Models\Jornada;
 use App\Models\MotivosCese;
+use App\Models\Organizacion;
 use App\Models\Parentesco;
 use App\Models\Pension;
 use App\Models\Planta;
@@ -47,8 +48,8 @@ class EmpleadoController extends Controller
         $estadosCivil = Estadocivil::all();
         $jornadas = Jornada::all();
         $pensiones = Pension::all();
-
-        return view('modules.estructura.empleado', compact('tiposSangre', 'grados', 'tallasRopa', 'tallasZapato', 'departamentos', 'empresas', 'sedes', 'empleadores', 'cargos', 'motivosCese', 'serviciosBasico', 'condicionesVivienda', 'parentescos', 'estadosCivil', 'jornadas', 'pensiones'));
+        $ogarnizaciones = Organizacion::all();
+        return view('modules.estructura.empleado', compact('tiposSangre', 'grados', 'tallasRopa', 'tallasZapato', 'departamentos', 'empresas', 'sedes', 'empleadores', 'cargos', 'motivosCese', 'serviciosBasico', 'condicionesVivienda', 'parentescos', 'estadosCivil', 'jornadas', 'pensiones', 'ogarnizaciones'));
     }
 
     public function show()
@@ -60,7 +61,6 @@ class EmpleadoController extends Controller
     // Guardar un nuevo empleado
     public function store(Request $request)
     {
-        dd($request);
         // Crear un nuevo empleado
         $empleado = new Empleado($request->except(['pdf_document', 'image']));
 
