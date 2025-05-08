@@ -16,6 +16,7 @@ use App\Models\Peligro;
 use App\Models\Planta;
 use App\Models\PuntoAcopio;
 use App\Models\Servicio;
+use App\Models\ServicioEmpresa;
 use App\Models\Usuario;
 use App\Models\Vehiculo;
 use Illuminate\Http\Request;
@@ -31,6 +32,7 @@ class OrdenTrabajoSupController extends Controller
         $vehiculos = Vehiculo::where('ubicacion', $planta->denominacion_planta)->get();
         $puntosAcopio = PuntoAcopio::all();
         $clasificaciones = Clasificacion::all();
+        $serviciosEmpresa = ServicioEmpresa::all();
         $peligros = Peligro::select(
             'peligros.id',
             'peligros.tipo',
@@ -49,57 +51,50 @@ class OrdenTrabajoSupController extends Controller
             ->leftJoin('controles AS rp', 'rp.id', '=', 'pr.id_control_epp')
             ->get();
         $servicios = Servicio::with(['cotizacion', 'propuestasEconomicas', 'servicio'])->get();
-        return view('modules.cotizacion.orden-trabajo-sup', compact('supervisores', 'vehiculos', 'puntosAcopio', 'peligros', 'clasificaciones', 'empresas', 'servicios'));
+        return view('modules.cotizacion.orden-trabajo-sup', compact('supervisores', 'vehiculos', 'puntosAcopio', 'peligros', 'clasificaciones', 'empresas', 'servicios', 'serviciosEmpresa'));
     }
 
     public function getAll(Request $request)
     {
         // Inicializar la consulta base con relaciones
-        $query = OrdenTrabajo::with(['cotizacion', 'servicio', 'servicio.servicio']);
+        $query = OrdenTrabajo::with(['supervisor']);
 
         // Aplicar filtro de rango de fechas si existe
         if ($request->fecha_range) {
             $fechas = explode(' to ', $request->fecha_range);
-
-            if (count($fechas) === 2) {
-                try {
+            try {
+                if (count($fechas) === 2) {
                     $startDate = \Carbon\Carbon::createFromFormat('d/m/Y', trim($fechas[0]))->startOfDay();
                     $endDate = \Carbon\Carbon::createFromFormat('d/m/Y', trim($fechas[1]))->endOfDay();
-                    $query->whereBetween('servicios.created_at', [$startDate, $endDate]);
-                } catch (\Exception $e) {
-                    return response()->json(['error' => 'Formato de fecha inválido'], 400);
-                }
-            } else {
-                try {
+                    $query->whereBetween('fecha_ejecucion', [$startDate, $endDate]);
+                } else {
                     $singleDate = \Carbon\Carbon::createFromFormat('d/m/Y', trim($fechas[0]))->startOfDay();
-                    $query->whereDate('servicios.created_at', $singleDate);
-                } catch (\Exception $e) {
-                    return response()->json(['error' => 'Formato de fecha inválido'], 400);
+                    $query->whereDate('fecha_ejecucion', $singleDate);
                 }
+            } catch (\Exception $e) {
+                return response()->json(['error' => 'Formato de fecha inválido'], 400);
             }
         }
 
         // Filtro por empresa (desde la relación cotizacion)
         if ($request->filled('empresa')) {
-            $query->whereHas('cotizacion', function ($q) use ($request) {
-                $q->where('empresa_compania', $request->empresa);
-            });
+            $query->where('empresa', $request->empresa);
         }
 
         // Filtro por estado
         if ($request->filled('estado')) {
-            $query->where('servicios.estado', $request->estado);
+            $query->where('estado', $request->estado);
         }
 
         // Restricción según el rol del usuario
         if (session('id_rol') !== 1) {
-            $query->where('servicios.responsable', session('nombre'));
+            $query->where('supervisor_responsable', session('nombre'));
         }
 
         // Obtener los resultados
-        $servicios = $query->get();
+        $ordenes = $query->get();
 
-        return response()->json($servicios);
+        return response()->json($ordenes);
     }
 
     public function getDetalleOrden(Request $request)
@@ -115,7 +110,7 @@ class OrdenTrabajoSupController extends Controller
         $ordenesCreadas = OrdenTrabajo::where('id_servicio', $request->idServicioCoti)->count();
         $servicios = Servicio::where('id', $request->idServicioCoti)->first();
         $totalOrdenes = $servicios->dias_servicio - $ordenesCreadas;
-        if($totalOrdenes == 0){
+        if ($totalOrdenes == 0) {
             return response()->json(['error' => 'No se puede crear más ordenes de trabajo para este servicio'], 400);
         }
         return response()->json(["codigo" => $codigo, "cotizacion" => $cotizacion, "servicio" => $servicio, 'supervisores' => $supervisores, 'vehiculos' => $vehiculos, 'empleados' => $empleados, 'supervisorServicio' => $supervisorServicio]);
@@ -173,10 +168,6 @@ class OrdenTrabajoSupController extends Controller
                 ]);
             }
         }
-
-        $servicio = Servicio::find($request->id_servicio);
-        $servicio->estado = 2;
-        $servicio->save();
     }
 
     public function update(Request $request, $id)
@@ -291,5 +282,14 @@ class OrdenTrabajoSupController extends Controller
     {
         $lugares = Lugares::where('clasificacion', $nombre)->where('planta', 'like', '%' . $planta . '%')->get();
         return response()->json($lugares);
+    }
+
+    public function getEmpresaPlanta(Request $request)
+    {
+        $supervisorServicio = Empleado::where('sede', 'like', '%' . $request->planta_instalacion . '%')->where('categoria', 'EMPLEADO')->where('status', 'ACTIVO')->get();
+        $supervisores = Empleado::where('sede', 'like', '%' . $request->planta_instalacion . '%')->where('categoria', 'EMPLEADO')->where('status', 'ACTIVO')->get();
+        $empleados = Empleado::where('sede', 'like', '%' . $request->planta_instalacion . '%')->where('status', 'ACTIVO')->get();
+        $vehiculos = Vehiculo::where('ubicacion', 'like', '%' . $request->planta_instalacion . '%')->get();
+        return response()->json(['supervisorServicio' => $supervisorServicio, 'supervisores' => $supervisores, 'vehiculos' => $vehiculos, 'empleados' => $empleados]);
     }
 }

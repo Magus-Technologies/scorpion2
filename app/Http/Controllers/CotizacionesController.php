@@ -9,6 +9,8 @@ use App\Models\Empleado;
 use App\Models\EmpresaGlobal;
 use App\Models\Organizacion;
 use App\Models\Planta;
+use App\Models\Servicio;
+use App\Models\Vehiculo;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 

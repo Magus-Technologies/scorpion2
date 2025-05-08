@@ -20,6 +20,8 @@ class Servicio extends Model
         'frecuencia',
         'responsable',
         'estado',
+        'empresa',
+        'planta',
     ];
 
     // Relación con Cotizacion

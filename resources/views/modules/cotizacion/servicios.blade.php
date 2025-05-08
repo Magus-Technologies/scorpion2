@@ -374,7 +374,9 @@
                                 fecha_finaliza: $('#fecha_finaliza').val(),
                                 dias_servicio: $('#dias_servicio').val(),
                                 frecuencia: $('#frecuencia').val(),
-                                responsable: $('#responsable').val()
+                                responsable: $('#responsable').val(),
+                                empresa: $('#empresa').val(),
+                                planta: $('#planta').val(),
                             },
                             success: function(response) {
                                 $('#cotizacionModal').modal('hide');
@@ -428,8 +430,8 @@
                         $('#planta').val(servicio.planta_instalacion);
                         $('#contacto').val(servicio.contacto);
                         $('#correo').val(servicio.correo);
-                        $('#empresa_compania').val(data.cotizacion.empresa_compania);
-                        $('#planta_instalacion').val(data.cotizacion.planta_instalacion);
+                        $('#empresa_compania').val(servicio.empresa_compania);
+                        $('#planta_instalacion').val(servicio.planta_instalacion);
                         let opt = '';
                         $.each(cotizacion.empleados, function(i, v) {
                             opt +=

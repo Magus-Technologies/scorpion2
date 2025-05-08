@@ -84,7 +84,9 @@ class ServiciosController extends Controller
             'fecha_finaliza' => $request->fecha_finaliza,
             'dias_servicio' => $request->dias_servicio,
             'frecuencia' => $request->frecuencia,
-            'responsable' => $request->responsable
+            'responsable' => $request->responsable,
+            'empresa' => $request->empresa,
+            'planta' => $request->planta,
         ]);
 
         $cotizacion = Cotizacion::findOrFail($request->id_cotizacion);

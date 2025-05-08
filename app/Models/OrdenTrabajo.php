@@ -24,7 +24,10 @@ class OrdenTrabajo extends Model
         'turno',
         'accion_preventiva',
         'recomendaciones_supervisor',
-        'firmado'
+        'firmado',
+        'empresa',
+        'planta',
+        'servicio'
     ];
 
     // Relación con OrdenPeligro (Una orden puede tener muchos peligros)
@@ -48,7 +51,7 @@ class OrdenTrabajo extends Model
     // Relación con Usuario (supervisor_responsable)
     public function supervisor()
     {
-        return $this->belongsTo(Usuario::class, 'supervisor_responsable', 'id');
+        return $this->belongsTo(Empleado::class, 'supervisor_responsable', 'id');
     }
 
     // Relación con Cotizacion (Una orden pertenece a una cotización)

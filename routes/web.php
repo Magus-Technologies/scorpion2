@@ -217,6 +217,8 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('/orden/get/detalle', [OrdenTrabajoSupController::class, 'getDetalleOrden'])->name('orden-sup.getDetalleOrden');
     Route::get('/orden/get/all', [OrdenTrabajoSupController::class, 'getAll'])->name('orden-sup.getAll');
     Route::get('/orden/acopio/{nombre}/{planta}', [OrdenTrabajoSupController::class, 'getLugaresAcopio'])->name('orden-sup.getLugaresAcopio');
+    Route::get('/orden/codigo', [OrdenTrabajoSupController::class, 'getCodigoOrden'])->name('orden-sup.getCodigoOrden');
+    Route::get('/orden/empresa/planta', [OrdenTrabajoSupController::class, 'getEmpresaPlanta'])->name('orden-sup.getEmpresaPlanta');
 
     Route::get('servicios-empresa/get/all', [ServiciosEmpresaController::class, 'getAll'])->name('servicios-empresa.getAll');
     Route::post('/servicios-empresa/{id}', [ServiciosEmpresaController::class, 'update']);

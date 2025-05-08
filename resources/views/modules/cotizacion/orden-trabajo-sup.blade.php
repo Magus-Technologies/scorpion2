@@ -151,12 +151,20 @@
                                         <div class="row">
                                             <div class="form-group col-md-6">
                                                 <label for="empresa" class="form-label">Empresa / Compañía</label>
-                                                <input type="text" class="form-control" id="empresaO" readonly>
+                                                <select class="form-control" id="empresaO">
+                                                    <option value="">--Elegir--</option>
+                                                    @foreach ($empresas as $empresa)
+                                                        <option data-id="{{ $empresa->id }}"
+                                                            value="{{ $empresa->razon_social }}">
+                                                            {{ $empresa->razon_social }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
                                             </div>
                                             <div class="form-group col-md-6">
                                                 <label for="planta" class="form-label">Planta / Instalación<span
                                                         class="text-danger">*</span></label>
-                                                <input type="text" class="form-control" id="plantaO" readonly>
+                                                <select class="form-control" name="plantaO" id="plantaO"></select>
                                             </div>
                                         </div>
                                         <div class="row">
@@ -164,13 +172,15 @@
                                                 <label for="cotizacionNumero" class="form-label">Servicio</label>
                                                 <select class="form-control" name="serviciopt" id="serviciopt">
                                                     <option value="">--Elegir--</option>
-                                                    @foreach ($servicios as $servicio)
-                                                        <option data-id="{{ $servicio->id }}"
+                                                    @foreach ($serviciosEmpresa as $servicio)
+                                                        {{-- <option data-id="{{ $servicio->id }}"
                                                             data-idcoti="{{ $servicio->cotizacion->id }}"
                                                             data-idservicio="{{ $servicio->id_servicio_coti }}"
                                                             value="{{ $servicio->servicio->id_servicio }}">
                                                             {{ $servicio->cotizacion->cotizacion_numero }} /
-                                                            {{ $servicio->servicio->nombre }}</option>
+                                                            {{ $servicio->servicio->nombre }}</option> --}}
+                                                        <option value="{{ $servicio->nombre }}">
+                                                            {{ $servicio->nombre }} </option>
                                                     @endforeach
                                                 </select>
                                             </div>
@@ -194,16 +204,6 @@
                                                 <label for="planta" class="form-label">Hora de inicio<span
                                                         class="text-danger">*</span></label>
                                                 <input type="time" class="form-control" id="hora_inicio" required>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="form-group col-md-6">
-                                                <label for="servicioE" class="form-label">Servicio a ejecutar:</label>
-                                                <input type="text" class="form-control" id="servicioO" readonly>
-                                            </div>
-                                            <div class="form-group col-md-6">
-                                                <label for="Correo" class="form-label">Detalle del servicio</label>
-                                                <input type="text" class="form-control" id="detalleO" readonly>
                                             </div>
                                         </div>
                                         <div class="row">
@@ -450,19 +450,19 @@
                 "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
             },
             "columns": [{
-                    "data": "servicio.servicio.nombre"
+                    "data": "servicio"
                 },
                 {
-                    "data": "servicio.fecha_programada"
+                    "data": "fecha_ejecucion"
                 },
                 {
-                    "data": "servicio.frecuencia",
+                    "data": "turno",
                 },
                 {
-                    "data": "servicio.responsable"
+                    "data": "supervisor.nombre_completo"
                 },
                 {
-                    "data": "cotizacion.planta_instalacion"
+                    "data": "planta"
                 },
                 {
                     "data": null,
@@ -478,21 +478,21 @@
                     "data": null,
                     "render": function(data, type, row) {
                         let buttons = '';
-                        if (row.servicio.estado == '2') {
+                        if (row.estado == '2') {
                             buttons += `
-                             <button type="button" class="btn btn-sm action-btn btn-sm edit-btn" data-id='${row.servicio.id}'' data-bs-toggle="tooltip" title="Editar">
+                             <button type="button" class="btn btn-sm action-btn btn-sm edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
                                 <i class="bi bi-pencil-square" style="color: white;"></i>
                             </button>
-                            <button type="button" class="btn btn-sm action-btn btn-sm delete" data-id='${row.servicio.id}' data-bs-toggle="tooltip" title="Eliminar">
+                            <button type="button" class="btn btn-sm action-btn btn-sm delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                                 <i class="bi bi-trash3-fill" style="color: white;"></i>
                             </button>`;
-                        } else if (row.servicio.estado == '3') {
-                            buttons = `<a type="button" href='{{ env('APP_URL') }}/orden-trabajo/pdf/${row.servicio.id}' target='_blank' class="btn action-btn btn-sm" data-id='${row.servicio.id}' data-bs-toggle="tooltip" title="Eliminar">
+                        } else if (row.estado == '3') {
+                            buttons = `<a type="button" href='{{ env('APP_URL') }}/orden-trabajo/pdf/${row.id}' target='_blank' class="btn action-btn btn-sm" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                                 <i class="bi bi-eye-fill"></i>
                             </a>`;
                         }
                         if (row.firmado == 1) {
-                            buttons = `<a type="button" href='{{ env('APP_URL') }}/orden-trabajo/pdf/${row.servicio.id}' target='_blank' class="btn action-btn btn-sm" data-id='${row.servicio.id}' data-bs-toggle="tooltip" title="Eliminar">
+                            buttons = `<a type="button" href='{{ env('APP_URL') }}/orden-trabajo/pdf/${row.id}' target='_blank' class="btn action-btn btn-sm" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                                 <i class="bi bi-eye-fill"></i>
                             </a>`;
                         }
@@ -577,6 +577,9 @@
                         'id_servicio': $('#id_servicio').val(),
                         'turno': $('#turno').val(),
                         'accion_preventiva': $('#accion_preventiva').val(),
+                        'empresa': $('#empresaO').val(),
+                        'planta': $('#plantaO').val(),
+                        'servicio': $('#serviciopt').val(),
                         'recomendaciones_supervisor': $('#recomendaciones_supervisor').val(),
                         'idsPersonal': idsPersonal,
                         'idsPuntos': idsPuntos,
@@ -774,92 +777,99 @@
             $(document).on('click', '.generarOt', function(e) {
                 $.get("{{ route('acopio.getDiaAcopio') }}",
                     function(data, textStatus, jqXHR) {
-                        $.each(data, function(i, v) {
-                            addPuntoAcopio(v.codigo,
-                                v.descripcion);
-                        });
-                        $('#ordenModal').modal('show');
+                        $.get("{{ route('orden-sup.getCodigoOrden') }}",
+                            function(response, textStatus, jqXHR) {
+                                $.each(data, function(i, v) {
+                                    addPuntoAcopio(v.codigo,
+                                        v.descripcion);
+                                });
+                                $('#ordenNumero').val(response);
+
+                                $('#ordenModal').modal('show');
+                            },
+                        );
+
+
                     },
                 );
             });
 
+            // $(document).on('change', '#serviciopt', function(e) {
+            //     let selected = $(this).find('option:selected'); // obtener el option seleccionado
+            //     let id = selected.data('id');
+            //     let idCoti = selected.data('idcoti');
+            //     let idServicio = selected.data('idservicio');
 
-            $(document).on('change', '#serviciopt', function(e) {
-                let selected = $(this).find('option:selected'); // obtener el option seleccionado
-                let id = selected.data('id');
-                let idCoti = selected.data('idcoti');
-                let idServicio = selected.data('idservicio');
+            //     $.get("{{ route('orden-sup.getDetalleOrden') }}", {
+            //             id: idCoti,
+            //             idServicioCoti: id,
+            //             idServicio: idServicio
+            //         })
+            //         .done(function(data) {
+            //             // Si todo va bien, llenamos los campos y mostramos el modal
+            //             $('#id_servicio').val(id);
+            //             $('#id_cotizacion').val(idCoti);
+            //             $('#ordenNumero').val(data.codigo);
+            //             $('#empresaO').val(data.cotizacion.empresa_compania);
+            //             $('#plantaO').val(data.cotizacion.planta_instalacion);
+            //             $('#servicioO').val(data.servicio.nombre);
+            //             $('#detalleO').val(data.servicio.descripcion);
 
-                $.get("{{ route('orden-sup.getDetalleOrden') }}", {
-                        id: idCoti,
-                        idServicioCoti: id,
-                        idServicio: idServicio
-                    })
-                    .done(function(data) {
-                        // Si todo va bien, llenamos los campos y mostramos el modal
-                        $('#id_servicio').val(id);
-                        $('#id_cotizacion').val(idCoti);
-                        $('#ordenNumero').val(data.codigo);
-                        $('#empresaO').val(data.cotizacion.empresa_compania);
-                        $('#plantaO').val(data.cotizacion.planta_instalacion);
-                        $('#servicioO').val(data.servicio.nombre);
-                        $('#detalleO').val(data.servicio.descripcion);
+            //             let opt = '<option value="">Seleccione un supervisor</option>';
+            //             let selected = '';
+            //             $.each(data.supervisores, function(i, v) {
+            //                 selected = $.trim(data.supervisorServicio.responsable) === $.trim(v
+            //                     .nombre_completo) ? 'selected' : '';
+            //                 opt +=
+            //                     `<option ${selected} value="${v.id}">${v.nombre_completo}</option>`;
+            //             });
 
-                        let opt = '<option value="">Seleccione un supervisor</option>';
-                        let selected = '';
-                        $.each(data.supervisores, function(i, v) {
-                            selected = $.trim(data.supervisorServicio.responsable) === $.trim(v
-                                .nombre_completo) ? 'selected' : '';
-                            opt +=
-                                `<option ${selected} value="${v.id}">${v.nombre_completo}</option>`;
-                        });
+            //             $('#supervisor_responsable')
+            //                 .html(opt)
+            //                 .attr('data-id', id)
+            //                 .attr('data-idcoti', idCoti)
+            //                 .trigger('change');
 
-                        $('#supervisor_responsable')
-                            .html(opt)
-                            .attr('data-id', id)
-                            .attr('data-idcoti', idCoti)
-                            .trigger('change');
+            //             let optlider_activdad = '';
+            //             $.each(data.empleados, function(i, v) {
+            //                 optlider_activdad +=
+            //                     `<option value="${v.id}">${v.nombre_completo}</option>`;
+            //             });
+            //             $('#lider_activdad').html(optlider_activdad);
 
-                        let optlider_activdad = '';
-                        $.each(data.empleados, function(i, v) {
-                            optlider_activdad +=
-                                `<option value="${v.id}">${v.nombre_completo}</option>`;
-                        });
-                        $('#lider_activdad').html(optlider_activdad);
+            //             let usuarios = '';
+            //             $.each(data.empleados, function(i, v) {
+            //                 usuarios +=
+            //                     `<option data-rol="${v.cargo}" data-id='${v.id}' value="${v.nombre_completo}">${v.nombre_completo}</option>`;
+            //             });
+            //             $('#nuevoUsuario').html(usuarios);
 
-                        let usuarios = '';
-                        $.each(data.empleados, function(i, v) {
-                            usuarios +=
-                                `<option data-rol="${v.cargo}" data-id='${v.id}' value="${v.nombre_completo}">${v.nombre_completo}</option>`;
-                        });
-                        $('#nuevoUsuario').html(usuarios);
+            //             let vehiculo_asignado = '<option value="">--Elegir--</option>';
+            //             $.each(data.vehiculos, function(i, v) {
+            //                 vehiculo_asignado += `<option value="${v.id}">${v.placa}</option>`;
+            //             });
+            //             $('#vehiculo_asignado').html(vehiculo_asignado);
 
-                        let vehiculo_asignado = '<option value="">--Elegir--</option>';
-                        $.each(data.vehiculos, function(i, v) {
-                            vehiculo_asignado += `<option value="${v.id}">${v.placa}</option>`;
-                        });
-                        $('#vehiculo_asignado').html(vehiculo_asignado);
-
-                        $('#ordenModal').modal('show');
-                    })
-                    .fail(function(xhr) {
-                        if (xhr.status === 400 && xhr.responseJSON && xhr.responseJSON.error) {
-                            Swal.fire({
-                                icon: 'warning',
-                                title: '¡Atención!',
-                                text: xhr.responseJSON.error,
-                                confirmButtonText: 'Entendido'
-                            });
-                        } else {
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Error inesperado',
-                                text: 'Ha ocurrido un error al obtener los datos.',
-                                confirmButtonText: 'OK'
-                            });
-                        }
-                    });
-            });
+            //             $('#ordenModal').modal('show');
+            //         })
+            //         .fail(function(xhr) {
+            //             if (xhr.status === 400 && xhr.responseJSON && xhr.responseJSON.error) {
+            //                 Swal.fire({
+            //                     icon: 'warning',
+            //                     title: '¡Atención!',
+            //                     text: xhr.responseJSON.error,
+            //                     confirmButtonText: 'Entendido'
+            //                 });
+            //             } else {
+            //                 Swal.fire({
+            //                     icon: 'error',
+            //                     title: 'Error inesperado',
+            //                     text: 'Ha ocurrido un error al obtener los datos.',
+            //                     confirmButtonText: 'OK'
+            //                 });
+            //             }
+            //         });
+            // });
         });
 
         function addPersonal(id, nuevoUsuario, rol) {
@@ -1151,6 +1161,65 @@
                 Swal.fire("OT firmada", "La orden ha sido firmada con éxito.", "success");
                 $('#ordenModal').modal('hide');
             });
+        });
+
+        $('#empresaO').change(function() {
+            let selectedOption = $(this).find('option:selected');
+            let dataId = selectedOption.data('id');
+            $.get("{{ route('cotizacion.getPlanta') }}", {
+                    id: dataId
+                },
+                function(data, textStatus, jqXHR) {
+                    let opt = '<option value="">--Elegir--</option>';
+                    $.each(data, function(i, v) {
+                        opt +=
+                            `<option value="${v.denominacion_planta}">${v.denominacion_planta}</option>`;
+                    });
+                    $('#plantaO').html(opt);
+                },
+            );
+        });
+
+        $('#plantaO').change(function() {
+            let planta = $(this).val();
+            $.get("{{ route('orden-sup.getEmpresaPlanta') }}", {
+                    planta: planta
+                },
+                function(data, textStatus, jqXHR) {
+                    let opt = '<option value="">Seleccione un supervisor</option>';
+                    let selected = '';
+                    $.each(data.supervisores, function(i, v) {
+                        selected = $.trim(data.supervisorServicio.responsable) === $.trim(v
+                            .nombre_completo) ? 'selected' : '';
+                        opt +=
+                            `<option ${selected} value="${v.id}">${v.nombre_completo}</option>`;
+                    });
+
+                    $('#supervisor_responsable')
+                        .html(opt)
+                        .trigger('change');
+
+                    let optlider_activdad = '';
+                    $.each(data.empleados, function(i, v) {
+                        optlider_activdad +=
+                            `<option value="${v.id}">${v.nombre_completo}</option>`;
+                    });
+                    $('#lider_activdad').html(optlider_activdad);
+
+                    let usuarios = '';
+                    $.each(data.empleados, function(i, v) {
+                        usuarios +=
+                            `<option data-rol="${v.cargo}" data-id='${v.id}' value="${v.nombre_completo}">${v.nombre_completo}</option>`;
+                    });
+                    $('#nuevoUsuario').html(usuarios);
+
+                    let vehiculo_asignado = '<option value="">--Elegir--</option>';
+                    $.each(data.vehiculos, function(i, v) {
+                        vehiculo_asignado += `<option value="${v.id}">${v.placa}</option>`;
+                    });
+                    $('#vehiculo_asignado').html(vehiculo_asignado);
+                },
+            );
         });
     </script>
 @endsection
