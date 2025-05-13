@@ -128,31 +128,47 @@ class PuntoAcopioController extends Controller
         return response()->json($lugares);
     }
 
-    public function obtenerPuntosAcopioHoy()
+    public function obtenerPuntosAcopioHoy(Request $request)
     {
         // Obtener el día actual en formato de texto (lunes, martes, etc.)
         $diaHoy = Carbon::now()->format('l'); // Ejemplo: "Monday"
 
         // Mapeo de los días de la semana
         $diasSemana = [
-            'Monday' => 'lun',
-            'Tuesday' => 'mar',
+            'Monday'    => 'lun',
+            'Tuesday'   => 'mar',
             'Wednesday' => 'mie',
-            'Thursday' => 'jue',
-            'Friday' => 'vie',
-            'Saturday' => 'sab',
-            'Sunday' => 'dom'
+            'Thursday'  => 'jue',
+            'Friday'    => 'vie',
+            'Saturday'  => 'sab',
+            'Sunday'    => 'dom'
         ];
 
-        // Verifica si el día actual está en los días de la semana que tienen acopio
         $campoDia = $diasSemana[$diaHoy] ?? null;
 
-        if ($campoDia) {
-            // Trae los puntos de acopio donde el día actual está marcado como activo
-            $puntosAcopioHoy = PuntoAcopio::where($campoDia, 1)->get();
-            return response()->json($puntosAcopioHoy);
-        } else {
-            return response()->json(['error' => 'No se encontraron puntos de acopio para hoy'], 404);
+        if (!$campoDia) {
+            return response()->json(['error' => 'No se pudo determinar el día actual'], 400);
         }
+
+        // Obtener todos los lugares que coinciden con la planta
+        $lugares = Lugares::where('planta', 'like', '%' . $request->planta . '%')->get();
+
+        if ($lugares->isEmpty()) {
+            return response()->json([]);
+        }
+
+        // Recoger todos los códigos de lugar
+        $codigos = $lugares->pluck('codigo');
+
+        // Obtener todos los puntos de acopio activos para el día actual y con código de lugar
+        $puntosAcopioHoy = PuntoAcopio::whereIn('codigo', $codigos)
+            ->where($campoDia, 1)
+            ->get();
+
+        if ($puntosAcopioHoy->isEmpty()) {
+            return response()->json(['mensaje' => 'No hay puntos de acopio activos para hoy'], 200);
+        }
+
+        return response()->json($puntosAcopioHoy);
     }
 }

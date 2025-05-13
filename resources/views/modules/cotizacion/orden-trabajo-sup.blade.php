@@ -55,7 +55,7 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-2">
                                     <div class="form-group">
                                         <label for="daterange">Estado</label>
                                         <select name="estado" id="estado" class="form-control">
@@ -65,7 +65,7 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-2">
                                     <div class="form-group">
                                         <label for="daterange">Rango de Fechas</label>
                                         <input type="text" id="daterange" class="form-control"
@@ -478,7 +478,7 @@
                     "data": null,
                     "render": function(data, type, row) {
                         let buttons = '';
-                        if (row.estado == '2') {
+                        if (row.estado == '1') {
                             buttons += `
                              <button type="button" class="btn btn-sm action-btn btn-sm edit-btn" data-id='${row.id}'' data-bs-toggle="tooltip" title="Editar">
                                 <i class="bi bi-pencil-square" style="color: white;"></i>
@@ -486,7 +486,7 @@
                             <button type="button" class="btn btn-sm action-btn btn-sm delete" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                                 <i class="bi bi-trash3-fill" style="color: white;"></i>
                             </button>`;
-                        } else if (row.estado == '3') {
+                        } else if (row.estado == '2') {
                             buttons = `<a type="button" href='{{ env('APP_URL') }}/orden-trabajo/pdf/${row.id}' target='_blank' class="btn action-btn btn-sm" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                                 <i class="bi bi-eye-fill"></i>
                             </a>`;
@@ -608,36 +608,37 @@
                     type: 'GET',
                     success: function(response) {
                         $('#id_orden').val(response.orden.id);
-                        $('#id_cotizacion').val(response.servicio.id_cotizacion);
-                        $('#id_servicio').val(response.servicio.id);
-
                         //cotizacion
-                        $('#ordenNumero').val(response.servicio.cotizacion.cotizacion_numero);
-                        $('#empresaO').val(response.servicio.cotizacion.empresa_compania);
-                        $('#plantaO').val(response.servicio.cotizacion.planta_instalacion);
-                        $('#servicioO').val(response.servicio.servicio.nombre);
-                        $('#detalleO').val(response.servicio.servicio.descripcion);
+                        $('#ordenNumero').val(response.orden.orden_numero);
+                        $('#empresaO').val(response.orden.empresa).trigger('change');
+                        $('#plantaO').val(response.orden.planta);
+                        get_detalle_empresa(response.idEmpresa, function() {
+                            $('#plantaO').val(response.orden.planta).trigger('change');
+                        });
 
-                        //orden
+                        $('#serviciopt').val(response.orden.servicio).trigger('change');
+
+                        // //orden
                         $('#fecha_ejecucion').val(response.orden.fecha_ejecucion);
                         $('#hora_inicio').val(response.orden.hora_inicio);
+
+                        $('#turno').val(response.orden.turno);
                         $('.firmarOt').attr('data-idpersonal', response.orden.lider_activdad);
-                        $('.firmarOt').attr('data-id', response.servicio.id);
-                        $('.firmarOt').attr('data-idcoti', response.servicio.id_cotizacion);
+                        $('.firmarOt').attr('data-id', response.orden.id);
 
                         let opt =
                             '<option value="">Seleccione un supervisor</option>'; // Opción por defecto
                         let selected = '';
 
                         $.each(response.supervisores, function(i, v) {
-                            selected = $.trim(response.supervisor_responsable) === $
+                            selected = $.trim(response.supervisor.nombre_completo) === $
                                 .trim(v
                                     .nombre_completo) ? 'selected' : '';
                             opt +=
                                 `<option ${selected} value="${v.id}">${v.nombre_completo}</option>`;
                         });
 
-                        // Insertar opciones en el select y forzar actualización
+                        // // Insertar opciones en el select y forzar actualización
                         $('#supervisor_responsable').html(opt).trigger('change');
 
                         let optlider_activdad = '';
@@ -775,21 +776,13 @@
             });
 
             $(document).on('click', '.generarOt', function(e) {
-                $.get("{{ route('acopio.getDiaAcopio') }}",
-                    function(data, textStatus, jqXHR) {
-                        $.get("{{ route('orden-sup.getCodigoOrden') }}",
-                            function(response, textStatus, jqXHR) {
-                                $.each(data, function(i, v) {
-                                    addPuntoAcopio(v.codigo,
-                                        v.descripcion);
-                                });
-                                $('#ordenNumero').val(response);
 
-                                $('#ordenModal').modal('show');
-                            },
-                        );
+                $.get("{{ route('orden-sup.getCodigoOrden') }}",
+                    function(response, textStatus, jqXHR) {
 
+                        $('#ordenNumero').val(response);
 
+                        $('#ordenModal').modal('show');
                     },
                 );
             });
@@ -1166,6 +1159,10 @@
         $('#empresaO').change(function() {
             let selectedOption = $(this).find('option:selected');
             let dataId = selectedOption.data('id');
+            get_detalle_empresa(dataId);
+        });
+
+        function get_detalle_empresa(dataId, callback) {
             $.get("{{ route('cotizacion.getPlanta') }}", {
                     id: dataId
                 },
@@ -1176,12 +1173,17 @@
                             `<option value="${v.denominacion_planta}">${v.denominacion_planta}</option>`;
                     });
                     $('#plantaO').html(opt);
+                    if (callback) callback();
                 },
             );
-        });
+        }
 
         $('#plantaO').change(function() {
             let planta = $(this).val();
+            get_detalle_plantas(planta);
+        });
+
+        function get_detalle_plantas(planta) {
             $.get("{{ route('orden-sup.getEmpresaPlanta') }}", {
                     planta: planta
                 },
@@ -1218,8 +1220,20 @@
                         vehiculo_asignado += `<option value="${v.id}">${v.placa}</option>`;
                     });
                     $('#vehiculo_asignado').html(vehiculo_asignado);
+
+                    $.get("{{ route('acopio.getDiaAcopio') }}", {
+                            planta: planta
+                        },
+                        function(data, textStatus, jqXHR) {
+                            $('#tablaPuntos').empty();
+                            $.each(data, function(i, v) {
+                                addPuntoAcopio(v.codigo,
+                                    v.descripcion);
+                            });
+                        },
+                    );
                 },
             );
-        });
+        }
     </script>
 @endsection

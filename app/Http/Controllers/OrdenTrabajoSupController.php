@@ -228,7 +228,6 @@ class OrdenTrabajoSupController extends Controller
 
     public function show($id)
     {
-        $serivicio = Servicio::with(['cotizacion', 'propuestasEconomicas', 'servicio'])->where('id', $id)->first();
         $orden = OrdenTrabajo::with([
             'peligros.peligro',
             'peligros.peligro.riesgos.controlEliminacion',
@@ -238,18 +237,21 @@ class OrdenTrabajoSupController extends Controller
             'peligros.peligro.riesgos.controlEpp',
             'personal.personal',
             'puntosAcopio.puntoAcopio'
-        ])->where('id_servicio', $id)->first();
-        $planta = $serivicio->cotizacion->planta_instalacion;
+        ])->where('id', $id)->first();
+        $planta = $orden->planta;
         $supervisores = Empleado::where('sede', 'like', '%' . $planta . '%')->where('categoria', 'EMPLEADO')->where('status', 'ACTIVO')->get();
         $empleados = Empleado::where('sede', 'like', '%' . $planta . '%')->where('status', 'ACTIVO')->get();
         $vehiculos = Vehiculo::where('ubicacion', 'like', '%' . $planta . '%')->get();
-        return response()->json(['servicio' => $serivicio, 'orden' => $orden, 'supervisores' => $supervisores, 'vehiculos' => $vehiculos, 'empleados' => $empleados]);
+        $idPlanta = Planta::where('denominacion_planta', 'like', '%' . $planta . '%')->first()->id;
+        $idEmpresa = EmpresaGlobal::where('razon_social', 'like', '%' . $orden->empresa . '%')->first()->id;
+        $supervisor = Empleado::where('id',  $orden->supervisor_responsable)->first();
+        return response()->json(['orden' => $orden, 'supervisores' => $supervisores, 'vehiculos' => $vehiculos, 'empleados' => $empleados, 'idPlanta' => $idPlanta, 'idEmpresa' => $idEmpresa, 'supervisor' => $supervisor]);
     }
 
     public function destroy($id)
     {
-        $orden = OrdenTrabajo::where('id_servicio', $id)->first();
-        $idServicio = $orden->id_servicio;
+        $orden = OrdenTrabajo::where('id', $id)->first();
+        dd($orden);
         $ordenesPersonal = OrdenPersonal::where('id_orden', $orden->id)->get();
         if ($ordenesPersonal) {
             foreach ($ordenesPersonal as $ordenP) {
@@ -272,10 +274,6 @@ class OrdenTrabajoSupController extends Controller
         }
 
         $orden->delete();
-
-        $servicio = Servicio::find($idServicio);
-        $servicio->estado = 1;
-        $servicio->save();
     }
 
     public function getLugaresAcopio($nombre, $planta)
@@ -286,10 +284,10 @@ class OrdenTrabajoSupController extends Controller
 
     public function getEmpresaPlanta(Request $request)
     {
-        $supervisorServicio = Empleado::where('sede', 'like', '%' . $request->planta_instalacion . '%')->where('categoria', 'EMPLEADO')->where('status', 'ACTIVO')->get();
-        $supervisores = Empleado::where('sede', 'like', '%' . $request->planta_instalacion . '%')->where('categoria', 'EMPLEADO')->where('status', 'ACTIVO')->get();
-        $empleados = Empleado::where('sede', 'like', '%' . $request->planta_instalacion . '%')->where('status', 'ACTIVO')->get();
-        $vehiculos = Vehiculo::where('ubicacion', 'like', '%' . $request->planta_instalacion . '%')->get();
+        $supervisorServicio = Empleado::where('sede', 'like', '%' . $request->planta . '%')->where('categoria', 'EMPLEADO')->where('status', 'ACTIVO')->get();
+        $supervisores = Empleado::where('sede', 'like', '%' . $request->planta . '%')->where('categoria', 'EMPLEADO')->where('status', 'ACTIVO')->get();
+        $empleados = Empleado::where('sede', 'like', '%' . $request->planta . '%')->where('status', 'ACTIVO')->get();
+        $vehiculos = Vehiculo::where('ubicacion', 'like', '%' . $request->planta . '%')->get();
         return response()->json(['supervisorServicio' => $supervisorServicio, 'supervisores' => $supervisores, 'vehiculos' => $vehiculos, 'empleados' => $empleados]);
     }
 }
