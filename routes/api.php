@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ApiDocumentosController;
 use App\Http\Controllers\AsistenciaController;
 use App\Http\Controllers\AusentismoController;
 use App\Http\Controllers\CotizacionesController;
@@ -29,4 +30,7 @@ Route::get('/ausentismos/getAll', [AusentismoController::class, 'getAll'])->name
 Route::get('/ausentismos/list', [AusentismoController::class, 'list'])->name('ausentismo.list');
 
 Route::get('/cotizaciones', [CotizacionesController::class, 'getAll']);
-Route::get('/cotizaciones/delete/{id}', [CotizacionesController::class, 'destroy']);
+Route::delete('/cotizaciones/delete/{id}', [CotizacionesController::class, 'destroy']);
+Route::get('/cotizacion/defaults', [CotizacionesController::class, 'create']);
+Route::post('/cotizaciones', [CotizacionesController::class, 'store']);
+Route::post('/get/ruc', [ApiDocumentosController::class, 'getRuc']);

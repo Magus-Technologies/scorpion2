@@ -77,7 +77,7 @@ class CotizacionesController extends Controller
     }
 
 
-    public function getCodigoCotizacion()
+    public function getCodigoCotizacion($es_api = false)
     {
         // Obtener la última cotización
         $lastCotizacion = Cotizacion::orderBy('id', 'desc')->first();
@@ -98,7 +98,9 @@ class CotizacionesController extends Controller
 
         // Obtener el año actual
         $currentYear = date('Y');
-
+        if ($es_api) {
+            return str_pad($nextNumber, 3, '0', STR_PAD_LEFT) . '-' . $currentYear;
+        }
         // Formatear el código en el formato deseado
         return response()->json(str_pad($nextNumber, 3, '0', STR_PAD_LEFT) . '-' . $currentYear);
     }
@@ -174,5 +176,18 @@ class CotizacionesController extends Controller
             $id = $request->id;
         }
         return response()->json(Planta::where('id_empresa', $id)->get());
+    }
+
+    public function create(Request $request)
+    {
+        $codigo = $this->getCodigoCotizacion(true);
+        return response()->json([
+            'codigo' => $codigo,
+            // 'empresas' => EmpresaGlobal::all(),
+            // 'obreros' => Empleado::where('categoria', 'OBRERO')->where('status', 'ACTIVO')->get(),
+            'empleados' =>  Empleado::select('nombre_completo')->where('categoria', 'EMPLEADO')->where('status', 'ACTIVO')->get(),
+            'servicios' => ActividadServicio::select('id', 'actividad')->get(),
+            // 'organizaciones' => Organizacion::all(),
+        ]);
     }
 }
