@@ -25,12 +25,13 @@ Route::get('/preguntas', [PreguntaController::class, 'index']);
 Route::post('/asistencia/save', [AsistenciaController::class, 'save']);
 Route::get('/asistencia/get/{empleadoId}', [AsistenciaController::class, 'getAsistenciaEntrada']);
 Route::get('/getAsistencias', [AsistenciaController::class, 'getAsistencias'])->name('asistencia.getAsistencias');
-Route::post('/ausentismos/store', [AusentismoController::class, 'store']);$tipos = 
-Route::get('/ausentismos/getAll', [AusentismoController::class, 'getAll'])->name('ausentismo.getAll');
+Route::post('/ausentismos/store', [AusentismoController::class, 'store']);
+$tipos =
+    Route::get('/ausentismos/getAll', [AusentismoController::class, 'getAll'])->name('ausentismo.getAll');
 Route::get('/ausentismos/list', [AusentismoController::class, 'list'])->name('ausentismo.list');
 
 Route::get('/cotizaciones', [CotizacionesController::class, 'getAll']);
 Route::delete('/cotizaciones/delete/{id}', [CotizacionesController::class, 'destroy']);
 Route::get('/cotizacion/defaults', [CotizacionesController::class, 'create']);
 Route::post('/cotizaciones', [CotizacionesController::class, 'store']);
-Route::post('/get/ruc', [ApiDocumentosController::class, 'getRuc']);
+Route::post('/ruc', [ApiDocumentosController::class, 'getRuc']);
