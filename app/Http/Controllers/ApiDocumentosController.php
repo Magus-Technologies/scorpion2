@@ -30,6 +30,11 @@ class ApiDocumentosController extends Controller
 
     public function getRuc(Request $request)
     {
+        return response()->json([
+            'method' => $request->method(),
+            'all' => $request->all(),
+            'documento' => $request->input('documento'),
+        ]);
 
         if (!$request->documento) {
             return response()->json(['error' => 'Error al obtener la información.'], 500);
