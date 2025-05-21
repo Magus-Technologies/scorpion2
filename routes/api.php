@@ -35,3 +35,4 @@ Route::delete('/cotizaciones/delete/{id}', [CotizacionesController::class, 'dest
 Route::get('/cotizacion/defaults', [CotizacionesController::class, 'create']);
 Route::post('/cotizaciones', [CotizacionesController::class, 'store']);
 Route::post('/ruc', [ApiDocumentosController::class, 'getRuc']);
+Route::post('/prueba/ruc', [ApiDocumentosController::class, 'getRuc']);
