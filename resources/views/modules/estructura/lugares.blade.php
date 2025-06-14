@@ -175,6 +175,7 @@
                                         <div class="col-md-6">
                                             <label for="planta" class="form-label">Responsable</label>
                                             <select name="responsable" id="responsable" class="form-control">
+                                                <option value="">--Elegir--</option>
                                                 <option value="Titular">Titular</option>
                                                 <option value="Contratista">Contratista</option>
                                             </select>
@@ -182,11 +183,7 @@
                                         <div class="col-md-6">
                                             <label for="asignado" class="form-label">Asignado a</label>
                                             <select name="asignado" id="asignado" class="form-control">
-                                                @foreach ($empresas as $empresa)
-                                                    <option value="{{ $empresa->razon_social }}">
-                                                        {{ $empresa->razon_social }}
-                                                    </option>
-                                                @endforeach
+
                                             </select>
                                         </div>
                                     </div>
@@ -635,6 +632,24 @@
                 // Desmarcar todos los checkboxes si seleccionan otra opción
                 $('input[type="checkbox"]').prop('checked', false);
             }
+        });
+
+        $('#responsable').on('change', function() {
+            let tipo = $(this).val() === 'Titular' ? 'titular' : 'contratista';
+
+            $.get("{{ route('getEmpresaTipo') }}", {
+                    tipo: tipo,
+                },
+                function(data, textStatus, jqXHR) {
+                    $('#asignado').html('');
+                    $('#asignado').append('<option value="">--Elegir--</option>');
+                    data.forEach(element => {
+                        $('#asignado').append(
+                            `<option value="${element.razon_social}">${element.razon_social}</option>`
+                        );
+                    });
+                },
+            );
         });
     </script>
 @endsection

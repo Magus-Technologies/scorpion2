@@ -194,4 +194,10 @@ class LugaresController extends Controller
 
         return response()->json($query->get());
     }
+
+    public function getEmpresaTipo(Request $request)
+    {
+        $lugares = EmpresaGlobal::where('condicion', $request->tipo)->get();
+        return response()->json($lugares);
+    }
 }
