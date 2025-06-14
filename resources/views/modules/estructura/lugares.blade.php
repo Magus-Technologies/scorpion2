@@ -122,6 +122,13 @@
                                         INFRAESTRUCTURA
                                     </a>
                                 </li>
+                                <li class="nav-item submenu" role="presentation">
+                                    <a class="nav-link" id="line-servicio-tab" data-bs-toggle="pill"
+                                        href="#line-servicio" role="tab" aria-controls="pills-servicio"
+                                        aria-selected="false">
+                                        FRECUENCIA DE SERVICIO
+                                    </a>
+                                </li>
                             </ul>
                             <div class="tab-content mt-3 mb-3" id="line-tabContent">
                                 <!-- INFORMACIÓN GENERAL -->
@@ -175,9 +182,9 @@
                                         <div class="col-md-6">
                                             <label for="asignado" class="form-label">Asignado a</label>
                                             <select name="asignado" id="asignado" class="form-control">
-                                                @foreach ($plantas as $planta)
-                                                    <option value="{{ $planta->denominacion_planta }}">
-                                                        {{ $planta->denominacion_planta }}
+                                                @foreach ($empresas as $empresa)
+                                                    <option value="{{ $empresa->razon_social }}">
+                                                        {{ $empresa->razon_social }}
                                                     </option>
                                                 @endforeach
                                             </select>
@@ -254,6 +261,58 @@
                                             <label for="lat" class="form-label">Observación</label>
                                             <textarea type="text" class="form-control" id="obs" name="obs"></textarea>
                                         </div>
+                                    </div>
+                                </div>
+
+                                <div class="tab-pane fade" id="line-servicio" role="tabpanel"
+                                    aria-labelledby="line-servicio-tab">
+                                    <div class="row">
+                                        <div class="form-group col-md-4">
+                                            <label for="frecuencia">Frecuencia de recolección</label>
+                                            <select name="frecuencia" id="frecuencia" class="form-control" required>
+                                                <option value="Diario">Diario</option>
+                                                <option value="Interdiario">Interdiario</option>
+                                                <option value="Semanal">Semanal</option>
+                                                <option value="Otros">Otros</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-8 mt-4">
+                                            <div class="row">
+                                                <div class="form-group col-md-1 d-flex align-items-center">
+                                                    <input type="checkbox" name="lun" id="lun" class="mr-1">
+                                                    <label for="lun" class="mb-0 ml-1">Lun</label>
+                                                </div>
+                                                <div class="form-group col-md-1 d-flex align-items-center">
+                                                    <input type="checkbox" name="mar" id="mar" class="mr-1">
+                                                    <label for="mar" class="mb-0 ml-1">Mar</label>
+                                                </div>
+                                                <div class="form-group col-md-1 d-flex align-items-center">
+                                                    <input type="checkbox" name="mie" id="mie" class="mr-1">
+                                                    <label for="mie" class="mb-0 ml-1">Mie</label>
+                                                </div>
+                                                <div class="form-group col-md-1 d-flex align-items-center">
+                                                    <input type="checkbox" name="jue" id="jue" class="mr-1">
+                                                    <label for="jue" class="mb-0 ml-1">Jue</label>
+                                                </div>
+                                                <div class="form-group col-md-1 d-flex align-items-center">
+                                                    <input type="checkbox" name="vie" id="vie" class="mr-1">
+                                                    <label for="vie" class="mb-0 ml-1">Vie</label>
+                                                </div>
+                                                <div class="form-group col-md-1 d-flex align-items-center">
+                                                    <input type="checkbox" name="sab" id="sab" class="mr-1">
+                                                    <label for="sab" class="mb-0 ml-1">Sáb</label>
+                                                </div>
+                                                <div class="form-group col-md-2 d-flex align-items-center">
+                                                    <input type="checkbox" name="dom" id="dom" class="mr-1">
+                                                    <label for="dom" class="mb-0 ml-1">Dom</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-12">
+                                        <label for="descripcion">Detalle</label>
+                                        <input type="text" class="form-control" id="detalles" name="detalles"
+                                            required>
                                     </div>
                                 </div>
                             </div> <!-- Cierre de .tab-content -->
@@ -353,6 +412,15 @@
             formData.append('_token', token);
             formData.append('idModel', $('#idModel').val());
 
+            $('#createForm input[type="checkbox"]').each(function() {
+                if (!this.checked) {
+                    formData.append(this.name, 0); // Si no está marcado, agregar como 0
+                } else {
+                    formData.append(this.name, 1); // Si está marcado, agregar como 1
+                }
+            });
+
+
             let url = $('#idModel').val() ? '{{ route('lugares.update') }}' : '{{ route('lugares.store') }}';
 
             $.ajax({
@@ -408,6 +476,7 @@
                 $('#lugar').val(data.lugar);
                 $('#lat').val(data.lat);
                 $('#lon').val(data.lon);
+                $('#capacidad').val(data.capacidad);
                 $('#clasificacion').val(data.clasificacion);
                 $('#techo').val(data.techo);
                 $('#puerta').val(data.puerta);
@@ -420,6 +489,8 @@
                 $('#iluminacion').val(data.iluminacion);
                 $('#ventilacion').val(data.ventilacion);
                 $('#obs').val(data.obs);
+                $('#frecuencia').val(data.frecuencia);
+                $('#detalles').val(data.detalles);
                 // Mostrar la previsualización de la imagen
                 const preview = $('#preview');
                 if (data.vista) {
@@ -430,6 +501,19 @@
                     preview.hide(); // Ocultar la imagen si no hay URL
                     preview.attr('src', ''); // Limpiar el src
                 }
+
+                $.each(data, function(i, v) {
+                    let $element = $('#' + i);
+                    // Comprobar si el elemento es un checkbox
+                    if ($element.is(':checkbox')) {
+                        // Marcar o desmarcar el checkbox según el valor (1 o true para marcado)
+                        if (v == 1 || v === true) {
+                            $element.prop('checked', true);
+                        } else {
+                            $element.prop('checked', false);
+                        }
+                    }
+                });
 
                 // Obtener las áreas basadas en la planta
                 $.post("{{ route('lugares.getAreas') }}", {
@@ -541,6 +625,16 @@
             if (clasificacion) url.searchParams.append('clasificacion', clasificacion);
 
             window.open(url.toString(), '_blank'); // Abre en una nueva pestaña
+        });
+
+        $('#frecuencia').on('change', function() {
+            if ($(this).val() === 'Diario') {
+                // Marcar todos los checkboxes si seleccionan "Diario"
+                $('input[type="checkbox"]').prop('checked', true);
+            } else {
+                // Desmarcar todos los checkboxes si seleccionan otra opción
+                $('input[type="checkbox"]').prop('checked', false);
+            }
         });
     </script>
 @endsection

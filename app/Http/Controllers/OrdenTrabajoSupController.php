@@ -290,4 +290,11 @@ class OrdenTrabajoSupController extends Controller
         $vehiculos = Vehiculo::where('ubicacion', 'like', '%' . $request->planta . '%')->get();
         return response()->json(['supervisorServicio' => $supervisorServicio, 'supervisores' => $supervisores, 'vehiculos' => $vehiculos, 'empleados' => $empleados]);
     }
+
+    public function getEmpleadosyVehiculos(Request $request)
+    {
+        $empleados = Empleado::where('categoria', 'EMPLEADO')->where('status', 'ACTIVO')->get();
+        $vehiculos = Vehiculo::all();
+        return response()->json(['empleados' => $empleados, 'vehiculos' => $vehiculos]);
+    }
 }

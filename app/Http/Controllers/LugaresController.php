@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\AreaEmpresa;
 use App\Models\Clasificacion;
 use App\Models\CondicionContenedor;
+use App\Models\EmpresaGlobal;
 use App\Models\Lugares;
 use App\Models\Planta;
 use Illuminate\Http\Request;
@@ -18,7 +19,8 @@ class LugaresController extends Controller
         $condicionesContenedor = CondicionContenedor::all();
         $plantas = Planta::all();
         $clasificaciones = Clasificacion::all();
-        return view('modules.estructura.lugares', compact('plantas', 'condicionesContenedor', 'clasificaciones', 'areas'));
+        $empresas = EmpresaGlobal::all();
+        return view('modules.estructura.lugares', compact('plantas', 'condicionesContenedor', 'clasificaciones', 'areas', 'empresas'));
     }
 
     public function getAll(Request $request)
@@ -77,6 +79,15 @@ class LugaresController extends Controller
             'capacidad' => $request->capacidad,
             'responsable' => $request->responsable,
             'asignado' => $request->asignado,
+            'frecuencia' => $request->frecuencia,
+            'lun' => $request->lun,
+            'mar' => $request->mar,
+            'mie' => $request->mie,
+            'jue' => $request->jue,
+            'vie' => $request->vie,
+            'sab' => $request->sab,
+            'dom' => $request->dom,
+            'detalles' => $request->detalles
         ]);
 
         return response()->json(['success' => 'Lugar creado correctamente']);
@@ -132,6 +143,15 @@ class LugaresController extends Controller
             'capacidad' => $request->capacidad,
             'responsable' => $request->responsable,
             'asignado' => $request->asignado,
+            'frecuencia' => $request->frecuencia,
+            'lun' => $request->lun,
+            'mar' => $request->mar,
+            'mie' => $request->mie,
+            'jue' => $request->jue,
+            'vie' => $request->vie,
+            'sab' => $request->sab,
+            'dom' => $request->dom,
+            'detalles' => $request->detalles
         ]);
 
         return response()->json(['success' => 'Lugar actualizado correctamente']);

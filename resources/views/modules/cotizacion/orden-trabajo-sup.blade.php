@@ -185,14 +185,16 @@
                                                 </select>
                                             </div>
                                             <div class="form-group col-md-6">
-                                                <label for="gestorComercial" class="form-label">Fecha de ejecución<span
+                                                <label for="gestorComercial" class="form-label">Tipo de Servicio<span
                                                         class="text-danger">*</span></label>
-                                                <input type="date" class="form-control" id="fecha_ejecucion"
-                                                    value="{{ now()->format('Y-m-d') }}">
+                                                <select class="form-control" id="tipo_servicio">
+                                                    <option value="Interno">Interno</option>
+                                                    <option value="Externo">Externo</option>
+                                                </select>
                                             </div>
                                         </div>
                                         <div class="row">
-                                            <div class="form-group col-md-6">
+                                            <div style="display: none;" class="form-group col-md-6">
                                                 <label for="planta" class="form-label">Turno:<span
                                                         class="text-danger">*</span></label>
                                                 <select class="form-control" name="turno" id="turno">
@@ -201,9 +203,16 @@
                                                 </select>
                                             </div>
                                             <div class="form-group col-md-6">
+                                                <label for="gestorComercial" class="form-label">Fecha de ejecución<span
+                                                        class="text-danger">*</span></label>
+                                                <input type="date" class="form-control" id="fecha_ejecucion"
+                                                    value="{{ now()->format('Y-m-d') }}">
+                                            </div>
+                                            <div class="form-group col-md-6">
                                                 <label for="planta" class="form-label">Hora de inicio<span
                                                         class="text-danger">*</span></label>
-                                                <input type="time" class="form-control" id="hora_inicio" required>
+                                                <input type="time" class="form-control" id="hora_inicio"
+                                                    value="07:00" required>
                                             </div>
                                         </div>
                                         <div class="row">
@@ -1235,5 +1244,41 @@
                 },
             );
         }
+
+        $('#tipo_servicio').change(function() {
+            let tipoServicio = $(this).val();
+            if (tipoServicio === 'Externo') {
+                $.get("{{ route('getEmpleadosyVehiculos') }}",
+                    function(data, textStatus, jqXHR) {
+                        let opt = '<option value="">Seleccione un supervisor</option>';
+                        let selected = '';
+                        $.each(data.empleados, function(i, v) {
+                            opt +=
+                                `<option value="${v.id}">${v.nombre_completo}</option>`;
+                        });
+
+                        $('#supervisor_responsable')
+                            .html(opt)
+                            .trigger('change');
+
+                        let optlider_activdad = '';
+                        $.each(data.empleados, function(i, v) {
+                            optlider_activdad +=
+                                `<option value="${v.id}">${v.nombre_completo}</option>`;
+                        });
+                        $('#lider_activdad').html(optlider_activdad);
+
+                        let vehiculo_asignado = '<option value="">--Elegir--</option>';
+                        $.each(data.vehiculos, function(i, v) {
+                            vehiculo_asignado += `<option value="${v.id}">${v.placa}</option>`;
+                        });
+                        $('#vehiculo_asignado').html(vehiculo_asignado);
+                    },
+                );
+            } else {
+                let planta = $('#plantaO').val();
+                get_detalle_plantas(planta);
+            }
+        });
     </script>
 @endsection

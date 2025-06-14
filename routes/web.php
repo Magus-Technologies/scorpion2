@@ -62,11 +62,15 @@ Route::post('change-pass', [AuthController::class, 'validarUsuario'])->name('val
 Route::post('savePass', [AuthController::class, 'savePass'])->name('savePass');
 Route::middleware(['auth.custom'])->group(function () {
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::resource('empleados', EmpleadoController::class)->middleware('check.module.access:12');
-    // Route::get('/empleados/{id}/edit', [EmpleadoController::class, 'edit'])->name('empleados.edit');
-    Route::post('/empresas/delete', [EmpleadoController::class, 'delete'])->name('empleado.delete');
-    Route::post('/empleados/update', [EmpleadoController::class, 'update'])->name('empleados.update');
-    Route::get('/empleados/show', [EmpleadoController::class, 'show'])->name('empleados.show');
+    // INDEX
+    Route::get('empleados', [EmpleadoController::class, 'index'])->name('empleados.index')->middleware('check.module.access:12');
+    Route::get('empleados/create', [EmpleadoController::class, 'create'])->name('empleado.create');
+    Route::post('empleados', [EmpleadoController::class, 'store'])->name('empleados.store');
+    Route::get('empleados/show', [EmpleadoController::class, 'show'])->name('empleados.show');
+    Route::get('empleados/{empleado}/edit', [EmpleadoController::class, 'edit'])->name('empleado.edit');
+    Route::post('empleados/update', [EmpleadoController::class, 'update'])->name('empleados.update');
+    Route::post('/empleados/delete', [EmpleadoController::class, 'delete'])->name('empleado.delete');
+
     Route::get('/buscar-empleado', [EmpleadoController::class, 'buscarEmpleado']);
 
     Route::post('/get/provincia', [ProvinciaController::class, 'getProvincia'])->name('provincia.get');
@@ -86,10 +90,8 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::resource('empresa', EmpresaController::class)->middleware('check.module.access:4');
     Route::resource('cargos', CargosController::class)->middleware('check.module.access:16');
     Route::resource('areas', AreaController::class)->middleware('check.module.access:15');
-    Route::resource('vehiculos', VehiculoController::class)->middleware('check.module.access:18');
+
     Route::resource('cotizaciones', CotizacionesController::class)->middleware('check.module.access:21');
-    Route::resource('propuesta', PropuestaController::class)->middleware('check.module.access:22');
-    Route::resource('organizacion', OrganizacionController::class);
     Route::resource('servicios', ServiciosController::class)->middleware('check.module.access:23');
     Route::resource('estructura-auxiliares', AuxiliaresEstructuraController::class)->middleware('check.module.access:19');
     Route::resource('usuarios', UsuarioController::class)->middleware('check.module.access:11');
@@ -139,6 +141,8 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::post('areas/getOne', [AreaController::class, 'getOne'])->name('areas.getOne');
     Route::post('areas/updateOne', [AreaController::class, 'updateOne'])->name('areas.updateOne');
 
+    Route::get('vehiculos', [VehiculoController::class, 'index'])->name('vehiculos.index')->middleware('check.module.access:18');
+    Route::get('vehiculos/store', [VehiculoController::class, 'store'])->name('vehiculos.store');
     Route::get('vehiculos/get/one', [VehiculoController::class, 'getOne'])->name('vehiculos.getOne');
     Route::get('vehiculos/get/all', [VehiculoController::class, 'showAll'])->name('vehiculos.showAll');
     Route::get('vehiculos/documents/{id}', [VehiculoController::class, 'documents'])->name('vehiculos.documents');
@@ -179,16 +183,23 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('/servicios/show/cotizacion/{id}/{idServicio}', [ServiciosController::class, 'showCotizacion']);
     Route::get('/servicios/{id}/{idServicio}', [ServiciosController::class, 'show']);
 
+    Route::get('/propuesta', [PropuestaController::class, 'index'])->name('propuesta.index')->middleware('check.module.access:22');
     Route::get('/propuesta/get/cotizacion/{id}', [PropuestaController::class, 'getCotizacion'])->name('propuesta.getCotizacion');
     Route::get('/propuesta/get/all', [PropuestaController::class, 'getAll'])->name('propuesta.getAll');
     Route::post('/propuesta/{id}', [PropuestaController::class, 'update'])->name('propuesta.show');
     Route::post('/send-propuesta', [PropuestaController::class, 'sendPropuesta'])->name('sendPropuesta');
+    Route::post('/propuesta', [PropuestaController::class, 'store'])->name('store');
 
     Route::get('/ubicacion/geografica', [UbicacionGreograficaController::class, 'index'])->name('ubicacion-geografica.index');
     Route::get('/ubicacion/geografica/showAll', [UbicacionGreograficaController::class, 'showAll'])->name('ubicacion-geografica.showAll');
 
+    // Route::resource('organizacion', OrganizacionController::class);
+
+    Route::get('organizacion/{id}', [OrganizacionController::class, 'show'])->name('organizacion.show');
+    Route::post('organizacion', [OrganizacionController::class, 'store'])->name('organizacion.organizacion');
     Route::get('organizacion/get/all', [OrganizacionController::class, 'getAll'])->name('organizacion.getAll');
     Route::post('organizacion/{id}', [OrganizacionController::class, 'update'])->name('organizacion.update');
+    Route::delete('organizacion/{id}', [OrganizacionController::class, 'destroy'])->name('organizacion.destroy');
 
     Route::post('/empresa/getAll', [EmpresaController::class, 'getAll'])->name('empresa.getAll');
     Route::post('/empresa/{id}', [EmpresaController::class, 'update']);
@@ -346,7 +357,7 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::post('recoleccion/updateLugarRecoleccion', [RecoleccionController::class, 'updateLugarRecoleccion'])->name('recoleccion.updateLugarRecoleccion');
     Route::post('recoleccion/store', [RecoleccionController::class, 'store'])->name('recoleccion.store');
     Route::get('recoleccion/getAll', [RecoleccionController::class, 'getAll'])->name('recoleccion.getAll');
-    
+
     Route::get('recoleccion/dashboard', [RecoleccionController::class, 'dashboard'])->name('recoleccion.dashboard');
     Route::get('recoleccion/grafica', [RecoleccionController::class, 'grafica'])->name('recoleccion.grafica');
 
@@ -357,4 +368,5 @@ Route::middleware(['auth.custom'])->group(function () {
 
     Route::get('/verificar-empresa/{id}', [VentasController::class, 'verificarEmpresa']);
 
+    Route::get('/getEmpleadosyVehiculos', [OrdenTrabajoSupController::class, 'getEmpleadosyVehiculos'])->name('getEmpleadosyVehiculos');
 });

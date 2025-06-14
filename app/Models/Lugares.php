@@ -34,5 +34,14 @@ class Lugares extends Model
         'capacidad',
         'responsable',
         'asignado',
+        'frecuencia',
+        'lun',
+        'mar',
+        'mie',
+        'jue',
+        'vie',
+        'sab',
+        'dom',
+        'detalles'
     ];
 }
