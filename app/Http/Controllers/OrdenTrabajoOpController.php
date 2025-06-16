@@ -123,7 +123,7 @@ class OrdenTrabajoOpController extends Controller
 
     public function saveFirma(Request $request)
     {
-        $orden = OrdenTrabajo::where('id_cotizacion', $request->idCoti)->where('id_servicio', $request->id)->first();
+        $orden = OrdenTrabajo::where('id', $request->id)->first();
         $empleado = Empleado::find($orden->supervisor_responsable);
         if ($empleado) {
             $orden->firmado = 1;
