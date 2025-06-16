@@ -488,6 +488,24 @@
                 $('#obs').val(data.obs);
                 $('#frecuencia').val(data.frecuencia);
                 $('#detalles').val(data.detalles);
+                $('#responsable').val(data.responsable);
+                if (data.responsable) {
+                    $.get("{{ route('getEmpresaTipo') }}", {
+                            tipo: data.responsable,
+                        },
+                        function(response, textStatus, jqXHR) {
+                            $('#asignado').html('');
+                            $('#asignado').append('<option value="">--Elegir--</option>');
+                            response.forEach(element => {
+                                $('#asignado').append(
+                                    `<option value="${element.razon_social}">${element.razon_social}</option>`
+                                );
+                            });
+                            $('#asignado').val(data.asignado);
+                        },
+                    );
+                }
+
                 // Mostrar la previsualización de la imagen
                 const preview = $('#preview');
                 if (data.vista) {
