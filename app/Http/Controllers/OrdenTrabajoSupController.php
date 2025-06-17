@@ -28,8 +28,8 @@ class OrdenTrabajoSupController extends Controller
     {
         $empresas = EmpresaGlobal::all();
         $supervisores = Usuario::with(['rol', 'planta'])->where('planta',  Session::get('id_planta'))->get();
-        $planta = Planta::find(Session::get('id_planta'));
-        $vehiculos = Vehiculo::where('ubicacion', $planta->denominacion_planta)->get();
+        $planta = Planta::find(Session::get('id_planta')) ?? '';
+        $vehiculos = $planta ? Vehiculo::where('ubicacion', $planta->denominacion_planta)->get() : [];
         $puntosAcopio = PuntoAcopio::all();
         $clasificaciones = Clasificacion::all();
         $serviciosEmpresa = ServicioEmpresa::all();
@@ -251,7 +251,6 @@ class OrdenTrabajoSupController extends Controller
     public function destroy($id)
     {
         $orden = OrdenTrabajo::where('id', $id)->first();
-        dd($orden);
         $ordenesPersonal = OrdenPersonal::where('id_orden', $orden->id)->get();
         if ($ordenesPersonal) {
             foreach ($ordenesPersonal as $ordenP) {

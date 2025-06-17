@@ -27,7 +27,8 @@ class OrdenTrabajo extends Model
         'firmado',
         'empresa',
         'planta',
-        'servicio'
+        'servicio',
+        'tipo_servicio'
     ];
 
     // Relación con OrdenPeligro (Una orden puede tener muchos peligros)

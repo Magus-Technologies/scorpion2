@@ -81,7 +81,7 @@
                                         <tr>
                                             <th class="emcabezado">Servicios</th>
                                             <th class="emcabezado">Fecha programada</th>
-                                            <th class="emcabezado">Modalidad</th>
+                                            <th class="emcabezado">Tipo</th>
                                             <th class="emcabezado">Responsable</th>
                                             <th class="emcabezado">Sede / Planta</th>
                                             <th class="emcabezado">Estado</th>
@@ -465,7 +465,10 @@
                     "data": "fecha_ejecucion"
                 },
                 {
-                    "data": "turno",
+                    "data": null,
+                    "render": function(data, type, row) {
+                        return row.tipo_servicio ? row.tipo_servicio : 'Interno';
+                    }
                 },
                 {
                     "data": "supervisor.nombre_completo"
@@ -592,7 +595,8 @@
                         'recomendaciones_supervisor': $('#recomendaciones_supervisor').val(),
                         'idsPersonal': idsPersonal,
                         'idsPuntos': idsPuntos,
-                        'idsPeligros': idsPeligros
+                        'idsPeligros': idsPeligros,
+                        'tipo_servicio': $('#tipo_servicio').val(),
                     },
                     success: function(response) {
                         $('#ordenModal').modal('hide');
