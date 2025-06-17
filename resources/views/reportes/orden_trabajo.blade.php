@@ -69,11 +69,11 @@
             <table>
                 <tr>
                     <td style="border: none;"><strong>EMPRESA / COMPAÑÍA:</strong></td>
-                    <td> {{ $servicio->cotizacion->empresa_compania }}</td>
+                    <td> {{ $orden->empresa }}</td>
                 </tr>
                 <tr>
                     <td style="border: none;"><strong>PLANTA / INSTALACIÓN:</strong></td>
-                    <td>{{ $servicio->cotizacion->planta_instalacion }}</td>
+                    <td>{{ $orden->planta }}</td>
                 </tr>
                 <tr>
                     <td style="border: none;"><strong>VEHÍCULO ASIGNADO:</strong></td>
@@ -151,8 +151,8 @@
         </thead>
         <tbody>
             <tr>
-                <td>{{ $servicio->servicio->nombre }}</td>
-                <td>{{ $servicio->servicio->descripcion }}</td>
+                <td>{{ $orden->servicio }}</td>
+                <td>''</td>
             </tr>
         </tbody>
     </table>

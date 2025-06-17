@@ -23,8 +23,6 @@ class PDFController extends Controller
         $options->set('isRemoteEnabled', true); // Si usas imágenes externas
         $dompdf->setOptions($options);
 
-        $serivicio = Servicio::with(['cotizacion', 'propuestasEconomicas', 'servicio'])->where('id', $id)->first();
-
         $orden = OrdenTrabajo::with([
             'peligros.peligro',
             'peligros.peligro.riesgos.controlEliminacion',
@@ -35,7 +33,7 @@ class PDFController extends Controller
             'personal.personal',
             'puntosAcopio.puntoAcopio',
             'vehiculo'
-        ])->where('id_servicio', $id)->first();
+        ])->where('id', $id)->first();
 
         $supervisor = Empleado::find($orden->supervisor_responsable);
         $lider = Empleado::find($orden->lider_activdad);
@@ -45,9 +43,8 @@ class PDFController extends Controller
         $operarios = Empleado::whereIn('id', $personalIds)->get()->reject(function ($empleado) use ($lider) {
             return $empleado->id == $lider->id;
         });
-
+        
         $data = [
-            'servicio' => $serivicio,
             'orden' => $orden,
             'supervisor' => $supervisor,
             'lider' => $lider,
