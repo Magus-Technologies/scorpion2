@@ -30,7 +30,9 @@ class SidebarComposer
         }
         $modulosAgrupados = [];
         foreach ($modulos as $modulo) {
-            $modulosAgrupados[$modulo->tipo][$modulo->sub_tipo][] = $modulo;
+            if(isset($modulo->title)){
+                $modulosAgrupados[$modulo->tipo][$modulo->sub_tipo][] = $modulo;
+            }
         }
         return $modulosAgrupados;
     }

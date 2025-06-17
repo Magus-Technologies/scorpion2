@@ -23,7 +23,7 @@ class DashboardController extends Controller
         }
         $modulosAgrupados = [];
         foreach ($modulos as $modulo) {
-            if($modulo->title){
+            if(isset($modulo->title)){
                 $modulosAgrupados[$modulo->title][] = $modulo;
             }
         }
