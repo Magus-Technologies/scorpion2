@@ -205,12 +205,11 @@
                                 data-idpersonal='${row.orden.idPersonal}' data-bs-toggle="tooltip" title="Firmar OT">
                                     <i class="bi bi-file-earmark-richtext"></i>
                                 </button>
-                                <a type="button" href='{{ env('APP_URL') }}/orden-trabajo/pdf/${row.orden.id}' target='_blank' class="btn action-btn btn-sm" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
-                                <i class="bi bi-eye-fill"></i>
-                            </a>
                                 `;
                         }
-
+                        buttons += `<a type="button" href='{{ env('APP_URL') }}/orden-trabajo/pdf/${row.orden.id}' target='_blank' class="btn action-btn btn-sm" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                                <i class="bi bi-eye-fill"></i>
+                            </a>`;
                         return buttons;
                     }
                 },
