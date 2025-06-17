@@ -164,10 +164,10 @@
             },
             "columns": [
                 {
-                    "data": "cotiServicio.nombre"
+                    "data": "orden.servicio"
                 },
                 {
-                    "data": "orden.cotizacion.planta_instalacion"
+                    "data": "orden.planta"
                 },
                 {
                     "data": "orden.fecha_ejecucion",
@@ -198,14 +198,14 @@
                         let buttons = '';
                         if (row.orden.estadoPersonal == '0') {
                             buttons += `
-                                <button type="button" class="btn action-btn btn-sm denegarOt" data-id='${row.orden.id}' data-idcoti='${row.orden.cotizacion.id}' data-bs-toggle="tooltip" title="Denegar OT">
+                                <button type="button" class="btn action-btn btn-sm denegarOt" data-id='${row.orden.id}' data-bs-toggle="tooltip" title="Denegar OT">
                                     <i class="bi bi-x-circle"></i>
                                 </button>
-                                <button type="button" class="btn action-btn btn-sm firmarOt" data-id='${row.orden.id}' data-idcoti='${row.orden.cotizacion.id}'
+                                <button type="button" class="btn action-btn btn-sm firmarOt" data-id='${row.orden.id}'
                                 data-idpersonal='${row.orden.idPersonal}' data-bs-toggle="tooltip" title="Firmar OT">
                                     <i class="bi bi-file-earmark-richtext"></i>
                                 </button>
-                                <a type="button" href='{{ env('APP_URL') }}/orden-trabajo/pdf/${row.orden.id_servicio}' target='_blank' class="btn action-btn btn-sm" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
+                                <a type="button" href='{{ env('APP_URL') }}/orden-trabajo/pdf/${row.orden.id}' target='_blank' class="btn action-btn btn-sm" data-id='${row.id}' data-bs-toggle="tooltip" title="Eliminar">
                                 <i class="bi bi-eye-fill"></i>
                             </a>
                                 `;

@@ -56,10 +56,8 @@ class OrdenTrabajoOpController extends Controller
             if ($orden) {
                 $orden->idPersonal = $ordenePersonal->id_personal;
                 $orden->estadoPersonal = $ordenePersonal->firmado;
-                $servicio = Servicio::find($orden->id_servicio);
-                $coti_servicio = CotizacionServicio::find($servicio->id_servicio_coti);
                 $supervisor = Empleado::find($ordenePersonal->id_personal);
-                $ordenes[] = ["orden" => $orden, "cotiServicio" => $coti_servicio, 'supervisor' => $supervisor];
+                $ordenes[] = ["orden" => $orden, 'supervisor' => $supervisor];
             }
         }
         return response()->json($ordenes);
@@ -154,15 +152,11 @@ class OrdenTrabajoOpController extends Controller
         }
         $ordenes = [];
         foreach ($ordenesPersonal as $ordenePersonal) {
-            $orden = OrdenTrabajo::with(['cotizacion'])
-                ->where('id', $ordenePersonal->id_orden)
-                ->first();
+            $orden = OrdenTrabajo::where('id', $ordenePersonal->id_orden)->first();
             $orden->idPersonal = $ordenePersonal->id_personal;
             $orden->estadoPersonal = $ordenePersonal->firmado;
-            $servicio = Servicio::find($orden->id_servicio);
-            $coti_servicio = CotizacionServicio::find($servicio->id_servicio_coti);
             $supervisor = Empleado::find($orden->supervisor_responsable);
-            $ordenes[] = ["orden" => $orden, "cotiServicio" => $coti_servicio, 'supervisor' => $supervisor];
+            $ordenes[] = ["orden" => $orden,'supervisor' => $supervisor];
         }
         return $ordenes;
     }
@@ -172,7 +166,7 @@ class OrdenTrabajoOpController extends Controller
         $datos = collect($this->getOrdenes());
         $eventos = $datos->map(function ($item) {
             return [
-                'title' => $item['cotiServicio']->nombre ?? 'Sin nombre', // Evita posibles errores de datos nulos
+                'title' => $item['orden']->servicio ?? 'Sin nombre', // Evita posibles errores de datos nulos
                 'start' => $item['orden']->fecha_ejecucion ?? 'Sin fecha'
             ];
         });
