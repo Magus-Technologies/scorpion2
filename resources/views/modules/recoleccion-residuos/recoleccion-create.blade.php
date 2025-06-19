@@ -19,7 +19,7 @@
                         </div>
                         <div class="card-body">
                             <form id="formPuntoAcopio" enctype="multipart/form-data">
-                                <input type="text" id='id_recoleccion' name="id_recoleccion" value="">
+                                <input type="text" id='id_recoleccion' name="id_recoleccion" value="" hidden>
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label for="fecha" class="form-label">Fecha</label>
@@ -446,6 +446,7 @@
                 formData.append("lider", $("#lider").val());
                 formData.append("vehiculo", $("#vehiculo").val());
                 formData.append("observaciones", $("#observaciones").val());
+                formData.append("puntoacopio", $("#puntoacopio").val());
 
                 // Obtener el archivo de evidencia
                 let evidencia = $("#evidencia")[0].files[0]; // Obtiene el archivo seleccionado
@@ -508,7 +509,7 @@
             getPuntoAcopio(recoleccion.orden, function() {
                 $('#puntoacopio').val(recoleccion.puntoacopio.trim()).trigger('change');
             });
-
+            console.log(recoleccion);
             // Pasa un callback para ejecutar luego de cargar los residuos
             getResiduo(recoleccion.puntoacopio, function() {
                 let residuos = @json($residuos);

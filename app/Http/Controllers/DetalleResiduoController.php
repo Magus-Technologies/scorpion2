@@ -69,7 +69,6 @@ class DetalleResiduoController extends Controller
         } else {
             $puntoAcopio = PuntoAcopio::findOrFail($request->id);
         }
-
         $detallesResiduos = $puntoAcopio->detallesResiduos()
             ->with('contenedor', 'material', 'medida', 'tipoResiduo')
             ->get();

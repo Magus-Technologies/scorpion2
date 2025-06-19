@@ -789,9 +789,16 @@
             });
 
             $(document).on('click', '.generarOt', function(e) {
-
+                $('#OrdenForm')[0].reset(); // Limpiar el formulario
+                $('#tablaUsuarios').empty();
+                $('#tablaPuntos').empty();
+                $('#tablaRiesgo').empty();
+                $('#vehiculo_asignado').empty();
+                $('#supervisor_responsable').empty('');
                 $.get("{{ route('orden-sup.getCodigoOrden') }}",
                     function(response, textStatus, jqXHR) {
+
+
 
                         $('#ordenNumero').val(response);
 
