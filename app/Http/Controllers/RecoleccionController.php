@@ -16,6 +16,7 @@ use App\Models\Recoleccion;
 use App\Models\RecoleccionResiduo;
 use App\Models\TipoResiduo;
 use App\Models\Vehiculo;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Dompdf\Dompdf;
 use Dompdf\Options;
@@ -225,24 +226,54 @@ class RecoleccionController extends Controller
         return response()->json(['message' => 'Punto de acopio guardado con éxito'], 200);
     }
 
-    public function dashboard()
+    public function dashboard(Request $request)
     {
-        $residuosRaw = DB::select('
-            SELECT
+        $empresa = $request->input('empresa');
+        $planta = $request->input('planta');
+        $area = $request->input('area');
+        $daterange = $request->input('daterange');
+
+        // Construir filtro de fechas
+        $dateFilter = '';
+        if ($daterange) {
+            $dates = explode(' to ', str_replace(' - ', ' to ', $daterange));
+            if (count($dates) == 2) {
+                $from = Carbon::createFromFormat('d/m/Y', trim($dates[0]))->format('Y-m-d');
+                $to = Carbon::createFromFormat('d/m/Y', trim($dates[1]))->format('Y-m-d');
+                $dateFilter = "AND r.fecha BETWEEN '$from' AND '$to'";
+            }
+        }
+
+        // Otros filtros
+        $empresaFilter = $empresa ? "AND l.asignado = '$empresa'" : "";
+        $plantaFilter = $planta ? "AND l.planta = '$planta'" : "";
+        $areaFilter = $area ? "AND p.area = '$area'" : "";
+
+        // Consulta SQL con filtros dinámicos
+        $residuosRaw = DB::select("SELECT
                 p.codigo,
                 p.descripcion AS punto_acopio,
                 rr.tipo AS tipo_residuo,
-                SUM(rr.cantidad) AS total_cantidad
+                SUM( rr.cantidad ) AS total_cantidad 
             FROM
                 puntos_acopio p
-            LEFT JOIN recoleccion r 
-                ON CONVERT(r.puntoacopio USING utf8mb4) COLLATE utf8mb4_general_ci = p.codigo
-            LEFT JOIN recoleccion_residuo rr 
-                ON rr.id_recoleccion = r.id
-            WHERE rr.tipo IS NOT NULL
-            GROUP BY p.codigo, p.descripcion, rr.tipo
-            ORDER BY p.descripcion, rr.tipo
-        ');
+                INNER JOIN lugares l ON CONVERT (l.codigo USING utf8mb4 ) = CONVERT (p.codigo USING utf8mb4 )
+                LEFT JOIN recoleccion r ON CONVERT ( r.puntoacopio USING utf8mb4 ) COLLATE utf8mb4_general_ci = p.codigo
+                LEFT JOIN recoleccion_residuo rr ON rr.id_recoleccion = r.id 
+            WHERE
+                rr.tipo IS NOT NULL
+                $dateFilter
+                $empresaFilter
+                $plantaFilter
+                $areaFilter
+            GROUP BY
+                p.codigo,
+                p.descripcion,
+                rr.tipo 
+            ORDER BY
+                p.descripcion,
+                rr.tipo");
+
 
         // Agrupar datos en matriz asociativa
         $residuos = [];

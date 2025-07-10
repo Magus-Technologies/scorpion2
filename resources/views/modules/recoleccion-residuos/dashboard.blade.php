@@ -22,7 +22,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="card-tools">
+                        <form method="GET" action="{{ route('recoleccion.dashboard') }}">
                             <div class="row">
                                 <div class="col-md-4">
                                     <div class="form-group">
@@ -30,7 +30,8 @@
                                         <select class="form-control" name="empresa" id="empresa">
                                             <option value="">Todos</option>
                                             @foreach ($empresas as $empresa)
-                                                <option value="{{ $empresa->razon_social }}">
+                                                <option value="{{ $empresa->razon_social }}"
+                                                    {{ request('empresa') == $empresa->razon_social ? 'selected' : '' }}>
                                                     {{ $empresa->razon_social }}
                                                 </option>
                                             @endforeach
@@ -43,7 +44,8 @@
                                         <select class="form-control" name="planta" id="planta">
                                             <option value="">Todos</option>
                                             @foreach ($plantas as $planta)
-                                                <option value="{{ $planta->denominacion_planta }}">
+                                                <option value="{{ $planta->denominacion_planta }}"
+                                                    {{ request('planta') == $planta->denominacion_planta ? 'selected' : '' }}>
                                                     {{ $planta->denominacion_planta }}
                                                 </option>
                                             @endforeach
@@ -56,9 +58,10 @@
                                         <select class="form-control" name="area" id="area">
                                             <option value="">Todos</option>
                                             @foreach ($areas as $area)
-                                                <option data-id="{{ $area->id }}"
-                                                    value="{{ $area->denominacion_area }}">
-                                                    {{ $area->denominacion_area }}</option>
+                                                <option value="{{ $area->denominacion_area }}"
+                                                    {{ request('area') == $area->denominacion_area ? 'selected' : '' }}>
+                                                    {{ $area->denominacion_area }}
+                                                </option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -66,12 +69,15 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="daterange">Rango de Fechas</label>
-                                        <input type="text" id="daterange" class="form-control"
+                                        <input type="text" id="daterange" name="daterange"
+                                            value="{{ request('daterange') }}" class="form-control"
                                             placeholder="Seleccione un rango de fechas" />
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                            <button type="submit" class="btn btn-primary mt-2" hidden>Aplicar Filtros</button>
+                        </form>
+
                         <div class="card-body">
 
                             <div class="table-responsive">
@@ -177,8 +183,6 @@
             </div>
         </div>
     </div>
-    </div>
-    </div>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <!-- DataTables CSS -->
@@ -196,10 +200,22 @@
             tabla.ajax.reload(); // Recargar la tabla cuando cambia el rango de fechas
         });
 
+        // Cuando cambie cualquier select, enviar el formulario
+        $('#empresa, #planta, #area').change(function() {
+            $(this).closest('form').submit();
+        });
+
+        // Cuando cambie la fecha, enviar el formulario
         flatpickr("#daterange", {
             mode: "range",
             dateFormat: "d/m/Y",
-            defaultDate: null, // No hay fecha por defecto
+            defaultDate: null,
+            onClose: function(selectedDates, dateStr, instance) {
+                // Solo enviar si hay una fecha seleccionada
+                if (dateStr.trim() !== "") {
+                    $('#daterange').closest('form').submit();
+                }
+            }
         });
     </script>
 @endsection
