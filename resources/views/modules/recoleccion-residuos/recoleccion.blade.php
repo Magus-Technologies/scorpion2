@@ -16,6 +16,9 @@
                                 <div class="card-title">Listado de recolección</div>
                                 <div class="card-tools">
                                     <a href="{{ route('recoleccion.create') }}" class="btn btn-primary" ro>Agregar</a>
+                                    <a class="btn btn-primary" href="{{ route('dashboard') }}">
+                                        Retornar
+                                    </a>
                                 </div>
                             </div>
                         </div>

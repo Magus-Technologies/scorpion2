@@ -4,203 +4,318 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
     <style>
+        .dashboard-metric {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 14px 10px;
+            min-width: 120px;
+            box-shadow: 0 2px 6px #e0e0e0;
+            margin-bottom: 10px;
+        }
+        .dashboard-metric strong {
+            font-size: 1.12rem;
+        }
+        .dashboard-card {
+            box-shadow: 0 4px 20px #0001;
+            border-radius: 12px;
+            padding: 20px 18px 10px 18px;
+            background: #fff;
+            margin-bottom: 22px;
+        }
+        .card-title {
+            font-size: 1.3rem;
+        }
+        #map {
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #bdbdbd;
+            width: 100%;
+            height: 410px;
+        }
+        .legend-fixed {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 1px 6px #bdbdbd80;
+            padding: 10px 4px 8px 4px;
+            margin-left: 16px;
+            height: 410px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+        .legend-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #333;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 3px;
+        }
+        .table-responsive {
+            max-height: 100%;
+            overflow-x: auto;
+            overflow-y: auto;
+        }
+        .legend-table-compact {
+            font-size: .80rem;
+            width: 100%;
+            table-layout: fixed;
+        }
+        .legend-table-compact th,
+        .legend-table-compact td {
+            padding: 3px 4px !important;
+            vertical-align: middle;
+            text-align: left;
+        }
+        .legend-table-compact thead th {
+            background: #222;
+            color: #fff;
+            border: none;
+            font-size: .83rem;
+        }
+        .legend-table-compact tbody tr td:first-child {
+            border-left: 4px solid transparent;
+            max-width: 90px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .legend-table-compact tbody tr td:last-child {
+            text-align: right;
+            font-weight: 500;
+        }
+        .legend-table-compact tr {
+            height: 20px;
+            transition: background .15s;
+        }
+        .legend-table-compact tbody tr:hover {
+            background: #f6f6f6;
+        }
+        /* Circulo color para la leyenda */
+        .legend-color-dot {
+            display: inline-block;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+        @media (max-width: 991px) {
+            .map-legend-row {
+                flex-direction: column;
+            }
+            .legend-fixed {
+                margin-left: 0;
+                margin-top: 18px;
+                width: 100%;
+                height: auto;
+            }
+            #map {
+                height: 330px;
+            }
+        }
+        @media (max-width: 575px) {
+            .dashboard-card {
+                padding: 8px 2vw;
+            }
+            .dashboard-metric {
+                font-size: .96rem;
+                min-width: unset;
+                padding: 10px 6px;
+            }
+        }
         .table>tbody>tr>td,
         .table>tbody>tr>th {
-            padding: 9px 24px !important;
-            font-size: .8rem !important;
+            padding: 7px 10px !important;
+        }
+        .card h6 {
+            color: #2266cc;
+            font-weight: 600;
+            letter-spacing: .5px;
+        }
+        .dashboard-card, .dashboard-metric, .legend-fixed, .card {
+            transition: box-shadow .2s, transform .2s;
+        }
+        .dashboard-card:hover, .dashboard-metric:hover, .legend-fixed:hover, .card:hover {
+            box-shadow: 0 4px 24px #bdbdbd55;
+            transform: translateY(-2px) scale(1.01);
         }
     </style>
     <div class="container">
         <div class="page-inner">
-            <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
-                <div>
-                    <h3 class="fw-bold mb-3">REPORTE DE RECOLECCIÓN DE RESIDUOS</h3>
+            <div class="d-flex flex-column flex-md-row pt-2 pb-4 align-items-md-center gap-2">
+                <h3 class="fw-bold mb-0">Reporte de Recolección de Residuos</h3>
+                <div class="ms-md-auto">
+                    <a class="btn btn-primary shadow-sm px-3" href="{{ route('dashboard') }}">
+                        <i class="fas fa-arrow-left"></i> Retornar
+                    </a>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="card card-round">
-                        <div class="card-header">
-                            <div class="card-head-row">
-                                <div class="card-title">REPORTE DE RECOLECCIÓN DE RESIDUOS</div>
-                                <div class="card-tools">
-                                    <a class="btn btn-primary" href="{{ route('dashboard') }}">
-                                        Retornar
-                                    </a>
-                                </div>
-                            </div>
+            <div class="dashboard-card">
+                <div class="row mb-3">
+                    <div class="col-12 col-md-4">
+                        <div class="dashboard-metric text-center">
+                            <strong>Horas de servicio</strong><br>
+                            <span class="text-primary fs-5">06:35:07</span>
                         </div>
-                        {{-- <div class="card-tools">
-                            <div class="row">
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <label for="empresa">Empresa</label>
-                                        <select class="form-control" name="empresa" id="empresa">
-                                            <option value="">Todos</option>
-                                            @foreach ($empresas as $empresa)
-                                                <option value="{{ $empresa->razon_social }}">
-                                                    {{ $empresa->razon_social }}
-                                                </option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <label for="planta">Planta / Instalación</label>
-                                        <select class="form-control" name="planta" id="planta">
-                                            <option value="">Todos</option>
-                                            @foreach ($plantas as $planta)
-                                                <option value="{{ $planta->denominacion_planta }}">
-                                                    {{ $planta->denominacion_planta }}
-                                                </option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <label for="area">Área</label>
-                                        <select class="form-control" name="area" id="area">
-                                            <option value="">Todos</option>
-                                            @foreach ($areas as $area)
-                                                <option data-id="{{ $area->id }}"
-                                                    value="{{ $area->denominacion_area }}">
-                                                    {{ $area->denominacion_area }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <label for="daterange">Rango de Fechas</label>
-                                        <input type="text" id="daterange" class="form-control"
-                                            placeholder="Seleccione un rango de fechas" />
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="dashboard-metric text-center">
+                            <strong>Promedio por punto de acopio</strong><br>
+                            <span class="text-primary fs-5">00:25:00</span>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="dashboard-metric text-center">
+                            <strong>Cobertura puntos de acopio</strong><br>
+                            <span class="text-success fs-5">
+                                <strong>{!! $cobertura->puntos_con_recoleccion !!} de
+                                    {{ $cobertura->total_puntos_acopio }}</strong>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row chart-section mb-4">
+                    <div class="col-md-4">
+                        <div class="card p-2 h-100 d-flex flex-column justify-content-between">
+                            <h6 class="text-center mb-1">Kg. de residuos recolectados</h6>
+                            <canvas id="barKgRecoleccion1" height="120"></canvas>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="card p-2">
+                                    <h6 class="text-center mb-1" style="font-size: .97rem;">Cobertura</h6>
+                                    <canvas id="gaugeCobertura" height="90"></canvas>
+                                    <div class="text-success text-center mt-1" style="font-size:.95rem;">
+                                        <strong>{!! $cobertura->puntos_con_recoleccion !!} de {{ $cobertura->total_puntos_acopio }}</strong>
                                     </div>
                                 </div>
                             </div>
-                        </div> --}}
-                        <div class="card-body">
-                            <div class="container-fluid p-3">
-                                <div class="d-flex justify-content-between align-items-center p-2 bg-light border">
-                                    <h3>REPORTE DE RECOLECCIÓN DE RESIDUOS</h3>
-                                    <div><strong>{{ fechaFormateada() }}</strong></div>
+                            <div class="col-6">
+                                <div class="card p-2">
+                                    <h6 class="text-center mb-1" style="font-size: .97rem;">Porcentaje por tipo</h6>
+                                    <canvas id="piePorcentaje" height="90"></canvas>
                                 </div>
-
-                                <div class="row text-center my-2">
-                                    <div class="col">
-                                        <strong>Horas de servicio</strong><br>
-                                        <span class="text-primary">06:35:07</span>
-                                    </div>
-                                    <div class="col">
-                                        <strong>Promedio por punto de acopio</strong><br>
-                                        <span class="text-primary">00:25:00</span>
-                                    </div>
-                                </div>
-
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <h5 class="text-center">Cobertura de puntos de acopio <p class="text-center mt-2">
-                                                <strong class="text-primary">{!! $cobertura->puntos_con_recoleccion !!} de
-                                                    {{ $cobertura->total_puntos_acopio }}</strong>
-                                            </p>
-                                        </h5>
-
-                                        <canvas id="gaugeCobertura"></canvas>
-
-                                    </div>
-                                    <div class="col-md-4">
-                                        <h5 class="text-center">Kg. de residuos recolectados</h5>
-                                        <canvas id="barKgRecoleccion1"></canvas>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <h5 class="text-center">&nbsp;</h5>
-                                        <canvas id="barKgRecoleccion2"></canvas>
-                                    </div>
-                                </div>
-
-                                <div class="row my-4" style="width: 100%; height: 300px;">
-                                    <div class="col-md-6" style="width: 50%; height: 300px;">
-                                        <canvas id="barTiposResiduos"></canvas>
-                                    </div>
-                                    <div class="col-md-6" style="width: 50%; height: 300px;">
-                                        <canvas id="piePorcentaje"></canvas>
-                                    </div>
-                                </div>
-
-                                <div id="map" class="my-4" style="height: 500px; position: relative;"></div>
-
-                                <div class="mt-4"
-                                    style="position: absolute; bottom: 40px; right: 50px; z-index: 1000; background: white; width: 200px">
-                                    <table class="table table-sm table-bordered">
-                                        <thead class="table-dark">
-                                            <tr>
-                                                <th>Tipo</th>
-                                                <th>Kg</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr>
-                                                <td style="background-color: black; color: white;">NO REAPROVECHABLES</td>
-                                                <td>{{ $totales['noreaprovechables'] }}</td>
-                                            </tr>
-                                            <tr>
-                                                <td style="background-color: white;">PLÁSTICOS</td>
-                                                <td>{{ $totales['plastico'] }}</td>
-                                            </tr>
-                                            <tr>
-                                                <td style="background-color: yellow;">METÁLICOS</td>
-                                                <td>{{ $totales['metales'] }}</td>
-                                            </tr>
-                                            <tr>
-                                                <td style="background-color: #4FC3F7;">PAPEL / CARTÓN</td>
-                                                <td>{{ $totales['papelcarton'] }}</td>
-                                            </tr>
-                                            <tr>
-                                                <td style="background-color: #B0BEC5;">VIDRIO</td>
-                                                <td>{{ $totales['vidrio'] }}</td>
-                                            </tr>
-                                            <tr>
-                                                <td style="background-color: #8D6E63;">ORGÁNICOS REAPROVECHABLES</td>
-                                                <td>{{ $totales['organicos'] }}</td>
-                                            </tr>
-                                            <tr>
-                                                <td style="background-color: #A1887F;">ORGÁNICOS NO REAPROVECHABLES</td>
-                                                <td>{{ $totales['organicos'] }}</td>
-                                            </tr>
-                                            <tr>
-                                                <td style="background-color: #F44336;">PELIGROSOS REAPROVECHABLES</td>
-                                                <td>{{ $totales['peligrososnoreaprovechables'] }}</td>
-                                            </tr>
-                                            <tr>
-                                                <td style="background-color: #D32F2F;">PELIGROSOS NO REAPROVECHABLES /
-                                                    BIOCONTAMINADOS</td>
-                                                <td>{{ $totales['hospitalariosbiocontaminados'] }}</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-
                             </div>
                         </div>
                     </div>
-
+                    <div class="col-md-4">
+                        <div class="card p-2 h-100 d-flex flex-column justify-content-between">
+                            <h6 class="text-center mb-1">No reaprovechables vs Reaprovechables</h6>
+                            <canvas id="barKgRecoleccion2" height="120"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="row map-legend-row d-flex">
+                    <div class="col-md-8">
+                        <div class="card p-2 h-100">
+                            <h6 class="text-center mb-1">Mapa de puntos de acopio</h6>
+                            <div id="map"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="legend-fixed">
+                            <div class="legend-title">Leyenda residuos (Kg)</div>
+                            <div class="table-responsive p-0">
+                                <table class="table table-sm table-bordered mb-0 legend-table-compact">
+                                    <thead>
+                                        <tr>
+                                            <th style="width:70%;">Tipo</th>
+                                            <th style="width:30%;text-align:right;">Kg</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <span class="legend-color-dot" style="background:black"></span>
+                                                NO REAPROVECHABLES
+                                            </td>
+                                            <td>{{ $totales['noreaprovechables'] }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <span class="legend-color-dot" style="background:white; border:1px solid #ddd;"></span>
+                                                PLÁSTICOS
+                                            </td>
+                                            <td>{{ $totales['plastico'] }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <span class="legend-color-dot" style="background:yellow"></span>
+                                                METÁLICOS
+                                            </td>
+                                            <td>{{ $totales['metales'] }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <span class="legend-color-dot" style="background:#4FC3F7"></span>
+                                                PAPEL / CARTÓN
+                                            </td>
+                                            <td>{{ $totales['papelcarton'] }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <span class="legend-color-dot" style="background:#B0BEC5"></span>
+                                                VIDRIO
+                                            </td>
+                                            <td>{{ $totales['vidrio'] }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <span class="legend-color-dot" style="background:#8D6E63"></span>
+                                                ORGÁNICOS REAPROVECHABLES
+                                            </td>
+                                            <td>{{ $totales['organicos'] }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <span class="legend-color-dot" style="background:#A1887F"></span>
+                                                ORGÁNICOS NO REAPROVECHABLES
+                                            </td>
+                                            <td>{{ $totales['organicos'] }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <span class="legend-color-dot" style="background:#F44336"></span>
+                                                PELIGROSOS REAPROVECHABLES
+                                            </td>
+                                            <td>{{ $totales['peligrososnoreaprovechables'] }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <span class="legend-color-dot" style="background:#D32F2F"></span>
+                                                PELIGROSOS NO REAPROVECHABLES / BIOCONTAMINADOS
+                                            </td>
+                                            <td>{{ $totales['hospitalariosbiocontaminados'] }}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row chart-section mt-4">
+                    <div class="col-md-12">
+                        <div class="card p-2">
+                            <h6 class="text-center mb-1">Tipos de residuos recolectados</h6>
+                            <canvas id="barTiposResiduos" height="200"></canvas>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-
+    <!-- Librerías JS -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <!-- DataTables CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css">
-    <!-- DataTables JS -->
     <script src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
-
     <script>
         const etiquetas = [
             'No reaprovechables', 'Plástico', 'Metales', 'Papel Cartón',
@@ -209,7 +324,7 @@
         ];
         const datosRecoleccion = <?php echo json_encode(array_values($valores)); ?>;
 
-        // Cobertura Gauge (simulado como bar)
+        // Cobertura Gauge (simulado como doughnut)
         new Chart(document.getElementById('gaugeCobertura'), {
             type: 'doughnut',
             data: {
@@ -238,7 +353,6 @@
         let noPeligroso = {{ $totalesPeligros }};
         let peligroso = {{ $totalesNoPeligros }};
 
-        // Barras recolectados
         new Chart(document.getElementById('barKgRecoleccion1'), {
             type: 'bar',
             data: {
@@ -266,16 +380,15 @@
         });
 
         // Tipos de residuos (barras verticales)
-        // Crear el gráfico de barras
         new Chart(document.getElementById('barTiposResiduos'), {
-            type: 'bar', // Tipo gráfico de barras
+            type: 'bar',
             data: {
-                labels: etiquetas, // Etiquetas (tipos de residuos)
+                labels: etiquetas,
                 datasets: [{
-                    label: 'Kg', // Etiqueta para el eje Y
-                    data: datosRecoleccion, // Datos para las barras
-                    backgroundColor: '#8b4513', // Color de las barras
-                    borderColor: '#fff', // Color de borde
+                    label: 'Kg',
+                    data: datosRecoleccion,
+                    backgroundColor: '#8b4513',
+                    borderColor: '#fff',
                     borderWidth: 1
                 }]
             },
@@ -283,22 +396,22 @@
                 responsive: true,
                 plugins: {
                     legend: {
-                        display: false // No mostramos la leyenda
+                        display: false
                     },
                     tooltip: {
-                        enabled: true, // Activamos los tooltips para mostrar los valores
+                        enabled: true,
                         callbacks: {
                             label: function(tooltipItem) {
-                                return tooltipItem.raw + ' Kg'; // Mostrar el valor en Kg
+                                return tooltipItem.raw + ' Kg';
                             }
                         }
                     }
                 },
                 scales: {
                     y: {
-                        beginAtZero: true, // Aseguramos que el eje Y empiece desde 0
+                        beginAtZero: true,
                         ticks: {
-                            stepSize: 5, // Establecer el paso entre las divisiones del eje Y
+                            stepSize: 5,
                         }
                     }
                 }
@@ -307,7 +420,7 @@
 
         // Pie chart
         new Chart(document.getElementById('piePorcentaje'), {
-            type: 'pie', // Tipo pastel completo (no dona)
+            type: 'pie',
             data: {
                 labels: etiquetas,
                 datasets: [{
@@ -315,34 +428,34 @@
                     backgroundColor: ['#222', '#0000ff', '#999', '#ffff00', '#6666ff', '#8b4513', '#666',
                         '#ff0000'
                     ],
-                    borderWidth: 2, // Añadir borde para separar las secciones
-                    borderColor: '#fff', // Color del borde
+                    borderWidth: 2,
+                    borderColor: '#fff',
                 }]
             },
             options: {
                 responsive: true,
                 plugins: {
                     tooltip: {
-                        enabled: true, // Activamos los tooltips
+                        enabled: true,
                         callbacks: {
                             label: function(tooltipItem) {
                                 let total = tooltipItem.dataset.data.reduce((sum, currentValue) => sum +
                                     currentValue, 0);
                                 let porcentaje = ((tooltipItem.raw / total) * 100).toFixed(1) +
-                                    '%'; // Calcular el porcentaje
-                                return porcentaje; // Mostrar solo el porcentaje en el tooltip
+                                    '%';
+                                return porcentaje;
                             }
                         }
                     },
                     legend: {
-                        display: false // No mostramos la leyenda
+                        display: false
                     }
                 }
             }
         });
 
         // Mapa Leaflet
-        const map = L.map('map').setView([-12.05, -77.05], 7); // Lima, Perú centrado
+        const map = L.map('map').setView([-12.05, -77.05], 7);
 
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '&copy; OpenStreetMap contributors'
@@ -366,7 +479,7 @@
             shadowSize: [41, 41]
         });
 
-        const points = @json($mapaAcopio); // tu array de Laravel con lat, lon, tiene_recoleccion
+        const points = @json($mapaAcopio);
 
         points.forEach(point => {
             const lat = parseFloat(point.lat);

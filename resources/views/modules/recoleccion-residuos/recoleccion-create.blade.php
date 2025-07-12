@@ -14,7 +14,11 @@
                         <div class="card-header">
                             <div class="card-head-row">
                                 <div class="card-title">Crear recolección</div>
-
+                                <div class="card-tools">
+                                    <a class="btn btn-primary" href="{{ route('recoleccion.index') }}">
+                                        Retornar
+                                    </a>
+                                </div>
                             </div>
                         </div>
                         <div class="card-body">
@@ -37,6 +41,7 @@
                                             <option value="">--Elegir--</option>
                                             @foreach ($ordenes as $orden)
                                                 <option value="{{ $orden->orden_numero }}">{{ $orden->orden_numero }}
+                                                    {{ $orden->servicio }}
                                                 </option>
                                             @endforeach
                                         </select>
@@ -240,7 +245,7 @@
                     let opt = '<option value="">--Elegir--</option>';
                     $.each(data.puntos, function(i, v) {
                         opt +=
-                            `<option data-id="${v.codigo}" value="${v.codigo}">${v.descripcion}</option>`;
+                            `<option data-id="${v.codigo}" value="${v.codigo}">${v.codigo} - ${v.descripcion}</option>`;
                     });
                     $('#puntoacopio').html(opt);
                 },
@@ -261,7 +266,8 @@
                 $('#vehiculo').val(data.vehiculo);
                 let opt = '<option value="">--Elegir--</option>';
                 $.each(data.puntos, function(i, v) {
-                    opt += `<option data-id="${v.codigo}" value="${v.codigo}">${v.descripcion}</option>`;
+                    opt +=
+                        `<option data-id="${v.codigo}" value="${v.codigo}">${v.codigo} - ${v.descripcion}</option>`;
                 });
                 $('#puntoacopio').html(opt);
 
@@ -292,7 +298,9 @@
                             <td>
                                 <select name="unidad_medida" class="form-control unidad-medida">
                                     @foreach ($medidas as $medida)
-                                        <option value="{{ $medida->id }}">{{ $medida->nombre }}</option>
+                                        <option value="{{ $medida->id }}" {{ $medida->id == 5 ? 'selected' : '' }}>
+                                            {{ $medida->nombre }}
+                                        </option>                                    
                                     @endforeach
                                 </select>
                             </td>

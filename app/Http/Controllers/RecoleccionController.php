@@ -33,8 +33,14 @@ class RecoleccionController extends Controller
 
     public function getAll()
     {
-        $recoleccion = Recoleccion::all();
-        return response()->json($recoleccion);
+
+        $recolecciones = Recoleccion::select('orden', 'puntoacopio', DB::raw('MAX(id) as id'))
+            ->groupBy('orden', 'puntoacopio')
+            ->get();
+
+        $result = Recoleccion::whereIn('id', $recolecciones->pluck('id'))->get();
+
+        return response()->json($result);
     }
 
     public function getPrograma()
@@ -134,10 +140,16 @@ class RecoleccionController extends Controller
         $orden = OrdenTrabajo::where('orden_numero', $request->codigo)->first();
         $lider = Empleado::find($orden->lider_activdad)->nombre_completo;
         $vehiculo = Vehiculo::find($orden->vehiculo_asignado)->placa ?? '-';
+        $recoleccion = Recoleccion::where('orden', $request->codigo)->get();
+        $puntosRecolectados = $recoleccion->pluck('puntoacopio')->toArray();
+
         $puntosAcopio = OrdenPuntosAcopio::where('id_orden', $orden->id)->get();
         $puntos = [];
         foreach ($puntosAcopio as $punto) {
-            $puntos[] = PuntoAcopio::where('codigo', $punto->id_punto_acopio)->first();
+            // Solo agrega si NO está en recolección
+            if (!in_array($punto->id_punto_acopio, $puntosRecolectados)) {
+                $puntos[] = PuntoAcopio::where('codigo', $punto->id_punto_acopio)->first();
+            }
         }
         $respuesta = [
             "orden" => $orden,
