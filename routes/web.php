@@ -82,7 +82,13 @@ Route::middleware(['auth.custom'])->group(function () {
 
     Route::get('/recoleccion', [RecoleccionController::class, 'index'])->name('recoleccion.index');
 
-    Route::resource('residuos', ResiduoController::class)->middleware('check.module.access:3');
+    // Route::resource('residuos', ResiduoController::class)->middleware('check.module.access:3');
+    Route::get('residuos', [ResiduoController::class, 'index'])->name('residuos.index')->middleware('check.module.access:3');
+    Route::post('residuos', [ResiduoController::class, 'store'])->name('residuos.store');
+    Route::put('residuos/{id}', [ResiduoController::class, 'update'])->name('residuos.update');
+    Route::get('residuos/{id}', [ResiduoController::class, 'show'])->name('residuos.show');
+    Route::delete('residuos/{id}', [ResiduoController::class, 'destroy'])->name('residuos.destroy');
+
     Route::resource('puntos-acopio', PuntoAcopioController::class)->middleware('check.module.access:2');
     Route::resource('detalle-residuo', DetalleResiduoController::class);
     Route::resource('detalle-sub', DetalleSubController::class);
