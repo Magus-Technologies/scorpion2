@@ -228,39 +228,24 @@
 
     <script>
         let token = "{{ csrf_token() }}";
+        let recoleccion = @json($recoleccion);
 
         $('#generateAdd').click(function(e) {
             e.preventDefault();
             $('#addModal').modal('show');
         });
 
-        function getPuntoAcopio() {
-            let codigo = $(this).val();
-            $.get("{{ route('recoleccion.orden') }}", {
-                    codigo: codigo
-                },
-                function(data, textStatus, jqXHR) {
-                    $('#lider').val(data.lider);
-                    $('#vehiculo').val(data.vehiculo);
-                    let opt = '<option value="">--Elegir--</option>';
-                    $.each(data.puntos, function(i, v) {
-                        opt +=
-                            `<option data-id="${v.codigo}" value="${v.codigo}">${v.codigo} - ${v.descripcion}</option>`;
-                    });
-                    $('#puntoacopio').html(opt);
-                },
-            );
-        }
         $('#orden').change(function(e) {
             let codigo = $(this).val();
             e.preventDefault();
-            getPuntoAcopio(codigo);
+            if(!recoleccion) getPuntoAcopio(codigo);
         });
 
 
-        function getPuntoAcopio(codigo, callback = null) {
+        function getPuntoAcopio(codigo, es_edit = false, callback = null) {
             $.get("{{ route('recoleccion.orden') }}", {
-                codigo: codigo
+                codigo: codigo,
+                es_edit: es_edit
             }, function(data) {
                 $('#lider').val(data.lider);
                 $('#vehiculo').val(data.vehiculo);
@@ -509,12 +494,13 @@
             });
         });
 
-        let recoleccion = @json($recoleccion);
+
 
         if (recoleccion) {
             $('#orden').val(recoleccion.orden).trigger('change');
             $('#id_recoleccion').val(recoleccion.id);
-            getPuntoAcopio(recoleccion.orden, function() {
+
+            getPuntoAcopio(recoleccion.orden, true, function() {
                 $('#puntoacopio').val(recoleccion.puntoacopio.trim()).trigger('change');
             });
             console.log(recoleccion);
@@ -549,6 +535,10 @@
                     </a>
                 `);
             }
+
+            $('#orden').prop('disabled', true);
+            $('#puntoacopio').prop('disabled', true);
+
         } else {
             document.addEventListener("DOMContentLoaded", function() {
                 // Obtener la fecha actual en formato YYYY-MM-DD

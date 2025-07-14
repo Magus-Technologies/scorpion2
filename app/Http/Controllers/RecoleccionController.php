@@ -141,7 +141,7 @@ class RecoleccionController extends Controller
         $lider = Empleado::find($orden->lider_activdad)->nombre_completo;
         $vehiculo = Vehiculo::find($orden->vehiculo_asignado)->placa ?? '-';
         $recoleccion = Recoleccion::where('orden', $request->codigo)->get();
-        $puntosRecolectados = $recoleccion->pluck('puntoacopio')->toArray();
+        $puntosRecolectados = $request->es_edit == false ? $recoleccion->pluck('puntoacopio')->toArray() : [];
 
         $puntosAcopio = OrdenPuntosAcopio::where('id_orden', $orden->id)->get();
         $puntos = [];
@@ -240,22 +240,15 @@ class RecoleccionController extends Controller
 
     public function dashboard(Request $request)
     {
-        $empresa = $request->input('empresa');
-        $planta = $request->input('planta');
-        $area = $request->input('area');
-        $daterange = $request->input('daterange');
+        $areas = AreaEmpresa::all();
+        $plantas = Planta::all();
+        $empresas = EmpresaGlobal::all();
+        $totales = $this->getData('', '', '', '')['totales'];
+        return view('modules.recoleccion-residuos.dashboard', compact('areas', 'plantas', 'empresas', 'totales'));
+    }
 
-        // Construir filtro de fechas
-        $dateFilter = '';
-        if ($daterange) {
-            $dates = explode(' to ', str_replace(' - ', ' to ', $daterange));
-            if (count($dates) == 2) {
-                $from = Carbon::createFromFormat('d/m/Y', trim($dates[0]))->format('Y-m-d');
-                $to = Carbon::createFromFormat('d/m/Y', trim($dates[1]))->format('Y-m-d');
-                $dateFilter = "AND r.fecha BETWEEN '$from' AND '$to'";
-            }
-        }
-
+    private function getData($empresa = '', $planta = '', $area = '', $dateFilter = '')
+    {
         // Otros filtros
         $empresaFilter = $empresa ? "AND l.asignado = '$empresa'" : "";
         $plantaFilter = $planta ? "AND l.planta = '$planta'" : "";
@@ -266,12 +259,12 @@ class RecoleccionController extends Controller
                 p.codigo,
                 p.descripcion AS punto_acopio,
                 rr.tipo AS tipo_residuo,
-                SUM( rr.cantidad ) AS total_cantidad 
+                SUM( rr.cantidad ) AS total_cantidad
             FROM
                 puntos_acopio p
                 INNER JOIN lugares l ON CONVERT (l.codigo USING utf8mb4 ) = CONVERT (p.codigo USING utf8mb4 )
                 LEFT JOIN recoleccion r ON CONVERT ( r.puntoacopio USING utf8mb4 ) COLLATE utf8mb4_general_ci = p.codigo
-                LEFT JOIN recoleccion_residuo rr ON rr.id_recoleccion = r.id 
+                LEFT JOIN recoleccion_residuo rr ON rr.id_recoleccion = r.id
             WHERE
                 rr.tipo IS NOT NULL
                 $dateFilter
@@ -281,11 +274,10 @@ class RecoleccionController extends Controller
             GROUP BY
                 p.codigo,
                 p.descripcion,
-                rr.tipo 
+                rr.tipo
             ORDER BY
                 p.descripcion,
                 rr.tipo");
-
 
         // Agrupar datos en matriz asociativa
         $residuos = [];
@@ -315,16 +307,16 @@ class RecoleccionController extends Controller
         ];
 
         foreach ($residuos as $key => $residuo) {
-            $tipos = $residuo['tipos'];
+            $tiposRow = $residuo['tipos'];
 
-            $noreaprovechables = $tipos['noreaprovechables'] ?? 0;
-            $plastico = $tipos['plstico'] ?? 0;
-            $metales = $tipos['metales'] ?? 0;
-            $papelcarton = $tipos['papelcartn'] ?? 0;
-            $vidrio = $tipos['vidrio'] ?? 0;
-            $organicos = $tipos['orgnicos'] ?? 0;
-            $peligrosos = $tipos['peligrososnoreaprovechables'] ?? 0;
-            $hospitalarios = $tipos['hospitalariosbiocontaminados'] ?? 0;
+            $noreaprovechables = $tiposRow['noreaprovechables'] ?? 0;
+            $plastico = $tiposRow['plstico'] ?? 0;
+            $metales = $tiposRow['metales'] ?? 0;
+            $papelcarton = $tiposRow['papelcartn'] ?? 0;
+            $vidrio = $tiposRow['vidrio'] ?? 0;
+            $organicos = $tiposRow['orgnicos'] ?? 0;
+            $peligrosos = $tiposRow['peligrososnoreaprovechables'] ?? 0;
+            $hospitalarios = $tiposRow['hospitalariosbiocontaminados'] ?? 0;
 
             $suma = $noreaprovechables + $plastico + $metales + $papelcarton + $vidrio + $organicos + $peligrosos + $hospitalarios;
 
@@ -346,26 +338,125 @@ class RecoleccionController extends Controller
             $suma = $residuo['suma'];
             $residuos[$key]['porcentaje'] = $totales['total_kilos'] > 0 ? round(($suma / $totales['total_kilos']) * 100, 2) : 0;
         }
-
-
-        $areas = AreaEmpresa::all();
-        $plantas = Planta::all();
-        $empresas = EmpresaGlobal::all();
-        return view('modules.recoleccion-residuos.dashboard', compact('residuos', 'areas', 'plantas', 'empresas', 'totales'));
+        return [
+            'residuos' => $residuos,
+            'totales' => $totales,
+            'tipos' => $tipos
+        ];
     }
 
+    // Normaliza los tipos de residuos a claves estándar
     private function normalizarTipoResiduo($tipo)
     {
-        $tipo = strtolower($tipo); // minúsculas
-        $tipo = iconv('UTF-8', 'ASCII//TRANSLIT', $tipo); // quita tildes
-        $tipo = preg_replace('/[^a-z0-9]/', '', $tipo); // quita espacios y símbolos
-        return $tipo;
+        // Aquí puedes mapear tus tipos a las claves usadas en el backend
+        $map = [
+            'NO REAPROVECHABLES' => 'noreaprovechables',
+            'PLÁSTICOS' => 'plstico',
+            'PLASTICOS' => 'plstico', // Por si acaso
+            'METÁLICOS' => 'metales',
+            'METALICOS' => 'metales',
+            'PAPEL / CARTÓN' => 'papelcartn',
+            'PAPEL/CARTON' => 'papelcartn',
+            'VIDRIO' => 'vidrio',
+            'ORGÁNICOS REAPROVECHABLES' => 'orgnicos',
+            'ORGANICOS REAPROVECHABLES' => 'orgnicos',
+            'ORGÁNICOS NO REAPROVECHABLES' => 'orgnicos',
+            'ORGANICOS NO REAPROVECHABLES' => 'orgnicos',
+            'PELIGROSOS REAPROVECHABLES' => 'peligrososnoreaprovechables',
+            'PELIGROSOS NO REAPROVECHABLES / BIOCONTAMINADOS' => 'hospitalariosbiocontaminados',
+            // Agrega más mapeos según tus datos reales
+        ];
+        return $map[strtoupper($tipo)] ?? strtolower(str_replace([' ', '/', 'Á', 'É', 'Í', 'Ó', 'Ú', 'Ñ'], ['', '', 'A', 'E', 'I', 'O', 'U', 'N'], $tipo));
     }
 
-    public function grafica()
+    public function data(Request $request)
     {
-        $cobertura = DB::select('
-            SELECT
+        $empresa = $request->input('empresa');
+        $planta = $request->input('planta');
+        $area = $request->input('area');
+        $daterange = $request->input('daterange');
+
+        $dateFilter = '';
+        if ($daterange) {
+            // Separar por "to" o "-"
+            $dates = preg_split('/\s*(to|-)\s*/', $daterange);
+
+            try {
+                if (count($dates) == 2) {
+                    // Rango de fechas
+                    $from = Carbon::createFromFormat('d/m/Y', trim($dates[0]))->format('Y-m-d');
+                    $to = Carbon::createFromFormat('d/m/Y', trim($dates[1]))->format('Y-m-d');
+                    $dateFilter = "AND r.fecha BETWEEN '$from' AND '$to'";
+                } elseif (count($dates) == 1 && trim($dates[0]) != '') {
+                    // Solo una fecha seleccionada
+                    $from = Carbon::createFromFormat('d/m/Y', trim($dates[0]))->format('Y-m-d');
+                    $dateFilter = "AND r.fecha = '$from'";
+                }
+            } catch (\Exception $e) {
+                // Si el formato no es válido, no se filtra por fecha
+            }
+        }
+
+        // ¡Asegúrate de pasar los filtros!
+        $datos = $this->getData($empresa, $planta, $area, $dateFilter);
+
+        // Convierte el array asociativo a un array indexado
+        $residuos = [];
+        $contador = 1;
+        foreach ($datos['residuos'] as $codigo => $item) {
+            $residuos[] = [
+                'item' => $contador++,
+                'codigo' => $codigo,
+                'descripcion' => $item['descripcion'],
+                'noreaprovechables' => $item['tipos']['noreaprovechables'] ?? 0,
+                'plastico' => $item['tipos']['plstico'] ?? 0,
+                'metales' => $item['tipos']['metales'] ?? 0,
+                'papelcarton' => $item['tipos']['papelcartn'] ?? 0,
+                'vidrio' => $item['tipos']['vidrio'] ?? 0,
+                'organicos' => $item['tipos']['orgnicos'] ?? 0,
+                'organicos2' => $item['tipos']['orgnicos'] ?? 0, // Si necesitas separar, cámbialo
+                'peligrosos' => $item['tipos']['peligrososnoreaprovechables'] ?? 0,
+                'hospitalarios' => $item['tipos']['hospitalariosbiocontaminados'] ?? 0,
+                'suma' => $item['suma'],
+                'porcentaje' => $item['porcentaje'],
+            ];
+        }
+
+        return response()->json([
+            'data' => $residuos,
+            'totales' => $datos['totales']
+        ]);
+    }
+
+
+    public function grafica(Request $request)
+    {
+        // Recoger filtros del request
+        $empresa = $request->input('empresa');
+        $planta = $request->input('planta');
+        $ordenNumero = $request->input('orden_numero');
+
+        // Armado de WHERE dinámico y parámetros
+        $where = [];
+        $params = [];
+
+        if ($empresa) {
+            $where[] = 'o.empresa = ?';
+            $params[] = $empresa;
+        }
+        if ($planta) {
+            $where[] = 'o.planta = ?';
+            $params[] = $planta;
+        }
+        if ($ordenNumero) {
+            $where[] = 'o.orden_numero = ?';
+            $params[] = $ordenNumero;
+        }
+
+        $whereSql = count($where) > 0 ? 'WHERE ' . implode(' AND ', $where) : '';
+
+        // Consulta de cobertura con filtros
+        $cobertura = DB::select("SELECT
                 COUNT(op.id) AS total_puntos_acopio,
                 COUNT(r.id) AS puntos_con_recoleccion
             FROM
@@ -373,14 +464,17 @@ class RecoleccionController extends Controller
             INNER JOIN orden_punto_acopio op ON op.id_orden = o.id
             LEFT JOIN recoleccion r 
                 ON r.orden = o.orden_numero 
-                AND r.puntoacopio = op.id_punto_acopio')[0] ?? [];
+                AND r.puntoacopio = op.id_punto_acopio
+            $whereSql", $params)[0] ?? [];
+
         $porcentaje = 0;
         if ($cobertura->total_puntos_acopio > 0) {
             $porcentaje = round(($cobertura->puntos_con_recoleccion / $cobertura->total_puntos_acopio) * 100, 2);
         }
         $cobertura->porcentaje = $porcentaje;
 
-        $mapaAcopio = DB::select('SELECT
+        // Consulta para el mapa
+        $mapaAcopio = DB::select("SELECT
                 l.lat,
                 l.lon,
                 CASE 
@@ -392,25 +486,29 @@ class RecoleccionController extends Controller
             INNER JOIN orden_punto_acopio op ON op.id_orden = o.id
             LEFT JOIN recoleccion r ON r.orden = o.orden_numero 
                 AND r.puntoacopio = op.id_punto_acopio
-            INNER JOIN lugares l ON l.codigo = op.id_punto_acopio');
+            INNER JOIN lugares l ON l.codigo = op.id_punto_acopio
+            $whereSql", $params);
 
 
-        $residuosRaw = DB::select('
-SELECT
-    p.codigo,
-    p.descripcion AS punto_acopio,
-    rr.tipo AS tipo_residuo,
-    SUM(rr.cantidad) AS total_cantidad
-FROM
-    puntos_acopio p
-LEFT JOIN recoleccion r 
-    ON CONVERT(r.puntoacopio USING utf8mb4) COLLATE utf8mb4_general_ci = p.codigo
-LEFT JOIN recoleccion_residuo rr 
-    ON rr.id_recoleccion = r.id
-WHERE rr.tipo IS NOT NULL
-GROUP BY p.codigo, p.descripcion, rr.tipo
-ORDER BY p.descripcion, rr.tipo
-');
+        $conditional = count($where) > 0 ? 'and' : 'where';
+        // Consulta de residuos con filtros
+        $residuosRaw = DB::select("SELECT
+                p.codigo,
+                p.descripcion AS punto_acopio,
+                rr.tipo AS tipo_residuo,
+                SUM(rr.cantidad) AS total_cantidad
+            FROM
+                puntos_acopio p
+            LEFT JOIN recoleccion r 
+                ON CONVERT(r.puntoacopio USING utf8mb4) COLLATE utf8mb4_general_ci = p.codigo
+            LEFT JOIN recoleccion_residuo rr 
+                ON rr.id_recoleccion = r.id
+            LEFT JOIN orden_trabajo o ON o.orden_numero = r.orden
+            $whereSql
+            $conditional
+            rr.tipo IS NOT NULL
+            GROUP BY p.codigo, p.descripcion, rr.tipo
+            ORDER BY p.descripcion, rr.tipo", $params);
 
         // Agrupar datos en matriz asociativa
         $residuos = [];
@@ -479,6 +577,21 @@ ORDER BY p.descripcion, rr.tipo
 
         $noreaprovechables = $totales['noreaprovechables'] + $totales['organicos'] + $totales['peligrososnoreaprovechables'] + $totales['hospitalariosbiocontaminados'];
         $reaprovechables = $totales['plastico'] + $totales['metales'] + $totales['papelcarton'] + $totales['vidrio'] + $totales['organicos'];
-        return view('modules.recoleccion-residuos.grafica', compact('cobertura', 'mapaAcopio', 'residuos', 'totales', 'valores', 'totalesPeligros', 'totalesNoPeligros', 'noreaprovechables', 'reaprovechables'));
+
+        $empresas = EmpresaGlobal::all();
+        $plantas = [];
+        if ($empresaSeleccionada = $request->input('empresa')) {
+            $empresa = EmpresaGlobal::where('razon_social', $empresaSeleccionada)->first();
+            if ($empresa) {
+                $plantas = Planta::where('id_empresa', $empresa->id)->get();
+            }
+        }
+
+        $ordenes = [];
+        if ($empresaSeleccionada = $request->input('empresa') && $plantaSeleccionada = $request->input('planta')) {
+            $ordenes = OrdenTrabajo::where('planta', $plantaSeleccionada)->get();
+        }
+
+        return view('modules.recoleccion-residuos.grafica', compact('cobertura', 'mapaAcopio', 'residuos', 'totales', 'valores', 'totalesPeligros', 'totalesNoPeligros', 'noreaprovechables', 'reaprovechables', 'empresas', 'plantas', 'ordenes'));
     }
 }

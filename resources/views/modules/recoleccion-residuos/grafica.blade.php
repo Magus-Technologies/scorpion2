@@ -3,144 +3,7 @@
 @section('content')
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
-    <style>
-        .dashboard-metric {
-            background: #f8f9fa;
-            border-radius: 8px;
-            padding: 14px 10px;
-            min-width: 120px;
-            box-shadow: 0 2px 6px #e0e0e0;
-            margin-bottom: 10px;
-        }
-        .dashboard-metric strong {
-            font-size: 1.12rem;
-        }
-        .dashboard-card {
-            box-shadow: 0 4px 20px #0001;
-            border-radius: 12px;
-            padding: 20px 18px 10px 18px;
-            background: #fff;
-            margin-bottom: 22px;
-        }
-        .card-title {
-            font-size: 1.3rem;
-        }
-        #map {
-            border-radius: 10px;
-            box-shadow: 0 2px 10px #bdbdbd;
-            width: 100%;
-            height: 410px;
-        }
-        .legend-fixed {
-            background: #fff;
-            border-radius: 12px;
-            box-shadow: 0 1px 6px #bdbdbd80;
-            padding: 10px 4px 8px 4px;
-            margin-left: 16px;
-            height: 410px;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-        }
-        .legend-title {
-            font-size: 1rem;
-            font-weight: 600;
-            margin-bottom: 6px;
-            color: #333;
-            text-align: center;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 3px;
-        }
-        .table-responsive {
-            max-height: 100%;
-            overflow-x: auto;
-            overflow-y: auto;
-        }
-        .legend-table-compact {
-            font-size: .80rem;
-            width: 100%;
-            table-layout: fixed;
-        }
-        .legend-table-compact th,
-        .legend-table-compact td {
-            padding: 3px 4px !important;
-            vertical-align: middle;
-            text-align: left;
-        }
-        .legend-table-compact thead th {
-            background: #222;
-            color: #fff;
-            border: none;
-            font-size: .83rem;
-        }
-        .legend-table-compact tbody tr td:first-child {
-            border-left: 4px solid transparent;
-            max-width: 90px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .legend-table-compact tbody tr td:last-child {
-            text-align: right;
-            font-weight: 500;
-        }
-        .legend-table-compact tr {
-            height: 20px;
-            transition: background .15s;
-        }
-        .legend-table-compact tbody tr:hover {
-            background: #f6f6f6;
-        }
-        /* Circulo color para la leyenda */
-        .legend-color-dot {
-            display: inline-block;
-            width: 13px;
-            height: 13px;
-            border-radius: 50%;
-            margin-right: 5px;
-            vertical-align: middle;
-        }
-        @media (max-width: 991px) {
-            .map-legend-row {
-                flex-direction: column;
-            }
-            .legend-fixed {
-                margin-left: 0;
-                margin-top: 18px;
-                width: 100%;
-                height: auto;
-            }
-            #map {
-                height: 330px;
-            }
-        }
-        @media (max-width: 575px) {
-            .dashboard-card {
-                padding: 8px 2vw;
-            }
-            .dashboard-metric {
-                font-size: .96rem;
-                min-width: unset;
-                padding: 10px 6px;
-            }
-        }
-        .table>tbody>tr>td,
-        .table>tbody>tr>th {
-            padding: 7px 10px !important;
-        }
-        .card h6 {
-            color: #2266cc;
-            font-weight: 600;
-            letter-spacing: .5px;
-        }
-        .dashboard-card, .dashboard-metric, .legend-fixed, .card {
-            transition: box-shadow .2s, transform .2s;
-        }
-        .dashboard-card:hover, .dashboard-metric:hover, .legend-fixed:hover, .card:hover {
-            box-shadow: 0 4px 24px #bdbdbd55;
-            transform: translateY(-2px) scale(1.01);
-        }
-    </style>
+    <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
     <div class="container">
         <div class="page-inner">
             <div class="d-flex flex-column flex-md-row pt-2 pb-4 align-items-md-center gap-2">
@@ -151,6 +14,44 @@
                     </a>
                 </div>
             </div>
+            <form method="GET" action="{{ route('recoleccion.grafica') }}" class="row g-2 mb-3" id="formFiltros">
+                <div class="col-md-3">
+                    <label for="empresa" class="form-label">Empresa</label>
+                    <select class="form-select" id="empresa" name="empresa">
+                        <option value="">Todas</option>
+                        @foreach ($empresas as $empresa)
+                            <option value="{{ $empresa->razon_social }}"
+                                {{ request('empresa') == $empresa->razon_social ? 'selected' : '' }}>
+                                {{ $empresa->razon_social }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="planta" class="form-label">Planta</label>
+                    <select class="form-select" id="planta" name="planta">
+                        <option value="">Todas</option>
+                        @foreach ($plantas as $planta)
+                            <option value="{{ $planta->denominacion_planta }}"
+                                {{ request('planta') == $planta->denominacion_planta ? 'selected' : '' }}>
+                                {{ $planta->denominacion_planta }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="orden_numero" class="form-label">Nº Orden</label>
+                    <select class="form-select" id="orden_numero" name="orden_numero">
+                        <option value="">Todos</option>
+                        @foreach ($ordenes as $orden)
+                            <option value="{{ $orden->orden_numero }}"
+                                {{ request('orden_numero') == $orden->orden_numero ? 'selected' : '' }}>
+                                {{ $orden->orden_numero }} - {{ $orden->servicio }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+            </form>
             <div class="dashboard-card">
                 <div class="row mb-3">
                     <div class="col-12 col-md-4">
@@ -236,7 +137,8 @@
                                         </tr>
                                         <tr>
                                             <td>
-                                                <span class="legend-color-dot" style="background:white; border:1px solid #ddd;"></span>
+                                                <span class="legend-color-dot"
+                                                    style="background:white; border:1px solid #ddd;"></span>
                                                 PLÁSTICOS
                                             </td>
                                             <td>{{ $totales['plastico'] }}</td>
@@ -491,6 +393,10 @@
                     icon
                 }).addTo(map)
                 .bindPopup(`Recolección: ${point.tiene_recoleccion ? 'Sí' : 'No'}`);
+        });
+
+        $('#formFiltros select').change(function() {
+            $('#formFiltros').submit();
         });
     </script>
 @endsection

@@ -368,7 +368,8 @@ Route::middleware(['auth.custom'])->group(function () {
 
     Route::get('/verificar-empresa/{id}', [VentasController::class, 'verificarEmpresa']);
 
-    
     Route::get('/getEmpleadosyVehiculos', [OrdenTrabajoSupController::class, 'getEmpleadosyVehiculos'])->name('getEmpleadosyVehiculos');
     Route::get('/getEmpresaTipo', [LugaresController::class, 'getEmpresaTipo'])->name('getEmpresaTipo');
+
+    Route::post('/recoleccion/data', [RecoleccionController::class, 'data'])->name('recoleccion.data');
 });
