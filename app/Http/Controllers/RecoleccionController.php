@@ -55,9 +55,9 @@ class RecoleccionController extends Controller
     {
         $query = Lugares::query(); // Se usa query() para construir la consulta
 
-        if ($request->filled('empresa')) {
-            $query->where('empresa', $request->empresa);
-        }
+        // if ($request->filled('empresa')) {
+        //     $query->where('empresa', $request->empresa);
+        // }
 
         if ($request->filled('area')) {
             $query->where('area', $request->area);
@@ -95,9 +95,9 @@ class RecoleccionController extends Controller
         // Consultar los registros filtrados
         $query = Lugares::query(); // Se usa query() para construir la consulta
 
-        if ($empresa) {
-            $query->where('empresa', $empresa);
-        }
+        // if ($empresa) {
+        //     $query->where('empresa', $empresa);
+        // }
 
         if ($area) {
             $query->where('area', $area);
@@ -141,8 +141,7 @@ class RecoleccionController extends Controller
         $lider = Empleado::find($orden->lider_activdad)->nombre_completo;
         $vehiculo = Vehiculo::find($orden->vehiculo_asignado)->placa ?? '-';
         $recoleccion = Recoleccion::where('orden', $request->codigo)->get();
-        $puntosRecolectados = $request->es_edit == false ? $recoleccion->pluck('puntoacopio')->toArray() : [];
-
+        $puntosRecolectados = $request->es_edit == "false" ? $recoleccion->pluck('puntoacopio')->toArray() : [];
         $puntosAcopio = OrdenPuntosAcopio::where('id_orden', $orden->id)->get();
         $puntos = [];
         foreach ($puntosAcopio as $punto) {
@@ -284,7 +283,7 @@ class RecoleccionController extends Controller
         $tipos = [];
 
         foreach ($residuosRaw as $row) {
-            $keyTipo = $this->normalizarTipoResiduo(trim($row->tipo_residuo));
+            $keyTipo = $this->normalizarTipoResiduoNew(trim($row->tipo_residuo));
 
             $residuos[$row->codigo]['descripcion'] = $row->punto_acopio;
             $residuos[$row->codigo]['tipos'][$keyTipo] = $row->total_cantidad;
@@ -343,30 +342,6 @@ class RecoleccionController extends Controller
             'totales' => $totales,
             'tipos' => $tipos
         ];
-    }
-
-    // Normaliza los tipos de residuos a claves estándar
-    private function normalizarTipoResiduo($tipo)
-    {
-        // Aquí puedes mapear tus tipos a las claves usadas en el backend
-        $map = [
-            'NO REAPROVECHABLES' => 'noreaprovechables',
-            'PLÁSTICOS' => 'plstico',
-            'PLASTICOS' => 'plstico', // Por si acaso
-            'METÁLICOS' => 'metales',
-            'METALICOS' => 'metales',
-            'PAPEL / CARTÓN' => 'papelcartn',
-            'PAPEL/CARTON' => 'papelcartn',
-            'VIDRIO' => 'vidrio',
-            'ORGÁNICOS REAPROVECHABLES' => 'orgnicos',
-            'ORGANICOS REAPROVECHABLES' => 'orgnicos',
-            'ORGÁNICOS NO REAPROVECHABLES' => 'orgnicos',
-            'ORGANICOS NO REAPROVECHABLES' => 'orgnicos',
-            'PELIGROSOS REAPROVECHABLES' => 'peligrososnoreaprovechables',
-            'PELIGROSOS NO REAPROVECHABLES / BIOCONTAMINADOS' => 'hospitalariosbiocontaminados',
-            // Agrega más mapeos según tus datos reales
-        ];
-        return $map[strtoupper($tipo)] ?? strtolower(str_replace([' ', '/', 'Á', 'É', 'Í', 'Ó', 'Ú', 'Ñ'], ['', '', 'A', 'E', 'I', 'O', 'U', 'N'], $tipo));
     }
 
     public function data(Request $request)
@@ -428,6 +403,13 @@ class RecoleccionController extends Controller
         ]);
     }
 
+    private function normalizarTipoResiduoNew($tipo)
+    {
+        $tipo = strtolower($tipo); // minúsculas
+        $tipo = iconv('UTF-8', 'ASCII//TRANSLIT', $tipo); // quita tildes
+        $tipo = preg_replace('/[^a-z0-9]/', '', $tipo); // quita espacios y símbolos
+        return $tipo;
+    }
 
     public function grafica(Request $request)
     {
@@ -509,13 +491,13 @@ class RecoleccionController extends Controller
             rr.tipo IS NOT NULL
             GROUP BY p.codigo, p.descripcion, rr.tipo
             ORDER BY p.descripcion, rr.tipo", $params);
-
+    
         // Agrupar datos en matriz asociativa
         $residuos = [];
         $tipos = [];
 
         foreach ($residuosRaw as $row) {
-            $keyTipo = $this->normalizarTipoResiduo(trim($row->tipo_residuo));
+            $keyTipo = $this->normalizarTipoResiduoNew(trim($row->tipo_residuo));
 
             $residuos[$row->codigo]['descripcion'] = $row->punto_acopio;
             $residuos[$row->codigo]['tipos'][$keyTipo] = $row->total_cantidad;

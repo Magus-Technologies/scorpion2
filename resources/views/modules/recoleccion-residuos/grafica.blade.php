@@ -225,7 +225,6 @@
             'Hospitalarios biocontaminados'
         ];
         const datosRecoleccion = <?php echo json_encode(array_values($valores)); ?>;
-
         // Cobertura Gauge (simulado como doughnut)
         new Chart(document.getElementById('gaugeCobertura'), {
             type: 'doughnut',
@@ -234,7 +233,7 @@
                 datasets: [{
                     label: 'Cobertura',
                     data: [{{ $cobertura->porcentaje }},
-                        {{ $cobertura->total_puntos_acopio - $cobertura->puntos_con_recoleccion }}
+                        {{ 100 - $cobertura->porcentaje }}
                     ],
                     backgroundColor: ['#4caf50', '#e0e0e0'],
                     borderWidth: 0

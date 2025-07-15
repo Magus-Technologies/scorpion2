@@ -173,7 +173,7 @@
                     "data": "vehiculo"
                 },
                 {
-                    "data": "observaciones"
+                    "data": "puntoacopio"
                 },
                 {
                     "data": null,
