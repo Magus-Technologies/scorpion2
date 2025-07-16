@@ -51,6 +51,11 @@
                         @endforeach
                     </select>
                 </div>
+                <div class="col-md-3">
+                    <label for="fecha" class="form-label">Fecha</label>
+                    <input type="text" class="form-control" id="fecha" name="fecha" value="{{ request('fecha') }}"
+                        autocomplete="off">
+                </div>
             </form>
             <div class="dashboard-card">
                 <div class="row mb-3">
@@ -80,7 +85,7 @@
                     <div class="col-md-4">
                         <div class="card p-2 h-100 d-flex flex-column justify-content-between">
                             <h6 class="text-center mb-1">Kg. de residuos recolectados</h6>
-                            <canvas id="barKgRecoleccion1" height="120"></canvas>
+                            <canvas id="barKgRecoleccion1" height="150"></canvas>
                         </div>
                     </div>
                     <div class="col-md-4">
@@ -105,7 +110,7 @@
                     <div class="col-md-4">
                         <div class="card p-2 h-100 d-flex flex-column justify-content-between">
                             <h6 class="text-center mb-1">No reaprovechables vs Reaprovechables</h6>
-                            <canvas id="barKgRecoleccion2" height="120"></canvas>
+                            <canvas id="barKgRecoleccion2" height="150"></canvas>
                         </div>
                     </div>
                 </div>
@@ -130,7 +135,7 @@
                                     <tbody>
                                         <tr>
                                             <td>
-                                                <span class="legend-color-dot" style="background:black"></span>
+                                                <span class="legend-color-dot" style="background:#000000"></span>
                                                 NO REAPROVECHABLES
                                             </td>
                                             <td>{{ $totales['noreaprovechables'] }}</td>
@@ -145,7 +150,7 @@
                                         </tr>
                                         <tr>
                                             <td>
-                                                <span class="legend-color-dot" style="background:yellow"></span>
+                                                <span class="legend-color-dot" style="background:#ffff00"></span>
                                                 METÁLICOS
                                             </td>
                                             <td>{{ $totales['metales'] }}</td>
@@ -220,21 +225,22 @@
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
     <script>
         const etiquetas = [
-            'No reaprovechables', 'Plástico', 'Metales', 'Papel Cartón',
-            'Vidrio', 'Orgánicos', 'Peligrosos no reaprovechables',
-            'Hospitalarios biocontaminados'
+            'NO REAPROVECHABLES', 'PLÁSTICOS', 'METÁLICOS', 'PAPEL / CARTÓN',
+            'VIDRIO', 'ORGÁNICOS REAPROVECHABLES', 'ORGÁNICOS NO REAPROVECHABLES',
+            'PELIGROSOS REAPROVECHABLES', 'PELIGROSOS NO REAPROVECHABLES / BIOCONTAMINADOS'
         ];
+
+        const colores = ['#000000', '#ddd', '#ffff00', '#4FC3F7', '#B0BEC5', '#8D6E63', '#A1887F', '#F44336', '#D32F2F'];
+
         const datosRecoleccion = <?php echo json_encode(array_values($valores)); ?>;
         // Cobertura Gauge (simulado como doughnut)
         new Chart(document.getElementById('gaugeCobertura'), {
             type: 'doughnut',
             data: {
-                labels: ['Cobertura'],
+                labels: ['Cobertura', 'Faltante'],
                 datasets: [{
                     label: 'Cobertura',
-                    data: [{{ $cobertura->porcentaje }},
-                        {{ 100 - $cobertura->porcentaje }}
-                    ],
+                    data: [{{ $cobertura->porcentaje }}, {{ 100 - $cobertura->porcentaje }}],
                     backgroundColor: ['#4caf50', '#e0e0e0'],
                     borderWidth: 0
                 }]
@@ -246,9 +252,27 @@
                 plugins: {
                     legend: {
                         display: false
+                    },
+                    datalabels: {
+                        color: '#333',
+                        anchor: 'center',
+                        align: 'center',
+                        font: {
+                            size: 16,
+                            weight: 'bold'
+                        },
+                        formatter: function(value, context) {
+                            // Mostrar etiqueta para ambos sectores
+                            if (context.dataIndex === 0) {
+                                return Math.round(value) + '%';
+                            } else {
+                                return Math.round(value) + '%';
+                            }
+                        }
                     }
                 }
-            }
+            },
+            plugins: [ChartDataLabels]
         });
 
         let noPeligroso = {{ $totalesPeligros }};
@@ -263,7 +287,26 @@
                     data: [noPeligroso, peligroso],
                     backgroundColor: ['green', 'red']
                 }]
-            }
+            },
+            options: {
+                plugins: {
+                    datalabels: {
+                        anchor: 'end', // Puedes cambiar a 'center' o 'start' según prefieras
+                        align: 'end', // Puedes cambiar a 'center' o 'start' según prefieras
+                        color: '#000',
+                        font: {
+                            weight: 'bold'
+                        },
+                        formatter: function(value) {
+                            return value + ' Kg';
+                        }
+                    },
+                    legend: {
+                        display: false
+                    }
+                }
+            },
+            plugins: [ChartDataLabels]
         });
 
         let noreaprovechables = {{ $noreaprovechables }};
@@ -277,7 +320,26 @@
                     data: [noreaprovechables, reaprovechables],
                     backgroundColor: ['red', 'green']
                 }]
-            }
+            },
+            options: {
+                plugins: {
+                    datalabels: {
+                        anchor: 'end',
+                        align: 'end',
+                        color: '#000',
+                        font: {
+                            weight: 'bold'
+                        },
+                        formatter: function(value) {
+                            return value + ' Kg';
+                        }
+                    },
+                    legend: {
+                        display: false
+                    }
+                }
+            },
+            plugins: [ChartDataLabels]
         });
 
         // Tipos de residuos (barras verticales)
@@ -288,7 +350,7 @@
                 datasets: [{
                     label: 'Kg',
                     data: datosRecoleccion,
-                    backgroundColor: '#8b4513',
+                    backgroundColor: colores,
                     borderColor: '#fff',
                     borderWidth: 1
                 }]
@@ -306,6 +368,20 @@
                                 return tooltipItem.raw + ' Kg';
                             }
                         }
+                    },
+                    datalabels: {
+                        display: function(context) {
+                            return context.dataset.data[context.dataIndex] > 0;
+                        },
+                        color: '#fff',
+                        anchor: 'center',
+                        align: 'center',
+                        font: {
+                            weight: 'bold'
+                        },
+                        formatter: function(value, context) {
+                            return value + ' Kg';
+                        }
                     }
                 },
                 scales: {
@@ -316,7 +392,8 @@
                         }
                     }
                 }
-            }
+            },
+            plugins: [ChartDataLabels]
         });
 
         // Pie chart
@@ -326,8 +403,9 @@
                 labels: etiquetas,
                 datasets: [{
                     data: datosRecoleccion,
-                    backgroundColor: ['#222', '#0000ff', '#999', '#ffff00', '#6666ff', '#8b4513', '#666',
-                        '#ff0000'
+                    backgroundColor: [
+                        '#222', '#0000ff', '#999', '#ffff00',
+                        '#6666ff', '#8b4513', '#666', '#ff0000'
                     ],
                     borderWidth: 2,
                     borderColor: '#fff',
@@ -342,17 +420,35 @@
                             label: function(tooltipItem) {
                                 let total = tooltipItem.dataset.data.reduce((sum, currentValue) => sum +
                                     currentValue, 0);
-                                let porcentaje = ((tooltipItem.raw / total) * 100).toFixed(1) +
-                                    '%';
-                                return porcentaje;
+                                let porcentaje = ((tooltipItem.raw / total) * 100).toFixed(1) + '%';
+                                return tooltipItem.label + ': ' + tooltipItem.raw + ' Kg (' + porcentaje + ')';
                             }
                         }
                     },
                     legend: {
                         display: false
+                    },
+                    datalabels: {
+                        display: function(context) {
+                            // Solo muestra etiqueta si el valor es mayor a 0
+                            return context.dataset.data[context.dataIndex] > 0;
+                        },
+                        color: '#fff',
+                        anchor: 'end',
+                        align: 'start',
+                        font: {
+                            weight: 'bold'
+                        },
+                        formatter: function(value, context) {
+                            let total = context.chart.data.datasets[0].data.reduce((sum, currentValue) => sum +
+                                currentValue, 0);
+                            let porcentaje = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
+                            return value + ' Kg\n(' + porcentaje + '%)';
+                        }
                     }
                 }
-            }
+            },
+            plugins: [ChartDataLabels]
         });
 
         // Mapa Leaflet
@@ -394,7 +490,12 @@
                 .bindPopup(`Recolección: ${point.tiene_recoleccion ? 'Sí' : 'No'}`);
         });
 
-        $('#formFiltros select').change(function() {
+        flatpickr("#fecha", {
+            dateFormat: "Y-m-d"
+        });
+
+
+        $('#formFiltros select, #formFiltros input[type="text"][name="fecha"]').change(function() {
             $('#formFiltros').submit();
         });
     </script>

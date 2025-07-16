@@ -27,12 +27,11 @@
                                 <table class="table" id="table">
                                     <thead>
                                         <tr>
-                                            <th class="emcabezado">Fecha/Hora</th>
                                             <th class="emcabezado">Orden Trabajo</th>
-                                            <th class="emcabezado">Lider Actividad</th>
-                                            <th class="emcabezado">Vehículo</th>
+                                            <th class="emcabezado">Fecha/Hora</th>
                                             <th class="emcabezado">Punto de Acopio</th>
-                                            <th class="emcabezado">Evidencia</th>
+                                            <th class="emcabezado">KG. RECOLECTADOS</th>
+                                            <th class="emcabezado">Vehículo</th>
                                             <th class="emcabezado">Acciones</th>
                                         </tr>
                                     </thead>
@@ -158,33 +157,22 @@
                 [0, "desc"]
             ],
             "columns": [{
+                    "data": "orden"
+                },
+                {
                     "data": null,
                     "render": function(data, type, row) {
                         return row.fecha + " " + row.hora;
                     },
                 },
                 {
-                    "data": "orden"
-                },
-                {
-                    "data": "lider"
-                },
-                {
-                    "data": "vehiculo"
-                },
-                {
                     "data": "puntoacopio"
                 },
                 {
-                    "data": null,
-                    "render": function(data, type, row) {
-                        if (row.evidencia) {
-                            return `<a href="{{ env('APP_URL') }}/storage/${row.evidencia}" target="_blank" class="btn action-btn btn-sm"  data-bs-toggle="tooltip" title="Evidencia">
-                                    <i class="bi bi-file-pdf-fill"></i>
-                                </a>`;
-                        }
-                        return '-'
-                    },
+                    "data": "residuos"
+                },
+                {
+                    "data": "vehiculo"
                 },
                 {
                     "data": null,

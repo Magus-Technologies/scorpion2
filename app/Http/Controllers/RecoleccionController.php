@@ -8,6 +8,7 @@ use App\Models\Empleado;
 use App\Models\EmpresaGlobal;
 use App\Models\Lugares;
 use App\Models\Medida;
+use App\Models\OrdenPersonal;
 use App\Models\OrdenPuntosAcopio;
 use App\Models\OrdenTrabajo;
 use App\Models\Planta;
@@ -33,12 +34,37 @@ class RecoleccionController extends Controller
 
     public function getAll()
     {
-
-        $recolecciones = Recoleccion::select('orden', 'puntoacopio', DB::raw('MAX(id) as id'))
+        // 1️⃣ Obtener las últimas IDs por orden y puntoacopio
+        $recolecciones = Recoleccion::select(DB::raw('MAX(id) as id'))
             ->groupBy('orden', 'puntoacopio')
+            ->pluck('id');
+
+        // 2️⃣ Obtener todas las filas completas
+        $result = Recoleccion::whereIn('id', $recolecciones)->get();
+
+        // 3️⃣ Obtener mapa de códigos de acopio
+        $nombresAcopio = PuntoAcopio::pluck('descripcion', 'codigo')->toArray();
+
+        // 4️⃣ Cambiar texto de puntoacopio
+        foreach ($result as $recoleccion) {
+            if (isset($nombresAcopio[$recoleccion->puntoacopio])) {
+                $recoleccion->puntoacopio .= ' - ' . $nombresAcopio[$recoleccion->puntoacopio];
+            }
+        }
+
+        // 5️⃣ Obtener sumatoria de residuos correctamente
+        $recoleccionResiduos = RecoleccionResiduo::select('id_recoleccion', DB::raw('SUM(cantidad) as cantidad'))
+            ->whereIn('id_recoleccion', $recolecciones)
+            ->groupBy('id_recoleccion')
             ->get();
 
-        $result = Recoleccion::whereIn('id', $recolecciones->pluck('id'))->get();
+        // 6️⃣ Convertir a mapa para acceso rápido
+        $residuosMap = $recoleccionResiduos->pluck('cantidad', 'id_recoleccion');
+
+        // 7️⃣ Asignar residuos al resultado
+        $result->each(function ($item) use ($residuosMap) {
+            $item->residuos = $residuosMap[$item->id] ?? 0;
+        });
 
         return response()->json($result);
     }
@@ -168,7 +194,14 @@ class RecoleccionController extends Controller
             $recoleccion = Recoleccion::find($id);
             $residuos = RecoleccionResiduo::where('id_recoleccion', $recoleccion->id)->get();
         }
-        $ordenes = OrdenTrabajo::all();
+
+        $ordenes = OrdenTrabajo::whereIn('id', function ($query) {
+            $query->select('id_orden')
+                ->from('orden_personal')
+                ->groupBy('id_orden')
+                ->havingRaw('MIN(firmado) = 2 AND MAX(firmado) = 2');
+        })->orderBy('orden_numero', 'desc')->get();
+
         $tipos = TipoResiduo::orderBy('nombre', 'asc')->get();
         $condicionesContenedor = CondicionContenedor::all();
         $medidas = Medida::all();
@@ -417,7 +450,7 @@ class RecoleccionController extends Controller
         $empresa = $request->input('empresa');
         $planta = $request->input('planta');
         $ordenNumero = $request->input('orden_numero');
-
+        $fecha = $request->input('fecha');
         // Armado de WHERE dinámico y parámetros
         $where = [];
         $params = [];
@@ -433,6 +466,11 @@ class RecoleccionController extends Controller
         if ($ordenNumero) {
             $where[] = 'o.orden_numero = ?';
             $params[] = $ordenNumero;
+        }
+
+        if ($fecha) {
+            $where[] = 'o.fecha_ejecucion = ?';
+            $params[] = $fecha;
         }
 
         $whereSql = count($where) > 0 ? 'WHERE ' . implode(' AND ', $where) : '';
@@ -491,7 +529,7 @@ class RecoleccionController extends Controller
             rr.tipo IS NOT NULL
             GROUP BY p.codigo, p.descripcion, rr.tipo
             ORDER BY p.descripcion, rr.tipo", $params);
-    
+
         // Agrupar datos en matriz asociativa
         $residuos = [];
         $tipos = [];
@@ -514,6 +552,8 @@ class RecoleccionController extends Controller
             'papelcarton' => 0,
             'vidrio' => 0,
             'organicos' => 0,
+            'organicosnoreaprovechables' => 0,
+            'peligrososnoreaprovechables' => 0,
             'peligrososnoreaprovechables' => 0,
             'hospitalariosbiocontaminados' => 0,
             'total_kilos' => 0,
