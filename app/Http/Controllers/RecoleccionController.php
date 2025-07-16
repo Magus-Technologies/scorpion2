@@ -500,7 +500,8 @@ class RecoleccionController extends Controller
                 CASE 
                     WHEN r.id IS NOT NULL THEN 1 
                     ELSE 0 
-                END AS tiene_recoleccion
+                END AS tiene_recoleccion,
+                vista, lugar, clasificacion, l.planta, l.area, l.codigo, obs
             FROM
                 orden_trabajo o
             INNER JOIN orden_punto_acopio op ON op.id_orden = o.id

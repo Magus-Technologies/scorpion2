@@ -214,6 +214,16 @@
             </div>
         </div>
     </div>
+
+    <div id="info-panel"
+        style="position: fixed; right: 20px; top: 50%; transform: translateY(-50%); width: 300px; height: auto; background: white; padding: 15px; border-radius: 5px; box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2); display: none; z-index: 999;">
+        <h5 id="info-title"></h5>
+        <img id="info-image" src="" alt="Imagen del lugar" style="width: 100%; border-radius: 5px;">
+        <p id="info-code"></p>
+        <div id="info-details"></div>
+        <button onclick="closeInfoPanel()"
+            style="background: red; color: white; border: none; padding: 5px 10px; cursor: pointer;">Cerrar</button>
+    </div>
     <!-- Librerías JS -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <link rel="stylesheet" href="https://cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css">
@@ -477,18 +487,63 @@
         });
 
         const points = @json($mapaAcopio);
-
+        const bounds = [];
         points.forEach(point => {
             const lat = parseFloat(point.lat);
             const lon = parseFloat(point.lon);
 
-            const icon = point.tiene_recoleccion === 1 ? greenIcon : redIcon;
+            if (isNaN(lat) || isNaN(lon)) return; // Salta puntos inválidos
+            bounds.push([lat, lon]);
 
-            L.marker([lat, lon], {
+            const icon = point.tiene_recoleccion === 1 ? greenIcon : redIcon;
+            console.log(`Punto: ${point.lugar}, Lat: ${lat}, Lon: ${lon}, Icono: ${icon.options.iconUrl}`);
+            let marker = L.marker([lat, lon], {
                     icon
-                }).addTo(map)
-                .bindPopup(`Recolección: ${point.tiene_recoleccion ? 'Sí' : 'No'}`);
+                })
+                .addTo(map)
+                .on("click", function() {
+                    showInfoPanel(point);
+                }).bindTooltip(`
+            <img src="{{ env('APP_URL') }}/storage/${point.vista}" 
+                style="width: 100px; height: 100px; border-radius: 5px;">
+        `, {
+                    permanent: false,
+                    direction: "top",
+                    opacity: 0.9
+                });
         });
+        if (bounds.length > 0) {
+            map.fitBounds(bounds, {
+                padding: [30, 30]
+            }); // padding opcional para que no queden pegados al borde
+        }
+
+        function showInfoPanel(lugar) {
+            // Si el lugar es una cadena, conviértelo en un objeto
+            if (typeof lugar === "string") {
+                lugar = JSON.parse(lugar);
+            }
+
+            $("#info-title").text(lugar.lugar);
+            $("#info-image").attr("src", `{{ env('APP_URL') }}/storage/${lugar.vista}`);
+            $("#info-code").text("Código: " + lugar.codigo);
+            $("#info-panel").fadeIn();
+
+            // Mostrar más detalles
+            let details = `
+                <p><strong>Planta:</strong> ${lugar.planta}</p>
+                <p><strong>Área:</strong> ${lugar.area}</p>
+                <p><strong>Clasificación:</strong> ${lugar.clasificacion}</p>
+                <p><strong>Latitud:</strong> ${lugar.lat}</p>
+                <p><strong>Longitud:</strong> ${lugar.lon}</p>
+                <p><strong>Observaciones:</strong> ${lugar.obs ?? '-'}</p>
+            `;
+            $("#info-details").html(details);
+        }
+
+        function closeInfoPanel() {
+            $("#info-panel").fadeOut();
+        }
 
         flatpickr("#fecha", {
             dateFormat: "Y-m-d"
