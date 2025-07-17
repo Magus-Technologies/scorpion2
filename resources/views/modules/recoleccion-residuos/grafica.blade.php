@@ -188,14 +188,14 @@
                                                 <span class="legend-color-dot" style="background:#F44336"></span>
                                                 PELIGROSOS REAPROVECHABLES
                                             </td>
-                                            <td>{{ $totales['peligrososnoreaprovechables'] }}</td>
+                                            <td>{{ $totales['hospitalariosbiocontaminados'] }}</td>
                                         </tr>
                                         <tr>
                                             <td>
                                                 <span class="legend-color-dot" style="background:#D32F2F"></span>
                                                 PELIGROSOS NO REAPROVECHABLES / BIOCONTAMINADOS
                                             </td>
-                                            <td>{{ $totales['hospitalariosbiocontaminados'] }}</td>
+                                            <td>{{ $totales['peligrososnoreaprovechables'] }}</td>
                                         </tr>
                                     </tbody>
                                 </table>

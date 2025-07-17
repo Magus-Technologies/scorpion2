@@ -238,7 +238,7 @@
         $('#orden').change(function(e) {
             let codigo = $(this).val();
             e.preventDefault();
-            if(!recoleccion) getPuntoAcopio(codigo);
+            if (!recoleccion) getPuntoAcopio(codigo);
         });
 
 
@@ -541,16 +541,17 @@
 
         } else {
             document.addEventListener("DOMContentLoaded", function() {
-                // Obtener la fecha actual en formato YYYY-MM-DD
                 let today = new Date();
-                let formattedDate = today.toISOString().split("T")[0];
+                let year = today.getFullYear();
+                // getMonth() devuelve de 0 a 11, por eso sumamos 1
+                let month = (today.getMonth() + 1).toString().padStart(2, "0");
+                let day = today.getDate().toString().padStart(2, "0");
+                let formattedDate = `${year}-${month}-${day}`;
 
-                // Obtener la hora actual en formato HH:MM
                 let hours = today.getHours().toString().padStart(2, "0");
                 let minutes = today.getMinutes().toString().padStart(2, "0");
                 let formattedTime = `${hours}:${minutes}`;
 
-                // Asignar valores a los inputs
                 document.getElementById("fecha").value = formattedDate;
                 document.getElementById("hora").value = formattedTime;
             });

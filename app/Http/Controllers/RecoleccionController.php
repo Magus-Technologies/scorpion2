@@ -559,7 +559,7 @@ class RecoleccionController extends Controller
             'hospitalariosbiocontaminados' => 0,
             'total_kilos' => 0,
         ];
-
+        // dd($residuos);
         foreach ($residuos as $key => $residuo) {
             $tipos = $residuo['tipos'];
 
@@ -568,7 +568,7 @@ class RecoleccionController extends Controller
             $metales = $tipos['metales'] ?? 0;
             $papelcarton = $tipos['papelcartn'] ?? 0;
             $vidrio = $tipos['vidrio'] ?? 0;
-            $organicos = $tipos['orgnicos'] ?? 0;
+            $organicos = $tipos['orgnicosreaprovechables'] ?? 0;
             $peligrosos = $tipos['peligrososnoreaprovechables'] ?? 0;
             $hospitalarios = $tipos['hospitalariosbiocontaminados'] ?? 0;
 
