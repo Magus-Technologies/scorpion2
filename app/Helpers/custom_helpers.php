@@ -173,3 +173,13 @@ if (!function_exists('fechaFormateada')) {
         return $dia . $mes . $anio;
     }
 }
+
+if(!function_exists('normalizarTipoResiduoNew')) {
+    function normalizarTipoResiduoNew($tipo)
+    {
+        $tipo = strtolower($tipo); // minúsculas
+        $tipo = iconv('UTF-8', 'ASCII//TRANSLIT', $tipo); // quita tildes
+        $tipo = preg_replace('/[^a-z0-9]/', '', $tipo); // quita espacios y símbolos
+        return $tipo;
+    }
+}

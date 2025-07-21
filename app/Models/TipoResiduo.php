@@ -14,7 +14,11 @@ class TipoResiduo extends Model
     public $timestamps = false;
     protected $fillable = [
         'nombre',
-        'descripcion',
+        'color',
+        'es_reaprovechable',
+        'es_peligroso',
+        'estado',
+        'descripcion'
     ];
 
     // Relación con DetalleResiduo

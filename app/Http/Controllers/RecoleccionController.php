@@ -275,8 +275,8 @@ class RecoleccionController extends Controller
         $areas = AreaEmpresa::all();
         $plantas = Planta::all();
         $empresas = EmpresaGlobal::all();
-        $totales = $this->getData('', '', '', '')['totales'];
-        return view('modules.recoleccion-residuos.dashboard', compact('areas', 'plantas', 'empresas', 'totales'));
+        $tiposResiduos = $this->getData('', '', '', '')['tiposResiduoDb'];
+        return view('modules.recoleccion-residuos.dashboard', compact('areas', 'plantas', 'empresas', 'tiposResiduos'));
     }
 
     private function getData($empresa = '', $planta = '', $area = '', $dateFilter = '')
@@ -312,68 +312,10 @@ class RecoleccionController extends Controller
                 rr.tipo");
 
         // Agrupar datos en matriz asociativa
-        $residuos = [];
-        $tipos = [];
-
-        foreach ($residuosRaw as $row) {
-            $keyTipo = $this->normalizarTipoResiduoNew(trim($row->tipo_residuo));
-
-            $residuos[$row->codigo]['descripcion'] = $row->punto_acopio;
-            $residuos[$row->codigo]['tipos'][$keyTipo] = $row->total_cantidad;
-
-            if (!in_array($keyTipo, $tipos)) {
-                $tipos[] = $keyTipo;
-            }
-        }
-
-        $totales = [
-            'noreaprovechables' => 0,
-            'plastico' => 0,
-            'metales' => 0,
-            'papelcarton' => 0,
-            'vidrio' => 0,
-            'organicos' => 0,
-            'peligrososnoreaprovechables' => 0,
-            'hospitalariosbiocontaminados' => 0,
-            'total_kilos' => 0,
-        ];
-
-        foreach ($residuos as $key => $residuo) {
-            $tiposRow = $residuo['tipos'];
-
-            $noreaprovechables = $tiposRow['noreaprovechables'] ?? 0;
-            $plastico = $tiposRow['plstico'] ?? 0;
-            $metales = $tiposRow['metales'] ?? 0;
-            $papelcarton = $tiposRow['papelcartn'] ?? 0;
-            $vidrio = $tiposRow['vidrio'] ?? 0;
-            $organicos = $tiposRow['orgnicos'] ?? 0;
-            $peligrosos = $tiposRow['peligrososnoreaprovechables'] ?? 0;
-            $hospitalarios = $tiposRow['hospitalariosbiocontaminados'] ?? 0;
-
-            $suma = $noreaprovechables + $plastico + $metales + $papelcarton + $vidrio + $organicos + $peligrosos + $hospitalarios;
-
-            $residuos[$key]['suma'] = $suma;
-            $totales['total_kilos'] += $suma;
-
-            // Acumular totales individuales
-            $totales['noreaprovechables'] += $noreaprovechables;
-            $totales['plastico'] += $plastico;
-            $totales['metales'] += $metales;
-            $totales['papelcarton'] += $papelcarton;
-            $totales['vidrio'] += $vidrio;
-            $totales['organicos'] += $organicos;
-            $totales['peligrososnoreaprovechables'] += $peligrosos;
-            $totales['hospitalariosbiocontaminados'] += $hospitalarios;
-        }
-
-        foreach ($residuos as $key => $residuo) {
-            $suma = $residuo['suma'];
-            $residuos[$key]['porcentaje'] = $totales['total_kilos'] > 0 ? round(($suma / $totales['total_kilos']) * 100, 2) : 0;
-        }
+        [$residuos, $tiposResiduoDb] = $this->calcularTotales($residuosRaw);
         return [
             'residuos' => $residuos,
-            'totales' => $totales,
-            'tipos' => $tipos
+            'tiposResiduoDb' => $tiposResiduoDb,
         ];
     }
 
@@ -407,200 +349,223 @@ class RecoleccionController extends Controller
 
         // ¡Asegúrate de pasar los filtros!
         $datos = $this->getData($empresa, $planta, $area, $dateFilter);
-
         // Convierte el array asociativo a un array indexado
-        $residuos = [];
-        $contador = 1;
-        foreach ($datos['residuos'] as $codigo => $item) {
-            $residuos[] = [
-                'item' => $contador++,
-                'codigo' => $codigo,
-                'descripcion' => $item['descripcion'],
-                'noreaprovechables' => $item['tipos']['noreaprovechables'] ?? 0,
-                'plastico' => $item['tipos']['plstico'] ?? 0,
-                'metales' => $item['tipos']['metales'] ?? 0,
-                'papelcarton' => $item['tipos']['papelcartn'] ?? 0,
-                'vidrio' => $item['tipos']['vidrio'] ?? 0,
-                'organicos' => $item['tipos']['orgnicos'] ?? 0,
-                'organicos2' => $item['tipos']['orgnicos'] ?? 0, // Si necesitas separar, cámbialo
-                'peligrosos' => $item['tipos']['peligrososnoreaprovechables'] ?? 0,
-                'hospitalarios' => $item['tipos']['hospitalariosbiocontaminados'] ?? 0,
-                'suma' => $item['suma'],
-                'porcentaje' => $item['porcentaje'],
+        $columns = [
+            ['data' => 'item', 'name' => 'item'],
+            ['data' => 'codigo', 'name' => 'codigo'],
+            ['data' => 'descripcion', 'name' => 'descripcion'],
+        ];
+
+        // Agrega dinámicamente cada tipo
+        foreach ($datos['tiposResiduoDb'] as $tipo) {
+            $columns[] = [
+                'data' => 'tipo_' . $tipo->id, // la clave será tipo_ID
+                'name' => $tipo->nombre
             ];
         }
 
+        // Agrega columnas finales
+        $columns[] = ['data' => 'suma', 'name' => 'suma'];
+        $columns[] = ['data' => 'porcentaje', 'name' => 'porcentaje'];
+
+        // Prepara tus rows para DataTables:
+        $residuos = [];
+        $contador = 1;
+        foreach ($datos['residuos'] as $key => $row) {
+            $item = [
+                'item' => $contador++,
+                'codigo' => $key,
+                'descripcion' => $row['descripcion'],
+                'suma' => $row['suma'],
+                'porcentaje' => $row['porcentaje'],
+            ];
+            foreach ($datos['tiposResiduoDb'] as $tipo) {
+                $item['tipo_' . $tipo->id] = $row['tipos'][$tipo->nombre] ?? 0;
+            }
+            $residuos[] = $item;
+        }
+
+        // Calcular totales para cada tipo
+        $totales = [];
+        foreach ($datos['tiposResiduoDb'] as $tipo) {
+            $clave = 'tipo_' . $tipo->id;
+            $totales[$clave] = array_sum(array_column($residuos, $clave));
+        }
+        $totales['suma'] = array_sum(array_column($residuos, 'suma'));
+        $totales['porcentaje'] = 100; // O calcula la suma real de porcentajes si quieres
+
         return response()->json([
             'data' => $residuos,
-            'totales' => $datos['totales']
+            'columns' => $columns,
+            'totales' => $totales,
         ]);
     }
 
-    private function normalizarTipoResiduoNew($tipo)
+
+    private function getCobertura($whereSql, $params)
     {
-        $tipo = strtolower($tipo); // minúsculas
-        $tipo = iconv('UTF-8', 'ASCII//TRANSLIT', $tipo); // quita tildes
-        $tipo = preg_replace('/[^a-z0-9]/', '', $tipo); // quita espacios y símbolos
-        return $tipo;
-    }
-
-    public function grafica(Request $request)
-    {
-        // Recoger filtros del request
-        $empresa = $request->input('empresa');
-        $planta = $request->input('planta');
-        $ordenNumero = $request->input('orden_numero');
-        $fecha = $request->input('fecha');
-        // Armado de WHERE dinámico y parámetros
-        $where = [];
-        $params = [];
-
-        if ($empresa) {
-            $where[] = 'o.empresa = ?';
-            $params[] = $empresa;
-        }
-        if ($planta) {
-            $where[] = 'o.planta = ?';
-            $params[] = $planta;
-        }
-        if ($ordenNumero) {
-            $where[] = 'o.orden_numero = ?';
-            $params[] = $ordenNumero;
-        }
-
-        if ($fecha) {
-            $where[] = 'o.fecha_ejecucion = ?';
-            $params[] = $fecha;
-        }
-
-        $whereSql = count($where) > 0 ? 'WHERE ' . implode(' AND ', $where) : '';
-
         // Consulta de cobertura con filtros
-        $cobertura = DB::select("SELECT
-                COUNT(op.id) AS total_puntos_acopio,
-                COUNT(r.id) AS puntos_con_recoleccion
-            FROM
-                orden_trabajo o
+        $cobertura = DB::select("SELECT COUNT(op.id) AS total_puntos_acopio, COUNT(r.id) AS puntos_con_recoleccion
+                FROM orden_trabajo o
             INNER JOIN orden_punto_acopio op ON op.id_orden = o.id
-            LEFT JOIN recoleccion r 
-                ON r.orden = o.orden_numero 
-                AND r.puntoacopio = op.id_punto_acopio
-            $whereSql", $params)[0] ?? [];
-
+            LEFT JOIN recoleccion r ON r.orden = o.orden_numero 
+                AND r.puntoacopio = op.id_punto_acopio $whereSql", $params)[0] ?? [];
         $porcentaje = 0;
         if ($cobertura->total_puntos_acopio > 0) {
             $porcentaje = round(($cobertura->puntos_con_recoleccion / $cobertura->total_puntos_acopio) * 100, 2);
         }
         $cobertura->porcentaje = $porcentaje;
 
-        // Consulta para el mapa
-        $mapaAcopio = DB::select("SELECT
-                l.lat,
-                l.lon,
-                CASE 
-                    WHEN r.id IS NOT NULL THEN 1 
-                    ELSE 0 
-                END AS tiene_recoleccion,
-                vista, lugar, clasificacion, l.planta, l.area, l.codigo, obs
-            FROM
-                orden_trabajo o
-            INNER JOIN orden_punto_acopio op ON op.id_orden = o.id
-            LEFT JOIN recoleccion r ON r.orden = o.orden_numero 
-                AND r.puntoacopio = op.id_punto_acopio
-            INNER JOIN lugares l ON l.codigo = op.id_punto_acopio
-            $whereSql", $params);
+        return $cobertura;
+    }
 
+    private function getMapaAcopio($whereSql, $params)
+    {
+        // Consulta para el mapa de acopio
+        return DB::select("SELECT
+            l.lat,
+            l.lon,
+            CASE 
+                WHEN r.id IS NOT NULL THEN 1 
+                ELSE 0 
+            END AS tiene_recoleccion,
+            vista, lugar, clasificacion, l.planta, l.area, l.codigo, obs
+        FROM
+            orden_trabajo o
+        INNER JOIN orden_punto_acopio op ON op.id_orden = o.id
+        LEFT JOIN recoleccion r ON r.orden = o.orden_numero 
+            AND r.puntoacopio = op.id_punto_acopio
+        INNER JOIN lugares l ON l.codigo = op.id_punto_acopio
+        $whereSql", $params);
+    }
 
-        $conditional = count($where) > 0 ? 'and' : 'where';
-        // Consulta de residuos con filtros
-        $residuosRaw = DB::select("SELECT
-                p.codigo,
-                p.descripcion AS punto_acopio,
-                rr.tipo AS tipo_residuo,
-                SUM(rr.cantidad) AS total_cantidad
-            FROM
-                puntos_acopio p
-            LEFT JOIN recoleccion r 
-                ON CONVERT(r.puntoacopio USING utf8mb4) COLLATE utf8mb4_general_ci = p.codigo
-            LEFT JOIN recoleccion_residuo rr 
-                ON rr.id_recoleccion = r.id
-            LEFT JOIN orden_trabajo o ON o.orden_numero = r.orden
-            $whereSql
-            $conditional
-            rr.tipo IS NOT NULL
-            GROUP BY p.codigo, p.descripcion, rr.tipo
-            ORDER BY p.descripcion, rr.tipo", $params);
+    private function getResiduos($whereSql, $params, $conditional = 'where')
+    {
+        return DB::select("SELECT
+            p.codigo,
+            p.descripcion AS punto_acopio,
+            rr.tipo AS tipo_residuo,
+            SUM(rr.cantidad) AS total_cantidad
+        FROM
+            puntos_acopio p
+        LEFT JOIN recoleccion r 
+            ON CONVERT(r.puntoacopio USING utf8mb4) COLLATE utf8mb4_general_ci = p.codigo
+        LEFT JOIN recoleccion_residuo rr 
+            ON rr.id_recoleccion = r.id
+        LEFT JOIN orden_trabajo o ON o.orden_numero = r.orden
+        $whereSql
+        $conditional
+        rr.tipo IS NOT NULL
+        GROUP BY p.codigo, p.descripcion, rr.tipo
+        ORDER BY p.descripcion, rr.tipo", $params);
+    }
 
-        // Agrupar datos en matriz asociativa
-        $residuos = [];
-        $tipos = [];
+    private function sumarPorCondicion($tiposResiduoDb, $totales, $campo, $valor)
+    {
+        return $tiposResiduoDb->reduce(function ($carry, $tipo) use ($totales, $campo, $valor) {
+            return $carry + (($tipo->$campo == $valor) ? ($totales[$tipo->nombre] ?? 0) : 0);
+        }, 0);
+    }
 
-        foreach ($residuosRaw as $row) {
-            $keyTipo = $this->normalizarTipoResiduoNew(trim($row->tipo_residuo));
+    private function construirFiltros($request)
+    {
+        $where = [];
+        $params = [];
 
-            $residuos[$row->codigo]['descripcion'] = $row->punto_acopio;
-            $residuos[$row->codigo]['tipos'][$keyTipo] = $row->total_cantidad;
-
-            if (!in_array($keyTipo, $tipos)) {
-                $tipos[] = $keyTipo;
+        foreach (['empresa', 'planta', 'orden_numero', 'fecha'] as $campo) {
+            if ($valor = $request->input($campo)) {
+                $where[] = "o.{$campo} = ?";
+                $params[] = $valor;
             }
         }
 
-        $totales = [
-            'noreaprovechables' => 0,
-            'plastico' => 0,
-            'metales' => 0,
-            'papelcarton' => 0,
-            'vidrio' => 0,
-            'organicos' => 0,
-            'organicosnoreaprovechables' => 0,
-            'peligrososnoreaprovechables' => 0,
-            'peligrososnoreaprovechables' => 0,
-            'hospitalariosbiocontaminados' => 0,
-            'total_kilos' => 0,
-        ];
-        // dd($residuos);
+        $whereSql = count($where) > 0 ? 'WHERE ' . implode(' AND ', $where) : '';
+        $condicion = count($where) > 0 ? 'and' : 'where';
+
+        return compact('whereSql', 'params', 'condicion', 'where');
+    }
+
+    private function calcularTotales($residuosRaw)
+    {
+        // 1. Obtener tipos de residuo desde la base de datos:
+        $tiposResiduoDb = TipoResiduo::all();
+        $tiposResiduoNombres = $tiposResiduoDb->pluck('nombre')->toArray();
+
+        // 2. Normalizar los tipos igual que en tu función normalizarTipoResiduoNew
+        $tiposResiduo = array_map(fn($tipo) => $tipo, $tiposResiduoNombres);
+
+        // 3. Agrupar datos en matriz asociativa
+        $residuos = [];
+        $tipos = [];
+        foreach ($residuosRaw as $row) {
+            $keyTipo = $row->tipo_residuo;
+            $residuos[$row->codigo]['descripcion'] = $row->punto_acopio;
+            $residuos[$row->codigo]['tipos'][$keyTipo] = $row->total_cantidad;
+            $tipos = array_unique(array_merge($tipos, [$keyTipo]));
+        }
+
+        // 4. Inicializar $totales dinámicamente:
+        $totales = [];
+        foreach ($tiposResiduo as $tipo) {
+            $totales[$tipo] = 0;
+        }
+        $totales['total_kilos'] = 0;
+
+        // 5. Sumar los totales por tipo en el loop:
         foreach ($residuos as $key => $residuo) {
-            $tipos = $residuo['tipos'];
+            $tiposAcopio = $residuo['tipos'];
+            $suma = 0;
 
-            $noreaprovechables = $tipos['noreaprovechables'] ?? 0;
-            $plastico = $tipos['plstico'] ?? 0;
-            $metales = $tipos['metales'] ?? 0;
-            $papelcarton = $tipos['papelcartn'] ?? 0;
-            $vidrio = $tipos['vidrio'] ?? 0;
-            $organicos = $tipos['orgnicosreaprovechables'] ?? 0;
-            $peligrosos = $tipos['peligrososnoreaprovechables'] ?? 0;
-            $hospitalarios = $tipos['hospitalariosbiocontaminados'] ?? 0;
-
-            $suma = $noreaprovechables + $plastico + $metales + $papelcarton + $vidrio + $organicos + $peligrosos + $hospitalarios;
+            foreach ($tiposResiduo as $tipo) {
+                $cantidad = $tiposAcopio[$tipo] ?? 0;
+                $totales[$tipo] += $cantidad;
+                $suma += $cantidad;
+            }
 
             $residuos[$key]['suma'] = $suma;
             $totales['total_kilos'] += $suma;
-
-            // Acumular totales individuales
-            $totales['noreaprovechables'] += $noreaprovechables;
-            $totales['plastico'] += $plastico;
-            $totales['metales'] += $metales;
-            $totales['papelcarton'] += $papelcarton;
-            $totales['vidrio'] += $vidrio;
-            $totales['organicos'] += $organicos;
-            $totales['peligrososnoreaprovechables'] += $peligrosos;
-            $totales['hospitalariosbiocontaminados'] += $hospitalarios;
         }
 
+        // 6. Calcular porcentajes
         foreach ($residuos as $key => $residuo) {
             $suma = $residuo['suma'];
             $residuos[$key]['porcentaje'] = $totales['total_kilos'] > 0 ? round(($suma / $totales['total_kilos']) * 100, 2) : 0;
         }
 
-        $valores = array_slice($totales, 0, -1);
+        foreach ($totales as $key => $total) {
+            foreach ($tiposResiduoDb as $tipo) {
+                if ($tipo->nombre == $key) {
+                    $tipo->cantidad = $total;
+                }
+            }
+        }
 
-        $totalesPeligros = $totales['peligrososnoreaprovechables'] + $totales['hospitalariosbiocontaminados'];
-        $totalesNoPeligros = $totales['noreaprovechables'] + $totales['plastico'] + $totales['metales'] + $totales['papelcarton'] + $totales['vidrio'] + $totales['organicos'];
+        // Obtener totales por condiciones (peligrosos, no peligrosos, reaprovechables)
+        $totalesPeligros = $this->sumarPorCondicion($tiposResiduoDb, $totales, 'es_peligroso', 1);
+        $totalesNoPeligros = $this->sumarPorCondicion($tiposResiduoDb, $totales, 'es_peligroso', 0);
+        $reaprovechables = $this->sumarPorCondicion($tiposResiduoDb, $totales, 'es_reaprovechable', 1);
+        $noreaprovechables = $this->sumarPorCondicion($tiposResiduoDb, $totales, 'es_reaprovechable', 0);
 
-        $noreaprovechables = $totales['noreaprovechables'] + $totales['organicos'] + $totales['peligrososnoreaprovechables'] + $totales['hospitalariosbiocontaminados'];
-        $reaprovechables = $totales['plastico'] + $totales['metales'] + $totales['papelcarton'] + $totales['vidrio'] + $totales['organicos'];
+        return [$residuos, $tiposResiduoDb, $totalesPeligros, $totalesNoPeligros, $reaprovechables, $noreaprovechables];
+    }
 
+    public function grafica(Request $request)
+    {
+        // Armado de WHERE dinámico y parámetros
+        extract($this->construirFiltros($request));
+
+        // Cobertura con filtros
+        $cobertura = $this->getCobertura($whereSql, $params);
+
+        // Consulta para el mapa
+        $mapaAcopio = $this->getMapaAcopio($whereSql, $params);
+
+        // Consulta de residuos con filtros
+        $residuosRaw = $this->getResiduos($whereSql, $params, count($where) > 0 ? 'and' : 'where');
+
+        [$residuos, $tiposResiduoDb, $totalesPeligros, $totalesNoPeligros, $reaprovechables, $noreaprovechables] = $this->calcularTotales($residuosRaw);
+
+        // Obtener empresas y plantas para el filtro
         $empresas = EmpresaGlobal::all();
         $plantas = [];
         if ($empresaSeleccionada = $request->input('empresa')) {
@@ -611,10 +576,22 @@ class RecoleccionController extends Controller
         }
 
         $ordenes = [];
-        if ($empresaSeleccionada = $request->input('empresa') && $plantaSeleccionada = $request->input('planta')) {
+        if (($empresaSeleccionada = $request->input('empresa')) && ($plantaSeleccionada = $request->input('planta'))) {
             $ordenes = OrdenTrabajo::where('planta', $plantaSeleccionada)->get();
         }
 
-        return view('modules.recoleccion-residuos.grafica', compact('cobertura', 'mapaAcopio', 'residuos', 'totales', 'valores', 'totalesPeligros', 'totalesNoPeligros', 'noreaprovechables', 'reaprovechables', 'empresas', 'plantas', 'ordenes'));
+        return view('modules.recoleccion-residuos.grafica', compact(
+            'cobertura',
+            'mapaAcopio',
+            'residuos',
+            'totalesPeligros',
+            'totalesNoPeligros',
+            'noreaprovechables',
+            'reaprovechables',
+            'empresas',
+            'plantas',
+            'ordenes',
+            'tiposResiduoDb',
+        ));
     }
 }

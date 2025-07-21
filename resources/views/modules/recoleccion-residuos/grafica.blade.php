@@ -133,70 +133,16 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr>
-                                            <td>
-                                                <span class="legend-color-dot" style="background:#000000"></span>
-                                                NO REAPROVECHABLES
-                                            </td>
-                                            <td>{{ $totales['noreaprovechables'] }}</td>
-                                        </tr>
-                                        <tr>
-                                            <td>
-                                                <span class="legend-color-dot"
-                                                    style="background:white; border:1px solid #ddd;"></span>
-                                                PLÁSTICOS
-                                            </td>
-                                            <td>{{ $totales['plastico'] }}</td>
-                                        </tr>
-                                        <tr>
-                                            <td>
-                                                <span class="legend-color-dot" style="background:#ffff00"></span>
-                                                METÁLICOS
-                                            </td>
-                                            <td>{{ $totales['metales'] }}</td>
-                                        </tr>
-                                        <tr>
-                                            <td>
-                                                <span class="legend-color-dot" style="background:#4FC3F7"></span>
-                                                PAPEL / CARTÓN
-                                            </td>
-                                            <td>{{ $totales['papelcarton'] }}</td>
-                                        </tr>
-                                        <tr>
-                                            <td>
-                                                <span class="legend-color-dot" style="background:#B0BEC5"></span>
-                                                VIDRIO
-                                            </td>
-                                            <td>{{ $totales['vidrio'] }}</td>
-                                        </tr>
-                                        <tr>
-                                            <td>
-                                                <span class="legend-color-dot" style="background:#8D6E63"></span>
-                                                ORGÁNICOS REAPROVECHABLES
-                                            </td>
-                                            <td>{{ $totales['organicos'] }}</td>
-                                        </tr>
-                                        <tr>
-                                            <td>
-                                                <span class="legend-color-dot" style="background:#A1887F"></span>
-                                                ORGÁNICOS NO REAPROVECHABLES
-                                            </td>
-                                            <td>{{ $totales['organicos'] }}</td>
-                                        </tr>
-                                        <tr>
-                                            <td>
-                                                <span class="legend-color-dot" style="background:#F44336"></span>
-                                                PELIGROSOS REAPROVECHABLES
-                                            </td>
-                                            <td>{{ $totales['hospitalariosbiocontaminados'] }}</td>
-                                        </tr>
-                                        <tr>
-                                            <td>
-                                                <span class="legend-color-dot" style="background:#D32F2F"></span>
-                                                PELIGROSOS NO REAPROVECHABLES / BIOCONTAMINADOS
-                                            </td>
-                                            <td>{{ $totales['peligrososnoreaprovechables'] }}</td>
-                                        </tr>
+                                        @foreach ($tiposResiduoDb as $tipo)
+                                            <tr>
+                                                <td>
+                                                    <span class="legend-color-dot"
+                                                        style="background:{{ $tipo->color ?? '#cccccc' }};{{ ($tipo->color ?? '') === 'white' ? 'border:1px solid #ddd;' : '' }}"></span>
+                                                    {{ strtoupper($tipo->nombre) }}
+                                                </td>
+                                                <td>{{ $tipo->cantidad ?? 0 }}</td>
+                                            </tr>
+                                        @endforeach
                                     </tbody>
                                 </table>
                             </div>
@@ -234,15 +180,12 @@
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
     <script>
-        const etiquetas = [
-            'NO REAPROVECHABLES', 'PLÁSTICOS', 'METÁLICOS', 'PAPEL / CARTÓN',
-            'VIDRIO', 'ORGÁNICOS REAPROVECHABLES', 'ORGÁNICOS NO REAPROVECHABLES',
-            'PELIGROSOS REAPROVECHABLES', 'PELIGROSOS NO REAPROVECHABLES / BIOCONTAMINADOS'
-        ];
+        const tiposResiduoDb = @json($tiposResiduoDb);
+        // Limpiar saltos de línea en color y armar los arrays
+        const etiquetas = tiposResiduoDb.map(t => t.nombre);
+        const datosRecoleccion = tiposResiduoDb.map(t => t.cantidad);
+        const colores = tiposResiduoDb.map(t => (t.color || '#CCCCCC').replace(/\s/g, ''));
 
-        const colores = ['#000000', '#ddd', '#ffff00', '#4FC3F7', '#B0BEC5', '#8D6E63', '#A1887F', '#F44336', '#D32F2F'];
-
-        const datosRecoleccion = <?php echo json_encode(array_values($valores)); ?>;
         // Cobertura Gauge (simulado como doughnut)
         new Chart(document.getElementById('gaugeCobertura'), {
             type: 'doughnut',

@@ -47,6 +47,7 @@ use App\Http\Controllers\ServiciosEmpresaController;
 use App\Http\Controllers\SubProcesoController;
 use App\Http\Controllers\SunatController;
 use App\Http\Controllers\TareoController;
+use App\Http\Controllers\TipoResiduoController;
 use App\Http\Controllers\UbicacionGreograficaController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\VehiculoController;
@@ -375,4 +376,13 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('/unauthorized', function () {
         return view('errors.unauthorized');
     })->name('unauthorized');
+
+    Route::prefix('tipos-residuos')->group(function () {
+        Route::get('/', [TipoResiduoController::class, 'index'])->name('tipos_residuos.index');
+        Route::get('/getAll', [TipoResiduoController::class, 'getAll'])->name('tipos_residuos.getAll');
+        Route::post('/store', [TipoResiduoController::class, 'store'])->name('tipos_residuos.store');
+        Route::post('/getOne', [TipoResiduoController::class, 'getOne'])->name('tipos_residuos.getOne');
+        Route::post('/update', [TipoResiduoController::class, 'update'])->name('tipos_residuos.update');
+        Route::post('/delete', [TipoResiduoController::class, 'delete'])->name('tipos_residuos.delete');
+    });
 });
