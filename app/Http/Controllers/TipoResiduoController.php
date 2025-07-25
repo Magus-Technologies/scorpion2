@@ -41,15 +41,15 @@ class TipoResiduoController extends Controller
 
     public function update(Request $request)
     {
-        $request->validate([
-            'id' => 'required|integer|exists:tipos_residuos,id',
-            'nombre' => 'required|string|max:255',
-            'color' => 'nullable|string|max:10',
-            'es_reaprovechable' => 'required|boolean',
-            'es_peligroso' => 'required|boolean',
-            'estado' => 'required|boolean',
-            'descripcion' => 'nullable|string',
-        ]);
+        // $request->validate([
+        //     'id' => 'required|integer|exists:tipos_residuos,id',
+        //     'nombre' => 'required|string|max:255',
+        //     'color' => 'nullable|string|max:10',
+        //     'es_reaprovechable' => 'required|boolean',
+        //     'es_peligroso' => 'required|boolean',
+        //     'estado' => 'required|boolean',
+        //     'descripcion' => 'nullable|string',
+        // ]);
 
         $tipo = TipoResiduo::findOrFail($request->id);
         $tipo->update($request->all());
