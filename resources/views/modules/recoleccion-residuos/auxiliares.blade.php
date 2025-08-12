@@ -30,7 +30,7 @@
                                         <option value="ValoracionResiduo">CONDICIÓN DE RESIDUOS</option>
                                         <option value="EstadoResiduo">ESTADO DE RESIDUOS</option>
                                         <option value="Area">ÁREAS / LOCACIONES</option>
-                                        {{-- <option value="CodigoBasilea">CODIGO BASILEA</option> --}}
+                                        <option value="AcondicionamientoPrevio">ACONDICIONAMIENTO PREVIO</option>
                                     </select>
                                     <button id="addBtn" class="btn btn-primary">Agregar</button>
                                 </div>

@@ -1,0 +1,165 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\AcondicionamientoPrevio;
+use App\Models\Almacen;
+use App\Models\Carroceria;
+use App\Models\CondicionContenedor;
+use App\Models\Empleado;
+use App\Models\Lugares;
+use App\Models\Material;
+use App\Models\Medida;
+use App\Models\Residuo;
+use Carbon\Carbon;
+use Dompdf\Dompdf;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+
+class AlmacenController extends Controller
+{
+    public function index()
+    {
+        $fecha = Carbon::now()->format('Y-m-d'); // Obtiene la fecha en formato 2025-07-30
+        $hora = Carbon::now()->format('H:i');    // Obtiene la hora en formato 21:37
+        $tipoVehiculo = Carroceria::all();
+        $operarios = Empleado::where('categoria', 'OBRERO')->where('status', 'ACTIVO')->get();
+        $residuos = Residuo::all();
+        $medidas = Medida::all();
+        $lugares = Lugares::all();
+        $condicionesContenedor = CondicionContenedor::all();
+        $acondicionamientos = AcondicionamientoPrevio::all();
+        return view('modules.almacen', compact('fecha', 'hora', 'tipoVehiculo', 'operarios', 'residuos', 'medidas', 'lugares', 'condicionesContenedor', 'acondicionamientos'));
+    }
+
+    public function getAll()
+    {
+        $data = [];
+        $almacenes = Almacen::with(['residuos'])->get();
+        foreach ($almacenes as $almacen) {
+            foreach ($almacen->residuos as $residuo) {
+                $residuoAsignado = Residuo::find($residuo->residuo_id);
+                $data[] = [
+                    'id' => $residuo->id,
+                    'fecha' => $almacen->fecha,
+                    'responsable' => $almacen->recepcionado_por,
+                    'almacen' => $residuo->almacen_destino,
+                    'por_peligrosidad' => $residuoAsignado->por_peligrosidad,
+                    'por_valorizacion' => $residuoAsignado->por_valorizacion,
+                    'nombre' => $residuoAsignado->nombre,
+                    'cantidad' => $residuo->cantidad,
+                    'unidad' => $residuo->unidad,
+                ];
+            }
+        }
+
+        return response()->json($data);
+    }
+
+    public function store(Request $request)
+    {
+
+        // Crea el almacenamiento temporal
+        $almacen = Almacen::create($request->except('evidencia', 'residuos'));
+
+        // Si hay evidencia, guárdala
+        if ($request->hasFile('evidencia')) {
+            $almacen->evidencia = $request->file('evidencia')->store('evidencias');
+            $almacen->save();
+        }
+
+        // Guarda todos los residuos
+        if ($request->has('residuos')) {
+            foreach ($request->input('residuos') as $residuo) {
+                $almacen->residuos()->create([
+                    'residuo_id' => $residuo['residuo_id'] ?? null,
+                    'cantidad'         => $residuo['cantidad'] ?? 0,
+                    'unidad'           => $residuo['unidad'] ?? '',
+                    'calidad'          => $residuo['calidad'] ?? '',
+                    'acondicionamiento' => $residuo['acondicionamiento'] ?? '',
+                    'almacen_destino'  => $residuo['almacen_destino'] ?? '',
+                ]);
+            }
+        }
+
+        return response()->json(['success' => true]);
+    }
+
+    public function getOne($id)
+    {
+        // Logic to retrieve a single almacen record by ID
+    }
+
+    public function update(Request $request, $id)
+    {
+        // Logic to update an existing almacen record
+    }
+
+    public function delete($id)
+    {
+        // Logic to delete an almacen record
+    }
+
+    public function voucherPdf(Request $request)
+    {
+        $data = $request->all();
+        $html = view('reportes.voucher-residuos', compact('data'))->render();
+
+        $dompdf = new Dompdf();
+        $options = $dompdf->getOptions();
+        $options->set('isRemoteEnabled', true);
+        $options->set('isHtml5ParserEnabled', true);
+        $dompdf->setOptions($options);
+
+        // Papel de 80mm x 1000mm para que el contenido ajuste el alto según lo que ocupe
+        $dompdf->setPaper([0, 0, 226.77, 350.65]);
+
+        $dompdf->loadHtml($html);
+        $dompdf->render();
+
+        $filename = 'voucher_' . uniqid() . '.pdf';
+        Storage::disk('public')->put('vouchers/' . $filename, $dompdf->output());
+
+        return response()->json([
+            'url' => asset('storage/vouchers/' . $filename)
+        ]);
+    }
+
+    public function reportePdf()
+    {
+        $data = [];
+        $almacenes = Almacen::with(['residuos'])->get();
+        foreach ($almacenes as $almacen) {
+            foreach ($almacen->residuos as $residuo) {
+                $residuoAsignado = Residuo::find($residuo->residuo_id);
+                $data[] = [
+                    'id' => $residuo->id,
+                    'fecha' => $almacen->fecha,
+                    'responsable' => $almacen->recepcionado_por,
+                    'almacen' => $residuo->almacen_destino,
+                    'por_peligrosidad' => $residuoAsignado->por_peligrosidad,
+                    'por_valorizacion' => $residuoAsignado->por_valorizacion,
+                    'nombre' => $residuoAsignado->nombre,
+                    'cantidad' => $residuo->cantidad,
+                    'unidad' => $residuo->unidad,
+                ];
+            }
+        }
+
+        $html = view('reportes.reporte-residuos', compact('data'))->render();
+
+        $dompdf = new \Dompdf\Dompdf();
+        $options = $dompdf->getOptions();
+        $options->set('isRemoteEnabled', true);
+        $options->set('isHtml5ParserEnabled', true);
+        $dompdf->setOptions($options);
+        $dompdf->loadHtml($html);
+        $dompdf->setPaper('A4', 'landscape');
+        $dompdf->render();
+
+        // Mostramos el PDF en el navegador sin guardarlo
+        return response($dompdf->output(), 200)
+            ->header('Content-Type', 'application/pdf')
+            ->header('Content-Disposition', 'inline; filename="reporte-residuos.pdf"');
+    }
+}
