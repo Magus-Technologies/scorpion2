@@ -25,7 +25,10 @@ class PuntoAcopioController extends Controller
 
     public function getAllAcopio(Request $request)
     {
-        $query = PuntoAcopio::withCount('detallesResiduos');
+        $lugares = Lugares::where('clasificacion', 'PUNTOS DE ACOPIO')->get();
+        $codigos = $lugares->pluck('codigo');
+
+        $query = PuntoAcopio::withCount('detallesResiduos')->whereIn('codigo', $codigos);
 
         if ($request->has('empresa') && !empty($request->empresa)) {
             $query->where('area', $request->empresa);
