@@ -62,8 +62,8 @@
                                             <th class="emcabezado">Código</th>
                                             <th class="emcabezado">Descripción</th>
                                             <th class="emcabezado">Área</th>
-                                            <th class="emcabezado">Contenedores</th>
-                                            <th class="emcabezado">Frecuencia</th>
+                                            <th class="emcabezado">Tipo de residuos</th>
+                                            <th class="emcabezado">Contenedors</th>
                                             <th class="emcabezado">Acciones</th>
                                         </tr>
                                     </thead>
@@ -713,6 +713,7 @@
                             text: "Se guardo correctamente",
                         });
                         $('#tableResiduo').DataTable().ajax.reload();
+                        tabla.ajax.reload(); // Recargar la tabla principal si es necesario
                         // listado.ajax.reload();
                         $('#residuoModal').modal('hide');
                     }
