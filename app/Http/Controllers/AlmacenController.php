@@ -4,12 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Models\AcondicionamientoPrevio;
 use App\Models\Almacen;
+use App\Models\AreaEmpresa;
 use App\Models\Carroceria;
 use App\Models\CondicionContenedor;
 use App\Models\Empleado;
+use App\Models\EmpresaGlobal;
 use App\Models\Lugares;
-use App\Models\Material;
 use App\Models\Medida;
+use App\Models\Planta;
 use App\Models\Residuo;
 use Carbon\Carbon;
 use Dompdf\Dompdf;
@@ -29,7 +31,8 @@ class AlmacenController extends Controller
         $lugares = Lugares::all();
         $condicionesContenedor = CondicionContenedor::all();
         $acondicionamientos = AcondicionamientoPrevio::all();
-        return view('modules.almacen', compact('fecha', 'hora', 'tipoVehiculo', 'operarios', 'residuos', 'medidas', 'lugares', 'condicionesContenedor', 'acondicionamientos'));
+        $empresas = EmpresaGlobal::all();
+        return view('modules.almacen', compact('fecha', 'hora', 'tipoVehiculo', 'operarios', 'residuos', 'medidas', 'lugares', 'condicionesContenedor', 'acondicionamientos', 'empresas'));
     }
 
     public function getAll()
@@ -65,9 +68,10 @@ class AlmacenController extends Controller
         // Si hay evidencia, guárdala
         if ($request->hasFile('evidencia')) {
             $almacen->evidencia = $request->file('evidencia')->store('evidencias');
-            $almacen->save();
         }
 
+        $almacen->id_planta = session('id_planta');
+        $almacen->save();
         // Guarda todos los residuos
         if ($request->has('residuos')) {
             foreach ($request->input('residuos') as $residuo) {
@@ -161,5 +165,37 @@ class AlmacenController extends Controller
         return response($dompdf->output(), 200)
             ->header('Content-Type', 'application/pdf')
             ->header('Content-Disposition', 'inline; filename="reporte-residuos.pdf"');
+    }
+
+    public function getGenerador(Request $request)
+    {
+        $idPlanta = session('id_planta');
+        $idEmpresa = Planta::find($idPlanta)->id_empresa;
+        $idEmpresa = EmpresaGlobal::find($idEmpresa)->id_organizacion;
+        $empresas = EmpresaGlobal::where('id_organizacion', $idEmpresa)->where('condicion', $request->condicion)->get();
+        return response()->json($empresas);
+    }
+
+    public function getArea(Request $request)
+    {
+        $idPlanta = session('id_planta');
+        $areas = AreaEmpresa::where('id_planta', $idPlanta)->get();
+        return response()->json($areas);
+    }
+
+    public function getPersonal(Request $request)
+    {
+        $idPlanta = session('id_planta');
+        $planta = Planta::find($idPlanta)->denominacion_planta;
+        $personal = Empleado::where('sede', 'like', "%$planta%")->where('categoria', 'OBRERO')->where('status', 'ACTIVO')->get();
+        return response()->json($personal);
+    }
+
+    public function getAlmacenDestino(Request $request)
+    {
+        $idPlanta = session('id_planta');
+        $planta = Planta::find($idPlanta)->denominacion_planta;
+        $lugares = Lugares::where('planta', 'like', "%$planta%")->where('clasificacion', 'ALMACENES TEMPORALES')->get();
+        return response()->json($lugares);
     }
 }

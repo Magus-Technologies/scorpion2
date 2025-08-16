@@ -2,7 +2,7 @@
 
 @section('content')
     <meta name="csrf-token" content="{{ csrf_token() }}">
-
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <div class="container">
         <div class="page-inner">
             <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
@@ -26,6 +26,62 @@
                                     <a class="btn btn-primary" href="{{ route('almacen.reportePdf') }}" target="_blank">
                                         Reporte
                                     </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-tools">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="empresa">Empresa / compañía</label>
+                                        <select class="form-control" name="empresa" id="empresa">
+                                            <option value="">Todos</option>
+                                            @foreach ($empresas as $empresa)
+                                                <option data-id="{{ $empresa->id }}" value="{{ $empresa->razon_social }}">
+                                                    {{ $empresa->razon_social }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="estado">Planta / instalación</label>
+                                        <select class="form-control" name="planta" id="planta">
+                                            <option value="">Todos</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="estado">Área</label>
+                                        <select class="form-control" name="areaFiltro" id="areaFiltro">
+                                            <option value="">Todos</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="daterange">Rango de Fechas</label>
+                                        <input type="text" id="daterange" name="daterange" class="form-control"
+                                            placeholder="Seleccione un rango de fechas" autocomplete="off" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="estado">Generador</label>
+                                        <select class="form-control" name="generadorFiltro" id="generadorFiltro">
+                                            <option value="">Todos</option>
+                                            <option value="Titular">Titular</option>
+                                            <option value="Contratista">Contratista</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="estado">Responsable</label>
+                                        <select class="form-control" name="estado" id="estado">
+                                        </select>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -99,11 +155,13 @@
                         <div class="row mb-2">
                             <div class="col-md-6">
                                 <label>Datos del generador</label>
-                                <input type="text" name="datos_generador" class="form-control">
+                                <select name="datos_generador" id="datos_generador" class="form-control">
+                                </select>
                             </div>
                             <div class="col-md-6">
                                 <label>Área/Sponsor</label>
-                                <input type="text" name="area" class="form-control">
+                                <select name="area" id="area" class="form-control">
+                                </select>
                             </div>
                         </div>
                         <div class="row mb-2">
@@ -136,10 +194,7 @@
                             <div class="col-md-6">
                                 <label>Recepcionado por</label>
                                 <select name="recepcionado_por" id="recepcionado_por" class="form-control">
-                                    @foreach ($operarios as $operario)
-                                        <option value="{{ $operario->nombre_completo }}">{{ $operario->nombre_completo }}
-                                        </option>
-                                    @endforeach
+                                   
                                 </select>
                             </div>
                         </div>
@@ -235,9 +290,7 @@
                         <div class="mb-2">
                             <label>Almacén de destino</label>
                             <select class="form-control" name="almacen_destino" required>
-                                @foreach ($lugares as $lugar)
-                                    <option value="{{ $lugar->lugar }}">{{ $lugar->lugar }}</option>
-                                @endforeach
+                               
                             </select>
                         </div>
                     </div>
@@ -256,9 +309,19 @@
     <!-- DataTables JS -->
     <script src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script>
         let token = "{{ csrf_token() }}";
+
+        // Datepicker
+        flatpickr("#daterange", {
+            mode: "range",
+            dateFormat: "d/m/Y",
+            defaultDate: null,
+            onClose: function(selectedDates, dateStr, instance) {
+                tabla.ajax.reload();
+            }
+        });
 
         var tabla = $('.principal').DataTable({
             responsive: false,
@@ -303,6 +366,105 @@
             ],
 
         });
+
+        getGenerador('titular');
+
+        $('#generador').on('change', function() {
+            let rol = $(this).val();
+            getGenerador(rol);
+        });
+
+        function getGenerador(rol) {
+            $.ajax({
+                url: '{{ route('almacen.getGenerador') }}',
+                method: 'GET',
+                data: {
+                    condicion: rol
+                },
+                success: function(data) {
+                    // Aquí puedes manejar la respuesta y llenar el select de generadores
+                    let select = $('select[name="datos_generador"]');
+                    select.empty();
+                    // Agregar opción por defecto
+                    let defaultOption = new Option('--Elegir--', '');
+                    defaultOption.disabled = true;
+                    defaultOption.selected = true;
+                    select.append(defaultOption);
+                    data.forEach(function(item) {
+                        let option = new Option(item.razon_social, item.razon_social);
+                        option.setAttribute('data-id', item.id);
+                        select.append(option);
+                    });
+                },
+                error: function(xhr) {
+                    console.error(xhr);
+                }
+            });
+        }
+
+        $('#datos_generador').change(function() {
+            getArea();
+        });
+
+        function getArea() {
+            $.ajax({
+                url: '{{ route('almacen.getArea') }}',
+                method: 'GET',
+                success: function(data) {
+                    // Aquí puedes manejar la respuesta y llenar el select de generadores
+                    let select = $('select[name="area"]');
+                    select.empty();
+                    data.forEach(function(item) {
+                        let option = new Option(item.denominacion_area, item.denominacion_area);
+                        option.setAttribute('data-id', item.id);
+                        select.append(option);
+                    });
+                },
+                error: function(xhr) {
+                    console.error(xhr);
+                }
+            });
+
+            $.ajax({
+                url: '{{ route('almacen.getPersonal') }}',
+                type: 'get',
+                data: {
+                    _token: token
+                },
+                success: function(data) {
+                    let select = $('select[name="recepcionado_por"]');
+                    select.empty();
+                    data.forEach(function(item) {
+                        let option = new Option(item.nombre_completo, item.nombre_completo);
+                        option.setAttribute('data-id', item.id);
+                        select.append(option);
+                    });
+                }
+            });
+
+            let area = $('#area').val();
+
+            $.ajax({
+                url: '{{ route('almacen.getAlmacenDestino') }}',
+                type: 'get',
+                data: {
+                    _token: token,
+                    area: area,
+                },
+                success: function(data) {
+                    let select = $('select[name="almacen_destino"]');
+                    select.empty();
+                    data.forEach(function(item) {
+                        let option = new Option(item.lugar, item.lugar);
+                        option.setAttribute('data-id', item.id);
+                        select.append(option);
+                    });
+                }
+            });
+        }
+
+
+
 
         $(document).ready(function() {
             let residuos = [];
@@ -397,8 +559,8 @@
                     hora: $('input[name="hora"]').val(),
                     origen: $('#origen').val(),
                     generador: $('#generador').val(),
-                    datos_generador: $('input[name="datos_generador"]').val(),
-                    area: $('input[name="area"]').val(),
+                    datos_generador: $('#datos_generador').val(),
+                    area: $('#area').val(),
                     lugar_especifico: $('input[name="lugar_especifico"]').val(),
                     vehiculo: $('#vehiculo option:selected').text(),
                     placa: $('input[name="placa"]').val(),
@@ -434,6 +596,47 @@
                         Swal.fire('Error', 'No se pudo generar el voucher PDF', 'error');
                     }
                 });
+            });
+        });
+
+        $('#empresa').change(function() {
+            let empresa = $(this).val();
+            $.ajax({
+                url: '{{ route('cotizacion.getPlanta') }}',
+                type: 'GET',
+                data: {
+                    nombre: empresa,
+                    _token: token
+                },
+                success: function(data) {
+                    $('#planta').empty().append('<option value="">Todos</option>');
+                    $.each(data, function(index, planta) {
+                        $('#planta').append('<option value="' + planta
+                            .denominacion_planta + '">' + planta
+                            .denominacion_planta + '</option>');
+                    });
+                    $('#planta').trigger('change'); // Recargar áreas al cambiar planta
+                }
+            });
+        });
+
+        $('#planta').change(function() {
+            let planta = $(this).val();
+            $.ajax({
+                url: '{{ route('lugares.getAreas') }}',
+                type: 'POST',
+                data: {
+                    planta: planta,
+                    _token: token
+                },
+                success: function(data) {
+                    $('#areaFiltro').empty().append('<option value="">Todos</option>');
+                    $.each(data, function(index, area) {
+                        $('#areaFiltro').append('<option value="' + area
+                            .denominacion_area + '">' + area.denominacion_area +
+                            '</option>');
+                    });
+                }
             });
         });
     </script>

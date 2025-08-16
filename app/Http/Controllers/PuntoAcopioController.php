@@ -28,7 +28,9 @@ class PuntoAcopioController extends Controller
         $lugares = Lugares::where('clasificacion', 'PUNTOS DE ACOPIO')->get();
         $codigos = $lugares->pluck('codigo');
 
-        $query = PuntoAcopio::withCount('detallesResiduos')->whereIn('codigo', $codigos);
+        $query = PuntoAcopio::withCount('detallesResiduos')
+            ->withSum('detallesResiduos', 'cantidad')
+            ->whereIn('codigo', $codigos);
 
         if ($request->has('empresa') && !empty($request->empresa)) {
             $query->where('area', $request->empresa);
@@ -122,13 +124,20 @@ class PuntoAcopioController extends Controller
 
     public function renderCoordenadas()
     {
-        $puntosAcopio = PuntoAcopio::all();
-        $lugares = [];
-        foreach ($puntosAcopio as $puntoAcopio) {
-            $lugar = Lugares::where('codigo', $puntoAcopio->codigo)->first();
-            $lugares[] = $lugar;
+        $lugar = Lugares::where('clasificacion', 'PUNTOS DE ACOPIO')->get();
+        $codigos = $lugar->pluck('codigo');
+        $puntosAcopio = PuntoAcopio::withCount('detallesResiduos')
+            ->withSum('detallesResiduos', 'cantidad')
+            ->whereIn('codigo', $codigos)
+            ->get();
+        foreach ($puntosAcopio as $punto) {
+            $lugar = Lugares::where('codigo', $punto->codigo)->first();
+            $punto->lat = $lugar->lat;
+            $punto->lon = $lugar->lon;
+            $punto->vista = $lugar->vista;
+            $punto->clasificacion = $lugar->clasificacion;
         }
-        return response()->json($lugares);
+        return response()->json($puntosAcopio);
     }
 
     public function obtenerPuntosAcopioHoy(Request $request)

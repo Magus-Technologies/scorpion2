@@ -488,7 +488,7 @@ class RecoleccionController extends Controller
     private function calcularTotales($residuosRaw)
     {
         // 1. Obtener tipos de residuo desde la base de datos:
-        $tiposResiduoDb = TipoResiduo::all();
+        $tiposResiduoDb = TipoResiduo::where('estado', 1)->get();
         $tiposResiduoNombres = $tiposResiduoDb->pluck('nombre')->toArray();
 
         // 2. Normalizar los tipos igual que en tu función normalizarTipoResiduoNew

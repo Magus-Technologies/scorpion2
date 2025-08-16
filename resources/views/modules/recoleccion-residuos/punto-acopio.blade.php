@@ -63,7 +63,7 @@
                                             <th class="emcabezado">Descripción</th>
                                             <th class="emcabezado">Área</th>
                                             <th class="emcabezado">Tipo de residuos</th>
-                                            <th class="emcabezado">Contenedors</th>
+                                            <th class="emcabezado">Contenedores</th>
                                             <th class="emcabezado">Acciones</th>
                                         </tr>
                                     </thead>
@@ -411,6 +411,7 @@
                     <img id="qr-code" src="" alt="Código QR" />
                 </div>
                 <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Imprimir</button>
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
                 </div>
             </div>
@@ -457,7 +458,7 @@
                     "data": "detalles_residuos_count"
                 },
                 {
-                    "data": "frecuencia"
+                    "data": "detalles_residuos_sum_cantidad"
                 },
                 {
                     "data": null,

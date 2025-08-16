@@ -374,7 +374,7 @@
                                 let total = tooltipItem.dataset.data.reduce((sum, currentValue) => sum +
                                     currentValue, 0);
                                 let porcentaje = ((tooltipItem.raw / total) * 100).toFixed(1) + '%';
-                                return tooltipItem.label + ': ' + tooltipItem.raw + ' Kg (' + porcentaje + ')';
+                                return porcentaje;
                             }
                         }
                     },
@@ -396,7 +396,7 @@
                             let total = context.chart.data.datasets[0].data.reduce((sum, currentValue) => sum +
                                 currentValue, 0);
                             let porcentaje = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
-                            return value + ' Kg\n(' + porcentaje + '%)';
+                            return porcentaje + '%';
                         }
                     }
                 }
@@ -447,6 +447,7 @@
                 .on("click", function() {
                     showInfoPanel(point);
                 }).bindTooltip(`
+                <b>${point.codigo}</b> <br>
             <img src="{{ env('APP_URL') }}/storage/${point.vista}" 
                 style="width: 100px; height: 100px; border-radius: 5px;">
         `, {

@@ -396,5 +396,10 @@ Route::middleware(['auth.custom'])->group(function () {
         Route::post('/delete', [AlmacenController::class, 'delete'])->name('almacen.delete');
         Route::post('/voucherPdf', [AlmacenController::class, 'voucherPdf'])->name('almacen.voucherPdf');
         Route::get('/reportePdf', [AlmacenController::class, 'reportePdf'])->name('almacen.reportePdf');
+        Route::get('/getGenerador', [AlmacenController::class, 'getGenerador'])->name('almacen.getGenerador');
+        Route::get('/getArea', [AlmacenController::class, 'getArea'])->name('almacen.getArea');
+        Route::get('/getPersonal', [AlmacenController::class, 'getPersonal'])->name('almacen.getPersonal');
+        Route::get('/getAlmacenDestino', [AlmacenController::class, 'getAlmacenDestino'])->name('almacen.getAlmacenDestino');
+        
     });
 });

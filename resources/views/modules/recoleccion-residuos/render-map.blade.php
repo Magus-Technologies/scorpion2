@@ -77,6 +77,7 @@
         $.get("{{ route('puntos.renderCoordenadas') }}", function(data) {
             lugares = data;
             lugares.forEach(lugar => {
+               if(lugar.lat && lugar.lon){
                 let marker = L.marker([lugar.lat, lugar.lon]).addTo(map);
 
                 // Mostrar el nombre en un popup debajo del punto
@@ -84,21 +85,23 @@
 
                 // Mostrar imagen cuando pasas el mouse por encima
                 marker.bindTooltip(`
-            <img src="{{ env('APP_URL') }}/storage/${lugar.vista}" 
-                 style="width: 100px; height: 100px; border-radius: 5px;">
-        `, {
+                    <b>${lugar.codigo}</b><br>
+                    <img src="{{ env('APP_URL') }}/storage/${lugar.image}" 
+                        style="width: 100px; height: 100px; border-radius: 5px;">
+                `, {
                     permanent: false,
                     direction: "top",
                     opacity: 0.9
                 });
 
                 // Guardar el marcador en el objeto para la búsqueda
-                markers[lugar.lugar.toLowerCase()] = marker;
+                markers[lugar.descripcion.toLowerCase()] = marker;
 
                 // Mostrar panel con detalles al hacer clic
                 marker.on("click", function() {
                     showInfoPanel(lugar);
                 });
+               }
             });
         });
 
@@ -129,8 +132,8 @@
                 <p><strong>Planta:</strong> ${lugar.planta}</p>
                 <p><strong>Área:</strong> ${lugar.area}</p>
                 <p><strong>Clasificación:</strong> ${lugar.clasificacion}</p>
-                <p><strong>Latitud:</strong> ${lugar.lat}</p>
-                <p><strong>Longitud:</strong> ${lugar.lon}</p>
+                <p><strong>Tipo de residuos:</strong> ${lugar.detalles_residuos_count}</p>
+                <p><strong>Contenedores:</strong> ${lugar.detalles_residuos_sum_cantidad}</p>
                 <p><strong>Observaciones:</strong> ${lugar.obs ?? '-'}</p>
             `;
             $("#info-details").html(details);

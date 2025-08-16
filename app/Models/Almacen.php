@@ -13,7 +13,7 @@ class Almacen extends Model
 
     protected $fillable = [
         'fecha', 'hora', 'origen', 'generador', 'datos_generador', 'area', 'lugar_especifico',
-        'vehiculo', 'placa', 'entregado_por', 'recepcionado_por', 'observaciones', 'evidencia'
+        'vehiculo', 'placa', 'entregado_por', 'recepcionado_por', 'observaciones', 'evidencia','id_planta'
     ];
 
     public function residuos()
