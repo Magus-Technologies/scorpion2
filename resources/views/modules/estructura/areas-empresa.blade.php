@@ -31,6 +31,8 @@
                                     <thead>
                                         <tr>
                                             <th class="emcabezado">Denominación del área</th>
+                                            <th class="emcabezado">Tipo de área</th>
+                                            <th class="emcabezado">Nº Colaboradores</th>
                                             <th class="emcabezado">Datos del Responsable</th>
                                             <th class="emcabezado">Cargo</th>
                                             <th class="emcabezado">Correo electrónico</th>
@@ -55,7 +57,7 @@
         <div class="modal-dialog modal-xl">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h1 class="modal-title fs-5" id="createAreaModalLabel">Crear Empresa</h1>
+                    <h1 class="modal-title fs-5" id="createAreaModalLabel">Crear Área</h1>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <form id="formArea" method="POST" enctype="multipart/form-data">
@@ -74,6 +76,10 @@
                                     <option value="OPERATIVA">OPERATIVA</option>
                                     <option value="ADMINSTRATIVA">ADMINSTRATIVA</option>
                                 </select>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label for="numero_colaboradores">Número de colaboradores</label>
+                                <input type="number" class="form-control" id="numero_colaboradores" name="numero_colaboradores" min="0">
                             </div>
                             <hr>
                             <div class="row">
@@ -150,6 +156,12 @@
             },
             "columns": [{
                     "data": "denominacion_area"
+                },
+                {
+                    "data": "tipo_area"
+                },
+                {
+                    "data": "numero_colaboradores"
                 },
                 {
                     "data": "responsable_area"

@@ -25,16 +25,6 @@
                             <form id="formPuntoAcopio" enctype="multipart/form-data">
                                 <input type="text" id='id_recoleccion' name="id_recoleccion" value="" hidden>
                                 <div class="row">
-                                    <div class="col-md-6">
-                                        <label for="fecha" class="form-label">Fecha</label>
-                                        <input type="date" class="form-control" id="fecha" name="fecha" readonly>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label for="hora" class="form-label">Hora</label>
-                                        <input type="time" class="form-control" id="hora" name="hora" readonly>
-                                    </div>
-                                </div>
-                                <div class="row">
                                     <div class="col-md-12">
                                         <label for="fecha" class="form-label">Orden de trabajo</label>
                                         <select class="form-control" name="orden" id="orden">
@@ -45,6 +35,16 @@
                                                 </option>
                                             @endforeach
                                         </select>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label for="fecha" class="form-label">Fecha</label>
+                                        <input type="date" class="form-control" id="fecha" name="fecha">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="hora" class="form-label">Hora</label>
+                                        <input type="time" class="form-control" id="hora" name="hora">
                                     </div>
                                 </div>
                                 <div class="row">
@@ -497,6 +497,10 @@
 
 
         if (recoleccion) {
+            // MODO EDICIÓN: Campos fecha y hora deshabilitados
+            $('#fecha').prop('readonly', true);
+            $('#hora').prop('readonly', true);
+            
             $('#orden').val(recoleccion.orden).trigger('change');
             $('#id_recoleccion').val(recoleccion.id);
 
@@ -540,6 +544,10 @@
             $('#puntoacopio').prop('disabled', true);
 
         } else {
+            // MODO CREACIÓN: Campos fecha y hora habilitados
+            $('#fecha').prop('readonly', false);
+            $('#hora').prop('readonly', false);
+            
             document.addEventListener("DOMContentLoaded", function() {
                 let today = new Date();
                 let year = today.getFullYear();

@@ -15,6 +15,7 @@ class AreaEmpresa extends Model
         'id_planta',
         'denominacion_area',
         'tipo_area',
+        'numero_colaboradores',
         'dni_area',
         'responsable_area',
         'cargo_area',

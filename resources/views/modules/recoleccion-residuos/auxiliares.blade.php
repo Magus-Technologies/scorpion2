@@ -13,13 +13,13 @@
                     <div class="card card-round">
                         <div class="card-header">
                             <div class="card-head-row">
-                                <div class="card-title">TIPO DE RESIDUOS</div>
+                                <div class="card-title">PELIGROSIDAD DE RESIDUOS</div>
                                 <div class="card-tools" style="display: flex;">
                                     <a class="btn btn-primary" href="{{ route('dashboard') }}">
                                         Retornar
                                     </a>
                                     <select name="filtro" id="filtro" class="form-control">
-                                        <option value="TipoResiduo">TIPO DE RESIDUOS</option>
+                                        {{-- <option value="TipoResiduo">TIPO DE RESIDUOS</option> --}}
                                         <option value="CondicionUso">PELIGROSIDAD DE RESIDUOS</option>
                                         <option value="Contenedor">TIPO DE CONTENEDORES DE RESIDUOS</option>
                                         <option value="Material">TIPO DE MATERIAL DE CONTENEDORES</option>

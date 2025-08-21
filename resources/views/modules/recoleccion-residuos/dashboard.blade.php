@@ -70,7 +70,6 @@
                                 <table id="tablaResiduos" class="table table-bordered text-center" style="width:100%">
                                     <thead>
                                         <tr>
-                                            <th rowspan="2">ITEM</th>
                                             <th rowspan="2">CÓDIGO</th>
                                             <th rowspan="2">DESCRIPCIÓN</th>
                                             <th colspan="{{ count($tiposResiduos) }}">TIPO DE RESIDUOS</th>
@@ -86,9 +85,12 @@
                                     </thead>
                                     <tfoot>
                                         <tr>
-                                            <th colspan="3">TOTAL</th>
+                                            <th colspan="2">TOTAL</th>
                                             @foreach ($tiposResiduos as $tipo)
-                                                <th id="total_tipo_{{ $tipo->id }}"></th>
+                                                <th>
+                                                    <span id="total_tipo_{{ $tipo->id }}"></span><br>
+                                                    <small>(<span id="porcentaje_tipo_{{ $tipo->id }}"></span>%)</small>
+                                                </th>
                                             @endforeach
                                             <th id="total_suma"></th>
                                             <th id="total_porcentaje"></th>
@@ -115,17 +117,10 @@
     <script>
         let tabla = null;
         let token = "{{ csrf_token() }}";
+        let lastResponse = null;
+        var tiposResiduos = @json($tiposResiduos);
 
-        // Datepicker
-        flatpickr("#daterange", {
-            mode: "range",
-            dateFormat: "d/m/Y",
-            defaultDate: null,
-            onClose: function(selectedDates, dateStr, instance) {
-                tabla.ajax.reload();
-            }
-        });
-
+        // Función para obtener filtros
         function getFilters() {
             return {
                 empresa: $('#empresa').val(),
@@ -135,39 +130,70 @@
                 _token: token
             };
         }
-        let lastResponse = null;
-            var tiposResiduos = @json($tiposResiduos);
 
-        $(document).ready(function() {
-            // Inicializa DataTable
+        // Función para cargar datos (disponible globalmente)
+        function cargarDatos() {
             $.ajax({
                 url: '{{ route('recoleccion.data') }}',
                 type: 'POST',
                 data: getFilters(),
                 success: function(response) {
-                    lastResponse = response; // <<--- Guarda aquí
-                    $('#tablaResiduos').DataTable({
+                    lastResponse = response;
+                    
+                    // Destruir tabla existente si existe
+                    if (tabla) {
+                        tabla.destroy();
+                    }
+                    
+                    // Crear nueva tabla
+                    tabla = $('#tablaResiduos').DataTable({
                         destroy: true,
                         processing: true,
                         serverSide: false,
                         searching: false,
+                        paging: false,
+                        info: false,
                         data: response.data,
                         columns: response.columns,
+                        order: [[0, 'asc']], // Ordenar por la primera columna (CÓDIGO) de forma ascendente
                         drawCallback: function(settings) {
-                            // Usa la variable global aquí
+                            // Calcular y mostrar totales con porcentajes
                             if (lastResponse && lastResponse.totales) {
+                                let totalGeneral = lastResponse.totales.suma || 0;
+                                
                                 tiposResiduos.forEach(function(tipo) {
-                                    $('#total_tipo_' + tipo.id).text(lastResponse
-                                        .totales['tipo_' + tipo.id] ?? 0);
+                                    let cantidad = lastResponse.totales['tipo_' + tipo.id] || 0;
+                                    let porcentaje = totalGeneral > 0 ? ((cantidad / totalGeneral) * 100).toFixed(1) : 0;
+                                    
+                                    $('#total_tipo_' + tipo.id).text(cantidad);
+                                    $('#porcentaje_tipo_' + tipo.id).text(porcentaje);
                                 });
-                                $('#total_suma').text(lastResponse.totales.suma ?? 0);
-                                $('#total_porcentaje').text(lastResponse.totales
-                                    .porcentaje ?? '100%');
+                                
+                                $('#total_suma').text(totalGeneral);
+                                $('#total_porcentaje').text('100%');
                             }
                         }
                     });
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error al cargar datos:', error);
                 }
             });
+        }
+
+        // Datepicker
+        flatpickr("#daterange", {
+            mode: "range",
+            dateFormat: "d/m/Y",
+            defaultDate: null,
+            onClose: function(selectedDates, dateStr, instance) {
+                cargarDatos();
+            }
+        });
+
+        $(document).ready(function() {
+            // Cargar datos inicialmente
+            cargarDatos();
             
             $('#empresa').change(function() {
                 let empresa = $(this).val();
@@ -212,7 +238,7 @@
 
             // Recargar tabla al cambiar filtros
             $('#empresa, #planta, #area').change(function() {
-                tabla.ajax.reload();
+                cargarDatos();
             });
         });
     </script>
