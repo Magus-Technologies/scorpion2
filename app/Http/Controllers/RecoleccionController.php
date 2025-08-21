@@ -351,7 +351,6 @@ class RecoleccionController extends Controller
         $datos = $this->getData($empresa, $planta, $area, $dateFilter);
         // Convierte el array asociativo a un array indexado
         $columns = [
-            ['data' => 'item', 'name' => 'item'],
             ['data' => 'codigo', 'name' => 'codigo'],
             ['data' => 'descripcion', 'name' => 'descripcion'],
         ];
