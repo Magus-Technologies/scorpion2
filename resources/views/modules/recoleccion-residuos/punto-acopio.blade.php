@@ -411,7 +411,7 @@
                     <img id="qr-code" src="" alt="Código QR" />
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Imprimir</button>
+                    <button type="button" class="btn btn-primary" id="imprimirQrBtn">Imprimir</button>
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
                 </div>
             </div>
@@ -924,6 +924,84 @@
             // Establecer la URL del QR generado desde Laravel
             $('#qr-code').attr('src', '{{ env('APP_URL') }}/generate-qr/' + id);
             $('#qr-modal').modal('show');
+        });
+
+        // Funcionalidad para imprimir el código QR
+        $(document).on('click', '#imprimirQrBtn', function() {
+            var qrImage = document.getElementById('qr-code');
+            var qrSrc = qrImage.src;
+            
+            if (qrSrc) {
+                // Crear una nueva ventana para la impresión
+                var printWindow = window.open('', '_blank');
+                printWindow.document.open();
+                printWindow.document.write(`
+                    <!DOCTYPE html>
+                    <html>
+                    <head>
+                        <title>Código QR - Punto de Acopio</title>
+                        <style>
+                            body {
+                                font-family: Arial, sans-serif;
+                                display: flex;
+                                flex-direction: column;
+                                align-items: center;
+                                justify-content: center;
+                                min-height: 100vh;
+                                margin: 0;
+                                padding: 20px;
+                            }
+                            h1 {
+                                color: #333;
+                                margin-bottom: 20px;
+                                text-align: center;
+                            }
+                            img {
+                                max-width: 300px;
+                                height: auto;
+                                border: 2px solid #ddd;
+                                padding: 10px;
+                                background: white;
+                            }
+                            .info {
+                                margin-top: 20px;
+                                text-align: center;
+                                color: #666;
+                            }
+                            @media print {
+                                body {
+                                    margin: 0;
+                                    padding: 0;
+                                }
+                            }
+                        </style>
+                    </head>
+                    <body>
+                        <h1>Código QR - Punto de Acopio</h1>
+                        <img src="${qrSrc}" alt="Código QR del Punto de Acopio" />
+                        <div class="info">
+                            <p>Fecha de impresión: ${new Date().toLocaleDateString('es-ES')}</p>
+                        </div>
+                    </body>
+                    </html>
+                `);
+                printWindow.document.close();
+                
+                // Esperar a que la imagen se cargue antes de imprimir
+                printWindow.onload = function() {
+                    setTimeout(function() {
+                        printWindow.print();
+                        printWindow.close();
+                    }, 500);
+                };
+            } else {
+                Swal.fire({
+                    title: 'Error',
+                    text: 'No se pudo cargar el código QR para imprimir.',
+                    icon: 'error',
+                    confirmButtonText: 'Aceptar'
+                });
+            }
         });
 
         function previewImage(event) {
