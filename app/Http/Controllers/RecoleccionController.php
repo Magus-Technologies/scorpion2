@@ -473,8 +473,13 @@ class RecoleccionController extends Controller
 
         foreach (['empresa', 'planta', 'orden_numero', 'fecha'] as $campo) {
             if ($valor = $request->input($campo)) {
-                $where[] = "o.{$campo} = ?";
-                $params[] = $valor;
+                if($campo == 'fecha'){
+                    $where[] = "o.fecha_ejecucion = ?";
+                    $params[] = $valor;
+                }else{
+                    $where[] = "o.{$campo} = ?";
+                    $params[] = $valor;
+                }
             }
         }
 
