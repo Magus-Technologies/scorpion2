@@ -19,7 +19,7 @@
                                         Retornar
                                     </a>
                                     <button class="btn btn-primary" data-bs-toggle="modal"
-                                        data-bs-target="#createAreaModal">
+                                        data-bs-target="#createAreaModal" id="addAreaBtn">
                                         Agregar Área
                                     </button>
                                 </div>
@@ -136,6 +136,33 @@
     <script>
         let token = "{{ csrf_token() }}";
         let idEmpresa = "{{ $id }}";
+
+        // Función para limpiar el formulario
+        function limpiarFormulario() {
+            $('#formArea')[0].reset(); // Resetear todos los campos del formulario
+            $('#id_area').val(''); // Limpiar el ID de área
+            $('#createAreaModalLabel').text('Crear Área'); // Cambiar el título del modal
+            
+            // Limpiar específicamente cada campo para asegurar que estén vacíos
+            $('#denominacion_area').val('');
+            $('#tipo_area').val('OPERATIVA'); // Valor por defecto
+            $('#numero_colaboradores').val('');
+            $('#dni_area').val('');
+            $('#responsable_area').val('');
+            $('#cargo_area').val('');
+            $('#correo_area').val('');
+            $('#telefono_area').val('');
+        }
+
+        // Event listener para cuando se abre el modal para crear
+        $('#addAreaBtn').on('click', function() {
+            limpiarFormulario();
+        });
+
+        // Event listener para cuando se cierra el modal
+        $('#createAreaModal').on('hidden.bs.modal', function () {
+            limpiarFormulario();
+        });
 
         var tabla = $('#table').DataTable({
             responsive: false,
@@ -284,6 +311,7 @@
                         confirmButtonText: 'OK'
                     }).then(() => {
                         $('#createAreaModal').modal('hide');
+                        limpiarFormulario(); // Limpiar formulario después de guardar
                         tabla.ajax.reload();
                     });
                 },
@@ -313,6 +341,13 @@
                     id: id
                 },
                 success: function(data) {
+                    // Limpiar formulario primero
+                    limpiarFormulario();
+                    
+                    // Cambiar título del modal para edición
+                    $('#createAreaModalLabel').text('Editar Área');
+                    
+                    // Llenar los datos
                     $('#id_area').val(id);
                     $.each(data, function(i, v) {
                         $('#' + i).val(v);
