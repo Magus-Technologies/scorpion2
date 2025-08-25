@@ -92,7 +92,7 @@
                         </div>
                         <div class="form-group">
                             <label for="nombre">Descripción</label>
-                            <input type="text" class="form-control" id="nombreS" name="nombre" required>
+                            <textarea class="form-control" id="nombreS" name="nombre" required></textarea>
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
