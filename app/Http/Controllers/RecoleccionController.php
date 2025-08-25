@@ -440,23 +440,26 @@ class RecoleccionController extends Controller
 
     private function getResiduos($whereSql, $params, $conditional = 'where')
     {
+        // Cambiar op.id_punto_acopio por op.codigo en la consulta SQL
+        $whereSql = str_replace('op.id_punto_acopio = ?', 'op.codigo = ?', $whereSql);
+
         return DB::select("SELECT
-            p.codigo,
-            p.descripcion AS punto_acopio,
+            op.codigo,
+            op.descripcion AS punto_acopio,
             rr.tipo AS tipo_residuo,
             SUM(rr.cantidad) AS total_cantidad
         FROM
-            puntos_acopio p
+            puntos_acopio op
         LEFT JOIN recoleccion r 
-            ON CONVERT(r.puntoacopio USING utf8mb4) COLLATE utf8mb4_general_ci = p.codigo
+            ON CONVERT(r.puntoacopio USING utf8mb4) COLLATE utf8mb4_general_ci = op.codigo
         LEFT JOIN recoleccion_residuo rr 
             ON rr.id_recoleccion = r.id
         LEFT JOIN orden_trabajo o ON o.orden_numero = r.orden
         $whereSql
         $conditional
         rr.tipo IS NOT NULL
-        GROUP BY p.codigo, p.descripcion, rr.tipo
-        ORDER BY p.descripcion, rr.tipo", $params);
+        GROUP BY op.codigo, op.descripcion, rr.tipo
+        ORDER BY op.descripcion, rr.tipo", $params);
     }
 
     private function sumarPorCondicion($tiposResiduoDb, $totales, $campo, $valor)
@@ -471,10 +474,13 @@ class RecoleccionController extends Controller
         $where = [];
         $params = [];
 
-        foreach (['empresa', 'planta', 'orden_numero', 'fecha'] as $campo) {
+        foreach (['empresa', 'planta', 'orden_numero', 'fecha', 'codigo'] as $campo) {
             if ($valor = $request->input($campo)) {
                 if($campo == 'fecha'){
                     $where[] = "o.fecha_ejecucion = ?";
+                    $params[] = $valor;
+                }else if($campo == 'codigo'){
+                    $where[] = "op.id_punto_acopio = ?";
                     $params[] = $valor;
                 }else{
                     $where[] = "o.{$campo} = ?";
@@ -557,7 +563,6 @@ class RecoleccionController extends Controller
     {
         // Armado de WHERE dinámico y parámetros
         extract($this->construirFiltros($request));
-
         // Cobertura con filtros
         $cobertura = $this->getCobertura($whereSql, $params);
 

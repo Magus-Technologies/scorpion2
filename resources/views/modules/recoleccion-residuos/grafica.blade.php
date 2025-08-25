@@ -15,7 +15,7 @@
                 </div>
             </div>
             <form method="GET" action="{{ route('recoleccion.grafica') }}" class="row g-2 mb-3" id="formFiltros">
-                <div class="col-md-3">
+                <div class="col-md-2">
                     <label for="empresa" class="form-label">Empresa</label>
                     <select class="form-select" id="empresa" name="empresa">
                         <option value="">Todas</option>
@@ -27,7 +27,7 @@
                         @endforeach
                     </select>
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-2">
                     <label for="planta" class="form-label">Planta</label>
                     <select class="form-select" id="planta" name="planta">
                         <option value="">Todas</option>
@@ -38,6 +38,16 @@
                             </option>
                         @endforeach
                     </select>
+                </div>
+                <div class="col-md-2">
+                    <label for="codigo" class="form-label">Código</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="codigo" name="codigo" value="{{ request('codigo') }}"
+                            placeholder="Ej: PA-01" autocomplete="off">
+                        <button class="btn btn-outline-secondary" type="button" id="limpiarCodigo" title="Limpiar código">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
                 </div>
                 <div class="col-md-3">
                     <label for="orden_numero" class="form-label">Nº Orden</label>
@@ -356,10 +366,7 @@
                 labels: etiquetas,
                 datasets: [{
                     data: datosRecoleccion,
-                    backgroundColor: [
-                        '#222', '#0000ff', '#999', '#ffff00',
-                        '#6666ff', '#8b4513', '#666', '#ff0000'
-                    ],
+                    backgroundColor: colores,
                     borderWidth: 2,
                     borderColor: '#fff',
                 }]
@@ -483,6 +490,47 @@
                 <p><strong>Observaciones:</strong> ${lugar.obs ?? '-'}</p>
             `;
             $("#info-details").html(details);
+
+            // Agregar el código como filtro en la URL
+            aplicarFiltroCodigoUrl(lugar.codigo);
+        }
+
+        function aplicarFiltroCodigoUrl(codigo) {
+            // Actualizar el campo de código en el formulario
+            $('#codigo').val(codigo);
+            
+            // Obtener la URL actual
+            let currentUrl = new URL(window.location.href);
+            
+            // Agregar o actualizar el parámetro 'codigo' en la URL
+            currentUrl.searchParams.set('codigo', codigo);
+            
+            // Actualizar la URL sin recargar la página
+            window.history.pushState({ path: currentUrl.href }, '', currentUrl.href);
+            
+            // Opcional: Mostrar notificación de que se aplicó el filtro
+            Swal.fire({
+                title: 'Filtro aplicado',
+                text: `Filtrando por código: ${codigo}. Envía el formulario para aplicar el filtro.`,
+                icon: 'info',
+                timer: 3000,
+                showConfirmButton: true,
+                confirmButtonText: 'Aplicar filtro ahora',
+                toast: false,
+                position: 'center'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $('#formFiltros').submit();
+                }
+            });
+        }
+
+        // Función para limpiar el filtro de código
+        function limpiarFiltrocodigo() {
+            $('#codigo').val('');
+            let currentUrl = new URL(window.location.href);
+            currentUrl.searchParams.delete('codigo');
+            window.history.pushState({ path: currentUrl.href }, '', currentUrl.href);
         }
 
         function closeInfoPanel() {
@@ -493,8 +541,13 @@
             dateFormat: "Y-m-d"
         });
 
+        // Event listener para limpiar el filtro de código
+        $('#limpiarCodigo').on('click', function() {
+            limpiarFiltrocodigo();
+            $('#formFiltros').submit(); // Enviar formulario después de limpiar
+        });
 
-        $('#formFiltros select, #formFiltros input[type="text"][name="fecha"]').change(function() {
+        $('#formFiltros select, #formFiltros input[type="text"]').change(function() {
             $('#formFiltros').submit();
         });
     </script>
