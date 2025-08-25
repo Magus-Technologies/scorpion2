@@ -474,23 +474,6 @@
             if (typeof lugar === "string") {
                 lugar = JSON.parse(lugar);
             }
-
-            $("#info-title").text(lugar.lugar);
-            $("#info-image").attr("src", `{{ env('APP_URL') }}/storage/${lugar.vista}`);
-            $("#info-code").text("Código: " + lugar.codigo);
-            $("#info-panel").fadeIn();
-
-            // Mostrar más detalles
-            let details = `
-                <p><strong>Planta:</strong> ${lugar.planta}</p>
-                <p><strong>Área:</strong> ${lugar.area}</p>
-                <p><strong>Clasificación:</strong> ${lugar.clasificacion}</p>
-                <p><strong>Latitud:</strong> ${lugar.lat}</p>
-                <p><strong>Longitud:</strong> ${lugar.lon}</p>
-                <p><strong>Observaciones:</strong> ${lugar.obs ?? '-'}</p>
-            `;
-            $("#info-details").html(details);
-
             // Agregar el código como filtro en la URL
             aplicarFiltroCodigoUrl(lugar.codigo);
         }
