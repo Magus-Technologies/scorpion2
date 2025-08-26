@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CodigoBasilea;
 use App\Models\EstadoResiduo;
 use App\Models\Medida;
 use App\Models\PeligrosidadResiduo;
@@ -20,8 +21,8 @@ class ResiduoController extends Controller
         $peligrosidades = PeligrosidadResiduo::all();
         $valoraciones = ValoracionResiduo::all();
         $estados = EstadoResiduo::all();
-
-        return view('modules.recoleccion-residuos.residuos', compact('residuos', 'medidas', 'tipoResiduo', 'peligrosidades', 'valoraciones', 'estados'));
+        $codigosBasilea = CodigoBasilea::all();
+        return view('modules.recoleccion-residuos.residuos', compact('residuos', 'medidas', 'tipoResiduo', 'peligrosidades', 'valoraciones', 'estados', 'codigosBasilea'));
     }
 
     public function store(Request $request)

@@ -154,11 +154,13 @@
                         <div class="row">
                             <div class="form-group col-md-4">
                                 <label for="codigo_basilea" class="form-label">Código Basilea</label>
-                                <input type="text" class="form-control" id="codigo_basilea" required
-                                    list="codigo_basilea_suggestions">
-                                <datalist id="codigo_basilea_suggestions">
-                                    <!-- Opciones que se llenan dinámicamente con AJAX -->
-                                </datalist>
+                                <select class="form-control" id="codigo_basilea" required>
+                                    <option value="">Selecciona un código</option>
+                                    @foreach ($codigosBasilea as $codigo)
+                                        <option data-id="{{ $codigo->id }}" value="{{ $codigo->nombre }}">
+                                            {{ $codigo->nombre }}</option>
+                                    @endforeach
+                                </select>
                             </div>
                             <div class="form-group col-md-4">
                                 <label for="sub_cod_basilea" class="form-label">Sub Código Basilea</label>
@@ -269,82 +271,31 @@
         });
 
         $(document).ready(function() {
-            $('#codigo_basilea').on('input', function() {
-                let query = $(this).val();
-
-                // Si el input tiene más de 2 caracteres, inicia la búsqueda
-                if (query.length >= 1) {
-                    $.ajax({
-                        url: "{{ route('codigo_basilea.buscar') }}", // Ruta que creamos en Laravel
-                        type: 'GET',
-                        data: {
-                            q: query
-                        },
-                        success: function(data) {
-                            let suggestions = '';
-
-                            // Limpiar sugerencias anteriores
-                            $('#codigo_basilea_suggestions').empty();
-
-                            // Verificar si la respuesta contiene resultados
-                            if (data.length > 0) {
-                                // Mostrar las nuevas sugerencias
-                                data.forEach(function(codigo) {
-                                    suggestions += '<option value="' + codigo.nombre +
-                                        '">';
-                                });
-
-                                // Añadir sugerencias al datalist
-                                $('#codigo_basilea_suggestions').html(suggestions);
-                            } else {
-                                // No hay resultados, opcionalmente puedes mostrar un mensaje o dejar vacío
-                                console.log('No se encontraron coincidencias');
-                            }
-                        },
-                        error: function(xhr, status, error) {
-                            console.error('Error en la solicitud AJAX:', error);
-                        }
-                    });
-                } else {
-                    // Si la longitud del input es menor a 2, limpia las sugerencias
-                    $('#codigo_basilea_suggestions').empty();
-                }
-            });
-
             $('#codigo_basilea').on('change', function() {
                 let codigoSeleccionado = $(this).val();
-                let existeOpcion = $('#codigo_basilea_suggestions option').filter(function() {
-                    return $(this).val() === codigoSeleccionado;
-                }).length > 0;
+                $.ajax({
+                    url: '{{ env('APP_URL') }}/codigos-basilea/' + codigoSeleccionado +
+                        '/subcodigos',
+                    type: 'GET',
+                    success: function(data) {
+                        let subCodigoSelect = $('#sub_cod_basilea');
+                        subCodigoSelect.empty(); // Limpiar las opciones anteriores
 
-                if (existeOpcion) {
-                    // Solo si se seleccionó una opción válida, se realiza la solicitud de subcódigos
-                    $.ajax({
-                        url: '{{ env('APP_URL') }}/codigos-basilea/' + codigoSeleccionado +
-                            '/subcodigos',
-                        type: 'GET',
-                        success: function(data) {
-                            let subCodigoSelect = $('#sub_cod_basilea');
-                            subCodigoSelect.empty(); // Limpiar las opciones anteriores
+                        // Añadir nueva opción predeterminada
+                        subCodigoSelect.append(
+                            '<option value="">Selecciona un subcódigo</option>');
 
-                            // Añadir nueva opción predeterminada
-                            subCodigoSelect.append(
-                                '<option value="">Selecciona un subcódigo</option>');
-
-                            // Rellenar el select con los subcódigos recibidos
-                            $.each(data, function(key, subcodigo) {
-                                subCodigoSelect.append('<option value="' + subcodigo
-                                    .id + '">' + subcodigo.sub_codigo + '</option>');
-                            });
-                        },
-                        error: function() {
-                            // Manejo de errores
-                            alert('Error al obtener los subcódigos');
-                        }
-                    });
-                } else {
-                    console.log('El código ingresado no es válido.');
-                }
+                        // Rellenar el select con los subcódigos recibidos
+                        $.each(data, function(key, subcodigo) {
+                            subCodigoSelect.append('<option value="' + subcodigo
+                                .id + '">' + subcodigo.sub_codigo + '</option>');
+                        });
+                    },
+                    error: function() {
+                        // Manejo de errores
+                        alert('Error al obtener los subcódigos');
+                    }
+                });
             });
 
             $('#sub_cod_basilea').change(function() {
@@ -397,8 +348,8 @@
                 });
             });
 
-            // Llenar el modal para editar residuo
-            $('.editResiduoBtn').on('click', function() {
+            // CAMBIO: Usar delegación de eventos para botón editar
+            $(document).on('click', '.editResiduoBtn', function() {
                 let id = $(this).data('id');
 
                 $.ajax({
@@ -460,9 +411,8 @@
                 });
             }
 
-            // Eliminar residuo
-            $('.deleteResiduoBtn').on('click', function() {
-
+            // CAMBIO: Usar delegación de eventos para botón eliminar
+            $(document).on('click', '.deleteResiduoBtn', function() {
                 let id = $(this).data('id');
                 Swal.fire({
                     title: "Esta seguro",
@@ -496,7 +446,6 @@
                         });
                     }
                 });
-
             });
 
             // Limpiar el modal al abrirlo para crear un nuevo residuo
