@@ -90,7 +90,6 @@
                                 <table class="table principal" id="table">
                                     <thead>
                                         <tr>
-                                            <th class="emcabezado">ITEM</th>
                                             <th class="emcabezado">FECHA</th>
                                             <th class="emcabezado">RESPONSABLE</th>
                                             <th class="emcabezado">ALMACÉN</th>
@@ -272,9 +271,12 @@
                         <div class="mb-2">
                             <label>Calidad de segregación</label>
                             <select class="form-control" name="calidad" required>
-                                @foreach ($condicionesContenedor as $condicion)
+                                {{-- @foreach ($condicionesContenedor as $condicion)
                                     <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
-                                @endforeach
+                                @endforeach --}}
+                                <option value="Buena">Buena</option>
+                                <option value="Regular">Regular</option>
+                                <option value="Mala">Mala</option>
                             </select>
                         </div>
                         <div class="mb-2">
@@ -336,9 +338,7 @@
             "language": {
                 "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
             },
-            "columns": [{
-                    "data": "id"
-                },
+            "columns": [
                 {
                     "data": "fecha"
                 },
