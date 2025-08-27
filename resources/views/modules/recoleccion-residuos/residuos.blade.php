@@ -41,24 +41,26 @@
                                     </thead>
                                     <tbody>
                                         @foreach ($residuos as $residuo)
-                                            <tr>
-                                                <td>{{ $residuo->nombre }}</td>
-                                                <td>{{ $residuo->tipoResiduo->nombre }}</td>
-                                                <td>{{ $residuo->por_peligrosidad }}</td>
-                                                <td>{{ $residuo->por_valorizacion }}</td>
-                                                <td>{{ $residuo->estado }}</td>
-                                                <td>{{ $residuo->unidad->nombre }}</td>
-                                                <td>
-                                                    <button class="btn action-btn btn-sm editResiduoBtn"
-                                                        data-bs-toggle="tooltip" title="Editar"
-                                                        data-id="{{ $residuo->id }}"><i
-                                                            class="bi bi-pencil-square"></i></button>
-                                                    <button class="btn action-btn btn-sm deleteResiduoBtn"
-                                                        data-bs-toggle="tooltip" title="Borrar"
-                                                        data-id="{{ $residuo->id }}"><i
-                                                            class="bi bi-trash-fill"></i></button>
-                                                </td>
-                                            </tr>
+                                            @if (isset($residuo->tipoResiduo->nombre))
+                                                <tr>
+                                                    <td>{{ $residuo->nombre }}</td>
+                                                    <td>{{ $residuo->tipoResiduo->nombre }}</td>
+                                                    <td>{{ $residuo->por_peligrosidad }}</td>
+                                                    <td>{{ $residuo->por_valorizacion }}</td>
+                                                    <td>{{ $residuo->estado }}</td>
+                                                    <td>{{ $residuo->unidad->nombre }}</td>
+                                                    <td>
+                                                        <button class="btn action-btn btn-sm editResiduoBtn"
+                                                            data-bs-toggle="tooltip" title="Editar"
+                                                            data-id="{{ $residuo->id }}"><i
+                                                                class="bi bi-pencil-square"></i></button>
+                                                        <button class="btn action-btn btn-sm deleteResiduoBtn"
+                                                            data-bs-toggle="tooltip" title="Borrar"
+                                                            data-id="{{ $residuo->id }}"><i
+                                                                class="bi bi-trash-fill"></i></button>
+                                                    </td>
+                                                </tr>
+                                            @endif
                                         @endforeach
                                     </tbody>
                                 </table>
