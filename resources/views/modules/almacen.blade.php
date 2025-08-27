@@ -264,7 +264,7 @@
                             <label>U.M.</label>
                             <select class="form-control" name="unidad" required>
                                 @foreach ($medidas as $medida)
-                                    <option value="{{ $medida->nombre }}">{{ $medida->nombre }}</option>
+                                    <option @selected($medida->nombre == 'Kilogramos') value="{{ $medida->nombre }}">{{ $medida->nombre }}</option>
                                 @endforeach
                             </select>
                         </div>
