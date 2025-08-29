@@ -17,7 +17,7 @@ use Carbon\Carbon;
 use Dompdf\Dompdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
 class AlmacenController extends Controller
 {
     public function index()
@@ -37,28 +37,8 @@ class AlmacenController extends Controller
 
     public function getAll()
     {
-        $data = [];
-        $almacenes = Almacen::with(['residuos'])->get();
-        foreach ($almacenes as $almacen) {
-            foreach ($almacen->residuos as $residuo) {
-                $residuoAsignado = Residuo::find($residuo->residuo_id);
-                if (isset($residuoAsignado->por_peligrosidad)) {
-                    $data[] = [
-                        'id' => $residuo->id,
-                        'fecha' => $almacen->fecha,
-                        'responsable' => $almacen->recepcionado_por,
-                        'almacen' => $residuo->almacen_destino,
-                        'por_peligrosidad' => $residuoAsignado->por_peligrosidad,
-                        'por_valorizacion' => $residuoAsignado->por_valorizacion,
-                        'nombre' => $residuoAsignado->nombre,
-                        'cantidad' => $residuo->cantidad,
-                        'unidad' => $residuo->unidad,
-                    ];
-                }
-            }
-        }
-
-        return response()->json($data);
+        $almacenes = Almacen::all();
+        return response()->json($almacenes);
     }
 
     public function store(Request $request)
@@ -109,21 +89,45 @@ class AlmacenController extends Controller
     public function voucherPdf(Request $request)
     {
         $data = $request->all();
-        $html = view('reportes.voucher-residuos', compact('data'))->render();
 
-        $dompdf = new Dompdf();
+        // Genera el nombre del archivo PDF
+        $filename = 'voucher_' . uniqid() . '.pdf';
+
+        // Genera el QR con el nombre del archivo
+        $qr = QrCode::format('png')->size(120)->generate($filename);
+        // Si no tienes QrCode instalado: composer require simplesoftwareio/simple-qrcode
+
+        // Prepara los datos para la vista
+        $viewData = [
+            'fecha' => $data['fecha'] ?? '',
+            'hora' => $data['hora'] ?? '',
+            'origen' => $data['origen'] ?? '',
+            'generador' => $data['generador'] ?? '',
+            'datos_generador' => $data['datos_generador'] ?? '',
+            'planta' => $data['planta'] ?? '',
+            'area' => $data['area'] ?? '',
+            'lugar_especifico' => $data['lugar_especifico'] ?? '',
+            'vehiculo' => $data['vehiculo'] ?? '',
+            'placa' => $data['placa'] ?? '',
+            'entregado_por' => $data['entregado_por'] ?? '',
+            'recepcionado_por' => $data['recepcionado_por'] ?? '',
+            'residuos' => $data['residuos'] ?? [],
+            'observaciones' => $data['observaciones'] ?? '',
+            'qr' => base64_encode($qr),
+        ];
+
+        $html = view('modules.almacen.voucherPdf', $viewData)->render();
+
+        $dompdf = new \Dompdf\Dompdf();
         $options = $dompdf->getOptions();
         $options->set('isRemoteEnabled', true);
         $options->set('isHtml5ParserEnabled', true);
         $dompdf->setOptions($options);
 
-        // Papel de 80mm x 1000mm para que el contenido ajuste el alto según lo que ocupe
         $dompdf->setPaper([0, 0, 226.77, 350.65]);
-
         $dompdf->loadHtml($html);
         $dompdf->render();
 
-        $filename = 'voucher_' . uniqid() . '.pdf';
         Storage::disk('public')->put('vouchers/' . $filename, $dompdf->output());
 
         return response()->json([

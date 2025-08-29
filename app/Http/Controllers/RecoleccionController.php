@@ -476,13 +476,13 @@ class RecoleccionController extends Controller
 
         foreach (['empresa', 'planta', 'orden_numero', 'fecha', 'codigo'] as $campo) {
             if ($valor = $request->input($campo)) {
-                if($campo == 'fecha'){
+                if ($campo == 'fecha') {
                     $where[] = "o.fecha_ejecucion = ?";
                     $params[] = $valor;
-                }else if($campo == 'codigo'){
+                } else if ($campo == 'codigo') {
                     $where[] = "op.id_punto_acopio = ?";
                     $params[] = $valor;
-                }else{
+                } else {
                     $where[] = "o.{$campo} = ?";
                     $params[] = $valor;
                 }
@@ -601,6 +601,171 @@ class RecoleccionController extends Controller
             'plantas',
             'ordenes',
             'tiposResiduoDb',
+        ));
+    }
+
+    public function reporte(Request $request)
+    {
+        // Obtener filtros
+        $empresa = $request->get('empresa');
+        $planta = $request->get('planta');
+        $area = $request->get('area');
+        $fecha = $request->get('fecha');
+        $generador = $request->get('generador');
+
+        // Construir filtros SQL
+        $whereSql = 'WHERE 1=1';
+        $params = [];
+
+        if ($empresa) {
+            $whereSql .= ' AND eg.razon_social = ?';
+            $params[] = $empresa;
+        }
+
+        if ($planta) {
+            $whereSql .= ' AND p.nombres_planta = ?';
+            $params[] = $planta;
+        }
+
+        if ($area) {
+            $whereSql .= ' AND ae.denominacion = ?';
+            $params[] = $area;
+        }
+
+        if ($fecha) {
+            $whereSql .= ' AND DATE(r.fecha) = ?';
+            $params[] = $fecha;
+        }
+
+        if ($generador) {
+            $whereSql .= ' AND eg2.razon_social = ?';
+            $params[] = $generador;
+        }
+
+        // Datos para filtros
+        $empresas = EmpresaGlobal::all(); // Mantengo este si es el modelo correcto
+        $plantas = Planta::all();
+        $areas = AreaEmpresa::all();
+        $generadores = EmpresaGlobal::where('condicion', 'GENERADOR')->get();
+
+        // Datos según características (Peligroso/No Peligroso/Régimen especial)
+        $caracteristicas = DB::select("
+        SELECT 
+            tr.es_peligroso as tipo,
+            SUM(rr.cantidad * 1) as total_kg,
+            ROUND((SUM(rr.cantidad * 1) * 100.0 / (
+                SELECT SUM(rr2.cantidad * 1) 
+                FROM recoleccion r2 
+                INNER JOIN recoleccion_residuo rr2 ON r2.id = rr2.id_recoleccion
+                INNER JOIN tipo_residuo tr2 ON rr2.tipo = tr2.nombre
+                INNER JOIN orden_trabajo ot2 ON r2.orden = ot2.orden_numero
+                INNER JOIN planta p2 ON ot2.planta = p2.nombres_planta
+                INNER JOIN empresas eg2 ON p2.id_empresa = eg2.id
+                LEFT JOIN area_empresa ae2 ON p2.id = ae2.id_planta
+                LEFT JOIN empresas eg3 ON ot2.empresa = eg3.razon_social
+                $whereSql
+            )), 1) as porcentaje
+        FROM recoleccion r
+        INNER JOIN recoleccion_residuo rr ON r.id = rr.id_recoleccion
+        INNER JOIN tipo_residuo tr ON rr.tipo = tr.nombre
+        INNER JOIN orden_trabajo ot ON r.orden = ot.orden_numero
+        INNER JOIN planta p ON ot.planta = p.nombres_planta
+        INNER JOIN empresas eg ON p.id_empresa = eg.id
+        LEFT JOIN area_empresa ae ON p.id = ae.id_planta
+        LEFT JOIN empresas eg2 ON ot.empresa = eg2.razon_social
+        $whereSql
+        GROUP BY tr.es_peligroso
+        ORDER BY total_kg DESC
+    ", array_merge($params, $params));
+
+        // Datos por áreas
+        $areas_data = DB::select("
+        SELECT 
+            COALESCE(ae.denominacion_area, 'Sin área') as area,
+            SUM(CASE WHEN tr.es_peligroso = 1 THEN rr.cantidad * 1 ELSE 0 END) as peligroso,
+            SUM(CASE WHEN tr.es_peligroso = 0 THEN rr.cantidad * 1 ELSE 0 END) as no_peligroso,
+            SUM(CASE WHEN tr.es_reaprovechable = 1 THEN rr.cantidad * 1 ELSE 0 END) as regimen_especial,
+            SUM(rr.cantidad * 1) as total,
+            ROUND((SUM(rr.cantidad * 1) * 100.0 / (
+                SELECT SUM(rr2.cantidad * 1) 
+                FROM recoleccion r2 
+                INNER JOIN recoleccion_residuo rr2 ON r2.id = rr2.id_recoleccion
+                INNER JOIN tipo_residuo tr2 ON rr2.tipo = tr2.nombre
+                INNER JOIN orden_trabajo ot2 ON r2.orden = ot2.orden_numero
+                INNER JOIN planta p2 ON ot2.planta = p2.nombres_planta
+                INNER JOIN empresas eg2 ON p2.id_empresa = eg2.id
+                LEFT JOIN area_empresa ae2 ON p2.id = ae2.id_planta
+                LEFT JOIN empresas eg3 ON ot2.empresa = eg3.razon_social
+                $whereSql
+            )), 1) as porcentaje
+        FROM recoleccion r
+        INNER JOIN recoleccion_residuo rr ON r.id = rr.id_recoleccion
+        INNER JOIN tipo_residuo tr ON rr.tipo = tr.nombre
+        INNER JOIN orden_trabajo ot ON r.orden = ot.orden_numero
+        INNER JOIN planta p ON ot.planta = p.nombres_planta
+        INNER JOIN empresas eg ON p.id_empresa = eg.id
+        LEFT JOIN area_empresa ae ON p.id = ae.id_planta
+        LEFT JOIN empresas eg2 ON ot.empresa = eg2.razon_social
+        $whereSql
+        GROUP BY ae.denominacion_area
+        ORDER BY total DESC
+    ", array_merge($params, $params));
+
+        // Top 5 residuos más recolectados
+        $top5_residuos = DB::select("
+        SELECT 
+            tr.nombre as residuo,
+            COALESCE(ae.denominacion_area, 'Sin área') as area,
+            SUM(rr.cantidad * 1) as total_kg,
+            ROUND((SUM(rr.cantidad * 1) * 100.0 / (
+                SELECT SUM(rr2.cantidad * 1) 
+                FROM recoleccion r2 
+                INNER JOIN recoleccion_residuo rr2 ON r2.id = rr2.id_recoleccion
+                INNER JOIN tipo_residuo tr2 ON rr2.tipo = tr2.nombre
+                INNER JOIN orden_trabajo ot2 ON r2.orden = ot2.orden_numero
+                INNER JOIN planta p2 ON ot2.planta = p2.nombres_planta
+                INNER JOIN empresas eg2 ON p2.id_empresa = eg2.id
+                LEFT JOIN area_empresa ae2 ON p2.id = ae2.id_planta
+                LEFT JOIN empresas eg3 ON ot2.empresa = eg3.razon_social
+                $whereSql
+            )), 1) as porcentaje
+        FROM recoleccion r
+        INNER JOIN recoleccion_residuo rr ON r.id = rr.id_recoleccion
+        INNER JOIN tipo_residuo tr ON rr.tipo = tr.nombre
+        INNER JOIN orden_trabajo ot ON r.orden = ot.orden_numero
+        INNER JOIN planta p ON ot.planta = p.nombres_planta
+        INNER JOIN empresas eg ON p.id_empresa = eg.id
+        LEFT JOIN area_empresa ae ON p.id = ae.id_planta
+        LEFT JOIN empresas eg2 ON ot.empresa = eg2.razon_social
+        $whereSql
+        GROUP BY tr.nombre, ae.denominacion_area
+        ORDER BY total_kg DESC
+        LIMIT 5
+    ", array_merge($params, $params));
+
+        // Total recolectado
+        $total_recolectado = DB::select("
+        SELECT SUM(rr.cantidad * 1) as total
+        FROM recoleccion r
+        INNER JOIN recoleccion_residuo rr ON r.id = rr.id_recoleccion
+        INNER JOIN tipo_residuo tr ON rr.tipo = tr.nombre
+        INNER JOIN orden_trabajo ot ON r.orden = ot.orden_numero
+        INNER JOIN planta p ON ot.planta = p.nombres_planta
+        INNER JOIN empresas eg ON p.id_empresa = eg.id
+        LEFT JOIN area_empresa ae ON p.id = ae.id_planta
+        LEFT JOIN empresas eg2 ON ot.empresa = eg2.razon_social
+        $whereSql
+    ", $params)[0]->total ?? 0;
+
+        return view('modules.recoleccion-residuos.reporte', compact(
+            'empresas',
+            'plantas',
+            'areas',
+            'generadores',
+            'caracteristicas',
+            'areas_data',
+            'top5_residuos',
+            'total_recolectado'
         ));
     }
 }

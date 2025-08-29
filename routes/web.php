@@ -102,6 +102,7 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::get('recoleccion/dashboard', [RecoleccionController::class, 'dashboard'])->name('recoleccion.dashboard');
     Route::get('recoleccion/grafica', [RecoleccionController::class, 'grafica'])->name('recoleccion.grafica');
     Route::post('/recoleccion/data', [RecoleccionController::class, 'data'])->name('recoleccion.data');
+    Route::get('/recoleccion/reporte', [RecoleccionController::class, 'reporte'])->name('recoleccion.reporte');
 
     Route::get('areas', [AreaController::class, 'index'])->name('areas.index')->middleware('check.module.access:15');
     Route::post('areas', [AreaController::class, 'store'])->name('areas.store');
@@ -400,6 +401,5 @@ Route::middleware(['auth.custom'])->group(function () {
         Route::get('/getArea', [AlmacenController::class, 'getArea'])->name('almacen.getArea');
         Route::get('/getPersonal', [AlmacenController::class, 'getPersonal'])->name('almacen.getPersonal');
         Route::get('/getAlmacenDestino', [AlmacenController::class, 'getAlmacenDestino'])->name('almacen.getAlmacenDestino');
-        
     });
 });

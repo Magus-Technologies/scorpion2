@@ -27,7 +27,14 @@ class ResiduoController extends Controller
 
     public function store(Request $request)
     {
-        $residuo = Residuo::create($request->all());
+        $residuo = Residuo::create($request->except(['msds']));
+        if ($request->hasFile('msds')) {
+            $file = $request->file('msds');
+            $path = $file->store('msds', 'public');
+            $residuo->msds = $path;
+        }
+
+        $residuo->save();
         return response()->json($residuo);
     }
 
@@ -40,7 +47,13 @@ class ResiduoController extends Controller
     public function update(Request $request, $id)
     {
         $residuo = Residuo::findOrFail($id);
-        $residuo->update($request->all());
+        $residuo->update($request->except(['msds']));
+        if ($request->hasFile('msds')) {
+            $file = $request->file('msds');
+            $path = $file->store('msds', 'public');
+            $residuo->msds = $path;
+        }
+        $residuo->save();
         return response()->json($residuo);
     }
 

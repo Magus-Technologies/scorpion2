@@ -14,16 +14,18 @@ class Residuo extends Model
     protected $fillable = [
         'nombre',
         'tipo',
-        'por_peligrosidad',
-        'por_valorizacion',
+        'caracteristica',
+        'condicion',
+        'peligrosidad',
         'estado',
-        'codigo_basilea',
-        'sub_cod_basilea',
         'um',
-        'descripcion',
         'factor',
         'costo_comercializacion',
-        'costo_disposición',
+        'costo_disposicion',
+        'codigo_basilea',
+        'sub_cod_basilea',
+        'descripcion',
+        'msds'
     ];
 
     public function tipoResiduo()

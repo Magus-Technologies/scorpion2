@@ -927,81 +927,146 @@
         });
 
         // Funcionalidad para imprimir el código QR
+        // ...dentro de tu $(document).ready o script global...
         $(document).on('click', '#imprimirQrBtn', function() {
             var qrImage = document.getElementById('qr-code');
             var qrSrc = qrImage.src;
-            
-            if (qrSrc) {
-                // Crear una nueva ventana para la impresión
-                var printWindow = window.open('', '_blank');
-                printWindow.document.open();
-                printWindow.document.write(`
-                    <!DOCTYPE html>
-                    <html>
-                    <head>
-                        <title>Código QR - Punto de Acopio</title>
-                        <style>
-                            body {
-                                font-family: Arial, sans-serif;
-                                display: flex;
-                                flex-direction: column;
-                                align-items: center;
-                                justify-content: center;
-                                min-height: 100vh;
-                                margin: 0;
-                                padding: 20px;
-                            }
-                            h1 {
-                                color: #333;
-                                margin-bottom: 20px;
-                                text-align: center;
-                            }
-                            img {
-                                max-width: 300px;
-                                height: auto;
-                                border: 2px solid #ddd;
-                                padding: 10px;
-                                background: white;
-                            }
-                            .info {
-                                margin-top: 20px;
-                                text-align: center;
-                                color: #666;
-                            }
-                            @media print {
-                                body {
-                                    margin: 0;
-                                    padding: 0;
-                                }
-                            }
-                        </style>
-                    </head>
-                    <body>
-                        <h1>Código QR - Punto de Acopio</h1>
-                        <img src="${qrSrc}" alt="Código QR del Punto de Acopio" />
-                        <div class="info">
-                            <p>Fecha de impresión: ${new Date().toLocaleDateString('es-ES')}</p>
+
+            // Obtén los datos del punto de acopio (ajusta los selectores según tu modal)
+            var area = $('#area').val() || $('#area').text();
+            var codigo = $('#codigo').val() || $('#codigo').text();
+
+            // QR pequeño abajo (puedes usar el mismo QR o uno diferente si lo tienes)
+            var qrSmall = qrSrc;
+
+            // Logo principal
+            var logoUrl = "{{ asset('img/ecotrack-logo.png') }}";
+            // Logo Soorpion
+            var soorpionLogo = "{{ asset('img/soorpion-logo.png') }}";
+
+            var printWindow = window.open('', '_blank');
+            printWindow.document.open();
+            printWindow.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Código QR - Punto de Acopio</title>
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    margin: 0;
+                    padding: 0;
+                    box-sizing: border-box;
+                }
+                .qr-container {
+                    width: 400px;
+                    margin: 0 auto;
+                    border: 2px solid #222;
+                    padding: 0;
+                    background: #fff;
+                }
+                .logo {
+                    width: 220px;
+                    margin: 30px auto 10px auto;
+                    display: block;
+                }
+                .line {
+                    border-top: 2px solid #222;
+                    margin: 10px 0 20px 0;
+                }
+                .qr-main {
+                    display: block;
+                    margin: 0 auto 20px auto;
+                    width: 220px;
+                    height: 220px;
+                    border: 8px solid #f5f5f5;
+                    background: #fff;
+                }
+                .area-label {
+                    text-align: center;
+                    font-size: 18px;
+                    font-weight: 600;
+                    margin-bottom: 0;
+                    margin-top: 10px;
+                }
+                .codigo-label {
+                    text-align: center;
+                    font-size: 38px;
+                    font-weight: bold;
+                    margin: 0 0 20px 0;
+                    letter-spacing: 2px;
+                }
+                .footer {
+                    margin-top: 20px;
+                    padding-bottom: 20px;
+                }
+                .footer-line {
+                    border-top: 2px solid #222;
+                    margin: 20px 0 10px 0;
+                }
+                .powered {
+                    font-size: 13px;
+                    color: #888;
+                    text-align: left;
+                    margin-bottom: 5px;
+                }
+                .soorpion-logo {
+                    width: 90px;
+                    display: block;
+                    margin-bottom: 5px;
+                }
+                .qr-small {
+                    width: 60px;
+                    display: block;
+                    margin: 0 auto 5px auto;
+                }
+                .frase {
+                    font-size: 14px;
+                    color: #222;
+                    font-style: italic;
+                    text-align: right;
+                    margin-top: 5px;
+                }
+                @media print {
+                    body, html { background: #fff !important; }
+                    .qr-container { box-shadow: none !important; }
+                }
+            </style>
+        </head>
+        <body>
+            <div class="qr-container">
+                <img src="${logoUrl}" class="logo" alt="Logo Ecotrack">
+                <div class="line"></div>
+                <img src="${qrSrc}" class="qr-main" alt="QR Principal">
+                <div class="area-label">${area}</div>
+                <div class="codigo-label">${codigo}</div>
+                <div class="footer">
+                    <div class="footer-line"></div>
+                    <div style="display: flex; align-items: flex-end; justify-content: space-between;">
+                        <div>
+                            <div class="powered">Powered by</div>
+                            <img src="${soorpionLogo}" class="soorpion-logo" alt="Soorpion">
                         </div>
-                    </body>
-                    </html>
-                `);
-                printWindow.document.close();
-                
-                // Esperar a que la imagen se cargue antes de imprimir
-                printWindow.onload = function() {
-                    setTimeout(function() {
-                        printWindow.print();
-                        printWindow.close();
-                    }, 500);
-                };
-            } else {
-                Swal.fire({
-                    title: 'Error',
-                    text: 'No se pudo cargar el código QR para imprimir.',
-                    icon: 'error',
-                    confirmButtonText: 'Aceptar'
-                });
-            }
+                        <div>
+                            <img src="${qrSmall}" class="qr-small" alt="QR pequeño">
+                            <div class="frase">
+                                "El mundo cambia con tu ejemplo, no con tu opinión"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </body>
+        </html>
+    `);
+            printWindow.document.close();
+
+            printWindow.onload = function() {
+                setTimeout(function() {
+                    printWindow.print();
+                    printWindow.close();
+                }, 500);
+            };
         });
 
         function previewImage(event) {

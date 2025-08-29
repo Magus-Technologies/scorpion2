@@ -92,12 +92,11 @@
                                         <tr>
                                             <th class="emcabezado">FECHA</th>
                                             <th class="emcabezado">RESPONSABLE</th>
-                                            <th class="emcabezado">ALMACÉN</th>
-                                            <th class="emcabezado">POR PELIGROSIDAD</th>
-                                            <th class="emcabezado">POR VALORIZACIÓN</th>
-                                            <th class="emcabezado">NOMBRE DEL RESIDUO</th>
-                                            <th class="emcabezado">CANTIDAD</th>
-                                            <th class="emcabezado">U.M.</th>
+                                            <th class="emcabezado">GENERADOR</th>
+                                            <th class="emcabezado">DATOS DE GENERADOR</th>
+                                            <th class="emcabezado">ÁREA SPONSOR</th>
+                                            <th class="emcabezado">ENTREGADO POR</th>
+                                            <th class="emcabezado">ACCIONES</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -193,7 +192,7 @@
                             <div class="col-md-6">
                                 <label>Recepcionado por</label>
                                 <select name="recepcionado_por" id="recepcionado_por" class="form-control">
-                                   
+
                                 </select>
                             </div>
                         </div>
@@ -264,7 +263,8 @@
                             <label>U.M.</label>
                             <select class="form-control" name="unidad" required>
                                 @foreach ($medidas as $medida)
-                                    <option @selected($medida->nombre == 'Kilogramos') value="{{ $medida->nombre }}">{{ $medida->nombre }}</option>
+                                    <option @selected($medida->nombre == 'Kilogramos') value="{{ $medida->nombre }}">
+                                        {{ $medida->nombre }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -292,7 +292,7 @@
                         <div class="mb-2">
                             <label>Almacén de destino</label>
                             <select class="form-control" name="almacen_destino" required>
-                               
+
                             </select>
                         </div>
                     </div>
@@ -338,30 +338,38 @@
             "language": {
                 "url": "//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json"
             },
-            "columns": [
-                {
+            "columns": [{
                     "data": "fecha"
                 },
                 {
-                    "data": "responsable"
+                    "data": "recepcionado_por"
                 },
                 {
-                    "data": "almacen"
+                    "data": "generador"
                 },
                 {
-                    "data": "por_peligrosidad"
+                    "data": "datos_generador"
                 },
                 {
-                    "data": "por_valorizacion"
+                    "data": "area"
                 },
                 {
-                    "data": "nombre"
+                    "data": "entregado_por"
                 },
                 {
-                    "data": "cantidad"
-                },
-                {
-                    "data": "unidad"
+                    "data": null,
+                    "render": function(data, type, row) {
+                        return `<div class="d-flex">
+                                    <button type="button" class="btn action-btn btn-sm editResiduoBtn" data-id="${row.id}"
+                                        data-bs-toggle="tooltip" title="Editar">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </button>
+                                       <button type="button" class="btn action-btn btn-sm deleteResiduoBtn"
+                                        data-id="${row.id}" data-bs-toggle="tooltip" title="Eliminar">
+                                            <i class="bi bi-trash-fill"></i></button>
+                                        </button>
+                                </div>`;
+                    },
                 },
             ],
 
