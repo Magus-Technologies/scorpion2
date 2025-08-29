@@ -100,13 +100,21 @@
                             </div>
                             <div class="form-group col-md-4">
                                 <label for="caracteristica" class="form-label">Característica</label>
-                                <input type="text" class="form-control" id="caracteristica" name="caracteristica">
+                                <select class="form-control" name="caracteristica" id="caracteristica">
+                                    @foreach ($peligrosidades as $peligrosidad)
+                                        <option value="{{ $peligrosidad->nombre }}">{{ $peligrosidad->nombre }}</option>
+                                    @endforeach
+                                </select>
                             </div>
                         </div>
                         <div class="row">
                             <div class="form-group col-md-4">
                                 <label for="condicion" class="form-label">Condición</label>
-                                <input type="text" class="form-control" id="condicion" name="condicion">
+                                <select name="condicion" id="condicion" class="form-control">
+                                    @foreach ($valoraciones as $valoracion)
+                                        <option value="{{ $valoracion->nombre }}">{{ $valoracion->nombre }}</option>
+                                    @endforeach
+                                </select>
                             </div>
                             <div class="form-group col-md-4">
                                 <label for="estado" class="form-label">Estado</label>
@@ -119,8 +127,8 @@
                             <div class="form-group col-md-4">
                                 <label for="peligrosidad" class="form-label">Peligrosidad</label>
                                 <select class="form-control" id="peligrosidad" name="peligrosidad">
-                                    @foreach ($peligrosidades as $peligrosidad)
-                                        <option value="{{ $peligrosidad->nombre }}">{{ $peligrosidad->nombre }}</option>
+                                    @foreach ($condicionUsos as $condicionUso)
+                                        <option value="{{ $condicionUso->nombre }}">{{ $condicionUso->nombre }}</option>
                                     @endforeach
                                 </select>
                             </div>

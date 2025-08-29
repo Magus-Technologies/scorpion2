@@ -9,6 +9,7 @@ use App\Models\PeligrosidadResiduo;
 use App\Models\Residuo;
 use App\Models\TipoResiduo;
 use App\Models\ValoracionResiduo;
+use App\Models\CondicionUso;
 use Illuminate\Http\Request;
 
 class ResiduoController extends Controller
@@ -22,7 +23,8 @@ class ResiduoController extends Controller
         $valoraciones = ValoracionResiduo::all();
         $estados = EstadoResiduo::all();
         $codigosBasilea = CodigoBasilea::all();
-        return view('modules.recoleccion-residuos.residuos', compact('residuos', 'medidas', 'tipoResiduo', 'peligrosidades', 'valoraciones', 'estados', 'codigosBasilea'));
+        $condicionUsos = CondicionUso::all();
+        return view('modules.recoleccion-residuos.residuos', compact('residuos', 'medidas', 'tipoResiduo', 'peligrosidades', 'valoraciones', 'estados', 'codigosBasilea', 'condicionUsos', 'condicionResiduos'));
     }
 
     public function store(Request $request)
