@@ -86,7 +86,7 @@
                         @csrf
                         <input type="hidden" id="residuoId" name="residuoId">
                         <div class="row">
-                            <div class="form-group col-md-3">
+                            <div class="form-group col-md-4">
                                 <label for="nombre" class="form-label">Nombre</label>
                                 <input type="text" class="form-control" id="nombre" name="nombre" required>
                             </div>
