@@ -1,74 +1,209 @@
-<!-- filepath: resources/views/modules/almacen/voucherPdf.blade.php -->
+<!-- filepath: c:\laragon\www\scorpion\resources\views\reportes\voucher-residuos.blade.php -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <title>Almacenamiento Temporal</title>
     <style>
-        body { font-family: Arial, Helvetica, sans-serif; font-size: 13px; margin: 0; padding: 0; }
-        .logo { width: 180px; }
-        .header { text-align: center; margin-bottom: 10px; }
-        .title { font-size: 22px; font-weight: bold; margin: 10px 0 10px 0; letter-spacing: 1px; }
-        .datos { width: 100%; margin-bottom: 10px; }
-        .datos td { padding: 2px 6px; vertical-align: top; }
-        .datos-label { font-weight: bold; }
-        .section { margin-bottom: 8px; }
-        .tabla-residuos { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
-        .tabla-residuos th, .tabla-residuos td { border: 1px solid #222; padding: 4px 6px; text-align: center; font-size: 13px; }
-        .tabla-residuos th { background: #f5f5f5; font-weight: bold; }
-        .observaciones { margin-top: 10px; font-size: 13px; }
-        .observaciones-label { font-weight: bold; }
-        .footer { margin-top: 20px; text-align: center; font-size: 11px; color: #555; }
-        .qr { width: 70px; }
-        .powered { font-size: 11px; color: #888; margin-top: 10px; }
-        .row { display: flex; justify-content: space-between; }
-        .col { width: 48%; }
+        body { 
+            font-family: Arial, Helvetica, sans-serif; 
+            font-size: 12px; 
+            margin: 0; 
+            padding: 15px; 
+            line-height: 1.2;
+        }
+        .header { 
+            text-align: center; 
+            margin-bottom: 20px; 
+            border-bottom: 2px solid #000;
+            padding-bottom: 10px;
+        }
+        .logo { 
+            width: 120px; 
+            margin-bottom: 5px;
+        }
+        .title { 
+            font-size: 18px; 
+            font-weight: bold; 
+            margin: 5px 0; 
+            letter-spacing: 1px; 
+        }
+        .section {
+            margin-bottom: 15px;
+        }
+        .datos-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            align-items: center;
+        }
+        .datos-item {
+            display: flex;
+            align-items: center;
+        }
+        .datos-label { 
+            font-weight: bold; 
+            margin-right: 8px;
+            min-width: 80px;
+        }
+        .datos-value {
+            border-bottom: 1px solid #000;
+            min-width: 100px;
+            padding: 2px 5px;
+        }
+        .planta-box {
+            border: 1px solid #000;
+            padding: 2px 5px;
+            display: inline-block;
+        }
+        .entregado-section {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+        }
+        .entregado-item {
+            display: flex;
+            align-items: center;
+        }
+        .entregado-label {
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .entregado-value {
+            border-bottom: 1px solid #000;
+            min-width: 120px;
+            padding: 2px 5px;
+        }
+        .tabla-residuos { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin: 20px 0;
+            border: 2px solid #000;
+        }
+        .tabla-residuos th, .tabla-residuos td { 
+            border: 1px solid #000; 
+            padding: 8px 4px; 
+            text-align: center; 
+            font-size: 11px; 
+            font-weight: bold;
+        }
+        .tabla-residuos th { 
+            background: #f0f0f0; 
+            font-weight: bold; 
+        }
+        .observaciones { 
+            margin: 20px 0; 
+            font-size: 12px; 
+        }
+        .observaciones-label { 
+            font-weight: bold; 
+            margin-right: 10px;
+        }
+        .observaciones-line {
+            border-bottom: 1px solid #000;
+            min-height: 20px;
+            display: inline-block;
+            min-width: 300px;
+        }
+        .footer { 
+            margin-top: 30px; 
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .powered { 
+            font-size: 10px; 
+            color: #666; 
+        }
+        .scorpion-logo {
+            width: 80px;
+            margin-top: 5px;
+        }
+        .qr { 
+            width: 60px; 
+        }
+        .frase {
+            font-size: 10px;
+            font-style: italic;
+            text-align: center;
+            margin-top: 5px;
+            max-width: 120px;
+        }
     </style>
 </head>
 <body>
     <div class="header">
-        <img src="https://magus-qa.com/scorpion/public/images/scorpion-white.png" class="logo" alt="Logo">
+        <img src="https://magus-qa.com/scorpion/public/images/ecotrack-logo.png" class="logo" alt="Logo">
         <div class="title">ALMACENAMIENTO TEMPORAL</div>
     </div>
 
-    <table class="datos" style="margin-bottom:0;">
-        <tr>
-            <td class="datos-label">Fecha:</td>
-            <td>{{ $fecha }}</td>
-            <td class="datos-label">Hora:</td>
-            <td>{{ $hora }}</td>
-        </tr>
-        <tr>
-            <td class="datos-label">Origen:</td>
-            <td>{{ $origen }}</td>
-            <td class="datos-label">Generador:</td>
-            <td>{{ $generador }}</td>
-        </tr>
-        <tr>
-            <td class="datos-label">Datos:</td>
-            <td>{{ $datos_generador }}</td>
-            <td class="datos-label">Planta / Instalación:</td>
-            <td>{{ $planta }}</td>
-        </tr>
-        <tr>
-            <td class="datos-label">Área:</td>
-            <td>{{ $area }}</td>
-            <td class="datos-label">Lugar:</td>
-            <td>{{ $lugar_especifico }}</td>
-        </tr>
-        <tr>
-            <td class="datos-label">Vehículo:</td>
-            <td>{{ $vehiculo }}</td>
-            <td class="datos-label">Placa:</td>
-            <td>{{ $placa }}</td>
-        </tr>
-        <tr>
-            <td class="datos-label">Entregado por:</td>
-            <td>{{ $entregado_por }}</td>
-            <td class="datos-label">Recepcionado por:</td>
-            <td>{{ $recepcionado_por }}</td>
-        </tr>
-    </table>
+    <div class="section">
+        <div class="datos-row">
+            <div class="datos-item">
+                <span class="datos-label">Fecha:</span>
+                <span class="datos-value">{{ $fecha ?? '2025-08-27' }}</span>
+            </div>
+            <div class="datos-item">
+                <span class="datos-label">Hora:</span>
+                <span class="datos-value">{{ $hora ?? '' }}</span>
+            </div>
+        </div>
+        
+        <div class="datos-row">
+            <div class="datos-item">
+                <span class="datos-label">Origen:</span>
+                <span class="datos-value">{{ $origen ?? 'Recolección EO-RS' }}</span>
+            </div>
+            <div class="datos-item">
+                <span class="datos-label">Generador:</span>
+                <span class="datos-value">{{ $generador ?? '' }}</span>
+            </div>
+        </div>
+        
+        <div class="datos-row">
+            <div class="datos-item">
+                <span class="datos-label">Datos:</span>
+                <span class="datos-value">{{ $datos_generador ?? '' }}</span>
+            </div>
+            <div class="datos-item">
+                <span class="datos-label">Planta / Instalación:</span>
+                <span class="planta-box">{{ $planta ?? 'RAURA' }}</span>
+            </div>
+        </div>
+        
+        <div class="datos-row">
+            <div class="datos-item">
+                <span class="datos-label">Área:</span>
+                <span class="datos-value">{{ $area ?? 'GERENCIA DE PLANTA' }}</span>
+            </div>
+            <div class="datos-item">
+                <span class="datos-label">Lugar:</span>
+                <span class="datos-value">{{ $lugar_especifico ?? 'TALLER MANT MECANICO' }}</span>
+            </div>
+        </div>
+        
+        <div class="datos-row">
+            <div class="datos-item">
+                <span class="datos-label">Vehículo:</span>
+                <span class="datos-value">{{ $vehiculo ?? 'BARANDA' }}</span>
+            </div>
+            <div class="datos-item">
+                <span class="datos-label">Placa:</span>
+                <span class="datos-value">{{ $placa ?? 'CBP-702' }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="entregado-section">
+        <div class="entregado-item">
+            <span class="entregado-label">Entregado por:</span>
+            <span class="entregado-value">{{ $entregado_por ?? 'yuri' }}</span>
+        </div>
+        <div class="entregado-item">
+            <span class="entregado-label">Recepcionado por:</span>
+            <span class="entregado-value">{{ $recepcionado_por ?? '' }}</span>
+        </div>
+    </div>
 
     <table class="tabla-residuos">
         <thead>
@@ -80,32 +215,41 @@
             </tr>
         </thead>
         <tbody>
-            @foreach($residuos as $residuo)
+            @if(isset($residuos) && count($residuos) > 0)
+                @foreach($residuos as $residuo)
+                    <tr>
+                        <td style="text-align:left;">{{ $residuo['nombre'] ?? '' }}</td>
+                        <td>{{ $residuo['cantidad'] ?? '' }}</td>
+                        <td>{{ $residuo['unidad'] ?? '' }}</td>
+                        <td>{{ $residuo['almacen_destino'] ?? '' }}</td>
+                    </tr>
+                @endforeach
+            @else
                 <tr>
-                    <td style="text-align:left;">{{ $residuo['nombre'] ?? '' }}</td>
-                    <td>{{ $residuo['cantidad'] ?? '' }}</td>
-                    <td>{{ $residuo['unidad'] ?? '' }}</td>
-                    <td>{{ $residuo['almacen_destino'] ?? '' }}</td>
+                    <td style="text-align:left;">MATERIALES CONTAMINADOS CON HIDROCARBUROS</td>
+                    <td>120</td>
+                    <td>Kilogramos</td>
+                    <td>ALMACÉN TEMPORAL DE RESIDUOS INDUSTRIALES</td>
                 </tr>
-            @endforeach
+            @endif
         </tbody>
     </table>
 
     <div class="observaciones">
         <span class="observaciones-label">Observaciones:</span>
-        <span>{{ $observaciones }}</span>
+        <span class="observaciones-line">{{ $observaciones ?? 'Cajas de cartón contaminados con aceite residual' }}</span>
     </div>
 
-    <div class="row" style="margin-top:20px;">
-        <div class="col powered">
-            Powered by<br>
-            <img src="https://magus-qa.com/scorpion/public/images/scorpion.png" style="width:90px;">
+    <div class="footer">
+        <div>
+            <div class="powered">Powered by</div>
+            <img src="https://magus-qa.com/scorpion/public/images/scorpion.png" class="scorpion-logo" alt="Scorpion">
         </div>
-        <div class="col" style="text-align:right;">
+        <div style="text-align: center;">
             @if(isset($qr))
-                <img src="data:image/png;base64,{{ $qr }}" class="qr">
+                <img src="data:image/png;base64,{{ $qr }}" class="qr" alt="QR">
             @endif
-            <div style="font-style:italic; font-size:12px; margin-top:5px;">
+            <div class="frase">
                 "El mundo cambia con tu ejemplo, no con tu opinión"
             </div>
         </div>
