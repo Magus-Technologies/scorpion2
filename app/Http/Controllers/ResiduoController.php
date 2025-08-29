@@ -72,7 +72,8 @@ class ResiduoController extends Controller
         $residuo = Residuo::findOrFail($id);
 
         if ($residuo->msds && Storage::disk('public')->exists($residuo->msds)) {
-            return response()->json("https://magus-qa.com/scorpion/public/storage/" . $residuo->msds);
+            $pdfUrl = "https://magus-qa.com/scorpion/public/storage/" . $residuo->msds;
+            return redirect($pdfUrl);
         }
 
         return abort(404, 'PDF no encontrado');
