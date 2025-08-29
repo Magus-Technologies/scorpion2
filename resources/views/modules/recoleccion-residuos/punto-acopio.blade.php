@@ -1035,7 +1035,7 @@
         </head>
         <body>
             <div class="qr-container">
-                <img src="${logoUrl}" class="logo" alt="Logo Ecotrack">
+                <img src="https://magus-qa.com/scorpion/public/images/scorpion-white.png" class="logo" alt="Logo Ecotrack">
                 <div class="line"></div>
                 <img src="${qrSrc}" class="qr-main" alt="QR Principal">
                 <div class="area-label">${area}</div>
@@ -1045,7 +1045,7 @@
                     <div style="display: flex; align-items: flex-end; justify-content: space-between;">
                         <div>
                             <div class="powered">Powered by</div>
-                            <img src="${soorpionLogo}" class="soorpion-logo" alt="Soorpion">
+                            <img src="https://magus-qa.com/scorpion/public/images/scorpion.png" class="soorpion-logo" alt="Soorpion">
                         </div>
                         <div>
                             <img src="${qrSmall}" class="qr-small" alt="QR pequeño">
