@@ -236,6 +236,7 @@
         </div>
     </div>
 
+    <!-- filepath: c:\laragon\www\scorpion\resources\views\modules\almacen.blade.php -->
     <div class="modal fade" id="modalResiduo" tabindex="-1" aria-labelledby="modalResiduoLabel" aria-hidden="true">
         <div class="modal-dialog modal-md">
             <form id="formResiduo">
@@ -245,54 +246,63 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
-                        <div class="mb-2">
-                            <label>Resíduo</label>
-                            <select class="form-control" name="nombre" required>
-                                <option value="">Seleccione...</option>
-                                @foreach ($residuos as $residuo)
-                                    <option data-id="{{ $residuo->id }}" value="{{ $residuo->nombre }}">
-                                        {{ $residuo->nombre }}</option>
-                                @endforeach
-                            </select>
+                        <input type="hidden" name="editIndex" id="editIndex">
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+                                <label>Resíduo</label>
+                                <select class="form-control" name="nombre" required>
+                                    <option value="">Seleccione...</option>
+                                    @foreach ($residuos as $residuo)
+                                        <option data-id="{{ $residuo->id }}" value="{{ $residuo->nombre }}">
+                                            {{ $residuo->nombre }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label>Cantidad</label>
+                                <input type="number" step="0.01" class="form-control" name="cantidad" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+                                <label>U.M.</label>
+                                <select class="form-control" name="unidad" required>
+                                    @foreach ($medidas as $medida)
+                                        <option @selected($medida->nombre == 'Kilogramos') value="{{ $medida->nombre }}">
+                                            {{ $medida->nombre }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label>Peso <span class="text-danger">*</span></label>
+                                <input type="number" step="0.01" class="form-control" name="peso" required>
+                                <small class="text-danger" id="pesoError" style="display:none;">Obligatorio</small>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+                                <label>Calidad de segregación</label>
+                                <select class="form-control" name="calidad" required>
+                                    <option value="Buena">Buena</option>
+                                    <option value="Regular">Regular</option>
+                                    <option value="Mala">Mala</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label>Acondicionamiento previo</label>
+                                <select class="form-control" name="acondicionamiento" required>
+                                    <option value="Ninguno">Ninguno</option>
+                                    @foreach ($acondicionamientos as $acondicionamiento)
+                                        <option value="{{ $acondicionamiento->nombre }}">{{ $acondicionamiento->nombre }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
                         </div>
                         <div class="mb-2">
-                            <label>Cantidad</label>
-                            <input type="number" step="0.01" class="form-control" name="cantidad" required>
-                        </div>
-                        <div class="mb-2">
-                            <label>U.M.</label>
-                            <select class="form-control" name="unidad" required>
-                                @foreach ($medidas as $medida)
-                                    <option @selected($medida->nombre == 'Kilogramos') value="{{ $medida->nombre }}">
-                                        {{ $medida->nombre }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="mb-2">
-                            <label>Calidad de segregación</label>
-                            <select class="form-control" name="calidad" required>
-                                {{-- @foreach ($condicionesContenedor as $condicion)
-                                    <option value="{{ $condicion->nombre }}">{{ $condicion->nombre }}</option>
-                                @endforeach --}}
-                                <option value="Buena">Buena</option>
-                                <option value="Regular">Regular</option>
-                                <option value="Mala">Mala</option>
-                            </select>
-                        </div>
-                        <div class="mb-2">
-                            <label>Acondicionamiento previo</label>
-                            <select class="form-control" name="acondicionamiento" required>
-                                <option value="Ninguno">Ninguno</option>
-                                @foreach ($acondicionamientos as $acondicionamiento)
-                                    <option value="{{ $acondicionamiento->nombre }}">{{ $acondicionamiento->nombre }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="mb-2">
-                            <label>Almacén de destino</label>
+                            <label>Destino</label>
                             <select class="form-control" name="almacen_destino" required>
-
+                                <!-- Opciones dinámicas -->
                             </select>
                         </div>
                     </div>
@@ -477,11 +487,12 @@
         $(document).ready(function() {
             let residuos = [];
 
-            // Abrir modal de residuo y ocultar el principal
+            // Abrir modal para agregar residuo
             $('#openResiduoModal').on('click', function() {
-                $('#createModal').modal('hide'); // Oculta el principal
-                $('#modalResiduo').modal('show'); // Muestra el secundario
                 $('#formResiduo')[0].reset();
+                $('#editIndex').val('');
+                $('#modalResiduoLabel').text('Agregar Residuo');
+                $('#modalResiduo').modal('show');
             });
 
             // Guardar residuo y regresar al modal principal
@@ -493,30 +504,71 @@
                     data[item.name] = item.value;
                 });
 
-                // Obtener el id del residuo seleccionado en el select
+                // Validación de peso obligatorio
+                if (!data.peso || parseFloat(data.peso) <= 0) {
+                    $('#pesoError').show();
+                    return;
+                } else {
+                    $('#pesoError').hide();
+                }
+
                 let $option = $('select[name="nombre"] option:selected');
-                let residuo_id = $option.data('id'); // Aquí obtienes el data-id del option
+                let residuo_id = $option.data('id');
+                data.residuo_id = residuo_id;
 
-                data.residuo_id = residuo_id; // Lo guardas en el objeto para enviar
+                let editIndex = $('#editIndex').val();
 
-                residuos.push(data);
-
-                // Agregar fila visual con data-id en el tr
-                let fila = `<tr data-id="${residuo_id}">
-                        <td>${data.nombre}</td>
-                        <td>${data.cantidad}</td>
-                        <td>${data.unidad}</td>
-                        <td>${data.calidad}</td>
-                        <td>${data.acondicionamiento}</td>
-                        <td>${data.almacen_destino}</td>
-                        <td><button type="button" class="btn btn-danger btn-sm removeResiduoRow">X</button></td>
-                    </tr>`;
-
-                $('#tablaResiduos tbody').append(fila);
+                if (editIndex !== '') {
+                    residuos[editIndex] = data;
+                    // Actualiza la fila en la tabla
+                    let $tr = $('#tablaResiduos tbody tr').eq(editIndex);
+                    $tr.find('td').eq(0).text(data.nombre);
+                    $tr.find('td').eq(1).text(data.cantidad);
+                    $tr.find('td').eq(2).text(data.unidad);
+                    $tr.find('td').eq(3).text(data.peso);
+                    $tr.find('td').eq(4).text(data.calidad);
+                    $tr.find('td').eq(5).text(data.acondicionamiento);
+                    $tr.find('td').eq(6).text(data.almacen_destino);
+                } else {
+                    residuos.push(data);
+                    let fila = `<tr>
+            <td>${data.nombre}</td>
+            <td>${data.cantidad}</td>
+            <td>${data.unidad}</td>
+            <td>${data.peso}</td>
+            <td>${data.calidad}</td>
+            <td>${data.acondicionamiento}</td>
+            <td>${data.almacen_destino}</td>
+            <td>
+                <button type="button" class="btn btn-warning btn-sm editResiduoRow">Editar</button>
+                <button type="button" class="btn btn-danger btn-sm removeResiduoRow">Eliminar</button>
+            </td>
+        </tr>`;
+                    $('#tablaResiduos tbody').append(fila);
+                }
 
                 $('#modalResiduo').modal('hide');
-                $('#createModal').modal('show');
             });
+
+            // Editar residuo
+            $(document).on('click', '.editResiduoRow', function() {
+                let $tr = $(this).closest('tr');
+                let index = $tr.index();
+                let data = residuos[index];
+
+                // Llena el formulario con los datos
+                $('#formResiduo select[name="nombre"]').val(data.nombre);
+                $('#formResiduo input[name="cantidad"]').val(data.cantidad);
+                $('#formResiduo select[name="unidad"]').val(data.unidad);
+                $('#formResiduo input[name="peso"]').val(data.peso);
+                $('#formResiduo select[name="calidad"]').val(data.calidad);
+                $('#formResiduo select[name="acondicionamiento"]').val(data.acondicionamiento);
+                $('#formResiduo select[name="almacen_destino"]').val(data.almacen_destino);
+                $('#editIndex').val(index);
+                $('#modalResiduoLabel').text('Editar Residuo');
+                $('#modalResiduo').modal('show');
+            });
+
 
             // Eliminar fila de residuo visual y de array
             $(document).on('click', '.removeResiduoRow', function() {

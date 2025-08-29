@@ -944,7 +944,6 @@
             // Logo Soorpion
             var soorpionLogo = "{{ asset('img/soorpion-logo.png') }}";
 
-            // ...dentro de tu $(document).on('click', '#imprimirQrBtn', function() { ...
             var printWindow = window.open('', '_blank');
             printWindow.document.open();
             printWindow.document.write(`
@@ -966,99 +965,114 @@
                 background: #fff !important;
             }
             .qr-container {
-                width: 100%;
+                width: 148mm;
+                height: 210mm;
                 margin: 0;
                 border: none;
                 box-shadow: none;
+                page-break-after: avoid;
             }
         }
-        body {
-            font-family: Arial, sans-serif;
+        html, body {
+            width: 148mm;
+            height: 210mm;
             margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        .qr-container {
-            width: 400px;
-            margin: 0 auto;
-            border: 2px solid #222;
             padding: 0;
             background: #fff;
         }
+        .qr-container {
+            width: 148mm;
+            height: 210mm;
+            margin: 0;
+            padding: 0;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
         .logo {
-            width: 220px;
-            margin: 30px auto 10px auto;
+            width: 80mm;
+            margin: 18mm auto 0 auto;
             display: block;
         }
         .line {
-            border-top: 2px solid #222;
-            margin: 10px 0 20px 0;
+            border-top: 1.2mm solid #222;
+            margin: 6mm 0 0 0;
         }
         .qr-main {
             display: block;
-            margin: 0 auto 20px auto;
-            width: 220px;
-            height: 220px;
-            border: 8px solid #f5f5f5;
+            margin: 0 auto;
+            width: 70mm;
+            height: 70mm;
+            border: 2mm solid #f5f5f5;
             background: #fff;
         }
         .area-label {
             text-align: center;
-            font-size: 18px;
+            font-size: 6mm;
             font-weight: 600;
-            margin-bottom: 0;
-            margin-top: 10px;
+            margin-top: 4mm;
         }
         .codigo-label {
             text-align: center;
-            font-size: 38px;
+            font-size: 15mm;
             font-weight: bold;
-            margin: 0 0 20px 0;
-            letter-spacing: 2px;
+            margin: 0 0 4mm 0;
+            letter-spacing: 2mm;
         }
         .footer {
-            margin-top: 20px;
-            padding-bottom: 20px;
+            margin-top: 0;
+            padding-bottom: 0;
         }
         .footer-line {
-            border-top: 2px solid #222;
-            margin: 20px 0 10px 0;
+            border-top: 1.2mm solid #222;
+            margin: 0 0 2mm 0;
+        }
+        .footer-content {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 0 8mm 0 8mm;
         }
         .powered {
-            font-size: 13px;
+            font-size: 4mm;
             color: #888;
             text-align: left;
-            margin-bottom: 5px;
+            margin-bottom: 1mm;
         }
         .soorpion-logo {
-            width: 90px;
+            width: 30mm;
             display: block;
-            margin-bottom: 5px;
+            margin-bottom: 1mm;
         }
         .qr-small {
-            width: 60px;
+            width: 18mm;
             display: block;
-            margin: 0 auto 5px auto;
+            margin: 0 auto 1mm auto;
         }
         .frase {
-            font-size: 14px;
+            font-size: 4mm;
             color: #222;
             font-style: italic;
             text-align: right;
-            margin-top: 5px;
+            margin-top: 1mm;
         }
     </style>
 </head>
 <body>
     <div class="qr-container">
-        <img src="https://magus-qa.com/scorpion/public/images/scorpion-white.png" class="logo" alt="Logo Ecotrack">
-        <div class="line"></div>
-        <img src="${qrSrc}" class="qr-main" alt="QR Principal">
-        <div class="area-label">${area}</div>
-        <div class="codigo-label">${codigo}</div>
+        <div>
+            <img src="https://magus-qa.com/scorpion/public/images/scorpion-white.png" class="logo" alt="Logo Ecotrack">
+            <div class="line"></div>
+        </div>
+        <div>
+            <img src="${qrSrc}" class="qr-main" alt="QR Principal">
+            <div class="area-label">${area}</div>
+            <div class="codigo-label">${codigo}</div>
+        </div>
         <div class="footer">
             <div class="footer-line"></div>
-            <div style="display: flex; align-items: flex-end; justify-content: space-between;">
+            <div class="footer-content">
                 <div>
                     <div class="powered">Powered by</div>
                     <img src="https://magus-qa.com/scorpion/public/images/scorpion.png" class="soorpion-logo" alt="Soorpion">
@@ -1083,7 +1097,6 @@
                     printWindow.close();
                 }, 500);
             };
-
         });
 
         function previewImage(event) {
