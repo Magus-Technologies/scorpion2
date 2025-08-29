@@ -27,7 +27,7 @@
 </head>
 <body>
     <div class="header">
-        <img src="{{ public_path('img/ecotrack-logo.png') }}" class="logo" alt="Logo">
+        <img src="https://magus-qa.com/scorpion/public/images/scorpion-white.png" class="logo" alt="Logo">
         <div class="title">ALMACENAMIENTO TEMPORAL</div>
     </div>
 
@@ -99,7 +99,7 @@
     <div class="row" style="margin-top:20px;">
         <div class="col powered">
             Powered by<br>
-            <img src="{{ public_path('img/soorpion-logo.png') }}" style="width:90px;">
+            <img src="https://magus-qa.com/scorpion/public/images/scorpion.png" style="width:90px;">
         </div>
         <div class="col" style="text-align:right;">
             @if(isset($qr))
