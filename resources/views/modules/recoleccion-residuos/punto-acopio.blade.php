@@ -928,7 +928,8 @@
             var area = row.find('td:eq(2)').text(); // Tercera columna (Área)
 
             // QR pequeño abajo (el mismo QR)
-            var qrSmall = qrSrc;
+            var qrSmall = 'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=' + encodeURIComponent(
+                'http://www.scorpion.pe/');
 
             var printWindow = window.open('', '_blank');
             printWindow.document.open();
