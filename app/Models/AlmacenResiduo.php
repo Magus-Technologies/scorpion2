@@ -18,7 +18,8 @@ class AlmacenResiduo extends Model
         'unidad',
         'calidad',
         'acondicionamiento',
-        'almacen_destino'
+        'almacen_destino',
+        'peso'
     ];
 
     public function almacenamiento()

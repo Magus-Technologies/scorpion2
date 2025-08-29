@@ -392,9 +392,9 @@ Route::middleware(['auth.custom'])->group(function () {
         Route::get('/', [AlmacenController::class, 'index'])->name('almacen.index');
         Route::get('/getAll', [AlmacenController::class, 'getAll'])->name('almacen.getAll');
         Route::post('/store', [AlmacenController::class, 'store'])->name('almacen.store');
-        Route::post('/getOne', [AlmacenController::class, 'getOne'])->name('almacen.getOne');
-        Route::post('/update', [AlmacenController::class, 'update'])->name('almacen.update');
-        Route::post('/delete', [AlmacenController::class, 'delete'])->name('almacen.delete');
+        Route::get('/getOne/{id}', [AlmacenController::class, 'getOne'])->name('almacen.getOne');
+        Route::put('/update/{id}', [AlmacenController::class, 'update'])->name('almacen.update');
+        Route::delete('/delete/{id}', [AlmacenController::class, 'delete'])->name('almacen.delete');
         Route::post('/voucherPdf', [AlmacenController::class, 'voucherPdf'])->name('almacen.voucherPdf');
         Route::get('/reportePdf', [AlmacenController::class, 'reportePdf'])->name('almacen.reportePdf');
         Route::get('/getGenerador', [AlmacenController::class, 'getGenerador'])->name('almacen.getGenerador');

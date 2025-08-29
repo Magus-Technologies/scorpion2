@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AcondicionamientoPrevio;
 use App\Models\Almacen;
+use App\Models\AlmacenResiduo;
 use App\Models\AreaEmpresa;
 use App\Models\Carroceria;
 use App\Models\CondicionContenedor;
@@ -18,6 +19,7 @@ use Dompdf\Dompdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
+
 class AlmacenController extends Controller
 {
     public function index()
@@ -48,7 +50,7 @@ class AlmacenController extends Controller
         $almacen = Almacen::create($request->except('evidencia', 'residuos'));
 
         // Si hay evidencia, guárdala
-        if ($request->hasFile('evidencia')) {
+        if ($request->hasFile('evidencia') && $request->file('evidencia')) {
             $almacen->evidencia = $request->file('evidencia')->store('evidencias');
         }
 
@@ -64,6 +66,7 @@ class AlmacenController extends Controller
                     'calidad'          => $residuo['calidad'] ?? '',
                     'acondicionamiento' => $residuo['acondicionamiento'] ?? '',
                     'almacen_destino'  => $residuo['almacen_destino'] ?? '',
+                    'peso'             => $residuo['peso'] ?? 0,
                 ]);
             }
         }
@@ -73,17 +76,58 @@ class AlmacenController extends Controller
 
     public function getOne($id)
     {
-        // Logic to retrieve a single almacen record by ID
+        $almacen = Almacen::with(['residuos'])->find($id);
+
+        foreach($almacen->residuos as $residuo) {
+            $residuoAsignado = Residuo::find($residuo->residuo_id);
+            $residuo->nombre = $residuoAsignado ? $residuoAsignado->nombre : 'N/A';
+        }
+
+        return response()->json($almacen);
     }
 
     public function update(Request $request, $id)
     {
-        // Logic to update an existing almacen record
+        // Busca el almacenamiento temporal
+        $almacen = Almacen::findOrFail($id);
+
+        // Actualiza los campos excepto evidencia y residuos
+        $almacen->fill($request->except('evidencia', 'residuos'));
+
+        // Si hay evidencia, guárdala
+        if ($request->hasFile('evidencia')) {
+            $almacen->evidencia = $request->file('evidencia')->store('evidencias');
+        }
+
+        $almacen->id_planta = session('id_planta');
+        $almacen->save();
+
+        // Elimina los residuos anteriores
+        $almacen->residuos()->delete();
+
+        // Guarda todos los residuos nuevos
+        if ($request->has('residuos')) {
+            foreach ($request->input('residuos') as $residuo) {
+                $almacen->residuos()->create([
+                    'residuo_id'        => $residuo['residuo_id'] ?? null,
+                    'cantidad'          => $residuo['cantidad'] ?? 0,
+                    'unidad'            => $residuo['unidad'] ?? '',
+                    'calidad'           => $residuo['calidad'] ?? '',
+                    'acondicionamiento' => $residuo['acondicionamiento'] ?? '',
+                    'almacen_destino'   => $residuo['almacen_destino'] ?? '',
+                    'peso'              => $residuo['peso'] ?? 0,
+                ]);
+            }
+        }
+
+        return response()->json(['success' => true]);
     }
 
     public function delete($id)
     {
-        // Logic to delete an almacen record
+        AlmacenResiduo::where('almacenamiento_id', $id)->delete();
+        Almacen::destroy($id);
+        return response()->json(['success' => true]);
     }
 
     public function voucherPdf(Request $request)

@@ -120,7 +120,7 @@
                 </div>
                 <form id="rsForm" enctype="multipart/form-data">
                     <div class="modal-body">
-                        <input type="hidden" id="idModel"> <!-- Campo oculto para el ID -->
+                        <input type="hidden" id="idModel" name="idModel">
                         <div class="row mb-2">
                             <div class="col-md-6">
                                 <label>Fecha</label>
@@ -206,6 +206,7 @@
                                         <th>RESIDUO</th>
                                         <th>CANTIDAD</th>
                                         <th>U.M.</th>
+                                        <th>PESO</th>
                                         <th>CALIDAD DE SEGREGACIÓN</th>
                                         <th>ACONDICIONAMIENTO PREVIO</th>
                                         <th>ALMACÉN DE DESTINO</th>
@@ -236,7 +237,6 @@
         </div>
     </div>
 
-    <!-- filepath: c:\laragon\www\scorpion\resources\views\modules\almacen.blade.php -->
     <div class="modal fade" id="modalResiduo" tabindex="-1" aria-labelledby="modalResiduoLabel" aria-hidden="true">
         <div class="modal-dialog modal-md">
             <form id="formResiduo">
@@ -393,30 +393,31 @@
         });
 
         function getGenerador(rol) {
-            $.ajax({
-                url: '{{ route('almacen.getGenerador') }}',
-                method: 'GET',
-                data: {
-                    condicion: rol
-                },
-                success: function(data) {
-                    // Aquí puedes manejar la respuesta y llenar el select de generadores
-                    let select = $('select[name="datos_generador"]');
-                    select.empty();
-                    // Agregar opción por defecto
-                    let defaultOption = new Option('--Elegir--', '');
-                    defaultOption.disabled = true;
-                    defaultOption.selected = true;
-                    select.append(defaultOption);
-                    data.forEach(function(item) {
-                        let option = new Option(item.razon_social, item.razon_social);
-                        option.setAttribute('data-id', item.id);
-                        select.append(option);
-                    });
-                },
-                error: function(xhr) {
-                    console.error(xhr);
-                }
+            return new Promise(function(resolve, reject) {
+                $.ajax({
+                    url: '{{ route('almacen.getGenerador') }}',
+                    method: 'GET',
+                    data: {
+                        condicion: rol
+                    },
+                    success: function(data) {
+                        let select = $('select[name="datos_generador"]');
+                        select.empty();
+                        let defaultOption = new Option('--Elegir--', '');
+                        defaultOption.disabled = true;
+                        defaultOption.selected = true;
+                        select.append(defaultOption);
+                        data.forEach(function(item) {
+                            let option = new Option(item.razon_social, item.razon_social);
+                            option.setAttribute('data-id', item.id);
+                            select.append(option);
+                        });
+                        resolve();
+                    },
+                    error: function(xhr) {
+                        reject(xhr);
+                    }
+                });
             });
         }
 
@@ -425,63 +426,80 @@
         });
 
         function getArea() {
-            $.ajax({
-                url: '{{ route('almacen.getArea') }}',
-                method: 'GET',
-                success: function(data) {
-                    // Aquí puedes manejar la respuesta y llenar el select de generadores
-                    let select = $('select[name="area"]');
-                    select.empty();
-                    data.forEach(function(item) {
-                        let option = new Option(item.denominacion_area, item.denominacion_area);
-                        option.setAttribute('data-id', item.id);
-                        select.append(option);
-                    });
-                },
-                error: function(xhr) {
-                    console.error(xhr);
-                }
-            });
-
-            $.ajax({
-                url: '{{ route('almacen.getPersonal') }}',
-                type: 'get',
-                data: {
-                    _token: token
-                },
-                success: function(data) {
-                    let select = $('select[name="recepcionado_por"]');
-                    select.empty();
-                    data.forEach(function(item) {
-                        let option = new Option(item.nombre_completo, item.nombre_completo);
-                        option.setAttribute('data-id', item.id);
-                        select.append(option);
-                    });
-                }
-            });
-
-            let area = $('#area').val();
-
-            $.ajax({
-                url: '{{ route('almacen.getAlmacenDestino') }}',
-                type: 'get',
-                data: {
-                    _token: token,
-                    area: area,
-                },
-                success: function(data) {
-                    let select = $('select[name="almacen_destino"]');
-                    select.empty();
-                    data.forEach(function(item) {
-                        let option = new Option(item.lugar, item.lugar);
-                        option.setAttribute('data-id', item.id);
-                        select.append(option);
-                    });
-                }
+            return new Promise(function(resolve, reject) {
+                $.ajax({
+                    url: '{{ route('almacen.getArea') }}',
+                    method: 'GET',
+                    success: function(data) {
+                        let select = $('select[name="area"]');
+                        select.empty();
+                        data.forEach(function(item) {
+                            let option = new Option(item.denominacion_area, item
+                                .denominacion_area);
+                            option.setAttribute('data-id', item.id);
+                            select.append(option);
+                        });
+                        // Cargar personal y almacén destino después de cargar área
+                        getPersonal().then(() => getAlmacenDestino().then(resolve));
+                    },
+                    error: function(xhr) {
+                        reject(xhr);
+                    }
+                });
             });
         }
 
+        function getPersonal() {
+            return new Promise(function(resolve, reject) {
+                $.ajax({
+                    url: '{{ route('almacen.getPersonal') }}',
+                    type: 'get',
+                    data: {
+                        _token: token
+                    },
+                    success: function(data) {
+                        let select = $('select[name="recepcionado_por"]');
+                        select.empty();
+                        data.forEach(function(item) {
+                            let option = new Option(item.nombre_completo, item.nombre_completo);
+                            option.setAttribute('data-id', item.id);
+                            select.append(option);
+                        });
+                        resolve();
+                    },
+                    error: function(xhr) {
+                        reject(xhr);
+                    }
+                });
+            });
+        }
 
+        function getAlmacenDestino() {
+            return new Promise(function(resolve, reject) {
+                let area = $('#area').val();
+                $.ajax({
+                    url: '{{ route('almacen.getAlmacenDestino') }}',
+                    type: 'get',
+                    data: {
+                        _token: token,
+                        area: area
+                    },
+                    success: function(data) {
+                        let select = $('select[name="almacen_destino"]');
+                        select.empty();
+                        data.forEach(function(item) {
+                            let option = new Option(item.lugar, item.lugar);
+                            option.setAttribute('data-id', item.id);
+                            select.append(option);
+                        });
+                        resolve();
+                    },
+                    error: function(xhr) {
+                        reject(xhr);
+                    }
+                });
+            });
+        }
 
 
         $(document).ready(function() {
@@ -569,6 +587,107 @@
                 $('#modalResiduo').modal('show');
             });
 
+            $(document).on('click', '.editResiduoBtn', function() {
+                let id = $(this).data('id');
+                $.ajax({
+                    url: `{{ route('almacen.getOne', '') }}/${id}`,
+                    type: 'GET',
+                    data: {
+                        _token: token
+                    },
+                    success: function(data) {
+                        $('#idModel').val(data.id);
+                        $('input[name="fecha"]').val(data.fecha);
+                        $('input[name="hora"]').val(data.hora);
+                        $('#origen').val(data.origen);
+
+                        // 1. Generador y cargar datos_generador dependiente
+                        $('#generador').val(data.generador);
+                        getGenerador(data.generador).then(() => {
+                            $('#datos_generador').val(data.datos_generador);
+
+                            // 2. Cargar área dependiente de datos_generador
+                            getArea().then(() => {
+                                $('#area').val(data.area);
+
+                                // 3. Cargar personal y almacén destino dependientes de área
+                                // (getArea ya los carga)
+                            });
+                        });
+
+                        $('input[name="lugar_especifico"]').val(data.lugar_especifico);
+                        $('#vehiculo').val(data.vehiculo);
+                        $('input[name="placa"]').val(data.placa);
+                        $('input[name="entregado_por"]').val(data.entregado_por);
+                        $('#recepcionado_por').val(data.recepcionado_por);
+                        $('textarea[name="observaciones"]').val(data.observaciones);
+
+                        // Limpia la tabla y el array de residuos
+                        residuos = [];
+                        $('#tablaResiduos tbody').empty();
+
+                        // Añade los residuos al array y a la tabla
+                        data.residuos.forEach(function(residuo) {
+                            residuos.push(residuo);
+                            let fila = `<tr>
+                    <td>${residuo.nombre}</td>
+                    <td>${residuo.cantidad}</td>
+                    <td>${residuo.unidad}</td>
+                    <td>${residuo.peso}</td>
+                    <td>${residuo.calidad}</td>
+                    <td>${residuo.acondicionamiento}</td>
+                    <td>${residuo.almacen_destino}</td>
+                    <td>
+                        <button type="button" class="btn btn-warning btn-sm editResiduoRow">Editar</button>
+                        <button type="button" class="btn btn-danger btn-sm removeResiduoRow">Eliminar</button>
+                    </td>
+                </tr>`;
+                            $('#tablaResiduos tbody').append(fila);
+                        });
+
+                        $('#createModal').modal('show');
+                    }
+                });
+            });
+
+            $(document).on('click', '.deleteResiduoBtn', function() {
+                let id = $(this).data('id');
+                Swal.fire({
+                    title: '¿Estás seguro?',
+                    text: "¡No podrás revertir esto!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Sí, eliminarlo!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: `{{ route('almacen.delete', '') }}/${id}`,
+                            type: 'DELETE',
+                            data: {
+                                _token: token
+                            },
+                            success: function(response) {
+                                Swal.fire(
+                                    '¡Eliminado!',
+                                    'El registro ha sido eliminado.',
+                                    'success'
+                                );
+                                tabla.ajax.reload();
+                            },
+                            error: function(xhr) {
+                                Swal.fire(
+                                    'Error',
+                                    'Ocurrió un error al eliminar.',
+                                    'error'
+                                );
+                            }
+                        });
+                    }
+                });
+            });
+
 
             // Eliminar fila de residuo visual y de array
             $(document).on('click', '.removeResiduoRow', function() {
@@ -589,9 +708,21 @@
                     }
                 });
 
+                // Detecta si es edición o creación
+                let id = $('#idModel').val();
+                let url, method;
+                if (id) {
+                    url = `{{ route('almacen.update', '') }}/${id}`;
+                    method = 'POST'; // Laravel requiere POST + _method=PUT para update vía AJAX
+                    formData.append('_method', 'PUT');
+                } else {
+                    url = '{{ route('almacen.store') }}';
+                    method = 'POST';
+                }
+
                 $.ajax({
-                    url: '{{ route('almacen.store') }}',
-                    method: 'POST',
+                    url: url,
+                    method: method,
                     data: formData,
                     processData: false,
                     contentType: false,
@@ -600,10 +731,11 @@
                     },
                     success: function(response) {
                         $('#createModal').modal('hide');
-                        $('.principal').DataTable().ajax.reload();
+                        tabla.ajax.reload();
                         Swal.fire('¡Éxito!', 'Registro guardado correctamente.', 'success');
                         residuos = [];
                         $('#tablaResiduos tbody').empty();
+                        $('#idModel').val(''); // Limpia el id para el siguiente registro
                     },
                     error: function(xhr) {
                         Swal.fire('Error', 'Ocurrió un error al guardar.', 'error');
