@@ -140,7 +140,6 @@ class AlmacenController extends Controller
         // Genera el QR con el nombre del archivo
         $qr = QrCode::format('png')->size(120)->generate($filename);
         // Si no tienes QrCode instalado: composer require simplesoftwareio/simple-qrcode
-
         // Prepara los datos para la vista
         $viewData = [
             'fecha' => $data['fecha'] ?? '',
@@ -148,7 +147,7 @@ class AlmacenController extends Controller
             'origen' => $data['origen'] ?? '',
             'generador' => $data['generador'] ?? '',
             'datos_generador' => $data['datos_generador'] ?? '',
-            'planta' => $data['planta'] ?? '',
+            'planta' => Planta::where('id', session('id_planta') ?? '')->first()->denominacion_planta ?? '',
             'area' => $data['area'] ?? '',
             'lugar_especifico' => $data['lugar_especifico'] ?? '',
             'vehiculo' => $data['vehiculo'] ?? '',
@@ -168,7 +167,7 @@ class AlmacenController extends Controller
         $options->set('isHtml5ParserEnabled', true);
         $dompdf->setOptions($options);
 
-        $dompdf->setPaper([0, 0, 226.77, 350.65]);
+        $dompdf->setPaper([0, 0, 326.77, 550.65]);
         $dompdf->loadHtml($html);
         $dompdf->render();
 
