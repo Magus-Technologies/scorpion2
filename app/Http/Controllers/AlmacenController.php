@@ -160,7 +160,7 @@ class AlmacenController extends Controller
             'qr' => base64_encode($qr),
         ];
 
-        $html = view('modules.almacen.voucherPdf', $viewData)->render();
+        $html = view('reportes.voucher-residuos', $viewData)->render();
 
         $dompdf = new \Dompdf\Dompdf();
         $options = $dompdf->getOptions();
