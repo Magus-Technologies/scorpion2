@@ -925,7 +925,7 @@
             // Obtener datos del punto de acopio desde la fila de la tabla
             var row = $(this).closest('tr');
             var codigo = row.find('td:eq(0)').text(); // Primera columna (Código)
-            var area = row.find('td:eq(2)').text(); // Tercera columna (Área)
+            var area = row.find('td:eq(1)').text(); // Tercera columna (Área)
 
             // QR pequeño abajo (el mismo QR)
             var qrSmall = 'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=' + encodeURIComponent(
