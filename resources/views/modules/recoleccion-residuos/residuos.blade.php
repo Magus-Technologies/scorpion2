@@ -332,35 +332,57 @@
                 e.preventDefault();
 
                 let id = $('#residuoId').val();
-                let url = id ? `{{ env('APP_URL') }}/residuos/${id}` :
-                    '{{ env('APP_URL') }}/residuos';
+                let url = id ? `{{ env('APP_URL') }}/residuos/${id}` : '{{ env('APP_URL') }}/residuos';
                 let method = id ? 'PUT' : 'POST';
+
+                // Crear FormData para enviar archivos
+                let formData = new FormData();
+
+                // Agregar todos los campos
+                formData.append('_token', token);
+                formData.append('nombre', $('#nombre').val());
+                formData.append('tipo', $('#tipo').val());
+                formData.append('por_peligrosidad', $('#caracteristica').val()); // Corrección del campo
+                formData.append('por_valorizacion', $('#condicion').val()); // Corrección del campo
+                formData.append('estado', $('#estado').val());
+                formData.append('codigo_basilea', $('#codigo_basilea').val());
+                formData.append('sub_cod_basilea', $('#sub_cod_basilea').val());
+                formData.append('um', $('#um').val());
+                formData.append('descripcion', $('#descripcion').val());
+                formData.append('factor', $('#factor').val());
+                formData.append('costo_comercializacion', $('#costo_comercializacion').val());
+                formData.append('costo_disposicion', $('#costo_disposicion').val()); // Sin tilde
+                formData.append('peligrosidad', $('#peligrosidad').val()); // Campo adicional
+
+                // Agregar el archivo MSDS si existe
+                let msdsFile = $('#msds')[0].files[0];
+                if (msdsFile) {
+                    formData.append('msds', msdsFile);
+                }
+
+                // Si es edición, agregar _method
+                if (id) {
+                    formData.append('_method', 'PUT');
+                }
 
                 $.ajax({
                     url: url,
-                    type: method,
-                    data: {
-                        _token: token,
-                        nombre: $('#nombre').val(),
-                        tipo: $('#tipo').val(),
-                        por_peligrosidad: $('#por_peligrosidad').val(),
-                        por_valorizacion: $('#por_valorizacion').val(),
-                        estado: $('#estado').val(),
-                        codigo_basilea: $('#codigo_basilea').val(),
-                        sub_cod_basilea: $('#sub_cod_basilea').val(),
-                        um: $('#um').val(),
-                        descripcion: $('#descripcion').val(),
-                        factor: $('#factor').val(),
-                        costo_comercializacion: $('#costo_comercializacion').val(),
-                        costo_disposición: $('#costo_disposición').val(),
-                    },
+                    type: 'POST', // Siempre POST cuando usas FormData
+                    data: formData,
+                    processData: false, // No procesar los datos
+                    contentType: false, // No establecer content-type (se hace automáticamente)
                     success: function(response) {
                         $('#residuoModal').modal('hide');
+                        Swal.fire('¡Éxito!', 'Residuo guardado correctamente.', 'success');
                         location.reload(); // Recargar la página o actualizar la tabla
                     },
-                    error: function(error) {
-                        console.log(error);
-                        alert('Error al guardar el residuo');
+                    error: function(xhr) {
+                        console.log(xhr);
+                        let errorMessage = 'Error al guardar el residuo';
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMessage = xhr.responseJSON.message;
+                        }
+                        Swal.fire('Error', errorMessage, 'error');
                     }
                 });
             });
