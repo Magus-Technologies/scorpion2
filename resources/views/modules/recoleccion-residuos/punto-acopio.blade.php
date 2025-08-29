@@ -920,29 +920,15 @@
 
         $(document).on('click', '.generate-qr', function() {
             var id = $(this).data('id');
+            var qrSrc = '{{ env('APP_URL') }}/generate-qr/' + id;
 
-            // Establecer la URL del QR generado desde Laravel
-            $('#qr-code').attr('src', '{{ env('APP_URL') }}/generate-qr/' + id);
-            $('#qr-modal').modal('show');
-        });
+            // Obtener datos del punto de acopio desde la fila de la tabla
+            var row = $(this).closest('tr');
+            var codigo = row.find('td:eq(0)').text(); // Primera columna (Código)
+            var area = row.find('td:eq(2)').text(); // Tercera columna (Área)
 
-        // Funcionalidad para imprimir el código QR
-        // ...dentro de tu $(document).ready o script global...
-        $(document).on('click', '#imprimirQrBtn', function() {
-            var qrImage = document.getElementById('qr-code');
-            var qrSrc = qrImage.src;
-
-            // Obtén los datos del punto de acopio (ajusta los selectores según tu modal)
-            var area = $('#area').val() || $('#area').text();
-            var codigo = $('#codigo').val() || $('#codigo').text();
-
-            // QR pequeño abajo (puedes usar el mismo QR o uno diferente si lo tienes)
+            // QR pequeño abajo (el mismo QR)
             var qrSmall = qrSrc;
-
-            // Logo principal
-            var logoUrl = "{{ asset('img/ecotrack-logo.png') }}";
-            // Logo Soorpion
-            var soorpionLogo = "{{ asset('img/soorpion-logo.png') }}";
 
             var printWindow = window.open('', '_blank');
             printWindow.document.open();
