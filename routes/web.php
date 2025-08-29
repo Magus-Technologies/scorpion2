@@ -83,6 +83,7 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::put('residuos/{id}', [ResiduoController::class, 'update'])->name('residuos.update');
     Route::get('residuos/{id}', [ResiduoController::class, 'show'])->name('residuos.show');
     Route::delete('residuos/{id}', [ResiduoController::class, 'destroy'])->name('residuos.destroy');
+    Route::get('/residuos/{id}/pdf', [ResiduoController::class, 'verPdf'])->name('residuos.verPdf');
 
     Route::post('/get/provincia', [ProvinciaController::class, 'getProvincia'])->name('provincia.get');
     Route::post('/get/distrito', [DistritoController::class, 'getdistrito'])->name('distrito.get');

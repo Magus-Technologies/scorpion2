@@ -11,6 +11,7 @@ use App\Models\TipoResiduo;
 use App\Models\ValoracionResiduo;
 use App\Models\CondicionUso;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ResiduoController extends Controller
 {
@@ -64,5 +65,17 @@ class ResiduoController extends Controller
         $residuo = Residuo::findOrFail($id);
         $residuo->delete();
         return response()->json(['message' => 'Residuo eliminado con éxito']);
+    }
+
+    public function verPdf($id)
+    {
+        $residuo = Residuo::findOrFail($id);
+
+        if ($residuo->msds && Storage::disk('public')->exists($residuo->msds)) {
+            $path = storage_path('app/public/' . $residuo->msds);
+            return response()->file($path);
+        }
+
+        return abort(404, 'PDF no encontrado');
     }
 }
