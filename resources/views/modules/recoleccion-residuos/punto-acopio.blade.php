@@ -939,12 +939,14 @@
 <head>
     <title>Código QR - Punto de Acopio</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&display=swap');
         @media print {
             @page {
                 size: A5 portrait;
                 margin: 0;
             }
             html, body {
+            	font-family: "Archivo Narrow", system-ui;
                 width: 148mm;
                 height: 210mm;
                 margin: 0 !important;
