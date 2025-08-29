@@ -20,7 +20,7 @@
                                     </a>
                                     <button type="button" class="btn btn-primary" data-bs-toggle="modal"
                                         data-bs-target="#residuoModal">
-                                        Añadir Residuo
+                                        Registro de Residuo
                                     </button>
                                 </div>
                             </div>
