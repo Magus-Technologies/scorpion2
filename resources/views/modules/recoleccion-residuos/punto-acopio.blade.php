@@ -944,121 +944,137 @@
             // Logo Soorpion
             var soorpionLogo = "{{ asset('img/soorpion-logo.png') }}";
 
+            // ...dentro de tu $(document).on('click', '#imprimirQrBtn', function() { ...
             var printWindow = window.open('', '_blank');
             printWindow.document.open();
             printWindow.document.write(`
-        <!DOCTYPE html>
-        <html>
-        <head>
-            <title>Código QR - Punto de Acopio</title>
-            <style>
-                body {
-                    font-family: Arial, sans-serif;
-                    margin: 0;
-                    padding: 0;
-                    box-sizing: border-box;
-                }
-                .qr-container {
-                    width: 400px;
-                    margin: 0 auto;
-                    border: 2px solid #222;
-                    padding: 0;
-                    background: #fff;
-                }
-                .logo {
-                    width: 220px;
-                    margin: 30px auto 10px auto;
-                    display: block;
-                }
-                .line {
-                    border-top: 2px solid #222;
-                    margin: 10px 0 20px 0;
-                }
-                .qr-main {
-                    display: block;
-                    margin: 0 auto 20px auto;
-                    width: 220px;
-                    height: 220px;
-                    border: 8px solid #f5f5f5;
-                    background: #fff;
-                }
-                .area-label {
-                    text-align: center;
-                    font-size: 18px;
-                    font-weight: 600;
-                    margin-bottom: 0;
-                    margin-top: 10px;
-                }
-                .codigo-label {
-                    text-align: center;
-                    font-size: 38px;
-                    font-weight: bold;
-                    margin: 0 0 20px 0;
-                    letter-spacing: 2px;
-                }
-                .footer {
-                    margin-top: 20px;
-                    padding-bottom: 20px;
-                }
-                .footer-line {
-                    border-top: 2px solid #222;
-                    margin: 20px 0 10px 0;
-                }
-                .powered {
-                    font-size: 13px;
-                    color: #888;
-                    text-align: left;
-                    margin-bottom: 5px;
-                }
-                .soorpion-logo {
-                    width: 90px;
-                    display: block;
-                    margin-bottom: 5px;
-                }
-                .qr-small {
-                    width: 60px;
-                    display: block;
-                    margin: 0 auto 5px auto;
-                }
-                .frase {
-                    font-size: 14px;
-                    color: #222;
-                    font-style: italic;
-                    text-align: right;
-                    margin-top: 5px;
-                }
-                @media print {
-                    body, html { background: #fff !important; }
-                    .qr-container { box-shadow: none !important; }
-                }
-            </style>
-        </head>
-        <body>
-            <div class="qr-container">
-                <img src="https://magus-qa.com/scorpion/public/images/scorpion-white.png" class="logo" alt="Logo Ecotrack">
-                <div class="line"></div>
-                <img src="${qrSrc}" class="qr-main" alt="QR Principal">
-                <div class="area-label">${area}</div>
-                <div class="codigo-label">${codigo}</div>
-                <div class="footer">
-                    <div class="footer-line"></div>
-                    <div style="display: flex; align-items: flex-end; justify-content: space-between;">
-                        <div>
-                            <div class="powered">Powered by</div>
-                            <img src="https://magus-qa.com/scorpion/public/images/scorpion.png" class="soorpion-logo" alt="Soorpion">
-                        </div>
-                        <div>
-                            <img src="${qrSmall}" class="qr-small" alt="QR pequeño">
-                            <div class="frase">
-                                "El mundo cambia con tu ejemplo, no con tu opinión"
-                            </div>
-                        </div>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Código QR - Punto de Acopio</title>
+    <style>
+        @media print {
+            @page {
+                size: A5 portrait;
+                margin: 0;
+            }
+            html, body {
+                width: 148mm;
+                height: 210mm;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #fff !important;
+            }
+            .qr-container {
+                width: 100%;
+                margin: 0;
+                border: none;
+                box-shadow: none;
+            }
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .qr-container {
+            width: 400px;
+            margin: 0 auto;
+            border: 2px solid #222;
+            padding: 0;
+            background: #fff;
+        }
+        .logo {
+            width: 220px;
+            margin: 30px auto 10px auto;
+            display: block;
+        }
+        .line {
+            border-top: 2px solid #222;
+            margin: 10px 0 20px 0;
+        }
+        .qr-main {
+            display: block;
+            margin: 0 auto 20px auto;
+            width: 220px;
+            height: 220px;
+            border: 8px solid #f5f5f5;
+            background: #fff;
+        }
+        .area-label {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+        .codigo-label {
+            text-align: center;
+            font-size: 38px;
+            font-weight: bold;
+            margin: 0 0 20px 0;
+            letter-spacing: 2px;
+        }
+        .footer {
+            margin-top: 20px;
+            padding-bottom: 20px;
+        }
+        .footer-line {
+            border-top: 2px solid #222;
+            margin: 20px 0 10px 0;
+        }
+        .powered {
+            font-size: 13px;
+            color: #888;
+            text-align: left;
+            margin-bottom: 5px;
+        }
+        .soorpion-logo {
+            width: 90px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .qr-small {
+            width: 60px;
+            display: block;
+            margin: 0 auto 5px auto;
+        }
+        .frase {
+            font-size: 14px;
+            color: #222;
+            font-style: italic;
+            text-align: right;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="qr-container">
+        <img src="https://magus-qa.com/scorpion/public/images/scorpion-white.png" class="logo" alt="Logo Ecotrack">
+        <div class="line"></div>
+        <img src="${qrSrc}" class="qr-main" alt="QR Principal">
+        <div class="area-label">${area}</div>
+        <div class="codigo-label">${codigo}</div>
+        <div class="footer">
+            <div class="footer-line"></div>
+            <div style="display: flex; align-items: flex-end; justify-content: space-between;">
+                <div>
+                    <div class="powered">Powered by</div>
+                    <img src="https://magus-qa.com/scorpion/public/images/scorpion.png" class="soorpion-logo" alt="Soorpion">
+                </div>
+                <div>
+                    <img src="${qrSmall}" class="qr-small" alt="QR pequeño">
+                    <div class="frase">
+                        "El mundo cambia con tu ejemplo, no con tu opinión"
                     </div>
                 </div>
             </div>
-        </body>
-        </html>
-    `);
+        </div>
+    </div>
+</body>
+</html>
+`);
             printWindow.document.close();
 
             printWindow.onload = function() {
@@ -1067,6 +1083,7 @@
                     printWindow.close();
                 }, 500);
             };
+
         });
 
         function previewImage(event) {
