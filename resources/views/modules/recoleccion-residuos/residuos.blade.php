@@ -102,19 +102,11 @@
                                 <label for="caracteristica" class="form-label">Característica</label>
                                 <input type="text" class="form-control" id="caracteristica" name="caracteristica">
                             </div>
-                            <div class="form-group col-md-4">
-                                <label for="condicion" class="form-label">Condición</label>
-                                <input type="text" class="form-control" id="condicion" name="condicion">
-                            </div>
                         </div>
                         <div class="row">
                             <div class="form-group col-md-4">
-                                <label for="peligrosidad" class="form-label">Peligrosidad</label>
-                                <select class="form-control" id="peligrosidad" name="peligrosidad">
-                                    @foreach ($peligrosidades as $peligrosidad)
-                                        <option value="{{ $peligrosidad->nombre }}">{{ $peligrosidad->nombre }}</option>
-                                    @endforeach
-                                </select>
+                                <label for="condicion" class="form-label">Condición</label>
+                                <input type="text" class="form-control" id="condicion" name="condicion">
                             </div>
                             <div class="form-group col-md-4">
                                 <label for="estado" class="form-label">Estado</label>
@@ -124,6 +116,16 @@
                                     @endforeach
                                 </select>
                             </div>
+                            <div class="form-group col-md-4">
+                                <label for="peligrosidad" class="form-label">Peligrosidad</label>
+                                <select class="form-control" id="peligrosidad" name="peligrosidad">
+                                    @foreach ($peligrosidades as $peligrosidad)
+                                        <option value="{{ $peligrosidad->nombre }}">{{ $peligrosidad->nombre }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
                             <div class="form-group col-md-4">
                                 <label for="um" class="form-label">Unidad de Medida (UM)</label>
                                 <select name="um" id="um" class="form-control">
@@ -136,14 +138,14 @@
                                 <label for="factor" class="form-label">Factor de conversión (de UM a Kg.)</label>
                                 <input type="text" class="form-control" id="factor" name="factor">
                             </div>
-                        </div>
-                        <div class="row">
                             <div class="form-group col-md-4">
                                 <label for="costo_comercializacion" class="form-label">Costo por comercialización (S/. x
                                     UM)</label>
                                 <input type="text" class="form-control" id="costo_comercializacion"
                                     name="costo_comercializacion">
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="form-group col-md-4">
                                 <label for="costo_disposicion" class="form-label">Costo por disposición final (S/. x
                                     Ton)</label>
@@ -159,14 +161,14 @@
                                     @endforeach
                                 </select>
                             </div>
-                        </div>
-                        <div class="row">
                             <div class="form-group col-md-4">
                                 <label for="sub_cod_basilea" class="form-label">Sub Código Basilea</label>
                                 <select class="form-control" id="sub_cod_basilea" name="sub_cod_basilea" required>
                                     <option value="">Selecciona un subcódigo</option>
                                 </select>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="form-group col-md-12">
                                 <label for="descripcion" class="form-label">Descripción Sub Código de Basilea</label>
                                 <textarea class="form-control" id="descripcion" name="descripcion" rows="2"></textarea>
