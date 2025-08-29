@@ -24,7 +24,7 @@ class ResiduoController extends Controller
         $estados = EstadoResiduo::all();
         $codigosBasilea = CodigoBasilea::all();
         $condicionUsos = CondicionUso::all();
-        return view('modules.recoleccion-residuos.residuos', compact('residuos', 'medidas', 'tipoResiduo', 'peligrosidades', 'valoraciones', 'estados', 'codigosBasilea', 'condicionUsos', 'condicionResiduos'));
+        return view('modules.recoleccion-residuos.residuos', compact('residuos', 'medidas', 'tipoResiduo', 'peligrosidades', 'valoraciones', 'estados', 'codigosBasilea', 'condicionUsos'));
     }
 
     public function store(Request $request)
