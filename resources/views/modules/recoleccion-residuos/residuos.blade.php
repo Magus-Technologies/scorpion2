@@ -165,7 +165,7 @@
                                 <select class="form-control" id="codigo_basilea" name="codigo_basilea" required>
                                     <option value="">Selecciona un código</option>
                                     @foreach ($codigosBasilea as $codigo)
-                                        <option value="{{ $codigo->id }}">{{ $codigo->nombre }}</option>
+                                        <option value="{{ $codigo->nombre }}">{{ $codigo->nombre }}</option>
                                     @endforeach
                                 </select>
                             </div>
