@@ -401,22 +401,9 @@
                         Swal.fire('Error', 'El archivo seleccionado no es un PDF', 'error');
                     }
                 } else if (residuoId) {
-                    // PDF existente en el servidor - hacer petición AJAX
-                    $.ajax({
-                        url: `{{ route('residuos.verPdf', '') }}/${residuoId}`,
-                        type: 'GET',
-                        success: function(response) {
-                            // response contiene la URL del PDF
-                            window.open(response, '_blank');
-                        },
-                        error: function(xhr) {
-                            if (xhr.status === 404) {
-                                Swal.fire('Error', 'PDF no encontrado', 'error');
-                            } else {
-                                Swal.fire('Error', 'Error al cargar el PDF', 'error');
-                            }
-                        }
-                    });
+                    // PDF existente en el servidor - redirección directa
+                    let pdfUrl = `{{ route('residuos.verPdf', '') }}/${residuoId}`;
+                    window.open(pdfUrl, '_blank');
                 } else {
                     Swal.fire('Información', 'No hay ningún archivo PDF seleccionado', 'info');
                 }
