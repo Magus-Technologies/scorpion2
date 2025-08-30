@@ -19,7 +19,6 @@
                                         Retornar
                                     </a>
                                     <select name="filtro" id="filtro" class="form-control">
-                                        {{-- <option value="TipoResiduo">TIPO DE RESIDUOS</option> --}}
                                         <option value="CondicionUso">PELIGROSIDAD DE RESIDUOS</option>
                                         <option value="Contenedor">TIPO DE CONTENEDORES DE RESIDUOS</option>
                                         <option value="Material">TIPO DE MATERIAL DE CONTENEDORES</option>
@@ -127,6 +126,15 @@
 
     <script>
         let token = "{{ csrf_token() }}";
+
+        $(document).ready(function() {
+            // Establecer el valor inicial del filtro al cargar la página
+            $('#filtroAdd').val($('#filtro').val());
+
+            // También puedes establecer el título inicial si quieres
+            var initialText = $('#filtro').find("option:selected").text();
+            $('.card-title').html(initialText);
+        });
 
         var tabla = $('.table').DataTable({
             responsive: false,
