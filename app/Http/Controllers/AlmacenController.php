@@ -78,7 +78,7 @@ class AlmacenController extends Controller
     {
         $almacen = Almacen::with(['residuos'])->find($id);
 
-        foreach($almacen->residuos as $residuo) {
+        foreach ($almacen->residuos as $residuo) {
             $residuoAsignado = Residuo::find($residuo->residuo_id);
             $residuo->nombre = $residuoAsignado ? $residuoAsignado->nombre : 'N/A';
         }
@@ -185,17 +185,19 @@ class AlmacenController extends Controller
         foreach ($almacenes as $almacen) {
             foreach ($almacen->residuos as $residuo) {
                 $residuoAsignado = Residuo::find($residuo->residuo_id);
-                $data[] = [
-                    'id' => $residuo->id,
-                    'fecha' => $almacen->fecha,
-                    'responsable' => $almacen->recepcionado_por,
-                    'almacen' => $residuo->almacen_destino,
-                    'por_peligrosidad' => $residuoAsignado->por_peligrosidad,
-                    'por_valorizacion' => $residuoAsignado->por_valorizacion,
-                    'nombre' => $residuoAsignado->nombre,
-                    'cantidad' => $residuo->cantidad,
-                    'unidad' => $residuo->unidad,
-                ];
+                if ($residuoAsignado) {
+                    $data[] = [
+                        'id' => $residuo->id,
+                        'fecha' => $almacen->fecha,
+                        'responsable' => $almacen->recepcionado_por,
+                        'almacen' => $residuo->almacen_destino,
+                        'por_peligrosidad' => $residuoAsignado->por_peligrosidad,
+                        'por_valorizacion' => $residuoAsignado->por_valorizacion,
+                        'nombre' => $residuoAsignado->nombre,
+                        'cantidad' => $residuo->cantidad,
+                        'unidad' => $residuo->unidad,
+                    ];
+                }
             }
         }
 
