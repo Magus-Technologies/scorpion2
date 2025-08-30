@@ -558,8 +558,8 @@
             <td>${data.acondicionamiento}</td>
             <td>${data.almacen_destino}</td>
             <td>
-                <button type="button" class="btn btn-warning btn-sm editResiduoRow">Editar</button>
-                <button type="button" class="btn btn-danger btn-sm removeResiduoRow">Eliminar</button>
+                <button type="button" class="btn action-btn btn-sm editResiduoRow"><i class="bi bi-pencil-square"></i></button>
+                <button type="button" class="btn action-btn btn-sm removeResiduoRow"><i class="bi bi-trash-fill"></i></button>
             </td>
         </tr>`;
                     $('#tablaResiduos tbody').append(fila);
@@ -638,8 +638,8 @@
                     <td>${residuo.acondicionamiento}</td>
                     <td>${residuo.almacen_destino}</td>
                     <td>
-                        <button type="button" class="btn btn-warning btn-sm editResiduoRow">Editar</button>
-                        <button type="button" class="btn btn-danger btn-sm removeResiduoRow">Eliminar</button>
+                        <button type="button" class="btn action-btn btn-sm editResiduoRow"><i class="bi bi-pencil-square"></i></button>
+                        <button type="button" class="btn action-btn btn-sm removeResiduoRow"><i class="bi bi-trash-fill"></i></button>
                     </td>
                 </tr>`;
                             $('#tablaResiduos tbody').append(fila);
