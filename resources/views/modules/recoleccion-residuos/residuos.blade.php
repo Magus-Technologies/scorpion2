@@ -188,7 +188,8 @@
                                 <div class="input-group">
                                     <input type="file" class="form-control" id="msds" name="msds"
                                         accept="application/pdf">
-                                    <button type="button" class="btn btn-info" id="verPdfBtn">Ver PDF</button>
+                                    <a href="" type="button" class="btn btn-info" id="verPdfBtn" hidden>Ver
+                                        PDF</a>
                                 </div>
                             </div>
                         </div>
@@ -387,27 +388,6 @@
                 });
             });
 
-            $('#verPdfBtn').on('click', function() {
-                let fileInput = $('#msds')[0];
-                let residuoId = $('#residuoId').val();
-
-                if (fileInput.files.length > 0) {
-                    // Archivo recién seleccionado
-                    let file = fileInput.files[0];
-                    if (file.type === 'application/pdf') {
-                        let fileURL = URL.createObjectURL(file);
-                        window.open(fileURL, '_blank');
-                    } else {
-                        Swal.fire('Error', 'El archivo seleccionado no es un PDF', 'error');
-                    }
-                } else if (residuoId) {
-                    // PDF existente en el servidor - redirección directa
-                    let pdfUrl = `{{ route('residuos.verPdf', '') }}/${residuoId}`;
-                    window.open(pdfUrl, '_blank');
-                } else {
-                    Swal.fire('Información', 'No hay ningún archivo PDF seleccionado', 'info');
-                }
-            });
 
             // CAMBIO: Usar delegación de eventos para botón editar
             $(document).on('click', '.editResiduoBtn', function() {
@@ -431,6 +411,22 @@
                         $('#costo_disposición').val(residuo.costo_disposición);
                         $('#created_at').val(residuo.created_at);
                         $('#updated_at').val(residuo.updated_at);
+
+                        if (residuo.msds) {
+                            // Si hay PDF, convertir el botón en un enlace
+                            $('#verPdfBtn').show();
+                            $('#verPdfBtn').replaceWith(
+                                `<a href="https://magus-qa.com/scorpion/public/storage/${residuo.msds}" target="_blank" class="btn btn-success" id="verPdfBtn">Ver PDF</a>`
+                            );
+                        } else {
+                            if ($('#verPdfBtn').is('a')) {
+                                $('#verPdfBtn').replaceWith(
+                                    `<button type="button" class="btn btn-info" id="verPdfBtn" disabled>Sin PDF</button>`
+                                );
+                            } else {
+                                $('#verPdfBtn').prop('disabled', true).text('Sin PDF');
+                            }
+                        }
 
                         cargarSubCodigos(residuo.codigo_basilea, residuo.sub_cod_basilea);
 
