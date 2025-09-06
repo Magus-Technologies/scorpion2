@@ -53,6 +53,7 @@ use App\Http\Controllers\UbicacionGreograficaController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\VehiculoController;
 use App\Http\Controllers\VentasController;
+use App\Http\Controllers\PlanillaController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -74,6 +75,8 @@ Route::middleware(['auth.custom'])->group(function () {
     Route::post('/empleados/delete', [EmpleadoController::class, 'delete'])->name('empleado.delete');
     Route::get('/buscar-empleado', [EmpleadoController::class, 'buscarEmpleado']);
     Route::get('/fotocheck/{id}', [EmpleadoController::class, 'mostrarFotocheck'])->name('empleado.fotocheck');
+    Route::get('/empleados/comision-afp', [EmpleadoController::class, 'getComisionAfp'])->name('empleado.comision-afp');
+    Route::get('/empleados/asignacion-familiar', [EmpleadoController::class, 'getAsignacionFamiliar'])->name('empleado.asignacion-familiar');
 
     Route::post('/api/documento/dni', [ApiDocumentosController::class, 'getDni'])->name('apidocumento.dni');
     Route::post('/api/documento/ruc', [ApiDocumentosController::class, 'getRuc'])->name('apidocumento.ruc');
@@ -403,4 +406,47 @@ Route::middleware(['auth.custom'])->group(function () {
         Route::get('/getPersonal', [AlmacenController::class, 'getPersonal'])->name('almacen.getPersonal');
         Route::get('/getAlmacenDestino', [AlmacenController::class, 'getAlmacenDestino'])->name('almacen.getAlmacenDestino');
     });
+    // Rutas para el módulo Planilla
+    Route::prefix('planilla')->group(function () {
+ 
+    // Boletas
+    Route::get('/comisiones', [PlanillaController::class, 'comisiones'])->name('planilla.comisiones.index');
+    // Al final del bloque Route::prefix('planilla')->group(function () {
+    // Rutas para Aportaciones Comisiones
+    Route::get('/aportaciones-comisiones', [PlanillaController::class, 'aportacionesComisiones'])->name('planilla.aportaciones-comisiones.index');
+    
+    // APIs para Aportes Trabajador
+    Route::get('/api/employee-contributions/templates', [PlanillaController::class, 'getEmployeeContributionsTemplates']);
+    Route::post('/api/employee-contributions/templates', [PlanillaController::class, 'storeEmployeeContributionTemplate']);
+    
+    // AGREGA ESTA LÍNEA AQUÍ (nueva ruta GET para un registro específico):
+    Route::get('/api/employee-contributions/templates/{id}', [PlanillaController::class, 'showEmployeeContributionTemplate']);
+    
+    Route::put('/api/employee-contributions/templates/{id}', [PlanillaController::class, 'updateEmployeeContributionTemplate']);
+    Route::delete('/api/employee-contributions/templates/{id}', [PlanillaController::class, 'deleteEmployeeContributionTemplate']);
+    Route::post('/api/employee-contributions/apply/{template_id}', [PlanillaController::class, 'applyEmployeeContributions']);
+    
+    // APIs para Aportes Empleador
+    Route::get('/api/employer-contributions/templates', [PlanillaController::class, 'getEmployerContributionsTemplates']);
+    Route::post('/api/employer-contributions/templates', [PlanillaController::class, 'storeEmployerContributionTemplate']);
+    
+    // AGREGA ESTA LÍNEA AQUÍ (nueva ruta GET para un registro específico):
+    Route::get('/api/employer-contributions/templates/{id}', [PlanillaController::class, 'showEmployerContributionTemplate']);
+
+    Route::put('/api/employer-contributions/templates/{id}', [PlanillaController::class, 'updateEmployerContributionTemplate']);
+    Route::delete('/api/employer-contributions/templates/{id}', [PlanillaController::class, 'deleteEmployerContributionTemplate']);
+    Route::post('/api/employer-contributions/apply/{template_id}', [PlanillaController::class, 'applyEmployerContributions']);
+    
+    // APIs para catálogos
+    Route::get('/api/pensiones', [PlanillaController::class, 'getPensiones']);
+    Route::get('/api/tipos-aportes-empleador', [PlanillaController::class, 'getTiposAportesEmpleador']);
+       
+        Route::get('/empleados', [PlanillaController::class, 'empleados'])->name('planilla.empleados.index');
+        Route::post('/empleados/data', [PlanillaController::class, 'getEmpleadosData'])->name('planilla.empleados.data');
+        Route::post('/empleados/exportar', [PlanillaController::class, 'exportarEmpleados'])->name('planilla.empleados.exportar');
+        
+        // Boletas
+        Route::get('/boletas', [PlanillaController::class, 'boletas'])->name('planilla.boletas.index');
+    });
+
 });

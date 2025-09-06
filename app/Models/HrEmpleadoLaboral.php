@@ -15,13 +15,12 @@ class HrEmpleadoLaboral extends Model
     protected $fillable = [
         'empleado_id',
         'essalud_mensual',
-        'de_grati',
+        'sexto_gratificacion',
         'cts_mensual',
         'grati_julio',
         'grati_diciembre',
-        'vacaciones_mensual',
-        'total_movilidad_costo_laboral',
-        'total_sueldo_mov_bene'
+        'total_movilidad_costo',
+        'total_sueldo_beneficios'
     ];
 
     public function empleado()

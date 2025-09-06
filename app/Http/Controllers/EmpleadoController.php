@@ -23,8 +23,11 @@ use App\Models\TallaRopa;
 use App\Models\TallaZapato;
 use App\Models\TipoSangre;
 use App\Models\Usuario;
+use App\Models\HrCostoLaboral;
+use App\Models\HrEmpleadoLaboral;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
 
 class EmpleadoController extends Controller
 {
@@ -76,6 +79,43 @@ class EmpleadoController extends Controller
         }
 
         $empleado->save();
+
+        // Guardar datos de costo laboral si existen
+        if ($request->filled('sueldo_basico') || $request->filled('asignacion_familiar_monto')) {
+            HrCostoLaboral::create([
+                'empleado_id' => $empleado->id,
+                'sueldo_basico' => $request->sueldo_basico ?? 0,
+                'asignacion_familiar_monto' => $request->asignacion_familiar_monto ?? 0,
+                'banco_sueldo' => $request->banco_sueldo ?? 'BCP',
+                'cta_sueldo' => $request->cta_sueldo,
+                'banco_cts' => $request->banco_cts ?? 'BCP',
+                'cuenta_cts' => $request->cuenta_cts,
+                'total_sueldos' => $request->total_sueldos ?? 0,
+                'total_movilidad' => $request->total_movilidad ?? 0,
+                'inicio_contrato' => $request->inicio_contrato,
+                'fin_contrato' => $request->fin_contrato,
+                'tiempo_contrato' => $request->tiempo_contrato,
+                'afp_comision' => $request->afp_comision ?? 0,
+                'meses_trabajo' => $request->meses_trabajo ?? 0,
+                'seguro_afp' => $request->seguro_afp ?? 0,
+                'onp_porcentaje' => $request->onp_porcentaje ?? 0,
+                'observacion' => $request->observacion,
+            ]);
+        }
+
+        // Guardar datos de empleado laboral si existen
+        if ($request->filled('essalud_mensual') || $request->filled('sexto_gratificacion')) {
+            HrEmpleadoLaboral::create([
+                'empleado_id' => $empleado->id,
+                'essalud_mensual' => $request->essalud_mensual ?? 0,
+                'sexto_gratificacion' => $request->sexto_gratificacion ?? 0,
+                'cts_mensual' => $request->cts_mensual ?? 0,
+                'grati_julio' => $request->grati_julio ?? 0,
+                'grati_diciembre' => $request->grati_diciembre ?? 0,
+                'total_movilidad_costo' => $request->total_movilidad_costo ?? 0,
+                'total_sueldo_beneficios' => $request->total_sueldo_beneficios ?? 0,
+            ]);
+        }
 
         return redirect()->route('empleados.index')->with('success', 'Empleado creado exitosamente.');
     }
@@ -149,5 +189,175 @@ class EmpleadoController extends Controller
     {
         $empleado = Empleado::findOrFail($id);
         return view('modules.empleados.fotocheck', compact('empleado'));
+    }
+
+    public function getComisionAfp(Request $request)
+    {
+        $pensionNombre = $request->input('pension');
+        $ano = $request->input('ano', date('Y'));
+        $mes = $request->input('mes', date('m'));
+
+        try {
+            // Log para debug
+            \Log::info('Buscando comisión para:', [
+                'pension' => $pensionNombre,
+                'ano' => $ano,
+                'mes' => $mes
+            ]);
+
+            // Buscar la pensión por nombre (coincidencia exacta)
+            $pension = DB::table('pension')
+                ->where('nombre', strtoupper($pensionNombre))
+                ->where('estado', 1)
+                ->first();
+
+            if (!$pension) {
+                // Intentar búsqueda flexible si no encuentra exacta
+                $pension = DB::table('pension')
+                    ->where('nombre', 'LIKE', '%' . strtoupper($pensionNombre) . '%')
+                    ->where('estado', 1)
+                    ->first();
+            }
+
+            if (!$pension) {
+                return response()->json([
+                    'success' => false,
+                    'comision' => 0.00,
+                    'message' => 'Pensión no encontrada. Disponibles: AFP, ONP'
+                ]);
+            }
+
+            \Log::info('Pensión encontrada:', ['pension_id' => $pension->id, 'pension_nombre' => $pension->nombre]);
+
+            // Buscar la plantilla de comisiones activa para esa AFP/ONP en el período
+            $plantilla = DB::table('plantillas_aportes_trabajador')
+                ->where('afp_id', $pension->id)
+                ->where('anio', $ano)
+                ->where('mes', $mes)
+                ->where('activo', 1)
+                ->first();
+
+            \Log::info('Plantilla encontrada:', $plantilla ? ['found' => true] : ['found' => false]);
+
+            if (!$plantilla) {
+                // Buscar plantillas disponibles para debug
+                $plantillasDisponibles = DB::table('plantillas_aportes_trabajador')
+                    ->where('activo', 1)
+                    ->get(['anio', 'mes', 'afp_id']);
+                
+                return response()->json([
+                    'success' => false,
+                    'comision' => 0.00,
+                    'message' => 'No hay plantilla de comisiones configurada para ' . $pensionNombre . ' en ' . $mes . '/' . $ano,
+                    'plantillas_disponibles' => $plantillasDisponibles
+                ]);
+            }
+
+            // Calcular comisión total (flujo + mixta + seguro)
+            $comisionTotal = $plantilla->comision_flujo + $plantilla->comision_mixta + $plantilla->seguro_vida;
+
+            return response()->json([
+                'success' => true,
+                'comision' => $comisionTotal,
+                'detalles' => [
+                    'pension_id' => $pension->id,
+                    'comision_flujo' => $plantilla->comision_flujo,
+                    'comision_mixta' => $plantilla->comision_mixta,
+                    'seguro_vida' => $plantilla->seguro_vida,
+                    'total_calculado' => $comisionTotal
+                ],
+                'message' => 'Comisión obtenida correctamente para ' . $pension->nombre
+            ]);
+
+        } catch (\Exception $e) {
+            \Log::error('Error en getComisionAfp:', ['error' => $e->getMessage()]);
+            
+            return response()->json([
+                'success' => false,
+                'comision' => 0.00,
+                'message' => 'Error al obtener comisión: ' . $e->getMessage()
+            ]);
+        }
+    }
+
+    public function getAsignacionFamiliar(Request $request)
+    {
+        $ano = $request->input('ano', date('Y'));
+        $mes = $request->input('mes', date('m'));
+
+        try {
+            // Log para debug
+            \Log::info('Buscando asignación familiar para:', [
+                'ano' => $ano,
+                'mes' => $mes
+            ]);
+
+            // Buscar la plantilla de asignación familiar activa para el período
+            $plantilla = DB::table('plantillas_aportes_empleador as pae')
+                ->join('tipos_aportes_empleador as tae', 'pae.tipo_aporte_id', '=', 'tae.id')
+                ->where('tae.codigo', 'ASIG_FAM')
+                ->where('pae.anio', $ano)
+                ->where('pae.mes', $mes)
+                ->where('pae.activo', 1)
+                ->select([
+                    'pae.monto_fijo',
+                    'pae.tasa_porcentaje',
+                    'tae.es_porcentaje',
+                    'tae.nombre'
+                ])
+                ->first();
+
+            if (!$plantilla) {
+                // Buscar en los datos base de tipos_aportes_empleador si no hay plantilla específica
+                $tipoAporte = DB::table('tipos_aportes_empleador')
+                    ->where('codigo', 'ASIG_FAM')
+                    ->where('activo', 1)
+                    ->first();
+
+                if (!$tipoAporte) {
+                    return response()->json([
+                        'success' => false,
+                        'monto' => 0.00,
+                        'message' => 'Asignación Familiar no configurada'
+                    ]);
+                }
+
+                // Usar datos base si no hay plantilla específica para el período
+                $monto = $tipoAporte->es_porcentaje ? $tipoAporte->tasa_porcentaje : $tipoAporte->monto_fijo;
+                
+                return response()->json([
+                    'success' => true,
+                    'monto' => $monto,
+                    'es_porcentaje' => $tipoAporte->es_porcentaje,
+                    'message' => 'Usando configuración base de Asignación Familiar: S/ ' . number_format($monto, 2),
+                    'fuente' => 'configuracion_base'
+                ]);
+            }
+
+            // Usar datos de la plantilla específica del período
+            $monto = $plantilla->es_porcentaje ? $plantilla->tasa_porcentaje : $plantilla->monto_fijo;
+
+            return response()->json([
+                'success' => true,
+                'monto' => $monto,
+                'es_porcentaje' => $plantilla->es_porcentaje,
+                'message' => 'Asignación Familiar obtenida correctamente: S/ ' . number_format($monto, 2),
+                'fuente' => 'plantilla_periodo',
+                'detalles' => [
+                    'nombre' => $plantilla->nombre,
+                    'monto_fijo' => $plantilla->monto_fijo,
+                    'tasa_porcentaje' => $plantilla->tasa_porcentaje
+                ]
+            ]);
+
+        } catch (\Exception $e) {
+            \Log::error('Error en getAsignacionFamiliar:', ['error' => $e->getMessage()]);
+            
+            return response()->json([
+                'success' => false,
+                'monto' => 0.00,
+                'message' => 'Error al obtener Asignación Familiar: ' . $e->getMessage()
+            ]);
+        }
     }
 }

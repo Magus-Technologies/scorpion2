@@ -35,9 +35,11 @@
 <!-- Bootstrap Notify -->
 {{-- <script src="{{ asset('assets/js/plugin/bootstrap-notify/bootstrap-notify.min.js') }}"></script> --}}
 
-<!-- jQuery Vector Maps -->
+<!-- jQuery Vector Maps (solo en dashboard) -->
+@if(request()->routeIs('dashboard'))
 <script src="{{ asset('assets/js/plugin/jsvectormap/jsvectormap.min.js') }}"></script>
 <script src="{{ asset('assets/js/plugin/jsvectormap/world.js') }}"></script>
+@endif
 
 <!-- Sweet Alert -->
 <script src="{{ asset('assets/js/plugin/sweetalert/sweetalert.min.js') }}"></script>
@@ -45,6 +47,8 @@
 <!-- Kaiadmin JS -->
 <script src="{{ asset('assets/js/kaiadmin.min.js') }}"></script>
 
-<!-- Kaiadmin DEMO methods, don't include it in your project! -->
+<!-- Kaiadmin DEMO methods (solo en dashboard) -->
+@if(request()->routeIs('dashboard'))
 <script src="{{ asset('assets/js/setting-demo.js') }}"></script>
 <script src="{{ asset('assets/js/demo.js') }}"></script>
+@endif

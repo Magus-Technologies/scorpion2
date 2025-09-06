@@ -26,11 +26,11 @@
                                     role="tab" aria-controls="pills-contact" aria-selected="false"
                                     tabindex="-1">INF. EDUCATIVA</a>
                             </li>
-                            <li class="nav-item submenu" role="presentation">
+                            <!-- <li class="nav-item submenu" role="presentation">
                                 <a class="nav-link" id="line-vivienda-tab" data-bs-toggle="pill" href="#line-vivienda"
                                     role="tab" aria-controls="pills-vivienda" aria-selected="false"
                                     tabindex="-1">INF. DE VIVIENDA</a>
-                            </li>
+                            </li> -->
                             <li class="nav-item submenu" role="presentation">
                                 <a class="nav-link" id="line-contacto-tab" data-bs-toggle="pill" href="#line-contacto"
                                     role="tab" aria-controls="pills-contacto" aria-selected="false"
@@ -40,6 +40,10 @@
                                 <a class="nav-link" id="line-epp-tab" data-bs-toggle="pill" href="#line-epp"
                                     role="tab" aria-controls="pills-epp" aria-selected="false" tabindex="-1">INF.
                                     DE EPPs</a>
+                            </li>
+                            <li class="nav-item submenu" role="presentation">
+                                <a class="nav-link" id="line-costo-tab" data-bs-toggle="pill" href="#line-costo"
+                                    role="tab" aria-controls="pills-costo" aria-selected="false" tabindex="-1">COSTO LABORAL</a>
                             </li>
                         </ul>
                         <div class="tab-content mt-3 mb-3" id="line-tabContent">
@@ -77,7 +81,7 @@
                                     <div class="form-group col-md-4">
                                         <label for="fecha_nacimiento">Fecha de Nacimiento</label>
                                         <input type="date" class="form-control" id="fecha_nacimiento"
-                                            name="fecha_nacimiento" required>
+                                            name="fecha_nacimiento" required max="{{ date('Y-m-d') }}">
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="edad">Edad (Años)</label>
@@ -189,7 +193,8 @@
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="sede">Sede / Planta</label>
-                                        <select class="form-control" id="sede" name="sede" required>
+                                        <select class="form-control" id="sede" name="sede">
+                                            <option value="">Seleccionar sede...</option>
                                         </select>
                                     </div>
                                     <div class="form-group col-md-4">
@@ -411,13 +416,13 @@
                                     <div class="form-group col-md-4">
                                         <label for="provincia">Provincia</label>
                                         <select class="form-control" name="provincia" id="provincia">
-
+                                            <option value="">Seleccionar provincia...</option>
                                         </select>
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label for="distrito">Distrito</label>
                                         <select class="form-control" name="distrito" id="distrito">
-
+                                            <option value="">Seleccionar distrito...</option>
                                         </select>
                                     </div>
                                     <div class="form-group col-md-4">
@@ -494,6 +499,119 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="tab-pane fade" id="line-costo" role="tabpanel"
+                                aria-labelledby="line-costo-tab">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <h5>Costo Laborales</h5>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label for="sueldo_basico">Sueldo Básico (*)</label>
+                                        <input type="number" step="0.01" class="form-control" id="sueldo_basico" name="sueldo_basico" value="0">
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label for="asignacion_familiar">Asignación Familiar (*)</label>
+                                        <input type="number" step="0.01" class="form-control" id="asignacion_familiar_monto" name="asignacion_familiar_monto" placeholder="Ingrese el monto" value="0">
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label for="banco_sueldo">Banco Sueldo (*)</label>
+                                        <input type="text" class="form-control" id="banco_sueldo" name="banco_sueldo" value="BCP">
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label for="cta_sueldo">Cta Sueldo (*)</label>
+                                        <input type="text" class="form-control" id="cta_sueldo" name="cta_sueldo" placeholder="Ingrese la cuenta">
+                                    </div>
+                                    
+                                    <div class="form-group col-md-3">
+                                        <label for="banco_cts">Banco CTS (*)</label>
+                                        <input type="text" class="form-control" id="banco_cts" name="banco_cts" value="BCP">
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label for="cuenta_cts">Cuenta CTS (*)</label>
+                                        <input type="text" class="form-control" id="cuenta_cts" name="cuenta_cts" placeholder="Ingrese la cuenta">
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label for="total_sueldos">Total Sueldos (*)</label>
+                                        <input type="number" step="0.01" class="form-control" id="total_sueldos" name="total_sueldos" value="0">
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label for="total_movilidad">Total Movilidad (*)</label>
+                                        <input type="number" step="0.01" class="form-control" id="total_movilidad" name="total_movilidad" value="0">
+                                    </div>
+                                    
+                                    <div class="form-group col-md-3">
+                                        <label for="inicio_contrato">Inicio de Contrato (*)</label>
+                                        <input type="date" class="form-control" id="inicio_contrato" name="inicio_contrato">
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label for="fin_contrato">Fin de Contrato (*)</label>
+                                        <input type="date" class="form-control" id="fin_contrato" name="fin_contrato">
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label for="tiempo_contrato">Tiempo de Contrato (*)</label>
+                                        <input type="text" class="form-control" id="tiempo_contrato" name="tiempo_contrato" placeholder="0 meses y 0 días">
+                                    </div>
+                                    
+                                    <div class="form-group col-md-3">
+                                        <label for="afp_comision">Afp Comisión % (*)</label>
+                                        <input type="number" step="0.01" class="form-control" id="afp_comision" name="afp_comision" placeholder="Ingrese comisión" value="0">
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label for="meses_trabajo">Meses de trabajo (*)</label>
+                                        <input type="number" class="form-control" id="meses_trabajo" name="meses_trabajo" value="0">
+                                    </div>
+                                    
+                                    <div class="form-group col-md-3">
+                                        <label for="seguro_afp">Seguro Afp % (*)</label>
+                                        <input type="number" step="0.01" class="form-control" id="seguro_afp" name="seguro_afp" placeholder="Ingrese el seguro" value="0">
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label for="onp_porcentaje">Onp % (*)</label>
+                                        <input type="number" step="0.01" class="form-control" id="onp_porcentaje" name="onp_porcentaje" placeholder="Ingrese el onp" value="0">
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label for="observacion">Observación (*)</label>
+                                        <input type="text" class="form-control" id="observacion" name="observacion" placeholder="Ingrese la observación">
+                                    </div>
+                                    
+                                    <div class="col-12 mt-3">
+                                        <h5>Costo Laboral de un Empleado</h5>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label for="essalud_mensual">Essalud (Mensual) (*)</label>
+                                        <input type="number" step="0.01" class="form-control" id="essalud_mensual" name="essalud_mensual" value="0">
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label for="sexto_gratificacion">1/6 de Grati. (*)</label>
+                                        <input type="number" step="0.01" class="form-control" id="sexto_gratificacion" name="sexto_gratificacion" value="0">
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label for="cts_mensual">Cts Mensual (*)</label>
+                                        <input type="number" step="0.01" class="form-control" id="cts_mensual" name="cts_mensual" value="0">
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label for="grati_julio">Grati. Julio (Mensual) (*)</label>
+                                        <input type="number" step="0.01" class="form-control" id="grati_julio" name="grati_julio" value="0">
+                                    </div>
+                                    
+                                    <div class="form-group col-md-3">
+                                        <label for="vacaciones_mensual">Vacaciones (Mensual) (*)</label>
+                                        <input type="number" step="0.01" class="form-control" id="vacaciones_mensual" name="vacaciones_mensual" value="0">
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label for="total_movilidad_costo">Total Movilidad (*)</label>
+                                        <input type="number" step="0.01" class="form-control" id="total_movilidad_costo" name="total_movilidad_costo" value="0">
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label for="grati_diciembre">Grati. Diciembre (Mensual) (*)</label>
+                                        <input type="number" step="0.01" class="form-control" id="grati_diciembre" name="grati_diciembre" value="0">
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label for="total_sueldo_beneficios"><strong>Total Sueldo + Mov + Beneficios al Mes: (*)</strong></label>
+                                        <input type="number" step="0.01" class="form-control" id="total_sueldo_beneficios" name="total_sueldo_beneficios" value="0" readonly style="font-weight: bold; background-color: #f8f9fa;">
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -505,3 +623,305 @@
         </div>
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Función para calcular el total
+    function calcularTotal() {
+        const sueldoBasico = parseFloat(document.getElementById('sueldo_basico').value) || 0;
+        const essalud = parseFloat(document.getElementById('essalud_mensual').value) || 0;
+        const sextoGrati = parseFloat(document.getElementById('sexto_gratificacion').value) || 0;
+        const ctsMensual = parseFloat(document.getElementById('cts_mensual').value) || 0;
+        const gratiJulio = parseFloat(document.getElementById('grati_julio').value) || 0;
+        const gratiDiciembre = parseFloat(document.getElementById('grati_diciembre').value) || 0;
+        const vacacionesMensual = parseFloat(document.getElementById('vacaciones_mensual').value) || 0;
+        const totalMovilidadCosto = parseFloat(document.getElementById('total_movilidad_costo').value) || 0;
+        
+        // Solo sumar el totalMovilidadCosto, no el totalMovilidad
+        const total = sueldoBasico + essalud + sextoGrati + ctsMensual + 
+                     gratiJulio + gratiDiciembre + vacacionesMensual + totalMovilidadCosto;
+        
+        document.getElementById('total_sueldo_beneficios').value = total.toFixed(2);
+    }
+    
+    // Función para calcular beneficios laborales automáticamente
+    function calcularBeneficios(sueldoBasico) {
+        const sueldo = parseFloat(sueldoBasico) || 0;
+        
+        // Cálculos basados en la legislación laboral peruana
+        const essalud = sueldo * 0.09; // 9% del sueldo básico
+        const sextoGratificacion = sueldo / 6; // 1/6 del sueldo básico
+        const ctsMensual = (sueldo + (sueldo / 6)) / 12; // (Sueldo + 1/6 Grati) / 12 meses
+        const gratiJulio = sueldo / 12; // Sueldo / 12 meses
+        const gratiDiciembre = sueldo / 12; // Sueldo / 12 meses  
+        const vacacionesMensual = sueldo / 12; // Sueldo / 12 meses
+        
+        // Actualizar campos automáticamente
+        document.getElementById('essalud_mensual').value = essalud.toFixed(2);
+        document.getElementById('sexto_gratificacion').value = sextoGratificacion.toFixed(2);
+        document.getElementById('cts_mensual').value = ctsMensual.toFixed(2);
+        document.getElementById('grati_julio').value = gratiJulio.toFixed(2);
+        document.getElementById('grati_diciembre').value = gratiDiciembre.toFixed(2);
+        document.getElementById('vacaciones_mensual').value = vacacionesMensual.toFixed(2);
+    }
+    
+    // Event listener para Sueldo Básico
+    const sueldoBasico = document.getElementById('sueldo_basico');
+    if (sueldoBasico) {
+        sueldoBasico.addEventListener('input', function() {
+            const valor = this.value;
+            
+            // Actualizar Total Sueldos automáticamente
+            document.getElementById('total_sueldos').value = valor;
+            
+            // Calcular beneficios laborales automáticamente
+            calcularBeneficios(valor);
+            
+            // Recalcular el total
+            calcularTotal();
+        });
+        
+        sueldoBasico.addEventListener('change', function() {
+            const valor = this.value;
+            
+            // Actualizar Total Sueldos automáticamente
+            document.getElementById('total_sueldos').value = valor;
+            
+            // Calcular beneficios laborales automáticamente
+            calcularBeneficios(valor);
+            
+            // Recalcular el total
+            calcularTotal();
+        });
+    }
+    
+    // Sincronizar Total Movilidad con Total Movilidad Costo
+    const totalMovilidad = document.getElementById('total_movilidad');
+    const totalMovilidadCosto = document.getElementById('total_movilidad_costo');
+    
+    if (totalMovilidad && totalMovilidadCosto) {
+        totalMovilidad.addEventListener('input', function() {
+            totalMovilidadCosto.value = this.value;
+            calcularTotal(); // Recalcular el total después de sincronizar
+        });
+        
+        totalMovilidad.addEventListener('change', function() {
+            totalMovilidadCosto.value = this.value;
+            calcularTotal(); // Recalcular el total después de sincronizar
+        });
+    }
+    
+    // Agregar event listeners a todos los campos que afectan el cálculo
+    const camposCalculo = [
+        'sueldo_basico', 'essalud_mensual', 'sexto_gratificacion',
+        'cts_mensual', 'grati_julio', 'grati_diciembre', 'vacaciones_mensual', 'total_movilidad_costo'
+    ];
+    
+    camposCalculo.forEach(function(campo) {
+        const elemento = document.getElementById(campo);
+        if (elemento) {
+            elemento.addEventListener('input', calcularTotal);
+            elemento.addEventListener('change', calcularTotal);
+        }
+    });
+    
+    // Función para calcular tiempo de contrato
+    function calcularTiempoContrato() {
+        const inicioContrato = document.getElementById('inicio_contrato').value;
+        const finContrato = document.getElementById('fin_contrato').value;
+        
+        if (inicioContrato && finContrato) {
+            const fechaInicio = new Date(inicioContrato);
+            const fechaFin = new Date(finContrato);
+            
+            if (fechaFin >= fechaInicio) {
+                // Calcular diferencia en meses y días
+                let meses = (fechaFin.getFullYear() - fechaInicio.getFullYear()) * 12;
+                meses -= fechaInicio.getMonth();
+                meses += fechaFin.getMonth();
+                
+                // Ajustar si el día final es menor al día inicial
+                let dias = fechaFin.getDate() - fechaInicio.getDate();
+                if (dias < 0) {
+                    meses--;
+                    // Obtener días del mes anterior
+                    const ultimoDiaMesAnterior = new Date(fechaFin.getFullYear(), fechaFin.getMonth(), 0).getDate();
+                    dias += ultimoDiaMesAnterior;
+                }
+                
+                // Formatear resultado
+                let resultado = '';
+                if (meses > 0 && dias > 0) {
+                    resultado = `${meses} meses y ${dias} días`;
+                } else if (meses > 0) {
+                    resultado = `${meses} meses`;
+                } else if (dias > 0) {
+                    resultado = `${dias} días`;
+                } else {
+                    resultado = '0 días';
+                }
+                
+                document.getElementById('tiempo_contrato').value = resultado;
+            } else {
+                document.getElementById('tiempo_contrato').value = 'Fechas inválidas';
+            }
+        } else {
+            document.getElementById('tiempo_contrato').value = '';
+        }
+    }
+    
+    // Event listeners para fechas de contrato
+    const inicioContrato = document.getElementById('inicio_contrato');
+    const finContrato = document.getElementById('fin_contrato');
+    
+    if (inicioContrato) {
+        inicioContrato.addEventListener('change', calcularTiempoContrato);
+    }
+    
+    if (finContrato) {
+        finContrato.addEventListener('change', calcularTiempoContrato);
+    }
+    
+    // Validación para fecha_nacimiento
+    const fechaNacimiento = document.getElementById('fecha_nacimiento');
+    if (fechaNacimiento) {
+        fechaNacimiento.addEventListener('change', function() {
+            if (this.value) {
+                const fechaNac = new Date(this.value);
+                const hoy = new Date();
+                const edad = Math.floor((hoy - fechaNac) / (365.25 * 24 * 60 * 60 * 1000));
+                
+                const campoEdad = document.getElementById('edad');
+                if (campoEdad) {
+                    campoEdad.value = edad;
+                }
+            }
+        });
+    }
+    
+    // Función para obtener comisión AFP automáticamente
+    function actualizarComisionAfp() {
+        const pensionSelect = document.getElementById('pensiones');
+        const comisionInput = document.getElementById('afp_comision');
+        
+        if (pensionSelect && comisionInput) {
+            const pensionSeleccionada = pensionSelect.value;
+            
+            if (!pensionSeleccionada) {
+                comisionInput.value = '0';
+                return;
+            }
+            
+            // Mostrar loading
+            comisionInput.value = 'Cargando...';
+            comisionInput.disabled = true;
+            
+            // Realizar petición AJAX - usar 2024/09 que es donde están los datos
+            fetch('{{ route("empleado.comision-afp") }}?' + new URLSearchParams({
+                pension: pensionSeleccionada,
+                ano: 2024,  // Año donde están configuradas las plantillas
+                mes: 9      // Mes donde están configuradas las plantillas
+            }), {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                comisionInput.disabled = false;
+                
+                if (data.success) {
+                    comisionInput.value = data.comision.toFixed(2);
+                    
+                    // Mostrar detalles opcionales en consola
+                    if (data.detalles) {
+                        console.log('Detalles comisión AFP:', data.detalles);
+                    }
+                } else {
+                    comisionInput.value = '0.00';
+                    console.warn('Advertencia:', data.message);
+                }
+            })
+            .catch(error => {
+                comisionInput.disabled = false;
+                comisionInput.value = '0.00';
+                console.error('Error al obtener comisión AFP:', error);
+            });
+        }
+    }
+    
+    // Event listener para el select de pensiones
+    const pensionesSelect = document.getElementById('pensiones');
+    if (pensionesSelect) {
+        pensionesSelect.addEventListener('change', actualizarComisionAfp);
+        
+        // También ejecutar al cargar la página si ya hay un valor seleccionado
+        if (pensionesSelect.value) {
+            setTimeout(actualizarComisionAfp, 500); // Delay para asegurar que la página esté cargada
+        }
+    }
+    
+    // Función para cargar automáticamente la Asignación Familiar
+    function cargarAsignacionFamiliar() {
+        const asignacionInput = document.getElementById('asignacion_familiar_monto');
+        
+        if (asignacionInput) {
+            // Mostrar loading
+            asignacionInput.value = 'Cargando...';
+            asignacionInput.disabled = true;
+            
+            // Realizar petición AJAX - usar 2024/09 donde están los datos base
+            fetch('{{ route("empleado.asignacion-familiar") }}?' + new URLSearchParams({
+                ano: 2024,
+                mes: 9
+            }), {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                asignacionInput.disabled = false;
+                
+                if (data.success) {
+                    asignacionInput.value = data.monto.toFixed(2);
+                    console.log('Asignación Familiar cargada:', data.message);
+                    
+                    if (data.detalles) {
+                        console.log('Detalles Asignación Familiar:', data.detalles);
+                    }
+                } else {
+                    asignacionInput.value = '102.50'; // Valor por defecto basado en tabla.sql
+                    console.warn('Usando valor por defecto:', data.message);
+                }
+            })
+            .catch(error => {
+                asignacionInput.disabled = false;
+                asignacionInput.value = '102.50'; // Valor por defecto
+                console.error('Error al obtener Asignación Familiar, usando valor por defecto:', error);
+            });
+        }
+    }
+    
+    // Cargar Asignación Familiar al inicializar
+    setTimeout(cargarAsignacionFamiliar, 1000); // Delay para asegurar que todo esté cargado
+    
+    // Calcular inicial
+    calcularTotal();
+});
+
+// Función para preview de imagen
+function previewImage(event) {
+    const reader = new FileReader();
+    reader.onload = function(){
+        const output = document.getElementById('image_preview');
+        output.src = reader.result;
+        output.style.display = 'block';
+    };
+    reader.readAsDataURL(event.target.files[0]);
+}
+</script>

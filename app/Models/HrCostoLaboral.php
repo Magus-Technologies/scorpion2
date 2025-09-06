@@ -15,27 +15,21 @@ class HrCostoLaboral extends Model
     protected $fillable = [
         'empleado_id',
         'sueldo_basico',
-        'asignacion_familiar',
+        'asignacion_familiar_monto',
         'banco_sueldo',
         'cta_sueldo',
         'banco_cts',
         'cuenta_cts',
         'total_sueldos',
         'total_movilidad',
-        'total_sueldo_movilidad',
-        'seguro_vida_ley',
-        'tiempo_contratado',
         'inicio_contrato',
         'fin_contrato',
-        'afp_onp',
-        'cuspp',
+        'tiempo_contrato',
         'afp_comision',
-        'edad',
         'meses_trabajo',
-        'vacaciones',
-        'observacion',
-        'seguro_afp_pj',
-        'onp_pj'
+        'seguro_afp',
+        'onp_porcentaje',
+        'observacion'
     ];
 
     public function empleado()
